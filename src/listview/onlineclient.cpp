@@ -1,7 +1,11 @@
 #include "onlineclient.h"
 #include "ui_onlineclient.h"
 #include "view.h"
+#ifdef FANTASCENE_USE_HTTP
+#include "httpclient.h"
+#else
 #include "tcpclient.h"
+#endif
 #include <QProcess>
 #include <QStandardPaths>
 #include <QFuture>
@@ -47,13 +51,13 @@ OnlineClient::OnlineClient(QWidget *parent) :
     this->setMaximumHeight(700);
     this->setMinimumHeight(700);
 
-    m_client = new TcpClient("server.fantacy.online",26667);
+    m_client = new NetClient("server.fantacy.online",26667);
 
-    connect(this,&OnlineClient::sigStart,m_client,&TcpClient::slotStart,Qt::QueuedConnection);
-    connect(this,&OnlineClient::sigSendData,m_client,&TcpClient::sendData,Qt::QueuedConnection);
+    connect(this,&OnlineClient::sigStart,m_client,&NetClient::slotStart,Qt::QueuedConnection);
+    connect(this,&OnlineClient::sigSendData,m_client,&NetClient::sendData,Qt::QueuedConnection);
 
-    connect(m_client,&TcpClient::connected,this,&OnlineClient::slotConnected,Qt::QueuedConnection);
-    connect(m_client,&TcpClient::disconnected,this,&OnlineClient::slotDisconnected,Qt::QueuedConnection);
+    connect(m_client,&NetClient::connected,this,&OnlineClient::slotConnected,Qt::QueuedConnection);
+    connect(m_client,&NetClient::disconnected,this,&OnlineClient::slotDisconnected,Qt::QueuedConnection);
 
     Q_EMIT sigStart();
 
@@ -72,8 +76,8 @@ OnlineClient::OnlineClient(QWidget *parent) :
             qDebug() << "Path created:" << path;
         }
     }
-    connect(m_client,&TcpClient::sigShowData,this,&OnlineClient::slotShowData);
-    connect(m_client,&TcpClient::sigSearchTotalCount,this,&OnlineClient::slotSearchTotalCount);
+    connect(m_client,&NetClient::sigShowData,this,&OnlineClient::slotShowData);
+    connect(m_client,&NetClient::sigSearchTotalCount,this,&OnlineClient::slotSearchTotalCount);
 
     connect(m_viewDowload,&view::sigClickedChange,this,&OnlineClient::slotClickedChange);
     connect(m_viewDowload,&view::sigDoubleClicked,this,&OnlineClient::slotDoubleClickedChange);

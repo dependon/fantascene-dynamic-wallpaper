@@ -109,10 +109,14 @@ win32 {
 }
 
 DEFINES += QT_DEPRECATED_WARNINGS
+# 默认使用 HTTP 协议（走标准端口，IPv4 可经 nginx/443 反代访问）
+# 如需回退到原 TCP 协议，注释掉下面这一行即可
+DEFINES += FANTASCENE_USE_HTTP
 
 SOURCES += main.cpp \
     download/downloadmanager.cpp \
     download/tcpclient.cpp \
+    download/httpclient.cpp \
     help/tipdeepindialog.cpp \
     listview/onlineclient.cpp \
     media/mediapluginwidget.cpp \

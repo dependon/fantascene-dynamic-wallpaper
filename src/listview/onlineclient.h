@@ -5,7 +5,13 @@
 #include <QMap>
 #include <QMutex>
 #include "data.h"
+#ifdef FANTASCENE_USE_HTTP
+class HttpClient;
+using NetClient = HttpClient;
+#else
 class TcpClient;
+using NetClient = TcpClient;
+#endif
 class view;
 class DownloadManager;
 namespace Ui {
@@ -62,7 +68,7 @@ private Q_SLOTS:
 private:
     Ui::OnlineClient *ui;
     view *m_viewDowload{nullptr};
-    TcpClient* m_client{nullptr};
+    NetClient* m_client{nullptr};
     QMap<QString , VideoData> m_datas;
     QString m_currentMd5;
     bool m_isRecommd{true};

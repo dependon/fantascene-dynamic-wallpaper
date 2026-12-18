@@ -201,3 +201,35 @@ sh start_deb.sh
 
 #### ubuntu
 <img src="https://s4.ax1x.com/2022/02/24/biuJKO.gif" alt="show" />
+
+---
+
+## 服务端通信协议：TCP / HTTP 切换
+
+在线壁纸列表的元数据查询默认已从原 TCP 自定义协议切换为 **HTTP/JSON**，以便 IPv4 机器通过标准 Web 端口（nginx 反代 443）访问，不再依赖公网 IPv6 直连。
+
+### 构建开关
+
+在 `src/fantascene-dynamic-wallpaper.pro` 中：
+
+```pro
+DEFINES += FANTASCENE_USE_HTTP   # 默认启用 HTTP
+```
+
+- **启用 HTTP（默认）**：`onlineclient` 使用 `src/download/httpclient.cpp`，把原来的管道命令翻译成 HTTP 请求。
+- **回退 TCP**：注释掉上面这一行即可切回 `src/download/tcpclient.cpp`（原 `server.fantacy.online:26667` 行为）。
+
+两种模式对上层调用完全透明——`sendData()` 仍接收同样的管道命令字符串，数据仍通过 `sigShowData` / `sigSearchTotalCount` 信号回传，UI 代码无需改动。
+
+### HTTP 入口配置
+
+默认请求 `http://server.fantacy.online:26669`。可通过环境变量覆盖（例如走 HTTPS 反代后）：
+
+```bash
+export FANTASCENE_HTTP_BASE=https://你的域名
+```
+
+### 为什么改 HTTP
+
+原 TCP 协议用 `|` 分隔字段、`TTTSTART/TTTOVER` 分包，而部分视频的 `downloadPath` 字段本身包含 `|`，会导致客户端解析错位。JSON 天然免疫该问题，同时标准 HTTP 走 80/443 不会被严格网络环境拦截。视频文件下载通道（26668 / nginx）不受影响，仍走原路径。
+
