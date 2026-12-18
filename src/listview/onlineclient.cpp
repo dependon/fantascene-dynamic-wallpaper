@@ -3,8 +3,10 @@
 #include "view.h"
 #ifdef FANTASCENE_USE_HTTP
 #include "httpclient.h"
+static constexpr quint16 kNetPort = 26669; // HTTP 服务端口
 #else
 #include "tcpclient.h"
+static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #endif
 #include <QProcess>
 #include <QStandardPaths>
@@ -51,7 +53,7 @@ OnlineClient::OnlineClient(QWidget *parent) :
     this->setMaximumHeight(700);
     this->setMinimumHeight(700);
 
-    m_client = new NetClient("server.fantacy.online",26667);
+    m_client = new NetClient("server.fantacy.online", kNetPort);
 
     connect(this,&OnlineClient::sigStart,m_client,&NetClient::slotStart,Qt::QueuedConnection);
     connect(this,&OnlineClient::sigSendData,m_client,&NetClient::sendData,Qt::QueuedConnection);
