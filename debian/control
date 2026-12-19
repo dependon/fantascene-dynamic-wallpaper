@@ -2,32 +2,33 @@ Source: fantascene-dynamic-wallpaper
 Section: utils
 Priority: optional
 Maintainer: liuminghang <liuminghang0821@gmail.com>
-Build-Depends:  debhelper (>= 9),
-				pkg-config, 
-				qt6-base-dev,
-				qt6-multimedia-dev,
-				libxcb-ewmh-dev,
-				libmpv-dev ,
-				qt6-tools-dev-tools,
-				libglib2.0-dev,
-				libmtdev-dev ,
-				libwayland-dev,
-				liblayershellqtinterface-dev,
-				libx11-xcb-dev , 
-				fakeroot ,
-				qt6-webengine-dev [i386 amd64 arm64],
-				libxext-dev ,
-				libxrender-dev ,
-				libxcb-shape0-dev ,
-                                qt6-charts-dev
-
-Rules-Requires-Root: no
-Provides: fantascene-gxde
-Replaces: fantascene-gxde(<<1.9~)
-Breaks: fantascene-gxde (<<1.9~)
+Build-Depends: debhelper-compat (= 12),
+               pkg-config,
+               qt6-base-dev,
+               qt6-multimedia-dev,
+               libxcb-ewmh-dev,
+               libmpv-dev,
+               qt6-tools-dev-tools,
+               libglib2.0-dev,
+               libmtdev-dev,
+               libwayland-dev,
+               liblayershellqtinterface-dev,
+               libx11-xcb-dev,
+               fakeroot,
+               qt6-webengine-dev [i386 amd64 arm64],
+               libxext-dev,
+               libxrender-dev,
+               libxcb-shape0-dev,
+               qt6-charts-dev
 Standards-Version: 4.6.0.1
+Rules-Requires-Root: no
 Homepage: http://github.com/dependon/fantascene-dynamic-wallpaper
+
 Package: fantascene-dynamic-wallpaper
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends} , wget, ffmpeg , aria2
-Description: animated wallpaper for fantascene.
+Depends: ${shlibs:Depends}, ${misc:Depends}, wget, ffmpeg, aria2
+Provides: fantascene-gxde
+Replaces: fantascene-gxde (<< 1.9~)
+Breaks: fantascene-gxde (<< 1.9~)
+Description: animated wallpaper for fantascene
+ Dynamic wallpaper application for Fantascene/GXDE desktops.
