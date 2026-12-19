@@ -48,8 +48,11 @@ void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
         return;
     }
 
-    QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly)) {
+    // 注意：QNetworkAccessManager 异步读取上传数据，QFile 生命周期必须覆盖整个请求。
+    // 若用栈上 QFile，函数返回后 bodyDevice 成为悬空指针，发送时会直接崩溃。
+    QFile *file = new QFile(filePath);
+    if (!file->open(QIODevice::ReadOnly)) {
+        delete file;
         Q_EMIT sigUploadResult(false, tr("无法打开文件: %1").arg(filePath), QString(), 0);
         return;
     }
@@ -72,8 +75,8 @@ void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
     QByteArray cd = "form-data; name=\"file\"; filename=\"" + fi.fileName().toUtf8() + "\"";
     filePart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant(cd));
     filePart.setHeader(QNetworkRequest::ContentTypeHeader, QVariant("application/octet-stream"));
-    filePart.setBodyDevice(&file);
-    file.setParent(mp); // 随 multipart 一起释放
+    filePart.setBodyDevice(file);
+    file->setParent(mp); // 随 multipart 一起释放
     mp->append(filePart);
 
     QNetworkRequest req(QUrl(baseUrl() + "/api/upload"));
@@ -191,8 +194,10 @@ void UploadClient::sendComplete()
 void UploadClient::onFinished(QNetworkReply *reply)
 {
     const QString op = reply->property("wbOp").toString();
-    reply->deleteLater();
+    const QNetworkReply::NetworkError netErr = reply->error();
+    const QString netErrStr = reply->errorString();
     const QByteArray body = reply->readAll();
+    reply->deleteLater();
 
     QJsonParseError pe;
     QJsonDocument doc = QJsonDocument::fromJson(body, &pe);
@@ -201,10 +206,10 @@ void UploadClient::onFinished(QNetworkReply *reply)
         obj = doc.object();
     }
 
-    if (reply->error() != QNetworkReply::NoError) {
+    if (netErr != QNetworkReply::NoError) {
         QString msg = obj.value("message").toString();
         if (msg.isEmpty()) {
-            msg = tr("网络错误: %1").arg(reply->errorString());
+            msg = tr("网络错误: %1").arg(netErrStr);
         }
         if (op == QStringLiteral("chunk")) {
             msg = tr("分片 %1/%2 上传失败: %3").arg(m_chunkIndex + 1).arg(m_totalChunks).arg(msg);

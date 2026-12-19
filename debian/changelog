@@ -1,3 +1,11 @@
+fantascene-dynamic-wallpaper (2.1.7-2) unstable; urgency=medium
+
+  * Fix crash when uploading a local video: keep QFile alive on the heap
+    (parented to QHttpMultiPart) for asynchronous multipart upload
+  * Capture network reply status/body before deleteLater in UploadClient
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 21:47:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-1) unstable; urgency=medium
 
   * Bump package and application version to 2.1.7
