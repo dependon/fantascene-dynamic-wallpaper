@@ -8,12 +8,44 @@
 #include <QMessageBox>
 #include <QSet>
 #include <QDebug>
+#include <QIcon>
+#include <QResizeEvent>
 
 historyWidget::historyWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::historyWidget)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_StyledBackground, true);
+    resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/nav-history.svg").pixmap(24, 24));
+    ui->label_headerIcon->setProperty("role", "bigIcon");
+    ui->btnClose->setProperty("variant", "ghost");
+    ui->btnClose->setIcon(QIcon(":/icons/close.svg"));
+    ui->btnClose->setIconSize(QSize(15, 15));
+    ui->importBtn->setProperty("variant", "primary");
+    ui->importBtn->setIcon(QIcon(":/icons/upload-white.svg"));
+    ui->importBtn->setIconSize(QSize(15, 15));
+    ui->setWallPaper->setProperty("variant", "primary");
+    ui->setWallPaper->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->setWallPaper2->setIcon(QIcon(":/icons/check.svg"));
+    ui->delWallPaper->setProperty("variant", "danger");
+    ui->delWallPaper->setIcon(QIcon(":/icons/trash-red.svg"));
+    ui->label_playIcon->setPixmap(QIcon(":/icons/nav-history.svg").pixmap(16, 16));
+    ui->moreSetting->setIcon(QIcon(":/icons/sliders.svg"));
+    ui->addPlaylistBtn->setIcon(QIcon(":/icons/plus.svg"));
+    ui->deletePlaylist->setProperty("variant", "danger");
+    ui->deletePlaylist->setIcon(QIcon(":/icons/trash-red.svg"));
+    ui->btn_reload->setIcon(QIcon(":/icons/refresh.svg"));
+    ui->btn_select->setIcon(QIcon(":/icons/image.svg"));
+    for (QPushButton *b : { ui->importBtn, ui->setWallPaper, ui->setWallPaper2, ui->delWallPaper,
+                            ui->moreSetting, ui->addPlaylistBtn, ui->deletePlaylist,
+                            ui->btn_reload, ui->btn_select }) {
+        b->setIconSize(QSize(15, 15));
+    }
+
     m_viewHistory = new view(this);
     ui->verticalLayout->addWidget(m_viewHistory);
     setWindowTitle(tr("Wallpaper History"));
@@ -24,6 +56,7 @@ historyWidget::historyWidget(QWidget *parent) :
 
 
     m_viewPlayList = new view(this);
+    m_viewPlayList->setCompactMode(true);
     ui->layoutPlaylist->addWidget(m_viewPlayList);
     connect(dApp, &Application::addplaylist, m_viewPlayList, &view::addPath);
     //文件
@@ -41,9 +74,12 @@ historyWidget::historyWidget(QWidget *parent) :
 
     connect(m_viewHistory,&view::sigClickedChange,this,&historyWidget::on_clickedChange,Qt::QueuedConnection);
 
-    ui->lbl_Name->setWordWrap(true);
-    ui->lbl_Path->setWordWrap(true);
-    ui->lbl_thumbPath->setWordWrap(true);
+    ui->lbl_Name->setWordWrap(false);
+    ui->lbl_Path->setWordWrap(false);
+    ui->lbl_thumbPath->setWordWrap(false);
+
+    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::hide);
+    updateCounts();
 
 }
 
@@ -71,6 +107,7 @@ void historyWidget::on_setWallPaper_clicked()
         QString path = m_viewHistory->m_allItemInfo[m_viewHistory->currentIndex().row()].path;
         dApp->setWallPaper(path);
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 
 }
@@ -89,6 +126,7 @@ void historyWidget::on_delWallPaper_clicked()
             m_viewHistory->refresh();
         }
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -110,6 +148,7 @@ void historyWidget::on_importBtn_clicked()
             m_viewHistory->addPath(path);
         }
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -122,6 +161,7 @@ void historyWidget::on_addPlaylistBtn_clicked()
         m_viewPlayList->setFiles(dApp->m_playlistPath);
         m_viewPlayList->refresh();
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -134,6 +174,7 @@ void historyWidget::on_moreSetting_clicked()
 void historyWidget::on_loopBox_clicked(bool checked)
 {
     dApp->setisPlayList(checked);
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -151,6 +192,7 @@ void historyWidget::on_deletePlaylist_clicked()
             m_viewPlayList->refresh();
         }
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -160,6 +202,7 @@ void historyWidget::on_setWallPaper2_clicked()
         QString path = m_viewHistory->m_allItemInfo[m_viewHistory->currentIndex().row()].path;
         dApp->setWallPaper2(path);
     }
+    updateCounts();
     Q_EMIT dApp->saveSetting();
 }
 
@@ -167,10 +210,43 @@ void historyWidget::on_clickedChange(const QString &path)
 {
     WallpaperData wallpaperData = DBManager::instance()->getData(path);
     QString thumbnail = dApp->getThumbnailPath(path);
-    ui->lbl_Name->setText(wallpaperData.name);
-    ui->lbl_Path->setText(wallpaperData.path);
-    ui->lbl_thumbPath->setText(thumbnail);
+    m_fullName = wallpaperData.name;
+    m_fullPath = wallpaperData.path;
+    m_fullThumb = thumbnail;
+    updateDetailTexts();
     ui->lbl_thumb->setPixmap(dApp->getThumbnail(path));
+    updateCounts();
+}
+
+void historyWidget::updateDetailTexts()
+{
+    const auto elide = [](QLabel *lbl, const QString &text) {
+        const int w = qMax(20, lbl->width() - 2);
+        lbl->setText(lbl->fontMetrics().elidedText(text, Qt::ElideMiddle, w));
+    };
+    elide(ui->lbl_Name, m_fullName);
+    elide(ui->lbl_Path, m_fullPath);
+    elide(ui->lbl_thumbPath, m_fullThumb);
+}
+
+void historyWidget::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    updateDetailTexts();
+}
+
+void historyWidget::updateCounts()
+{
+    const int total = m_viewHistory->m_allItemInfo.size();
+    const int row = m_viewHistory->currentIndex().row();
+    if (row >= 0 && row < total) {
+        ui->label_count->setText(QString(tr("共 %1 个 · 已选 %2 个")).arg(total).arg(row + 1));
+    } else {
+        ui->label_count->setText(QString(tr("共 %1 个")).arg(total));
+    }
+    if (m_viewPlayList) {
+        ui->label_playCount->setText(QString(tr("%1 个")).arg(m_viewPlayList->m_allItemInfo.size()));
+    }
 }
 
 void historyWidget::on_btn_reload_clicked()

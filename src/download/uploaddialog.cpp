@@ -1,74 +1,192 @@
 #include "uploaddialog.h"
 
 #include <QVBoxLayout>
-#include <QFormLayout>
 #include <QHBoxLayout>
-#include <QRadioButton>
 #include <QButtonGroup>
 #include <QLineEdit>
 #include <QTextEdit>
 #include <QPushButton>
 #include <QLabel>
+#include <QFrame>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QIcon>
+#include <QMimeData>
+#include <QUrl>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QStyle>
 
 UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
     : QDialog(parent), m_client(new UploadClient(host, port, this))
 {
+    setObjectName("UploadDialog");
+    setAttribute(Qt::WA_StyledBackground, true);
     setWindowTitle(tr("上传壁纸"));
-    resize(520, 460);
+    resize(540, 590);
+    setMinimumWidth(540);
+    setAcceptDrops(true);
 
     QVBoxLayout *root = new QVBoxLayout(this);
+    root->setContentsMargins(22, 18, 22, 18);
+    root->setSpacing(12);
 
-    QHBoxLayout *modeRow = new QHBoxLayout;
-    m_rbFile = new QRadioButton(tr("上传视频文件"));
-    m_rbUrl = new QRadioButton(tr("提交视频链接"));
-    m_rbFile->setChecked(true);
+    // ---- 顶部：图标 + 标题/副标题 + 关闭 ----
+    QHBoxLayout *header = new QHBoxLayout;
+    header->setSpacing(10);
+    QLabel *icon = new QLabel;
+    icon->setObjectName("upIcon");
+    icon->setFixedSize(38, 38);
+    icon->setAlignment(Qt::AlignCenter);
+    icon->setPixmap(QIcon(":/icons/upload.svg").pixmap(20, 20));
+    header->addWidget(icon);
+
+    QVBoxLayout *titleCol = new QVBoxLayout;
+    titleCol->setSpacing(2);
+    QLabel *title = new QLabel(tr("上传壁纸"));
+    title->setObjectName("upTitle");
+    QLabel *sub = new QLabel(tr("审核通过后上架星火仓库，可被所有用户下载"));
+    sub->setObjectName("upSub");
+    titleCol->addWidget(title);
+    titleCol->addWidget(sub);
+    header->addLayout(titleCol, 1);
+
+    QPushButton *btnClose = new QPushButton;
+    btnClose->setObjectName("upClose");
+    btnClose->setFixedSize(32, 32);
+    btnClose->setProperty("variant", "ghost");
+    btnClose->setIcon(QIcon(":/icons/close.svg"));
+    btnClose->setIconSize(QSize(14, 14));
+    header->addWidget(btnClose, 0, Qt::AlignTop);
+    connect(btnClose, &QPushButton::clicked, this, &QDialog::reject);
+    root->addLayout(header);
+
+    // ---- 分段切换 ----
+    QWidget *seg = new QWidget;
+    seg->setObjectName("upSeg");
+    seg->setFixedHeight(42);
+    QHBoxLayout *segLayout = new QHBoxLayout(seg);
+    segLayout->setContentsMargins(4, 4, 4, 4);
+    segLayout->setSpacing(4);
+    m_btnFile = new QPushButton(tr("上传视频文件"));
+    m_btnUrl = new QPushButton(tr("提交视频链接"));
+    m_btnFile->setCheckable(true);
+    m_btnUrl->setCheckable(true);
+    m_btnFile->setChecked(true);
+    m_btnFile->setProperty("mode", "seg");
+    m_btnUrl->setProperty("mode", "seg");
+    m_btnFile->setIcon(QIcon(":/icons/film.svg"));
+    m_btnUrl->setIcon(QIcon(":/icons/link.svg"));
+    m_btnFile->setIconSize(QSize(15, 15));
+    m_btnUrl->setIconSize(QSize(15, 15));
     QButtonGroup *grp = new QButtonGroup(this);
-    grp->addButton(m_rbFile);
-    grp->addButton(m_rbUrl);
-    modeRow->addWidget(m_rbFile);
-    modeRow->addWidget(m_rbUrl);
-    modeRow->addStretch();
-    root->addLayout(modeRow);
+    grp->setExclusive(true);
+    grp->addButton(m_btnFile);
+    grp->addButton(m_btnUrl);
+    segLayout->addWidget(m_btnFile);
+    segLayout->addWidget(m_btnUrl);
+    root->addWidget(seg);
 
-    QHBoxLayout *pathRow = new QHBoxLayout;
-    m_pathOrUrl = new QLineEdit;
-    m_pathOrUrl->setPlaceholderText(tr("选择本地视频文件，或填写视频直链 URL"));
+    // ---- 拖拽区（文件模式）----
+    m_drop = new QFrame;
+    m_drop->setObjectName("upDrop");
+    m_drop->setMinimumHeight(76);
+    QHBoxLayout *dropLayout = new QHBoxLayout(m_drop);
+    dropLayout->setContentsMargins(14, 12, 14, 12);
+    dropLayout->setSpacing(12);
+    QLabel *dropIcon = new QLabel;
+    dropIcon->setObjectName("upDropIcon");
+    dropIcon->setFixedSize(38, 38);
+    dropIcon->setAlignment(Qt::AlignCenter);
+    dropIcon->setPixmap(QIcon(":/icons/upload.svg").pixmap(20, 20));
+    dropLayout->addWidget(dropIcon);
+    QVBoxLayout *dropTextCol = new QVBoxLayout;
+    dropTextCol->setSpacing(2);
+    m_dropTitle = new QLabel(tr("点击选择本地视频文件，或拖拽到此处"));
+    m_dropTitle->setObjectName("upDropTitle");
+    m_dropSub = new QLabel(tr("MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片"));
+    m_dropSub->setObjectName("upDropSub");
+    dropTextCol->addWidget(m_dropTitle);
+    dropTextCol->addWidget(m_dropSub);
+    dropLayout->addLayout(dropTextCol, 1);
     m_btnChoose = new QPushButton(tr("选择文件"));
-    pathRow->addWidget(m_pathOrUrl, 1);
-    pathRow->addWidget(m_btnChoose);
-    root->addLayout(pathRow);
+    m_btnChoose->setObjectName("upPick");
+    m_btnChoose->setFixedHeight(32);
+    dropLayout->addWidget(m_btnChoose);
+    root->addWidget(m_drop);
 
-    QFormLayout *form = new QFormLayout;
+    // URL 模式输入框（文件模式下隐藏）
+    m_pathOrUrl = new QLineEdit;
+    m_pathOrUrl->setPlaceholderText(tr("填写视频直链 URL"));
+    m_pathOrUrl->setClearButtonEnabled(true);
+    m_pathOrUrl->hide();
+    root->addWidget(m_pathOrUrl);
+
+    // ---- 表单 ----
+    QLabel *lblName = new QLabel(tr("标题") + QStringLiteral(" <span style='color:#E5484D'>*</span>"));
+    lblName->setTextFormat(Qt::RichText);
+    lblName->setProperty("role", "fieldLabel");
+    root->addWidget(lblName);
     m_name = new QLineEdit;
-    m_name->setPlaceholderText(tr("标题"));
+    m_name->setPlaceholderText(tr("请填写壁纸标题"));
+    root->addWidget(m_name);
+
+    QLabel *lblDesc = new QLabel(tr("描述"));
+    lblDesc->setProperty("role", "fieldLabel");
+    root->addWidget(lblDesc);
     m_desc = new QTextEdit;
-    m_desc->setMaximumHeight(80);
+    m_desc->setFixedHeight(68);
+    m_desc->setPlaceholderText(tr("简要描述内容、风格与适用场景"));
+    root->addWidget(m_desc);
+
+    QHBoxLayout *twoCols = new QHBoxLayout;
+    twoCols->setSpacing(12);
+    QVBoxLayout *catCol = new QVBoxLayout;
+    catCol->setSpacing(5);
+    QLabel *lblCategory = new QLabel(tr("分类"));
+    lblCategory->setProperty("role", "fieldLabel");
     m_category = new QLineEdit;
-    m_category->setPlaceholderText(tr("分类，如 mp4 / scenery"));
+    m_category->setPlaceholderText(tr("如：风景 / 城市 / 自然"));
+    catCol->addWidget(lblCategory);
+    catCol->addWidget(m_category);
+    QVBoxLayout *authorCol = new QVBoxLayout;
+    authorCol->setSpacing(5);
+    QLabel *lblAuthor = new QLabel(tr("作者"));
+    lblAuthor->setProperty("role", "fieldLabel");
     m_author = new QLineEdit;
-    m_author->setPlaceholderText(tr("作者"));
-    form->addRow(tr("标题"), m_name);
-    form->addRow(tr("描述"), m_desc);
-    form->addRow(tr("分类"), m_category);
-    form->addRow(tr("作者"), m_author);
-    root->addLayout(form);
+    m_author->setPlaceholderText(tr("作者名"));
+    authorCol->addWidget(lblAuthor);
+    authorCol->addWidget(m_author);
+    twoCols->addLayout(catCol, 1);
+    twoCols->addLayout(authorCol, 1);
+    root->addLayout(twoCols);
 
+    // ---- 底部：提示 + 按钮 ----
+    QHBoxLayout *footer = new QHBoxLayout;
+    footer->setSpacing(10);
     m_result = new QLabel;
+    m_result->setObjectName("upResult");
     m_result->setWordWrap(true);
-    root->addWidget(m_result);
+    m_result->setText(tr("提交后进入审核队列，审核通过后自动上架"));
+    footer->addWidget(m_result, 1);
 
-    QHBoxLayout *btnRow = new QHBoxLayout;
-    btnRow->addStretch();
-    m_btnUpload = new QPushButton(tr("提交审核"));
     QPushButton *btnCancel = new QPushButton(tr("取消"));
-    btnRow->addWidget(btnCancel);
-    btnRow->addWidget(m_btnUpload);
-    root->addLayout(btnRow);
+    btnCancel->setFixedHeight(38);
+    btnCancel->setMinimumWidth(72);
+    footer->addWidget(btnCancel);
 
-    connect(m_rbFile, &QRadioButton::toggled, this, &UploadDialog::onModeChanged);
+    m_btnUpload = new QPushButton(tr("提交审核"));
+    m_btnUpload->setObjectName("upSubmit");
+    m_btnUpload->setFixedHeight(38);
+    m_btnUpload->setMinimumWidth(112);
+    m_btnUpload->setProperty("variant", "primary");
+    m_btnUpload->setIcon(QIcon(":/icons/upload-white.svg"));
+    m_btnUpload->setIconSize(QSize(15, 15));
+    footer->addWidget(m_btnUpload);
+    root->addLayout(footer);
+
+    connect(m_btnFile, &QPushButton::toggled, this, &UploadDialog::onModeChanged);
     connect(m_btnChoose, &QPushButton::clicked, this, &UploadDialog::onChooseFile);
     connect(m_btnUpload, &QPushButton::clicked, this, &UploadDialog::onUpload);
     connect(btnCancel, &QPushButton::clicked, this, &QDialog::reject);
@@ -79,27 +197,75 @@ UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
 
 UploadDialog::~UploadDialog() {}
 
+void UploadDialog::setResultText(const QString &text, const QString &state)
+{
+    m_result->setText(text);
+    m_result->setProperty("state", state);
+    m_result->style()->unpolish(m_result);
+    m_result->style()->polish(m_result);
+}
+
+void UploadDialog::applyChosenFile(const QString &path)
+{
+    if (path.isEmpty())
+        return;
+    m_filePath = path;
+    m_dropTitle->setText(QFileInfo(path).fileName());
+    m_dropSub->setText(QFileInfo(path).absoluteFilePath());
+    m_dropSub->setToolTip(QFileInfo(path).absoluteFilePath());
+    if (m_name->text().isEmpty()) {
+        m_name->setText(QFileInfo(path).completeBaseName());
+    }
+}
+
 void UploadDialog::onModeChanged()
 {
-    bool fileMode = m_rbFile->isChecked();
+    const bool fileMode = m_btnFile->isChecked();
+    m_drop->setVisible(fileMode);
     m_btnChoose->setVisible(fileMode);
+    m_pathOrUrl->setVisible(!fileMode);
     m_pathOrUrl->setPlaceholderText(fileMode ? tr("选择本地视频文件")
                                              : tr("填写视频直链 URL"));
-    m_filePath.clear();
     m_pathOrUrl->clear();
+    m_filePath.clear();
+    m_dropTitle->setText(tr("点击选择本地视频文件，或拖拽到此处"));
+    m_dropSub->setText(tr("MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片"));
+    m_dropSub->setToolTip(QString());
+    setResultText(tr("提交后进入审核队列，审核通过后自动上架"));
+}
+
+void UploadDialog::dragEnterEvent(QDragEnterEvent *event)
+{
+    if (m_btnFile->isChecked() && event->mimeData()->hasUrls()) {
+        event->acceptProposedAction();
+    } else {
+        QDialog::dragEnterEvent(event);
+    }
+}
+
+void UploadDialog::dropEvent(QDropEvent *event)
+{
+    if (!m_btnFile->isChecked()) {
+        QDialog::dropEvent(event);
+        return;
+    }
+    const QList<QUrl> urls = event->mimeData()->urls();
+    if (!urls.isEmpty() && urls.first().isLocalFile()) {
+        const QString path = urls.first().toLocalFile();
+        if (QFileInfo(path).isFile()) {
+            applyChosenFile(path);
+            event->acceptProposedAction();
+            return;
+        }
+    }
+    QDialog::dropEvent(event);
 }
 
 void UploadDialog::onChooseFile()
 {
     QString path = QFileDialog::getOpenFileName(this, tr("选择视频文件"), QString(),
                                                 tr("视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)"));
-    if (!path.isEmpty()) {
-        m_filePath = path;
-        m_pathOrUrl->setText(path);
-        if (m_name->text().isEmpty()) {
-            m_name->setText(QFileInfo(path).completeBaseName());
-        }
-    }
+    applyChosenFile(path);
 }
 
 void UploadDialog::onUpload()
@@ -112,22 +278,22 @@ void UploadDialog::onUpload()
     meta.submitter = QStringLiteral("client");
 
     if (meta.name.isEmpty()) {
-        m_result->setText(tr("请填写标题"));
+        setResultText(tr("请填写标题"), QStringLiteral("error"));
         return;
     }
     m_btnUpload->setEnabled(false);
-    m_result->setText(tr("正在提交..."));
+    setResultText(tr("正在提交..."));
 
-    if (m_rbFile->isChecked()) {
+    if (m_btnFile->isChecked()) {
         if (m_filePath.isEmpty() || !QFileInfo::exists(m_filePath)) {
-            m_result->setText(tr("请先选择有效的视频文件"));
+            setResultText(tr("请先选择有效的视频文件"), QStringLiteral("error"));
             m_btnUpload->setEnabled(true);
             return;
         }
         // 上传最大 300MB，超限提前拦截提示。
         const qint64 kMaxUpload = 300LL * 1024 * 1024;
         if (QFileInfo(m_filePath).size() > kMaxUpload) {
-            m_result->setText(tr("文件超过 300MB 上限，请压缩后再上传。"));
+            setResultText(tr("文件超过 300MB 上限，请压缩后再上传。"), QStringLiteral("error"));
             m_btnUpload->setEnabled(true);
             return;
         }
@@ -135,7 +301,7 @@ void UploadDialog::onUpload()
     } else {
         QString url = m_pathOrUrl->text().trimmed();
         if (url.isEmpty()) {
-            m_result->setText(tr("请填写视频链接"));
+            setResultText(tr("请填写视频链接"), QStringLiteral("error"));
             m_btnUpload->setEnabled(true);
             return;
         }
@@ -146,7 +312,7 @@ void UploadDialog::onUpload()
 void UploadDialog::onResult(bool success, const QString &msg, const QString &md5, int id)
 {
     m_btnUpload->setEnabled(true);
-    m_result->setText(msg);
+    setResultText(msg, success ? QStringLiteral("ok") : QStringLiteral("error"));
     if (success) {
         QMessageBox::information(this, tr("提交成功"),
                                  tr("%1\n编号: %2\nmd5: %3\n\n内容已进入审核队列，审核通过后才会上架。")

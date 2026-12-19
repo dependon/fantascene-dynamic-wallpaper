@@ -19,6 +19,8 @@ public:
     QStringList getAllpath();
     void watchDirectory(const QString &path, QFileSystemWatcher &watcher);
     void searchVideoFiles(const QString &path);
+    void applyFilter();
+    void rescan();
 protected:
     void changeEvent(QEvent *event);
 private Q_SLOTS:

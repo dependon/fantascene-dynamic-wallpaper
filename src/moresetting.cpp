@@ -26,13 +26,61 @@
 #include <QDBusInterface>
 #include <QDBusPendingCall>
 #include <QMessageBox>
+#include <QIcon>
+#include <QFileDialog>
 #include "ini/inimanager.h"
 MoreSetting::MoreSetting(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::MoreSetting)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_StyledBackground, true);
+    resize(1000, 640);
     this->setWindowTitle(tr("Advanced Settings"));
+
+    // ---- QSS v2：图标与变体 ----
+    ui->moreIcon->setPixmap(QIcon(":/icons/sliders.svg").pixmap(18, 18));
+    ui->moreIcon->setProperty("role", "bigIcon");
+    ui->moreClose->setProperty("variant", "ghost");
+    ui->moreClose->setIcon(QIcon(":/icons/close.svg"));
+    ui->moreClose->setIconSize(QSize(15, 15));
+    ui->playIcon->setPixmap(QIcon(":/icons/pulse.svg").pixmap(16, 16));
+    ui->langIcon->setPixmap(QIcon(":/icons/nav-settings.svg").pixmap(16, 16));
+    ui->desktopIcon->setPixmap(QIcon(":/icons/nav-local.svg").pixmap(16, 16));
+    ui->pathsIcon->setPixmap(QIcon(":/icons/folder.svg").pixmap(16, 16));
+    ui->okBtn->setProperty("variant", "primary");
+    ui->okBtn->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->okBtn->setIconSize(QSize(15, 15));
+    ui->btn_path1->setProperty("variant", "ghost");
+    ui->btn_path2->setProperty("variant", "ghost");
+    ui->btn_path1->setIcon(QIcon(":/icons/folder.svg"));
+    ui->btn_path2->setIcon(QIcon(":/icons/folder.svg"));
+    ui->btn_path1->setIconSize(QSize(16, 16));
+    ui->btn_path2->setIconSize(QSize(16, 16));
+    ui->setWorkPaper->setIcon(QIcon(":/icons/check.svg"));
+    ui->setWorkPaper_2->setIcon(QIcon(":/icons/refresh.svg"));
+    ui->setWorkPaper->setIconSize(QSize(15, 15));
+    ui->setWorkPaper_2->setIconSize(QSize(15, 15));
+
+    connect(ui->moreClose, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->desktop_transparency, &QSlider::valueChanged, this, [this](int v) {
+        ui->label_desktopValue->setText(QString::number(v) + "%");
+    });
+    connect(ui->back_transparency, &QSlider::valueChanged, this, [this](int v) {
+        ui->label_backValue->setText(QString::number(v) + "%");
+    });
+    connect(ui->btn_path1, &QPushButton::clicked, this, [this]() {
+        QString path = QFileDialog::getOpenFileName(this, tr("默认壁纸路径"), ui->DefaultPath1Edit->text(),
+                                                    tr("视频 (*.mp4 *.mkv *.webm);;所有文件 (*)"));
+        if (!path.isEmpty())
+            ui->DefaultPath1Edit->setText(path);
+    });
+    connect(ui->btn_path2, &QPushButton::clicked, this, [this]() {
+        QString path = QFileDialog::getOpenFileName(this, tr("默认壁纸路径"), ui->DefaultPath2Edit->text(),
+                                                    tr("视频 (*.mp4 *.mkv *.webm);;所有文件 (*)"));
+        if (!path.isEmpty())
+            ui->DefaultPath2Edit->setText(path);
+    });
 
     m_languageMap["en"] = u8"English";
     m_languageMap["zh_CN"] = u8"中文";

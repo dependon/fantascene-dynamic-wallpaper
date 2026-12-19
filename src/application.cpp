@@ -129,6 +129,9 @@ Application::Application(int &argc, char **argv)
 {
     QString theme = IniManager::instance()->value("WallPaper/theme").toString();
 
+    // 供 delegate / 自绘控件判断深浅主题
+    qApp->setProperty("sparkDark", theme == "dark");
+
     // 从外部文件加载QSS样式表
     QFile styleFile;
     if (theme == "dark")
@@ -516,19 +519,22 @@ const QPixmap Application::getThumbnailText(const QString &path)
     } else {
         text = path;
     }
-    // 创建一个 256x144 的 QImage，白色底色
+    // v2 占位缩略图：中性浅灰底 + 13px 灰字（原为白底大号红字，观感差）
     QImage image(256, 144, QImage::Format_RGB32);
-    image.fill(Qt::white);
+    image.fill(QColor("#E9EEF6"));
 
-    QPainter painter(&image); //为这个QImage构造一个QPainter
-    QFont font("Arial", 20); // 字体设置为 Arial，大小为 20
+    QPainter painter(&image);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setRenderHint(QPainter::TextAntialiasing);
+    QFont font;
+    font.setPixelSize(13);
+    font.setBold(true);
     painter.setFont(font);
-    painter.setPen(QColor(255, 0, 0)); // 红色笔刷
-    painter.setRenderHint(QPainter::Antialiasing); // 开启抗锯齿
+    painter.setPen(QColor("#7A8597"));
 
-    QRect textRect = QRect(0, 0, 256, 144); // 图像的整个区域
-    int flags = Qt::AlignCenter | Qt::TextWordWrap; // 设置文字对齐方式并开启自动换行
-    painter.drawText(textRect, flags, text);
+    QFontMetrics fm(font);
+    QString shown = fm.elidedText(text, Qt::ElideMiddle, 216);
+    painter.drawText(QRect(20, 0, 216, 144), Qt::AlignCenter, shown);
 
     return QPixmap::fromImage(image);
 }

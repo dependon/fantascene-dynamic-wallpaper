@@ -2,6 +2,9 @@
 #define OTHERSETDIALOG_H
 
 #include <QDialog>
+#include <QColor>
+
+class QLabel;
 
 namespace Ui {
 class OtherSetDialog;
@@ -98,6 +101,10 @@ private Q_SLOTS:
 
     void on_height_network_editingFinished();
 private:
+    void applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor &color);
+    void refreshColorUi();
+    void updateTransparencyLabels();
+
     Ui::OtherSetDialog *ui;
 };
 

@@ -54,6 +54,7 @@ void view::setFiles(const QStringList &pathlist)
     for (QString str : pathlist) {
         ItemInfo item;
         item.name = QFileInfo(str).completeBaseName();
+        item.sub = QFileInfo(str).fileName();
         item.path = str;
         item.image = dApp->getThumbnail(str);
         modifyAllPic(item);
@@ -70,6 +71,13 @@ void view::setOnlienData(const QList<VideoData> &datalist)
     for (VideoData data : datalist) {
         ItemInfo item;
         item.name = data.name;
+        item.sub = data.category;
+        if (!data.author.isEmpty()) {
+            item.sub += (item.sub.isEmpty() ? "" : " · ") + data.author;
+        }
+        if (item.sub.isEmpty()) {
+            item.sub = data.fileName;
+        }
         item.path = data.md5;
         QImage a = QImage::fromData(data.picture);
         if(a.isNull())
@@ -164,6 +172,7 @@ void view::refresh()
         datas.append(QVariant(m_allItemInfo[i].width));
         datas.append(QVariant(m_allItemInfo[i].height));
         datas.append(QVariant(m_allItemInfo[i].image));
+        datas.append(QVariant(m_allItemInfo[i].sub));
 
         item->setData(QVariant(datas), Qt::DisplayRole);
         QStringList albumNames;
@@ -197,6 +206,7 @@ void view::addPath(const QString &path)
     if (bRet) {
         ItemInfo item;
         item.name = QFileInfo(path).completeBaseName();
+        item.sub = QFileInfo(path).fileName();
         item.path = path;
         item.image = dApp->getThumbnail(path);
         modifyAllPic(item);

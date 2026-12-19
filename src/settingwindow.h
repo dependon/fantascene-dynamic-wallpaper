@@ -181,6 +181,8 @@ private Q_SLOTS:
 
     void on_closeBtn_clicked();
 
+    void on_helpBtn_clicked();
+
 public Q_SLOTS:
     void activeWindow();
 private:
@@ -218,6 +220,8 @@ private:
 
     Wallpaper *m_wallpaper{nullptr};
     QTimer *m_timerSave{nullptr};
+
+    void updateSourceInfo();
     DownloadWidget * m_downloadWidget{nullptr};
     OnlineClient * m_onlineWidget{nullptr};
 };

@@ -30,6 +30,7 @@ class delegate: public QStyledItemDelegate
 public:
     struct ItemData {
         QString name;
+        QString sub;
         QString path = QString();
         int width;
         int height;
@@ -41,7 +42,9 @@ public:
         int imgHeight;
     };
 
-    explicit delegate(QObject *parent = nullptr);
+    explicit delegate(QObject *parent = nullptr, bool compact = false);
+    void setCompact(bool compact) { m_compact = compact; }
+    void setCardSize(int w, int h) { m_cardWidth = w; m_cardHeight = h; }
 
     void paint(QPainter *painter,
                const QStyleOptionViewItem &option,
@@ -56,6 +59,9 @@ public:
     ItemData itemData(const QModelIndex &index) const;
 
     QPixmap selectedPixmap;
+    bool m_compact{false};
+    int m_cardWidth{154};
+    int m_cardHeight{178};
 };
 
 #endif // DELEGATE_H

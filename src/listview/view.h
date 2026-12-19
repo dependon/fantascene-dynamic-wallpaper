@@ -36,6 +36,7 @@ class view: public QListView
 public:
     struct ItemInfo {
         QString name = "";
+        QString sub = "";
         QString path = "";
         int width = 0;
         int height = 0;
@@ -63,6 +64,7 @@ public:
     void calgridItemsWidth();
 
     void refresh();
+    void setCompactMode(bool compact) { m_delegate->setCompact(compact); }
 
     QStandardItemModel *m_model = nullptr;
     delegate *m_delegate = nullptr;

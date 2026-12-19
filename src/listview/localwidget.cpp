@@ -1,11 +1,16 @@
 #include "localwidget.h"
 #include "ui_localwidget.h"
 #include "view.h"
+#include "../application.h"
 #include <QStandardPaths>
 #include <QDirIterator>
 #include <QFileSystemWatcher>
 #include <QDebug>
 #include <QDir>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QIcon>
+#include <QFileInfo>
 const QStringList filetypes {
     "3g2", "3ga", "3gp", "3gp2", "3gpp", "amv", "asf", "asx", "avf", "avi", "bdm", "bdmv",\
     "bik", "clpi", "cpi", "dat", "divx", "drc", "dv", "dvr-ms", "f4v", "flv", "gvi", "gxf", \
@@ -23,7 +28,22 @@ LocalWidget::LocalWidget(QWidget *parent) :
     ui(new Ui::LocalWidget)
 {
     ui->setupUi(this);
-    ui->playBtn->hide();
+    setAttribute(Qt::WA_StyledBackground, true);
+    setWindowTitle(tr("Wallpaper Local"));
+    resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/nav-local.svg").pixmap(24, 24));
+    ui->btnClose->setProperty("variant", "ghost");
+    ui->btnClose->setIcon(QIcon(":/icons/close.svg"));
+    ui->btnClose->setIconSize(QSize(15, 15));
+    ui->btn_refresh->setIcon(QIcon(":/icons/refresh.svg"));
+    ui->btn_refresh->setIconSize(QSize(15, 15));
+    ui->btn_use->setProperty("variant", "primary");
+    ui->btn_use->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->btn_use->setIconSize(QSize(15, 15));
+    ui->edit_search->addAction(QIcon(":/icons/search.svg"), QLineEdit::LeadingPosition);
+
     m_viewLocal = new view(this);
     ui->verticalLayout->addWidget(m_viewLocal);
 #ifdef Q_OS_WIN
@@ -31,17 +51,59 @@ LocalWidget::LocalWidget(QWidget *parent) :
 #else
     m_strLocalPATH = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation)+"/fantascene";
 #endif
-    setWindowTitle(tr("Wallpaper Local"));
     searchVideoFiles(m_strLocalPATH);
-    m_viewLocal->setFiles(m_allPath);
+    applyFilter();
+    ui->label_count->setText(QString(tr("共 %1 个视频")).arg(m_allPath.size()));
     m_fileWacher =new QFileSystemWatcher(this);
     m_fileWacher->addPath(m_strLocalPATH);
     QObject::connect(m_fileWacher, &QFileSystemWatcher::directoryChanged,this, &LocalWidget::on_directoryChanged);
     watchDirectory(m_strLocalPATH,*m_fileWacher);
-//    QObject::connect(m_fileWacher, &QFileSystemWatcher::fileChanged, this,&LocalWidget::on_fileChanged);
+
+    connect(ui->edit_search, &QLineEdit::textChanged, this, [this](const QString &) { applyFilter(); });
+    connect(ui->btn_refresh, &QPushButton::clicked, this, [this]() {
+        rescan();
+    });
+    connect(ui->btn_use, &QPushButton::clicked, this, [this]() {
+        int row = m_viewLocal->currentIndex().row();
+        if (row >= 0 && row < m_viewLocal->m_allItemInfo.size()) {
+            const QString path = m_viewLocal->m_allItemInfo.at(row).path;
+            dApp->setWallPaper(path);
+            dApp->saveSetting();
+            ui->label_selected->setText(QString(tr("已应用：")) + QFileInfo(path).completeBaseName());
+        }
+    });
+    connect(ui->btnCancel, &QPushButton::clicked, this, &QWidget::hide);
+    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::hide);
+    connect(m_viewLocal, &view::sigClickedChange, this, [this](const QString &path) {
+        ui->label_selected->setText(QString(tr("已选：")) + QFileInfo(path).completeBaseName());
+    });
 
     QString str=tr("Please place the local video on:");
     ui->label->setText(str+m_strLocalPATH);
+}
+
+void LocalWidget::applyFilter()
+{
+    if (!m_viewLocal)
+        return;
+    const QString key = ui->edit_search->text().trimmed();
+    QStringList filtered;
+    for (const QString &p : m_allPath) {
+        if (key.isEmpty() || QFileInfo(p).fileName().contains(key, Qt::CaseInsensitive)) {
+            filtered << p;
+        }
+    }
+    m_viewLocal->setFiles(filtered);
+    m_viewLocal->refresh();
+    ui->label_selected->setText(tr("已选：未选择"));
+}
+
+void LocalWidget::rescan()
+{
+    m_allPath.clear();
+    searchVideoFiles(m_strLocalPATH);
+    applyFilter();
+    ui->label_count->setText(QString(tr("共 %1 个视频")).arg(m_allPath.size()));
 }
 
 LocalWidget::~LocalWidget()
@@ -106,13 +168,8 @@ void LocalWidget::on_playBtn_clicked()
 void LocalWidget::on_directoryChanged(const QString &path)
 {
     qDebug()<< path;
-    m_allPath.clear();
-    searchVideoFiles(m_strLocalPATH);
-    m_viewLocal->setFiles(m_allPath);
-    m_viewLocal->resize(m_viewLocal->width()+1,m_viewLocal->height());
-    m_viewLocal->resize(m_viewLocal->width()-1,m_viewLocal->height());
-
-     watchDirectory(m_strLocalPATH,*m_fileWacher);
+    rescan();
+    watchDirectory(m_strLocalPATH,*m_fileWacher);
 }
 
 void LocalWidget::watchDirectory(const QString& path, QFileSystemWatcher& watcher)

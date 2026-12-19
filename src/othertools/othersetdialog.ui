@@ -6,606 +6,194 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>918</width>
-    <height>657</height>
+    <width>1040</width>
+    <height>670</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Other Display Tools</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_6">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>16</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>14</number>
+   </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_14">
+    <layout class="QHBoxLayout" name="headerLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
      <item>
-      <widget class="QGroupBox" name="groupBox">
-       <property name="title">
-        <string>DateTime Tool</string>
+      <widget class="QLabel" name="label_headerIcon">
+       <property name="minimumSize">
+        <size>
+         <width>38</width>
+         <height>38</height>
+        </size>
        </property>
-       <layout class="QVBoxLayout" name="verticalLayout_2">
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_2">
-          <item>
-           <widget class="QLabel" name="label_4">
-            <property name="text">
-             <string>Visible</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QComboBox" name="comboBoxVisible">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <property name="currentText">
-             <string>True</string>
-            </property>
-            <item>
-             <property name="text">
-              <string>True</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>False</string>
-             </property>
-            </item>
-           </widget>
-          </item>
-          <item>
-           <widget class="QCheckBox" name="checkBoxShow">
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout">
-          <item>
-           <widget class="QLabel" name="label">
-            <property name="text">
-             <string>Format</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QComboBox" name="comboBoxFormat">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <item>
-             <property name="text">
-              <string notr="true">yyyy-MM-dd HH:mm:ss</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string notr="true">yyyy-MM-dd HH:mm</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string notr="true">HH:mm:ss</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string notr="true">HH:mm</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string notr="true">yyyy-MM-dd</string>
-             </property>
-            </item>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_4">
-          <property name="spacing">
-           <number>4</number>
-          </property>
-          <item>
-           <widget class="QLabel" name="label_2">
-            <property name="text">
-             <string>Position</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLineEdit" name="x">
-            <property name="minimumSize">
-             <size>
-              <width>138</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>138</width>
-              <height>16777215</height>
-             </size>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLineEdit" name="y">
-            <property name="minimumSize">
-             <size>
-              <width>138</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>138</width>
-              <height>16777215</height>
-             </size>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_6">
-          <property name="spacing">
-           <number>4</number>
-          </property>
-          <item>
-           <widget class="QLabel" name="label_6">
-            <property name="text">
-             <string>Font Size</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QLineEdit" name="fontSizeEdit">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_5">
-          <item>
-           <widget class="QLabel" name="label_3">
-            <property name="text">
-             <string>Font</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QFontComboBox" name="fontComboBox">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_Color">
-          <item>
-           <widget class="QLabel" name="label_5">
-            <property name="text">
-             <string>Color</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="selectBtn">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <property name="text">
-             <string>Select</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="horizontalLayout_7">
-          <property name="leftMargin">
-           <number>0</number>
-          </property>
-          <property name="topMargin">
-           <number>0</number>
-          </property>
-          <property name="rightMargin">
-           <number>0</number>
-          </property>
-          <property name="bottomMargin">
-           <number>0</number>
-          </property>
-          <item>
-           <widget class="QLabel" name="label_7">
-            <property name="text">
-             <string>Transparency</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QSlider" name="trSlider">
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>280</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <property name="minimum">
-             <number>1</number>
-            </property>
-            <property name="maximum">
-             <number>255</number>
-            </property>
-            <property name="value">
-             <number>255</number>
-            </property>
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <widget class="QGroupBox" name="groupBox_4">
-          <property name="title">
-           <string>Network Tool</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_5">
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_17">
-             <item>
-              <widget class="QLabel" name="label_18">
-               <property name="text">
-                <string>Visible</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QComboBox" name="NetworkVcombox">
-               <property name="minimumSize">
-                <size>
-                 <width>280</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>280</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-               <property name="currentText">
-                <string>True</string>
-               </property>
-               <item>
-                <property name="text">
-                 <string>True</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>False</string>
-                </property>
-               </item>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_18">
-             <property name="spacing">
-              <number>4</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label_20">
-               <property name="text">
-                <string>Position</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="x_network">
-               <property name="minimumSize">
-                <size>
-                 <width>138</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>138</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="y_network">
-               <property name="minimumSize">
-                <size>
-                 <width>138</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>138</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_Color_4">
-             <item>
-              <widget class="QLabel" name="label_19">
-               <property name="text">
-                <string>Upstream Color</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="selectBtn_networkUp">
-               <property name="minimumSize">
-                <size>
-                 <width>280</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>280</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-               <property name="text">
-                <string>Select</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_Color_5">
-             <item>
-              <widget class="QLabel" name="label_23">
-               <property name="text">
-                <string>Downstream Color</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="selectBtn_networkDown">
-               <property name="minimumSize">
-                <size>
-                 <width>280</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>280</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-               <property name="text">
-                <string>Select</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_19">
-             <property name="spacing">
-              <number>4</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label_21">
-               <property name="text">
-                <string>Size</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="width_network">
-               <property name="minimumSize">
-                <size>
-                 <width>138</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>138</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="height_network">
-               <property name="minimumSize">
-                <size>
-                 <width>138</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>138</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
-            <layout class="QHBoxLayout" name="horizontalLayout_20">
-             <property name="leftMargin">
-              <number>0</number>
-             </property>
-             <property name="topMargin">
-              <number>0</number>
-             </property>
-             <property name="rightMargin">
-              <number>0</number>
-             </property>
-             <property name="bottomMargin">
-              <number>0</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label_22">
-               <property name="text">
-                <string>Transparency</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSlider" name="trSlider_network">
-               <property name="minimumSize">
-                <size>
-                 <width>280</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>280</width>
-                 <height>16777215</height>
-                </size>
-               </property>
-               <property name="minimum">
-                <number>1</number>
-               </property>
-               <property name="maximum">
-                <number>255</number>
-               </property>
-               <property name="value">
-                <number>255</number>
-               </property>
-               <property name="orientation">
-                <enum>Qt::Horizontal</enum>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-          </layout>
-         </widget>
-        </item>
-        <item>
-         <spacer name="verticalSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>40</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
+       <property name="maximumSize">
+        <size>
+         <width>38</width>
+         <height>38</height>
+        </size>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="role" stdset="0">
+        <string notr="true">bigIcon</string>
+       </property>
       </widget>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
+      <layout class="QVBoxLayout" name="titleCol">
+       <property name="spacing">
+        <number>1</number>
+       </property>
        <item>
-        <widget class="QGroupBox" name="groupBox_2">
-         <property name="title">
-          <string>CPU Tool</string>
+        <widget class="QLabel" name="label_title">
+         <property name="text">
+          <string notr="true">其他显示控件</string>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout_3">
+         <property name="role" stdset="0">
+          <string notr="true">pageTitle</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_subtitle">
+         <property name="text">
+          <string notr="true">桌面上叠加的时间、网络、CPU 与内存监控小组件</string>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">pageSub</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="checkBoxShow">
+       <property name="visible">
+        <bool>false</bool>
+       </property>
+       <property name="text">
+        <string>Visible</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bodyLayout">
+     <property name="spacing">
+      <number>14</number>
+     </property>
+     <item>
+      <layout class="QVBoxLayout" name="leftColumn">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="cardTime">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardTimeLayout">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_8">
+           <layout class="QHBoxLayout" name="timeHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label_8">
+             <widget class="QLabel" name="icon_time">
               <property name="text">
-               <string>Visible</string>
+               <string/>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="CpuVcombox">
+             <widget class="QLabel" name="timeTitle">
+              <property name="text">
+               <string>DateTime Tool</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="timeHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_2">
+              <property name="text">
+               <string>Visible</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboBoxVisible">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>86</width>
+                <height>30</height>
                </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
-              <property name="currentText">
-               <string>True</string>
               </property>
               <item>
                <property name="text">
@@ -622,91 +210,214 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_11">
+           <layout class="QHBoxLayout" name="formatRow">
             <property name="spacing">
-             <number>4</number>
+             <number>8</number>
             </property>
             <item>
-             <widget class="QLabel" name="label_12">
+             <widget class="QLabel" name="label_3">
+              <property name="minimumSize">
+               <size>
+                <width>76</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Format</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboBoxFormat">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>30</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">yyyy-MM-dd HH:mm:ss</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">yyyy-MM-dd HH:mm</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">HH:mm:ss</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">HH:mm</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">yyyy-MM-dd</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="posRowTime">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_4">
+              <property name="minimumSize">
+               <size>
+                <width>76</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
                <string>Position</string>
               </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLineEdit" name="x_cpu">
-              <property name="minimumSize">
-               <size>
-                <width>138</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>138</width>
-                <height>16777215</height>
-               </size>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="y_cpu">
+             <widget class="QLabel" name="label_xTime">
+              <property name="text">
+               <string notr="true">X</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="x">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>64</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>64</width>
+                <height>30</height>
                </size>
               </property>
              </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_yTime">
+              <property name="text">
+               <string notr="true">Y</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="y">
+              <property name="minimumSize">
+               <size>
+                <width>64</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>64</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_px">
+              <property name="text">
+               <string notr="true">像素</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="posTimeSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
             </item>
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_15">
+           <layout class="QHBoxLayout" name="fontRow">
             <property name="spacing">
-             <number>4</number>
+             <number>8</number>
             </property>
             <item>
-             <widget class="QLabel" name="label_16">
+             <widget class="QLabel" name="label_5">
+              <property name="minimumSize">
+               <size>
+                <width>76</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
-               <string>Size</string>
+               <string>Font</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="width_cpu">
+             <widget class="QFontComboBox" name="fontComboBox">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>0</width>
+                <height>30</height>
                </size>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="height_cpu">
+             <widget class="QLabel" name="label_6">
+              <property name="text">
+               <string>Font Size</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="fontSizeEdit">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>54</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>54</width>
+                <height>30</height>
                </size>
               </property>
              </widget>
@@ -714,130 +425,124 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_2">
+           <layout class="QHBoxLayout" name="colorRowTime">
+            <property name="spacing">
+             <number>8</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label_10">
+             <widget class="QLabel" name="label_7">
+              <property name="minimumSize">
+               <size>
+                <width>76</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
-               <string>Graphic Color</string>
+               <string>Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="selectBtn_cpu">
+             <widget class="QLabel" name="sw_time">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>22</width>
+                <height>20</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>280</width>
-                <height>16777215</height>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #AAFFFF; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_time">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#AAFFFF</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="text">
                <string>Select</string>
               </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_6">
-            <item>
-             <widget class="QLabel" name="label_24">
-              <property name="text">
-               <string>Font Color</string>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
               </property>
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="selectBtn_cpu_2">
+             <spacer name="colorTimeSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="transRowTime">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_8">
               <property name="minimumSize">
                <size>
-                <width>280</width>
+                <width>76</width>
                 <height>0</height>
                </size>
               </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
-              <property name="text">
-               <string>Select</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_7">
-            <item>
-             <widget class="QLabel" name="label_25">
-              <property name="text">
-               <string>Background Color</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="selectBtn_cpu_3">
-              <property name="minimumSize">
-               <size>
-                <width>280</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
-              <property name="text">
-               <string>Select</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_10">
-            <property name="leftMargin">
-             <number>0</number>
-            </property>
-            <property name="topMargin">
-             <number>0</number>
-            </property>
-            <property name="rightMargin">
-             <number>0</number>
-            </property>
-            <property name="bottomMargin">
-             <number>0</number>
-            </property>
-            <item>
-             <widget class="QLabel" name="label_11">
               <property name="text">
                <string>Transparency</string>
               </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
              </widget>
             </item>
             <item>
-             <widget class="QSlider" name="trSlider_cpu">
-              <property name="minimumSize">
-               <size>
-                <width>280</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
+             <widget class="QSlider" name="trSlider">
               <property name="minimum">
                <number>1</number>
               </property>
@@ -852,17 +557,1053 @@
               </property>
              </widget>
             </item>
+            <item>
+             <widget class="QLabel" name="label_timeValue">
+              <property name="minimumSize">
+               <size>
+                <width>42</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">100%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="cardCpu">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardCpuLayout">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="cpuHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="icon_cpu">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="cpuTitle">
+              <property name="text">
+               <string>CPU Tool</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="cpuHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_9">
+              <property name="text">
+               <string>Visible</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="CpuVcombox">
+              <property name="minimumSize">
+               <size>
+                <width>86</width>
+                <height>30</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>True</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>False</string>
+               </property>
+              </item>
+             </widget>
+            </item>
            </layout>
           </item>
           <item>
-           <spacer name="verticalSpacer_2">
+           <layout class="QHBoxLayout" name="posRowCpu">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_10">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Position</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_xCpu">
+              <property name="text">
+               <string notr="true">X</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="x_cpu">
+              <property name="minimumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_yCpu">
+              <property name="text">
+               <string notr="true">Y</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="y_cpu">
+              <property name="minimumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_sizeCpu">
+              <property name="text">
+               <string>Size</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="width_cpu">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_x2Cpu">
+              <property name="text">
+               <string notr="true">×</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="height_cpu">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="posCpuSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="cpuColorRow1">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_11">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Graphic Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_cpuColor">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #6FA8FF; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_cpuColor">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#6FA8FF</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn_cpu">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="cpuColorSpacer1">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_12">
+              <property name="text">
+               <string>Font Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_cpuFont">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #FFFFFF; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_cpuFont">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#FFFFFF</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn_cpu_2">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="cpuColorRow2">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_13">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Background Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_cpuBg">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #101820; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_cpuBg">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#101820</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn_cpu_3">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="cpuColorSpacer2">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="transRowCpu">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_14">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Transparency</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="trSlider_cpu">
+              <property name="minimum">
+               <number>1</number>
+              </property>
+              <property name="maximum">
+               <number>255</number>
+              </property>
+              <property name="value">
+               <number>255</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cpuValue">
+              <property name="minimumSize">
+               <size>
+                <width>42</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">100%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="rightColumn">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="cardNetwork">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardNetworkLayout">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="netHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="icon_net">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="netTitle">
+              <property name="text">
+               <string>Network Tool</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="netHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_15">
+              <property name="text">
+               <string>Visible</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="NetworkVcombox">
+              <property name="minimumSize">
+               <size>
+                <width>86</width>
+                <height>30</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>True</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>False</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="posRowNet">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_16">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Position</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_xNet">
+              <property name="text">
+               <string notr="true">X</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="x_network">
+              <property name="minimumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_yNet">
+              <property name="text">
+               <string notr="true">Y</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="y_network">
+              <property name="minimumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>52</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_sizeNet">
+              <property name="text">
+               <string>Size</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="width_network">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_x2Net">
+              <property name="text">
+               <string notr="true">×</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="height_network">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>30</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="posNetSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="netColorRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_17">
+              <property name="text">
+               <string>Upstream Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_netUp">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #6FA8FF; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_netUp">
+              <property name="minimumSize">
+               <size>
+                <width>70</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#6FA8FF</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn_networkUp">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="netColorSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>6</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_18">
+              <property name="text">
+               <string>Downstream Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_netDown">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #FFB26F; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_netDown">
+              <property name="minimumSize">
+               <size>
+                <width>70</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#FFB26F</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="selectBtn_networkDown">
+              <property name="minimumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>54</width>
+                <height>28</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="transRowNet">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_19">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Transparency</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="trSlider_network">
+              <property name="minimum">
+               <number>1</number>
+              </property>
+              <property name="maximum">
+               <number>255</number>
+              </property>
+              <property name="value">
+               <number>255</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_netValue">
+              <property name="minimumSize">
+               <size>
+                <width>42</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">100%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="netHint">
+            <property name="text">
+             <string notr="true">实时显示上/下行速率，单位自动切换 KB/s、MB/s</string>
+            </property>
+            <property name="role" stdset="0">
+             <string notr="true">hint</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="netBottomSpacer">
             <property name="orientation">
              <enum>Qt::Vertical</enum>
             </property>
             <property name="sizeHint" stdset="0">
              <size>
               <width>20</width>
-              <height>30</height>
+              <height>10</height>
              </size>
             </property>
            </spacer>
@@ -871,17 +1612,68 @@
         </widget>
        </item>
        <item>
-        <widget class="QGroupBox" name="groupBox_3">
-         <property name="title">
-          <string>Memory Tool</string>
+        <widget class="QFrame" name="cardMemory">
+         <property name="card" stdset="0">
+          <bool>true</bool>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout">
+         <layout class="QVBoxLayout" name="cardMemoryLayout">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_9">
+           <layout class="QHBoxLayout" name="memHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label_9">
+             <widget class="QLabel" name="icon_mem">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="memTitle">
+              <property name="text">
+               <string>Memory Tool</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="memHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_20">
               <property name="text">
                <string>Visible</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
@@ -889,18 +1681,9 @@
              <widget class="QComboBox" name="MemoryVcombox">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>86</width>
+                <height>30</height>
                </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
-              <property name="currentText">
-               <string>True</string>
               </property>
               <item>
                <property name="text">
@@ -917,14 +1700,33 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_12">
+           <layout class="QHBoxLayout" name="posRowMem">
             <property name="spacing">
-             <number>4</number>
+             <number>6</number>
             </property>
             <item>
-             <widget class="QLabel" name="label_14">
+             <widget class="QLabel" name="label_21">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
                <string>Position</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_xMem">
+              <property name="text">
+               <string notr="true">X</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
               </property>
              </widget>
             </item>
@@ -932,15 +1734,25 @@
              <widget class="QLineEdit" name="x_memory">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>52</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>52</width>
+                <height>30</height>
                </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_yMem">
+              <property name="text">
+               <string notr="true">Y</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
               </property>
              </widget>
             </item>
@@ -948,29 +1760,25 @@
              <widget class="QLineEdit" name="y_memory">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>52</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>52</width>
+                <height>30</height>
                </size>
               </property>
              </widget>
             </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_16">
-            <property name="spacing">
-             <number>4</number>
-            </property>
             <item>
-             <widget class="QLabel" name="label_17">
+             <widget class="QLabel" name="label_sizeMem">
               <property name="text">
                <string>Size</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
@@ -978,15 +1786,25 @@
              <widget class="QLineEdit" name="width_memory">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>48</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>48</width>
+                <height>30</height>
                </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_x2Mem">
+              <property name="text">
+               <string notr="true">×</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
               </property>
              </widget>
             </item>
@@ -994,26 +1812,89 @@
              <widget class="QLineEdit" name="height_memory">
               <property name="minimumSize">
                <size>
-                <width>138</width>
-                <height>0</height>
+                <width>48</width>
+                <height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>138</width>
-                <height>16777215</height>
+                <width>48</width>
+                <height>30</height>
                </size>
               </property>
              </widget>
             </item>
+            <item>
+             <spacer name="posMemSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_3">
+           <layout class="QHBoxLayout" name="memColorRow1">
+            <property name="spacing">
+             <number>8</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label_13">
+             <widget class="QLabel" name="label_22">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
                <string>Graphic Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_memColor">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #8CE99A; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_memColor">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#8CE99A</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
               </property>
              </widget>
             </item>
@@ -1021,29 +1902,82 @@
              <widget class="QPushButton" name="selectBtn_memory">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>280</width>
-                <height>16777215</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="text">
                <string>Select</string>
               </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
              </widget>
             </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_8">
             <item>
-             <widget class="QLabel" name="label_26">
+             <spacer name="memColorSpacer1">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_23">
               <property name="text">
                <string>Font Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_memFont">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #FFFFFF; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_memFont">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#FFFFFF</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
               </property>
              </widget>
             </item>
@@ -1051,29 +1985,82 @@
              <widget class="QPushButton" name="selectBtn_memory_2">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>280</width>
-                <height>16777215</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="text">
                <string>Select</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
               </property>
              </widget>
             </item>
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_Color_9">
+           <layout class="QHBoxLayout" name="memColorRow2">
+            <property name="spacing">
+             <number>8</number>
+            </property>
             <item>
-             <widget class="QLabel" name="label_27">
+             <widget class="QLabel" name="label_24">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
                <string>Background Color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sw_memBg">
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>22</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #101820; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="hex_memBg">
+              <property name="minimumSize">
+               <size>
+                <width>74</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">#101820</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
               </property>
              </widget>
             </item>
@@ -1081,58 +2068,62 @@
              <widget class="QPushButton" name="selectBtn_memory_3">
               <property name="minimumSize">
                <size>
-                <width>280</width>
-                <height>0</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>280</width>
-                <height>16777215</height>
+                <width>54</width>
+                <height>28</height>
                </size>
               </property>
               <property name="text">
                <string>Select</string>
               </property>
+              <property name="role" stdset="0">
+               <string notr="true">colorBtn</string>
+              </property>
              </widget>
+            </item>
+            <item>
+             <spacer name="memColorSpacer2">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>10</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
             </item>
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_13">
-            <property name="leftMargin">
-             <number>0</number>
-            </property>
-            <property name="topMargin">
-             <number>0</number>
-            </property>
-            <property name="rightMargin">
-             <number>0</number>
-            </property>
-            <property name="bottomMargin">
-             <number>0</number>
+           <layout class="QHBoxLayout" name="transRowMem">
+            <property name="spacing">
+             <number>8</number>
             </property>
             <item>
-             <widget class="QLabel" name="label_15">
+             <widget class="QLabel" name="label_25">
+              <property name="minimumSize">
+               <size>
+                <width>72</width>
+                <height>0</height>
+               </size>
+              </property>
               <property name="text">
                <string>Transparency</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
               </property>
              </widget>
             </item>
             <item>
              <widget class="QSlider" name="trSlider_memory">
-              <property name="minimumSize">
-               <size>
-                <width>280</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>280</width>
-                <height>16777215</height>
-               </size>
-              </property>
               <property name="minimum">
                <number>1</number>
               </property>
@@ -1147,20 +2138,26 @@
               </property>
              </widget>
             </item>
+            <item>
+             <widget class="QLabel" name="label_memValue">
+              <property name="minimumSize">
+               <size>
+                <width>42</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">100%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
            </layout>
-          </item>
-          <item>
-           <spacer name="verticalSpacer_3">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>30</height>
-             </size>
-            </property>
-           </spacer>
           </item>
          </layout>
         </widget>
@@ -1170,9 +2167,19 @@
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_3">
+    <layout class="QHBoxLayout" name="footerLayout">
      <item>
-      <spacer name="horizontalSpacer">
+      <widget class="QLabel" name="label_footerHint">
+       <property name="text">
+        <string notr="true">颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</string>
+       </property>
+       <property name="role" stdset="0">
+        <string notr="true">hint</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="footerSpacer">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>
        </property>
@@ -1186,23 +2193,16 @@
      </item>
      <item>
       <widget class="QPushButton" name="closeBtn">
+       <property name="minimumSize">
+        <size>
+         <width>86</width>
+         <height>36</height>
+        </size>
+       </property>
        <property name="text">
         <string>Close</string>
        </property>
       </widget>
-     </item>
-     <item>
-      <spacer name="horizontalSpacer_2">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
      </item>
     </layout>
    </item>

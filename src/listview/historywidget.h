@@ -36,6 +36,7 @@ public:
     ~historyWidget();
 protected:
     void showEvent(QShowEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
     void changeEvent(QEvent *event) override;
 private Q_SLOTS:
@@ -61,7 +62,12 @@ private Q_SLOTS:
     void on_btn_select_clicked();
 
 private:
+    void updateCounts();
+    void updateDetailTexts();
     Ui::historyWidget *ui;
+    QString m_fullName;
+    QString m_fullPath;
+    QString m_fullThumb;
     view *m_viewHistory{nullptr};
     view *m_viewPlayList{nullptr};
 };

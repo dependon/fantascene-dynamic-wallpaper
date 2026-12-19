@@ -3,6 +3,55 @@
         <file>tray.ico</file>
         <file>select_active.svg</file>
         <file>install/wallpaper.png</file>
+        <file>icons/check-white.svg</file>
+        <file>icons/check.svg</file>
+        <file>icons/chevron-down.svg</file>
+        <file>icons/chevron-left.svg</file>
+        <file>icons/chevron-right.svg</file>
+        <file>icons/clock.svg</file>
+        <file>icons/close-red.svg</file>
+        <file>icons/close.svg</file>
+        <file>icons/cpu.svg</file>
+        <file>icons/download-white.svg</file>
+        <file>icons/film.svg</file>
+        <file>icons/folder.svg</file>
+        <file>icons/help.svg</file>
+        <file>icons/hide.svg</file>
+        <file>icons/info.svg</file>
+        <file>icons/link.svg</file>
+        <file>icons/memory.svg</file>
+        <file>icons/music.svg</file>
+        <file>icons/nav-download.svg</file>
+        <file>icons/nav-help.svg</file>
+        <file>icons/nav-history.svg</file>
+        <file>icons/nav-hub.svg</file>
+        <file>icons/nav-local.svg</file>
+        <file>icons/nav-plugin.svg</file>
+        <file>icons/nav-settings.svg</file>
+        <file>icons/nav-tools.svg</file>
+        <file>icons/pause.svg</file>
+        <file>icons/play-white.svg</file>
+        <file>icons/play.svg</file>
+        <file>icons/pulse.svg</file>
+        <file>icons/refresh.svg</file>
+        <file>icons/search.svg</file>
+        <file>icons/sliders.svg</file>
+        <file>icons/spark.svg</file>
+        <file>icons/toggle-off-dark.svg</file>
+        <file>icons/toggle-off.svg</file>
+        <file>icons/toggle-on-dark.svg</file>
+        <file>icons/toggle-on.svg</file>
+        <file>icons/upload-white.svg</file>
+        <file>icons/upload.svg</file>
+        <file>icons/plus.svg</file>
+        <file>icons/plus-white.svg</file>
+        <file>icons/trash.svg</file>
+        <file>icons/trash-red.svg</file>
+        <file>icons/image.svg</file>
+        <file>icons/external.svg</file>
+        <file>icons/external-white.svg</file>
+        <file>icons/chat.svg</file>
+        <file>icons/download.svg</file>
         <file>style/MainQss.qss</file>
         <file>style/MainQss-DarkTheme.qss</file>
         <file>font/Winter_Trendy.ttf</file>

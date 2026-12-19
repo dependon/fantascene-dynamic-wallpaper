@@ -1,14 +1,28 @@
 #include "downloadwidget.h"
 #include "ui_downloadwidget.h"
 #include <QDesktopServices>
+#include <QIcon>
 #include <QUrl>
 #include <QScreen>
+
 DownloadWidget::DownloadWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::DownloadWidget)
 {
     ui->setupUi(this);
-    ui->label->setText(tr("The download address comes from the network and may not be usable"));
+    setAttribute(Qt::WA_StyledBackground, true);
+    setFixedSize(760, 340);
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/download.svg").pixmap(16, 16));
+    ui->label_bannerIcon->setPixmap(QIcon(":/icons/info.svg").pixmap(16, 16));
+    ui->btnCloseX->setIcon(QIcon(":/icons/close.svg"));
+    ui->btnCloseX->setIconSize(QSize(14, 14));
+    ui->loadBtn->setIcon(QIcon(":/icons/external-white.svg"));
+    ui->loadBtn->setIconSize(QSize(15, 15));
+    connect(ui->btnCloseX, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->closeBtn, &QPushButton::clicked, this, &QWidget::close);
+
     ui->comboBox->addItem("https://livewallp.com/");
     ui->comboBox->addItem("https://zhutix.com/animated/");
     ui->comboBox->addItem("https://livewallpaper.giantapp.cn/wallpapers");
@@ -25,12 +39,11 @@ DownloadWidget::DownloadWidget(QWidget *parent) :
     if (language == "zh_CN") {
         // 当前语言环境是中文
         ui->comboBox->setCurrentIndex(1);
-
     } else {
         // 当前语言环境不是中文
         ui->comboBox->setCurrentIndex(0);
     }
-    setWindowTitle(QObject::tr("Download"));
+    setWindowTitle(tr("Download"));
 }
 
 DownloadWidget::~DownloadWidget()

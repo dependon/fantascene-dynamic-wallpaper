@@ -1,133 +1,131 @@
 #include "delegate.h"
 
-#include <QHBoxLayout>
-
-#include <QPainter>
-#include <QPixmapCache>
-#include <QStandardItemModel>
-#include <QThread>
-#include <QTimer>
-#include <QPainterPath>
-#include <QMouseEvent>
-#include <QImageReader>
 #include <QApplication>
-//#include <QGuiApplicationHelper>
-#include <QWidget>
+#include <QPainter>
+#include <QPainterPath>
+#include <QFileInfo>
+#include <QFontMetrics>
 
-
-delegate::delegate(QObject *parent)
+delegate::delegate(QObject *parent, bool compact)
     : QStyledItemDelegate(parent)
     , selectedPixmap(":/select_active.svg")
+    , m_compact(compact)
 {
-
 }
 
 void delegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
+    if (!index.isValid())
+        return;
+
+    const ItemData data = itemData(index);
+    const bool selected = data.isSelected
+            || ((option.state & QStyle::State_Selected) != 0);
+    const bool hovered = (option.state & QStyle::State_MouseOver) != 0;
+    const bool dark = qApp->property("sparkDark").toBool();
+
+    const QColor cardBg = dark ? QColor("#151A22") : QColor("#FFFFFF");
+    const QColor cardBorder = selected ? (dark ? QColor("#5B8CFF") : QColor("#2E6BFF"))
+                                       : (hovered ? (dark ? QColor("#3A4A66") : QColor("#C3D0E2"))
+                                                  : (dark ? QColor("#232B38") : QColor("#E3E8F0")));
+    const QColor titleColor = dark ? QColor("#E7ECF3") : QColor("#18212F");
+    const QColor subColor = dark ? QColor("#6B7789") : QColor("#7A8597");
+    const QColor accent = dark ? QColor("#5B8CFF") : QColor("#2E6BFF");
+    const QColor imgBg = dark ? QColor("#1C222D") : QColor("#E9EEF6");
 
     painter->save();
-    const ItemData data = itemData(index);
-    bool selected = data.isSelected;
-    if (/*(option.state & QStyle::State_MouseOver) &&*/
-        (option.state & QStyle::State_Selected) != 0) {
-        selected = true;
+    painter->setRenderHints(QPainter::SmoothPixmapTransform | QPainter::Antialiasing | QPainter::TextAntialiasing);
+
+    const QRect card = m_compact ? option.rect.adjusted(3, 3, -3, -3)
+                                 : option.rect.adjusted(4, 4, -4, -4);
+    const int radius = m_compact ? 10 : 12;
+
+    // 卡片底 + 边框
+    QPainterPath cardPath;
+    cardPath.addRoundedRect(card, radius, radius);
+    painter->fillPath(cardPath, cardBg);
+    painter->setPen(QPen(cardBorder, selected ? 2 : 1));
+    painter->drawPath(cardPath);
+
+    // 缩略图区域
+    const int pad = m_compact ? 5 : 8;
+    const int textBlock = m_compact ? 24 : 40;
+    QRect imgRect(card.x() + pad, card.y() + pad, card.width() - pad * 2, card.height() - pad * 2 - textBlock);
+    if (imgRect.height() < 30)
+        imgRect.setHeight(qMax(30, card.height() - pad * 2 - textBlock));
+
+    QPainterPath imgClip;
+    imgClip.addRoundedRect(imgRect, m_compact ? 7 : 9, m_compact ? 7 : 9);
+    painter->save();
+    painter->setClipPath(imgClip);
+    painter->fillRect(imgRect, imgBg);
+    if (!data.image.isNull()) {
+        QPixmap scaled = data.image.scaled(imgRect.size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+        QRect src((scaled.width() - imgRect.width()) / 2,
+                  (scaled.height() - imgRect.height()) / 2,
+                  imgRect.width(), imgRect.height());
+        painter->drawPixmap(imgRect, scaled, src);
     }
-    painter->setRenderHints(QPainter::SmoothPixmapTransform |
-                            QPainter::Antialiasing);
-    QRect backgroundRect = option.rect;
-
-    //选中阴影框
-    if (selected) {
-        QPainterPath backgroundBp;
-        backgroundBp.addRoundedRect(backgroundRect, 8, 8);
-        painter->setClipPath(backgroundBp);
-
-        QBrush  shadowbrush;
-        QPixmap selectedPixmap;
-
-        shadowbrush = QBrush(QColor("#DEDEDE"));
-
-        painter->fillRect(backgroundRect, shadowbrush);
-
-        //绘制选中默认背景
-        QRect backRect(backgroundRect.x() + 8, backgroundRect.y() + 8, backgroundRect.width() - 16, backgroundRect.height() - 16);
-        QPainterPath backBp;
-        backBp.addRoundedRect(backRect, 8, 8);
-        painter->setClipPath(backBp);
-        painter->fillRect(backRect, shadowbrush);
-    }
-
-
-    QBrush transparentbrush;
-    transparentbrush = QBrush(QColor("#FFFFFF"));
-
-    QRect transparentRect(backgroundRect.x() + 8, backgroundRect.y() + 8, backgroundRect.width() - 16, backgroundRect.height() - 16);
-    QPainterPath transparentBp;
-    transparentBp.addRoundedRect(transparentRect, 8, 8);
-    painter->setClipPath(transparentBp);
-    painter->fillRect(transparentRect, transparentbrush);
-
-
-    QRect pixmapRect;
-
-    pixmapRect.setX(backgroundRect.x() + 8);
-    pixmapRect.setWidth(backgroundRect.width() - 16);
-    pixmapRect.setY(backgroundRect.y() + 8);;
-    pixmapRect.setHeight(backgroundRect.height() - 16);
-
-    QPainterPath bp1;
-    bp1.addRoundedRect(pixmapRect, 8, 8);
-    painter->setClipPath(bp1);
-    painter->drawPixmap(pixmapRect, data.image);
-
-
-    if (selected) {
-        QRect selectedRect(backgroundRect.x() + backgroundRect.width() - 30, backgroundRect.y() + 4, 28, 28);
-        QPainterPath selectedBp;
-        selectedBp.addRoundedRect(selectedRect, 8, 8);
-        painter->setClipPath(selectedBp);
-        painter->drawPixmap(selectedRect, selectedPixmap);
-    }
-
-//    // 设置绘制的位置和大小
-//    int imageSize = backgroundRect.height() - 40; // 图像的大小
-//    int textHeight = 20; // 名称的高度
-//    int itemHeight = imageSize + textHeight; // item的总高度
-
-//    // 绘制名称
-//    QRect textRect = QRect(option.rect.x(), option.rect.y() + imageSize, imageSize, textHeight);
-//    painter->setPen(Qt::black);
-//    painter->drawText(textRect, Qt::AlignCenter, data.name);
-
     painter->restore();
 
+    // 选中角标（主色圆 + 白色对勾）
+    if (selected) {
+        const QSize bsz = m_compact ? QSize(16, 16) : QSize(22, 22);
+        const int bmargin = m_compact ? 5 : 8;
+        const QRect badge(imgRect.right() - bsz.width() - bmargin, imgRect.top() + bmargin, bsz.width(), bsz.height());
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(accent);
+        painter->drawEllipse(badge);
+        QPen checkPen(Qt::white, 2.2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+        painter->setPen(checkPen);
+        painter->setBrush(Qt::NoBrush);
+        QPainterPath check;
+        if (m_compact) {
+            check.moveTo(badge.x() + 4.0, badge.y() + 8.5);
+            check.lineTo(badge.x() + 6.8, badge.y() + 11.3);
+            check.lineTo(badge.x() + 12.2, badge.y() + 5.2);
+        } else {
+            check.moveTo(badge.x() + 5.5, badge.y() + 11.5);
+            check.lineTo(badge.x() + 9.5, badge.y() + 15.5);
+            check.lineTo(badge.x() + 16.5, badge.y() + 7.5);
+        }
+        painter->drawPath(check);
+    }
 
+    // 标题 + 副标题
+    const int tpad = m_compact ? 6 : 10;
+    const QRect titleRect(card.x() + tpad, imgRect.bottom() + (m_compact ? 4 : 6), card.width() - tpad * 2, m_compact ? 16 : 18);
+    const QRect subRect(card.x() + tpad, titleRect.bottom(), card.width() - tpad * 2, 15);
 
+    QFont titleFont = painter->font();
+    titleFont.setPixelSize(m_compact ? 11 : 13);
+    titleFont.setBold(true);
+    painter->setFont(titleFont);
+    painter->setPen(titleColor);
+    const QFontMetrics tfm(titleFont);
+    painter->drawText(titleRect, Qt::AlignLeft | Qt::AlignVCenter,
+                      tfm.elidedText(data.name, Qt::ElideRight, titleRect.width()));
+
+    if (!data.sub.isEmpty() && !m_compact) {
+        QFont subFont = painter->font();
+        subFont.setPixelSize(11);
+        subFont.setBold(false);
+        painter->setFont(subFont);
+        painter->setPen(subColor);
+        const QFontMetrics sfm(subFont);
+        painter->drawText(subRect, Qt::AlignLeft | Qt::AlignVCenter,
+                          sfm.elidedText(data.sub, Qt::ElideMiddle, subRect.width()));
+    }
+
+    painter->restore();
 }
 
 QSize delegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
-    return QSize(150, 150);
+    Q_UNUSED(option);
+    Q_UNUSED(index);
+    return m_compact ? QSize(98, 110) : QSize(m_cardWidth, m_cardHeight);
 }
-
-//bool delegate::editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option, const QModelIndex &index)
-//{
-//    Q_UNUSED(model);
-//    if (!index.isValid())
-//        return false;
-//    QRect rect = QRect(option.rect.x() + option.rect.width() - 20 - 13 - 2, option.rect.y() + option.rect.height() - 20 - 10 - 2, 20, 20);
-//    QMouseEvent *pMouseEvent = static_cast<QMouseEvent *>(event);
-//    if (event->type() == QEvent::MouseButtonPress) {
-//        const ItemData data = itemData(index);
-//        bool blast = false;
-//        if (!blast && rect.contains(pMouseEvent->pos())) {
-//            //                emit sigCancelFavorite(index);
-//        } else if (blast && event->type() == QEvent::MouseButtonPress && rect.contains(pMouseEvent->x(), pMouseEvent->y() + 27)) {
-//            //                emit sigCancelFavorite(index);
-//        }
-//    }
-//    return false;
-//}
 
 delegate::ItemData delegate::itemData(const QModelIndex &index) const
 {
@@ -147,6 +145,9 @@ delegate::ItemData delegate::itemData(const QModelIndex &index) const
     }
     if (datas.length() >= 5) {
         data.image = datas[4].value<QPixmap>();
+    }
+    if (datas.length() >= 6) {
+        data.sub = datas[5].toString();
     }
     return data;
 }

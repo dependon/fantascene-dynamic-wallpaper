@@ -6,594 +6,81 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>878</width>
-    <height>777</height>
+    <width>1000</width>
+    <height>640</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>Advanced Settings</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string>When desktop is hidden</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="autoBox">
-       <item>
-        <property name="text">
-         <string>continue playing</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>pause</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <widget class="QLabel" name="label_FPS">
-       <property name="text">
-        <string>Video FPS</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="fpsbox">
-       <item>
-        <property name="text">
-         <string notr="true">default</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">10</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">15</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">20</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">24</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">25</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">30</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">60</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
-     <item>
-      <widget class="QLabel" name="label_Decoder">
-       <property name="text">
-        <string>Decoder</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="hwdecBox">
-       <item>
-        <property name="text">
-         <string notr="true">auto-safe</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>gpu</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">auto</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">none</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">vaapi</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">vdpau</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">other</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLineEdit" name="hwdecEdit">
-       <property name="maximumSize">
-        <size>
-         <width>200</width>
-         <height>16777215</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_10">
-     <item>
-      <widget class="QLabel" name="label_vo">
-       <property name="text">
-        <string>VO</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="voBox">
-       <item>
-        <property name="text">
-         <string notr="true">libmpv</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true"/>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">gpu</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">opengl</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">opengl-cb</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">x11</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">direct3d</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">sdl</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">dmabuf-wayland</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">wayland</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">wlshm</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">other</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLineEdit" name="voEdit">
-       <property name="maximumSize">
-        <size>
-         <width>200</width>
-         <height>16777215</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_5">
-     <item>
-      <widget class="QLabel" name="label_4">
-       <property name="text">
-        <string>Show desktop icon</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="desktopShowCombox">
-       <item>
-        <property name="text">
-         <string>true</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>false</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_6">
-     <item>
-      <widget class="QLabel" name="label_5">
-       <property name="text">
-        <string>Place on top of the original desktop</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="topBox">
-       <item>
-        <property name="text">
-         <string>true</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>false</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_7">
-     <item>
-      <widget class="QLabel" name="label_7">
-       <property name="text">
-        <string>Desktop transparency </string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="label_name">
-       <property name="text">
-        <string>DESKTOP</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QSlider" name="desktop_transparency">
-       <property name="minimumSize">
-        <size>
-         <width>330</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>200</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="minimum">
-        <number>1</number>
-       </property>
-       <property name="value">
-        <number>99</number>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_8">
-     <item>
-      <widget class="QLabel" name="label_8">
-       <property name="text">
-        <string>Wallpaper transparency </string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QSlider" name="back_transparency">
-       <property name="minimumSize">
-        <size>
-         <width>330</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>200</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="minimum">
-        <number>1</number>
-       </property>
-       <property name="value">
-        <number>99</number>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_9">
-     <item>
-      <widget class="QLabel" name="label_6">
-       <property name="text">
-        <string>Event penetration</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="eventBox">
-       <property name="minimumSize">
-        <size>
-         <width>300</width>
-         <height>0</height>
-        </size>
-       </property>
-       <item>
-        <property name="text">
-         <string>false</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>true</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_11">
-     <item>
-      <widget class="QLabel" name="label_10">
-       <property name="text">
-        <string>Spark Desktop font color</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="fontBox">
-       <item>
-        <property name="text">
-         <string notr="true">default</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">white</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">black</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">blue</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">yellow</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkGray</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">lightGray</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">gray</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">green</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">cyan</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">magenta</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">transparent</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkRed</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkGreen</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkBlue</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkCyan</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkMagenta</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">darkYellow</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_12">
-     <item>
-      <widget class="QLabel" name="label_11">
-       <property name="text">
-        <string>Language</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="langbox"/>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_15">
+    <layout class="QHBoxLayout" name="headerLayout">
      <property name="spacing">
-      <number>5</number>
-     </property>
-     <property name="leftMargin">
-      <number>0</number>
-     </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
-      <number>0</number>
+      <number>12</number>
      </property>
      <item>
-      <widget class="QLabel" name="label_12">
-       <property name="text">
-        <string>Video Plugin</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="comboxVideoPlugin">
-       <item>
-        <property name="text">
-         <string notr="true">libmpv</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string notr="true">QMediaPlay(Gstreamer)</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_13">
-     <item>
-      <widget class="QCheckBox" name="check_deepin">
-       <property name="text">
-        <string>Deepin/Uos desktop environment</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="setWorkPaper">
+      <widget class="QLabel" name="moreIcon">
        <property name="minimumSize">
         <size>
-         <width>600</width>
-         <height>0</height>
+         <width>40</width>
+         <height>40</height>
         </size>
        </property>
        <property name="maximumSize">
         <size>
-         <width>600</width>
-         <height>16777215</height>
+         <width>40</width>
+         <height>40</height>
         </size>
        </property>
        <property name="text">
-        <string>Set deepin current work region to dynamic wallpaper</string>
+        <string/>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
        </property>
       </widget>
      </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_14">
      <item>
-      <spacer name="horizontalSpacer">
+      <layout class="QVBoxLayout" name="titleCol">
+       <property name="spacing">
+        <number>1</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="moreTitle">
+         <property name="text">
+          <string notr="true">更多设置界面</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="moreSub">
+         <property name="text">
+          <string notr="true">播放、桌面显示、语言与默认壁纸路径</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
        <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
+        <enum>Qt::Horizontal</enum>
        </property>
        <property name="sizeHint" stdset="0">
         <size>
@@ -604,100 +91,1345 @@
       </spacer>
      </item>
      <item>
-      <widget class="QPushButton" name="setWorkPaper_2">
+      <widget class="QPushButton" name="moreClose">
        <property name="minimumSize">
         <size>
-         <width>600</width>
-         <height>0</height>
+         <width>32</width>
+         <height>32</height>
         </size>
        </property>
        <property name="maximumSize">
         <size>
-         <width>600</width>
-         <height>16777215</height>
+         <width>32</width>
+         <height>32</height>
         </size>
        </property>
        <property name="text">
-        <string>Set deepin current work region to normal wallpaper</string>
+        <string/>
        </property>
       </widget>
      </item>
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_17">
+    <layout class="QHBoxLayout" name="bodyLayout">
+     <property name="spacing">
+      <number>14</number>
+     </property>
      <item>
-      <widget class="QLabel" name="label_13">
-       <property name="text">
-        <string>Theme</string>
+      <layout class="QVBoxLayout" name="leftColumn">
+       <property name="spacing">
+        <number>12</number>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="themeBox">
        <item>
-        <property name="text">
-         <string>dark</string>
-        </property>
+        <widget class="QFrame" name="cardPlay">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardPlayLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="playHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="playIcon">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="playTitle">
+              <property name="text">
+               <string notr="true">播放与解码</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="playHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="autoRow">
+            <item>
+             <widget class="QLabel" name="label">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>When desktop is hidden</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="autoBox">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>continue playing</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>pause</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="fpsRow">
+            <item>
+             <widget class="QLabel" name="label_FPS">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Video FPS</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="fpsbox">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">default</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">10</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">15</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">20</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">24</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">25</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">30</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">60</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="pluginRow">
+            <item>
+             <widget class="QLabel" name="label_plugin">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Video Plugin</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboxVideoPlugin">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">libmpv</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">QMediaPlay(Gstreamer)</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="hwdecRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_Decoder">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Decoder</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="hwdecBox">
+              <property name="minimumSize">
+               <size>
+                <width>120</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">auto-safe</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">gpu</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">auto</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">none</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">vaapi</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">vdpau</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">other</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="hwdecEdit">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string notr="true">自定义参数（可空）</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="voRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_vo">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>VO</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="voBox">
+              <property name="minimumSize">
+               <size>
+                <width>120</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">libmpv</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true"/>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">gpu</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">opengl</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">opengl-cb</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">x11</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">direct3d</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">sdl</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">dmabuf-wayland</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">wayland</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">wlshm</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">other</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="voEdit">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string notr="true">自定义参数（可空）</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="playHint">
+            <property name="text">
+             <string notr="true">解码与 VO 更改后需重启软件生效</string>
+            </property>
+            <property name="role" stdset="0">
+             <string notr="true">hint</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
        </item>
        <item>
-        <property name="text">
-         <string>white</string>
-        </property>
+        <widget class="QFrame" name="cardLang">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardLangLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="langHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="langIcon">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="langTitle">
+              <property name="text">
+               <string notr="true">语言与 Deepin 环境</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="langHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="langRow">
+            <item>
+             <widget class="QLabel" name="label_11">
+              <property name="minimumSize">
+               <size>
+                <width>110</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Language</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="langbox">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="check_deepin">
+            <property name="text">
+             <string>Deepin/Uos desktop environment</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="workPaperRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_work">
+              <property name="text">
+               <string notr="true">当前工作区</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="setWorkPaper">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">设为动态壁纸</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="setWorkPaper_2">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">恢复普通壁纸</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="workPaperSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
        </item>
-      </widget>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="rightColumn">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="cardDesktop">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardDesktopLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="desktopHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="desktopIcon">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="desktopTitle">
+              <property name="text">
+               <string notr="true">桌面显示</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="desktopHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="showIconRow">
+            <item>
+             <widget class="QLabel" name="label_4">
+              <property name="text">
+               <string>Show desktop icon</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="showIconSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QComboBox" name="desktopShowCombox">
+              <property name="minimumSize">
+               <size>
+                <width>110</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>true</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>false</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="topRow">
+            <item>
+             <widget class="QLabel" name="label_5">
+              <property name="text">
+               <string>Place on top of the original desktop</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="topSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QComboBox" name="topBox">
+              <property name="minimumSize">
+               <size>
+                <width>110</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>true</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>false</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="eventRow">
+            <item>
+             <widget class="QLabel" name="label_6">
+              <property name="text">
+               <string>Event penetration</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="eventSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QComboBox" name="eventBox">
+              <property name="minimumSize">
+               <size>
+                <width>110</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>false</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>true</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="fontColorRow">
+            <item>
+             <widget class="QLabel" name="label_10">
+              <property name="text">
+               <string>Spark Desktop font color</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="fontColorSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QComboBox" name="fontBox">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string notr="true">default</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">white</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">black</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">blue</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">yellow</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkGray</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">lightGray</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">gray</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">green</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">cyan</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">magenta</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">transparent</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkRed</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkGreen</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkBlue</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkCyan</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkMagenta</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string notr="true">darkYellow</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="desktopTransRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_7">
+              <property name="minimumSize">
+               <size>
+                <width>120</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Desktop transparency </string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="desktop_transparency">
+              <property name="minimum">
+               <number>0</number>
+              </property>
+              <property name="maximum">
+               <number>100</number>
+              </property>
+              <property name="value">
+               <number>85</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_desktopValue">
+              <property name="minimumSize">
+               <size>
+                <width>44</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">85%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="backTransRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_8">
+              <property name="minimumSize">
+               <size>
+                <width>120</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Wallpaper transparency </string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSlider" name="back_transparency">
+              <property name="minimum">
+               <number>0</number>
+              </property>
+              <property name="maximum">
+               <number>100</number>
+              </property>
+              <property name="value">
+               <number>100</number>
+              </property>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_backValue">
+              <property name="minimumSize">
+               <size>
+                <width>44</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="text">
+               <string notr="true">100%</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">value</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="themeRow">
+            <item>
+             <widget class="QLabel" name="label_13">
+              <property name="text">
+               <string>Theme</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="themeSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QComboBox" name="themeBox">
+              <property name="minimumSize">
+               <size>
+                <width>130</width>
+                <height>32</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>dark</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>white</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="desktopNameRow">
+            <item>
+             <widget class="QLabel" name="label_desktopNow">
+              <property name="text">
+               <string notr="true">当前桌面</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="desktopNameSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_name">
+              <property name="text">
+               <string>DESKTOP</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">sub</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="cardPaths">
+         <property name="card" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="cardPathsLayout">
+          <property name="spacing">
+           <number>9</number>
+          </property>
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="pathsHeader">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="pathsIcon">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="pathsTitle">
+              <property name="text">
+               <string notr="true">默认壁纸路径</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">cardTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="pathsHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="path1Row">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_14">
+              <property name="text">
+               <string>DefaultUrl-screen0</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="DefaultPath1Edit">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_path1">
+              <property name="minimumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="path2Row">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_15">
+              <property name="text">
+               <string>DefaultUrl-screen1</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="DefaultPath2Edit">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_path2">
+              <property name="minimumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
      </item>
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_18">
+    <layout class="QHBoxLayout" name="footerLayout">
      <item>
-      <widget class="QLabel" name="label_14">
+      <widget class="QLabel" name="footerHint">
        <property name="text">
-        <string>DefaultUrl-screen0</string>
+        <string notr="true">所有更改保存后立即生效（除注明需重启项）</string>
+       </property>
+       <property name="role" stdset="0">
+        <string notr="true">hint</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QLineEdit" name="DefaultPath1Edit">
-       <property name="text">
-        <string>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
+      <spacer name="footerSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
        </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_16">
-     <item>
-      <widget class="QLabel" name="label_15">
-       <property name="text">
-        <string>DefaultUrl-screen1</string>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLineEdit" name="DefaultPath2Edit">
-       <property name="text">
-        <string>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_3">
-     <item>
-      <widget class="QPushButton" name="okBtn">
-       <property name="text">
-        <string>Confirm</string>
-       </property>
-      </widget>
+      </spacer>
      </item>
      <item>
       <widget class="QPushButton" name="cancelBtn">
+       <property name="minimumSize">
+        <size>
+         <width>76</width>
+         <height>36</height>
+        </size>
+       </property>
        <property name="text">
         <string>Cancel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="okBtn">
+       <property name="minimumSize">
+        <size>
+         <width>92</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Confirm</string>
        </property>
       </widget>
      </item>

@@ -6,89 +6,345 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>140</height>
+    <width>460</width>
+    <height>270</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Playlist Settings</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_2">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>22</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>22</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <layout class="QHBoxLayout" name="headerLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="label_headerIcon">
+       <property name="minimumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
        <property name="text">
-        <string>Timer(second)</string>
+        <string/>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="role" stdset="0">
+        <string notr="true">bigIcon</string>
        </property>
       </widget>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout">
+      <layout class="QVBoxLayout" name="titleCol">
+       <property name="spacing">
+        <number>1</number>
+       </property>
        <item>
-        <widget class="QComboBox" name="timeCombox">
-         <property name="currentText">
-          <string>60</string>
+        <widget class="QLabel" name="label_title">
+         <property name="text">
+          <string notr="true">循环播放设置</string>
          </property>
-         <item>
-          <property name="text">
-           <string notr="true">60</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string notr="true">300</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string notr="true">600</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string notr="true">1800</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string notr="true">3600</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>other</string>
-          </property>
-         </item>
+         <property name="role" stdset="0">
+          <string notr="true">pageTitle</string>
+         </property>
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="timeEdit">
-         <property name="enabled">
-          <bool>true</bool>
-         </property>
+        <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">600</string>
+          <string notr="true">播放列表自动切换间隔</string>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">pageSub</string>
          </property>
         </widget>
        </item>
       </layout>
      </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <widget class="QFrame" name="cardTime">
+     <property name="card" stdset="0">
+      <bool>true</bool>
+     </property>
+     <layout class="QVBoxLayout" name="cardTimeLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>16</number>
+      </property>
+      <property name="topMargin">
+       <number>14</number>
+      </property>
+      <property name="rightMargin">
+       <number>16</number>
+      </property>
+      <property name="bottomMargin">
+       <number>14</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="timeRow">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="label_time">
+          <property name="minimumSize">
+           <size>
+            <width>64</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>时间（秒）</string>
+          </property>
+          <property name="role" stdset="0">
+           <string notr="true">fieldLabel</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="timeEdit">
+          <property name="minimumSize">
+           <size>
+            <width>104</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>104</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="text">
+           <string notr="true">600</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_unit">
+          <property name="text">
+           <string>秒</string>
+          </property>
+          <property name="role" stdset="0">
+           <string notr="true">hint</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="timeSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_current">
+          <property name="text">
+           <string notr="true">当前：每 10 分钟切换</string>
+          </property>
+          <property name="role" stdset="0">
+           <string notr="true">hint</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="chipsLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QPushButton" name="btn60">
+          <property name="text">
+           <string notr="true">60</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="variant" stdset="0">
+           <string notr="true">chip</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn300">
+          <property name="text">
+           <string notr="true">300</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="variant" stdset="0">
+           <string notr="true">chip</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn600">
+          <property name="text">
+           <string notr="true">600</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="variant" stdset="0">
+           <string notr="true">chip</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn1800">
+          <property name="text">
+           <string notr="true">1800</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="variant" stdset="0">
+           <string notr="true">chip</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn3600">
+          <property name="text">
+           <string notr="true">3600</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="variant" stdset="0">
+           <string notr="true">chip</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="chipsSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_hint">
+        <property name="text">
+         <string notr="true">点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="role" stdset="0">
+         <string notr="true">hint</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="footerLayout">
+     <property name="spacing">
+      <number>8</number>
+     </property>
      <item>
-      <widget class="QPushButton" name="okBtn">
+      <spacer name="footerSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelBtn">
+       <property name="minimumSize">
+        <size>
+         <width>76</width>
+         <height>34</height>
+        </size>
+       </property>
        <property name="text">
-        <string>Ok</string>
+        <string>Cancel</string>
+       </property>
+       <property name="variant" stdset="0">
+        <string notr="true">ghost</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="cancelBtn">
+      <widget class="QPushButton" name="okBtn">
+       <property name="minimumSize">
+        <size>
+         <width>92</width>
+         <height>34</height>
+        </size>
+       </property>
        <property name="text">
-        <string>Cancel</string>
+        <string>Ok</string>
+       </property>
+       <property name="variant" stdset="0">
+        <string notr="true">primary</string>
        </property>
       </widget>
      </item>

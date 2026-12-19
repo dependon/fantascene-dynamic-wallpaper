@@ -35,15 +35,16 @@ public:
     explicit PlaylistSettingDialog(QWidget *parent = nullptr);
     ~PlaylistSettingDialog();
 protected:
-    void changeEvent(QEvent *event);
+    void changeEvent(QEvent *event) override;
 private Q_SLOTS:
-    void on_timeCombox_currentTextChanged(const QString &arg1);
-
     void on_okBtn_clicked();
 
     void on_cancelBtn_clicked();
 
 private:
+    void refreshState();
+    QString formatInterval(int sec) const;
+
     Ui::PlaylistSettingDialog *ui;
 };
 

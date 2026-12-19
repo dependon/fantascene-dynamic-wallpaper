@@ -9,6 +9,7 @@
 #include <QThread>
 #include <QtConcurrent/QtConcurrent>
 #include <QMessageBox>
+#include <QIcon>
 
 #include "view.h"
 #include "application.h"
@@ -19,18 +20,35 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     ui(new Ui::wallpaperEnginePlugin)
 {
     ui->setupUi(this);
-    m_view = new view();
+    setAttribute(Qt::WA_StyledBackground, true);
+    setFixedSize(680, 380);
+    setWindowTitle(tr("Wallpaper Engine Plugin"));
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/film.svg").pixmap(16, 16));
+    ui->label_bannerIcon->setPixmap(QIcon(":/icons/info.svg").pixmap(16, 16));
+    ui->btnClose->setIcon(QIcon(":/icons/close.svg"));
+    ui->btnClose->setIconSize(QSize(14, 14));
+    ui->setEnginePath->setIcon(QIcon(":/icons/folder.svg"));
+    ui->setEnginePath->setIconSize(QSize(15, 15));
+    ui->setBtn->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->setBtn->setIconSize(QSize(15, 15));
+    ui->viewContainer->hide();
+    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->cancelBtn, &QPushButton::clicked, this, &QWidget::close);
+
+    m_view = new view(this);
+    m_view->setCompactMode(true);
     ui->horizontalLayout->addWidget(m_view);
-    setWindowTitle("wallpaper engine plugin");
 
     QString path = QDir::homePath() +
                    "/.local/share/Steam/steamapps/workshop/content";
-    if (!dApp->m_wallpaperEnginePath.isNull()) {
+    QDir defaultDir(path);
+    if (!dApp->m_wallpaperEnginePath.isEmpty()) {
         path = dApp->m_wallpaperEnginePath;
     } else {
         dApp->m_wallpaperEnginePath = path;
-        QDir folder(path);
-        if (folder.exists()) {
+        if (defaultDir.exists()) {
             qDebug() << "file dir exit!";
             IniManager::instance()->setValue("WallPaper/wallpaperEnginePath", dApp->m_wallpaperEnginePath);
         } else {
@@ -100,24 +118,24 @@ void wallpaperEnginePlugin::showView()
 
         QString videoPath = data.JsonBasePath + "/" + data.file;
         if (QFileInfo(videoPath).isFile()) {
-//            if (!QFileInfo(videoPath).suffix().contains("html")) {
-                list.push_back(videoPath);
-//            };
+            list.push_back(videoPath);
         }
-
     }
     m_view->setFiles(list);
-    if (this->size() == QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT)) {
-        m_view->resize(QSize(MAINWINDOWWIDTH+1, MAINWINDOWHEIGHT+1));
-    } else {
-        m_view->resize(QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT));
+    if (list.isEmpty()) {
+        ui->viewContainer->hide();
+        setFixedSize(680, 380);
+        return;
     }
-
+    ui->viewContainer->show();
+    m_view->refresh();
+    setFixedSize(680, 640);
 }
 
 void wallpaperEnginePlugin::refresh(const QString &path)
 {
     m_JasonList.clear();
+    m_map.clear();
 #if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
 
     QThread *th = QThread::create([ = ]() {
@@ -125,8 +143,9 @@ void wallpaperEnginePlugin::refresh(const QString &path)
         for (QString str : m_JasonList) {
             readJson(str);
         }
-        showView();
+        QMetaObject::invokeMethod(this, [this]() { showView(); }, Qt::QueuedConnection);
     });
+    connect(th, &QThread::finished, th, &QObject::deleteLater);
     th->start();
 #else
     QFuture<void> future = QtConcurrent::run([=](){
@@ -135,9 +154,8 @@ void wallpaperEnginePlugin::refresh(const QString &path)
         for (QString str : m_JasonList) {
             readJson(str);
         }
-        showView();
+        QMetaObject::invokeMethod(this, [this]() { showView(); }, Qt::QueuedConnection);
     });
-//    QFuture<void> future = QtConcurrent::run(refreashFuction,path);
 #endif
 }
 
@@ -160,7 +178,7 @@ void wallpaperEnginePlugin::on_setEnginePath_clicked()
     if (!path.isEmpty() && path.toLower().contains("steam")) {
         ui->enginePath->setText(path);
     }
-    else
+    else if (!path.isEmpty())
     {
        QMessageBox::information(nullptr, tr("Error"), tr("Not containing the word steam!"));
     }

@@ -3,12 +3,39 @@
 #include "ini/inimanager.h"
 #include "application.h"
 #include <QColorDialog>
+#include <QIcon>
+#include <QLabel>
+#include <QStyle>
+
+static QColor otherIniColor(const QString &key, const QColor &def)
+{
+    QVariant v = IniManager::instance()->value(key, def);
+    if (v.canConvert<QColor>()) {
+        QColor c = v.value<QColor>();
+        if (c.isValid())
+            return c;
+    }
+    return def;
+}
+
 OtherSetDialog::OtherSetDialog(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::OtherSetDialog)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_StyledBackground, true);
+    setFixedSize(1040, 670);
     ui->checkBoxShow->setVisible(false);
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/sliders.svg").pixmap(18, 18));
+    ui->icon_time->setPixmap(QIcon(":/icons/clock.svg").pixmap(16, 16));
+    ui->icon_cpu->setPixmap(QIcon(":/icons/cpu.svg").pixmap(16, 16));
+    ui->icon_mem->setPixmap(QIcon(":/icons/memory.svg").pixmap(16, 16));
+    ui->icon_net->setPixmap(QIcon(":/icons/pulse.svg").pixmap(16, 16));
+    ui->closeBtn->setProperty("variant", "primary");
+    ui->closeBtn->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->closeBtn->setIconSize(QSize(15, 15));
     QString FontName = IniManager::instance()->value("TimeDisplay/FontName","Winter Trendy").toString();
     int FontSize = IniManager::instance()->value("TimeDisplay/FontSize",25).toInt();
     int FontX= IniManager::instance()->value("TimeDisplay/X",0).toInt();
@@ -134,6 +161,41 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
 
     this->setWindowTitle(tr("Other Display Tools"));
 
+    connect(ui->trSlider, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
+    connect(ui->trSlider_cpu, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
+    connect(ui->trSlider_memory, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
+    connect(ui->trSlider_network, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
+    refreshColorUi();
+    updateTransparencyLabels();
+}
+
+void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor &color)
+{
+    const QString name = color.name(QColor::HexRgb).toUpper();
+    hexLabel->setText(name);
+    swatch->setStyleSheet(QString("background-color: %1; border: 1px solid #D2DAE6; border-radius: 5px;").arg(name));
+}
+
+void OtherSetDialog::refreshColorUi()
+{
+    applySwatch(ui->sw_time, ui->hex_time, otherIniColor("TimeDisplay/Color", QColor(170, 255, 255)));
+    applySwatch(ui->sw_cpuColor, ui->hex_cpuColor, otherIniColor("CpuDisplay/Color", QColor(170, 255, 255)));
+    applySwatch(ui->sw_cpuFont, ui->hex_cpuFont, otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)));
+    applySwatch(ui->sw_cpuBg, ui->hex_cpuBg, otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)));
+    applySwatch(ui->sw_memColor, ui->hex_memColor, otherIniColor("MemoryDisplay/Color", QColor(170, 255, 255)));
+    applySwatch(ui->sw_memFont, ui->hex_memFont, otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)));
+    applySwatch(ui->sw_memBg, ui->hex_memBg, otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)));
+    applySwatch(ui->sw_netUp, ui->hex_netUp, otherIniColor("NetworkDisplay/Color_Up", QColor(170, 255, 255)));
+    applySwatch(ui->sw_netDown, ui->hex_netDown, otherIniColor("NetworkDisplay/Color_Down", QColor(170, 255, 255)));
+}
+
+void OtherSetDialog::updateTransparencyLabels()
+{
+    const auto percent = [](int v) { return QString::number(qRound(v * 100.0 / 255.0)) + "%"; };
+    ui->label_timeValue->setText(percent(ui->trSlider->value()));
+    ui->label_cpuValue->setText(percent(ui->trSlider_cpu->value()));
+    ui->label_memValue->setText(percent(ui->trSlider_memory->value()));
+    ui->label_netValue->setText(percent(ui->trSlider_network->value()));
 }
 
 OtherSetDialog::~OtherSetDialog()
@@ -200,13 +262,14 @@ void OtherSetDialog::on_comboBoxVisible_currentTextChanged(const QString &arg1)
 
 void OtherSetDialog::on_selectBtn_clicked()
 {
-    QColor color = QColorDialog::getColor();
+    QColor color = QColorDialog::getColor(otherIniColor("TimeDisplay/Color", QColor(170,255,255)));
     int sliderValue = ui->trSlider->value();
     if (color.isValid())
     {
         color.setAlpha(sliderValue);
         IniManager::instance()->setValue("TimeDisplay/Color",color);
         Q_EMIT dApp->setTimeFontColor(color);
+        refreshColorUi();
     }
 }
 
@@ -287,13 +350,14 @@ void OtherSetDialog::on_y_memory_editingFinished()
 
 void OtherSetDialog::on_selectBtn_memory_clicked()
 {
-    QColor color = QColorDialog::getColor();
+    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color", QColor(170,255,255)));
     int sliderValue = ui->trSlider_memory->value();
     if (color.isValid())
     {
         color.setAlpha(sliderValue);
         IniManager::instance()->setValue("MemoryDisplay/Color",color);
         Q_EMIT dApp->setMemoryColor(color);
+        refreshColorUi();
     }
 }
 
@@ -351,13 +415,14 @@ void OtherSetDialog::on_trSlider_cpu_sliderReleased()
 }
 void OtherSetDialog::on_selectBtn_cpu_clicked()
 {
-    QColor color = QColorDialog::getColor();
+    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color", QColor(170,255,255)));
     int sliderValue = ui->trSlider_cpu->value();
     if (color.isValid())
     {
         color.setAlpha(sliderValue);
         IniManager::instance()->setValue("CpuDisplay/Color",color);
         Q_EMIT dApp->setCpuColor(color);
+        refreshColorUi();
     }
 }
 
@@ -394,11 +459,12 @@ void OtherSetDialog::on_selectBtn_memory_2_clicked()
     // 设置选项，使对话框显示透明度选择
     QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
 
-    QColor color = QColorDialog::getColor(Qt::white, nullptr, "Select Color", options);
+    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)), nullptr, "Select Color", options);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Font",color);
         Q_EMIT dApp->setMemoryFontColor(color);
+        refreshColorUi();
     }
 }
 
@@ -408,11 +474,12 @@ void OtherSetDialog::on_selectBtn_memory_3_clicked()
     // 设置选项，使对话框显示透明度选择
     QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
 
-    QColor color = QColorDialog::getColor(Qt::white, nullptr, "Select Color", options);
+    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)), nullptr, "Select Color", options);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Background",color);
         Q_EMIT dApp->setMemoryBackgroundColor(color);
+        refreshColorUi();
     }
 }
 
@@ -422,11 +489,12 @@ void OtherSetDialog::on_selectBtn_cpu_2_clicked()
     // 设置选项，使对话框显示透明度选择
     QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
 
-    QColor color = QColorDialog::getColor(Qt::white, nullptr, "Select Color", options);
+    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)), nullptr, "Select Color", options);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Font",color);
         Q_EMIT dApp->setCpuFontColor(color);
+        refreshColorUi();
     }
 }
 
@@ -436,11 +504,12 @@ void OtherSetDialog::on_selectBtn_cpu_3_clicked()
     // 设置选项，使对话框显示透明度选择
     QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
 
-    QColor color = QColorDialog::getColor(Qt::white, nullptr, "Select Color", options);
+    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)), nullptr, "Select Color", options);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Background",color);
         Q_EMIT dApp->setCpuBackgroundColor(color);
+        refreshColorUi();
     }
 
 }
@@ -477,25 +546,27 @@ void OtherSetDialog::on_y_network_editingFinished()
 
 void OtherSetDialog::on_selectBtn_networkUp_clicked()
 {
-    QColor color = QColorDialog::getColor();
+    QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Up", QColor(170,255,255)));
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {
         color.setAlpha(sliderValue);
         IniManager::instance()->setValue("NetworkDisplay/Color_Up",color);
         Q_EMIT dApp->setNetworkUpFontColor(color);
+        refreshColorUi();
     }
 }
 
 void OtherSetDialog::on_selectBtn_networkDown_clicked()
 {
-    QColor color = QColorDialog::getColor();
+    QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Down", QColor(170,255,255)));
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {
         color.setAlpha(sliderValue);
         IniManager::instance()->setValue("NetworkDisplay/Color_Down",color);
         Q_EMIT dApp->setNetworkDownFontColor(color);
+        refreshColorUi();
     }
 }
 

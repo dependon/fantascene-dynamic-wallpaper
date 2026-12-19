@@ -44,6 +44,7 @@
 #include "inimanager.h"
 
 #include <QMutexLocker>
+#include <QPair>
 
 #include "listview/historywidget.h"
 #include "listview/localwidget.h"
@@ -68,6 +69,43 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui(new Ui::settingWindow)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_StyledBackground, true);
+    setWindowTitle(tr("星火壁纸"));
+
+    // ---- QSS v2：变体属性 / 图标 ----
+    const QList<QPushButton *> navButtons = { ui->localBtn, ui->history, ui->downBtn, ui->liveBtn,
+                                              ui->otherToolsBtn, ui->pluginBtn, ui->moreSettingBtn, ui->helpBtn };
+    const QStringList navIcons = { ":/icons/nav-local.svg", ":/icons/nav-history.svg", ":/icons/nav-hub.svg",
+                                   ":/icons/nav-download.svg", ":/icons/nav-tools.svg", ":/icons/nav-plugin.svg",
+                                   ":/icons/nav-settings.svg", ":/icons/nav-help.svg" };
+    for (int i = 0; i < navButtons.size(); ++i) {
+        navButtons[i]->setProperty("variant", "navItem");
+        navButtons[i]->setIcon(QIcon(navIcons.at(i)));
+        navButtons[i]->setIconSize(QSize(18, 18));
+    }
+    ui->setBtn->setProperty("variant", "primary");
+    ui->setBtn->setIcon(QIcon(":/icons/check-white.svg"));
+    ui->startBtn->setProperty("variant", "primary");
+    ui->startBtn->setIcon(QIcon(":/icons/play-white.svg"));
+    ui->pauseBtn->setIcon(QIcon(":/icons/pause.svg"));
+    ui->pathBtn->setIcon(QIcon(":/icons/folder.svg"));
+    ui->pathBtn2->setIcon(QIcon(":/icons/folder.svg"));
+    ui->setBtn2->setIcon(QIcon(":/icons/check.svg"));
+    ui->setManual->setIcon(QIcon(":/icons/check.svg"));
+    ui->cancelBtn->setIcon(QIcon(":/icons/hide.svg"));
+    ui->closeBtn->setProperty("variant", "ghostDanger");
+    ui->closeBtn->setIcon(QIcon(":/icons/close-red.svg"));
+    for (QPushButton *b : { ui->pathBtn, ui->pathBtn2, ui->setBtn, ui->setBtn2, ui->startBtn, ui->pauseBtn,
+                            ui->setManual, ui->cancelBtn, ui->closeBtn, ui->videoBZDY }) {
+        b->setIconSize(QSize(15, 15));
+    }
+    for (QPushButton *b : navButtons + QList<QPushButton *>{ ui->setBtn, ui->setBtn2, ui->startBtn, ui->pauseBtn,
+                                                             ui->cancelBtn, ui->closeBtn, ui->pathBtn, ui->pathBtn2,
+                                                             ui->videoBZDY, ui->setManual }) {
+        b->style()->unpolish(b);
+        b->style()->polish(b);
+    }
+
     //读配置之前需要判断是否有可以支持的原生桌面
     dApp->CheckSystem();
     readSettings();
@@ -84,6 +122,8 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui->pathEdit2->setVisible(isPath2);
     ui->pixThumbnail2->setVisible(isPath2);
     ui->setBtn2->setVisible(isPath2);
+    ui->rowSource2->setVisible(isPath2);
+    ui->dividerSource->setVisible(isPath2);
     ui->checkBox2Inde->setVisible(QGuiApplication::screens().size() > 1);
 
 
@@ -224,7 +264,35 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
 
     //新增设置版本
     ui->label_version->setText(APP_VERSION);
+    updateSourceInfo();
+}
 
+void settingWindow::updateSourceInfo()
+{
+    const QPair<QLabel *, QLabel *> items[2] = {
+        { ui->label_sourceName1, ui->label_sourceMeta1 },
+        { ui->label_sourceName2, ui->label_sourceMeta2 }
+    };
+    const QString paths[2] = { ui->pathEdit->text().trimmed(), ui->pathEdit2->text().trimmed() };
+    for (int i = 0; i < 2; ++i) {
+        if (paths[i].isEmpty()) {
+            items[i].first->setText(tr("未选择壁纸"));
+            items[i].second->clear();
+            continue;
+        }
+        QFileInfo fi(paths[i]);
+        QString name = fi.completeBaseName();
+        items[i].first->setText(name.isEmpty() ? paths[i] : name);
+        if (fi.exists() && fi.isFile()) {
+            const double mb = fi.size() / 1048576.0;
+            items[i].second->setText(mb >= 1024.0 ? QString("%1 GB").arg(mb / 1024.0, 0, 'f', 2)
+                                                  : QString("%1 MB").arg(mb, 0, 'f', 1));
+        } else if (paths[i].startsWith("http")) {
+            items[i].second->setText("URL");
+        } else {
+            items[i].second->clear();
+        }
+    }
 }
 void settingWindow::pathChanged(const QString &path)
 {
@@ -236,6 +304,7 @@ void settingWindow::pathChanged(const QString &path)
             ui->pixThumbnail->setPixmap(pix);
         }
     }
+    updateSourceInfo();
 }
 
 void settingWindow::pathChanged2(const QString &path)
@@ -248,6 +317,7 @@ void settingWindow::pathChanged2(const QString &path)
             ui->pixThumbnail2->setPixmap(pix);
         }
     }
+    updateSourceInfo();
 }
 
 settingWindow::~settingWindow()
@@ -492,6 +562,8 @@ void settingWindow::executeSettings()
     if (m_wallpaper) {
         m_wallpaper->setIconVisble(dApp->m_moreData.isShowDesktopIcon);
     }
+    ui->label_volValue->setText(QString::number(ui->Slider->value()) + "%");
+    updateSourceInfo();
 
 }
 
@@ -626,6 +698,7 @@ void settingWindow::on_stopBtn_clicked()
 
 void settingWindow::on_Slider_valueChanged(int value)
 {
+    ui->label_volValue->setText(QString::number(value) + "%");
     Q_EMIT dApp->setMpvVolume(value);
     m_voiceVolume = value;
     IniManager::instance()->setValue("WallPaper/voiceVolume", m_voiceVolume);
@@ -819,7 +892,7 @@ void settingWindow::on_history_clicked()
 {
     if (!m_history) {
         m_history = new historyWidget();
-        m_history->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT);
+        m_history->resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
         m_history->showNormal();
         m_history->move(QGuiApplication::primaryScreen()->geometry().center() - m_history->rect().center());
     } else {
@@ -1000,6 +1073,7 @@ void settingWindow::on_pathEdit_textChanged(const QString &arg1)
     if (!pix.isNull()) {
         ui->pixThumbnail->setPixmap(pix);
     }
+    updateSourceInfo();
 }
 
 void settingWindow::on_checkBox_stateChanged(int arg1)
@@ -1089,11 +1163,9 @@ void settingWindow::on_pluginBtn_clicked()
 {
     if (!m_wallpaperEnginePlugin) {
         m_wallpaperEnginePlugin = new wallpaperEnginePlugin();
-        m_wallpaperEnginePlugin->resize(MAINWINDOWWIDTH,MAINWINDOWHEIGHT);
         m_wallpaperEnginePlugin->showNormal();
         m_wallpaperEnginePlugin->move(QGuiApplication::primaryScreen()->geometry().center() - m_wallpaperEnginePlugin->rect().center());
     } else {
-        m_wallpaperEnginePlugin->resize(MAINWINDOWWIDTH,MAINWINDOWHEIGHT);
         m_wallpaperEnginePlugin->showNormal();
         m_wallpaperEnginePlugin->activateWindow();
     }
@@ -1395,7 +1467,7 @@ void settingWindow::on_localBtn_clicked()
 {
     if (!m_local) {
         m_local = new LocalWidget();
-        m_local->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT);
+        m_local->resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
         m_local->showNormal();
         m_local->move(QGuiApplication::primaryScreen()->geometry().center() - m_local->rect().center());
     } else {
@@ -1424,6 +1496,8 @@ void settingWindow::on_checkBox2Inde_stateChanged(int arg1)
     ui->pathEdit2->setVisible(arg1);
     ui->pixThumbnail2->setVisible(arg1);
     ui->setBtn2->setVisible(arg1);
+    ui->rowSource2->setVisible(arg1);
+    ui->dividerSource->setVisible(arg1);
 
     dApp->m_isPath2 = arg1 ;
     IniManager::instance()->setValue("WallPaper/IsPath2", dApp->m_isPath2);
@@ -1464,6 +1538,7 @@ void settingWindow::on_pathEdit2_textChanged(const QString &arg1)
     if (!pix.isNull()) {
         ui->pixThumbnail2->setPixmap(pix);
     }
+    updateSourceInfo();
 }
 
 void settingWindow::on_setBtn2_clicked()
@@ -1518,4 +1593,10 @@ void settingWindow::on_closeBtn_clicked()
         quitApp();
     }
 
+}
+
+void settingWindow::on_helpBtn_clicked()
+{
+    HelpDialog dialog(this);
+    dialog.exec();
 }

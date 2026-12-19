@@ -19,6 +19,10 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #ifdef FANTASCENE_USE_HTTP
 #include "uploaddialog.h"
 #include <QPushButton>
+#include <QIcon>
+#include <QFontMetrics>
+#include <QStyle>
+#include <QRegularExpression>
 #endif
 
 #define DelayCount 500
@@ -49,13 +53,47 @@ OnlineClient::OnlineClient(QWidget *parent) :
 {
     ui->setupUi(this);
     setWindowTitle(tr("Spark-Hub"));
-    m_viewDowload = new view(this);
-    ui->verticalLayout->addWidget(m_viewDowload);
-    this->setMaximumWidth(1090);
-    this->setMinimumWidth(1090);
+    setAttribute(Qt::WA_StyledBackground, true);
+    setFixedSize(1090, 700);
 
-    this->setMaximumHeight(700);
-    this->setMinimumHeight(700);
+    // ---- QSS v2：图标与变体 ----
+    ui->label_brandIcon->setPixmap(QIcon(":/icons/spark.svg").pixmap(32, 32));
+    ui->btn_hubSettings->setProperty("variant", "nav");
+    ui->btn_hubSettings->setIcon(QIcon(":/icons/sliders.svg"));
+    ui->btn_hubSettings->setIconSize(QSize(16, 16));
+    ui->btn_search->setIcon(QIcon(":/icons/search.svg"));
+    ui->btn_search->setIconSize(QSize(15, 15));
+    ui->edit_search->addAction(QIcon(":/icons/search.svg"), QLineEdit::LeadingPosition);
+    ui->btn_Left->setProperty("variant", "nav");
+    ui->btn_Left->setIcon(QIcon(":/icons/chevron-left.svg"));
+    ui->btn_Left->setIconSize(QSize(15, 15));
+    ui->btn_Right->setProperty("variant", "nav");
+    ui->btn_Right->setIcon(QIcon(":/icons/chevron-right.svg"));
+    ui->btn_Right->setIconSize(QSize(15, 15));
+    ui->btn_to->setProperty("variant", "ghost");
+    ui->btn_download->setProperty("variant", "primary");
+    ui->btn_download->setIcon(QIcon(":/icons/download-white.svg"));
+    ui->btn_download->setIconSize(QSize(15, 15));
+    ui->btn_Recommend->setIcon(QIcon(":/icons/pulse.svg"));
+    ui->btn_try->setIcon(QIcon(":/icons/refresh.svg"));
+    ui->btn_Recommend->setIconSize(QSize(15, 15));
+    ui->btn_try->setIconSize(QSize(15, 15));
+
+    // 设置弹层：收纳 推荐 / 尝试连接 / 下载工具
+    ui->hubSettings->setWindowFlags(Qt::Popup);
+    ui->hubSettings->setAttribute(Qt::WA_StyledBackground, true);
+    ui->hubSettings->setFixedWidth(260);
+    ui->hubSettings->hide();
+    connect(ui->btn_hubSettings, &QPushButton::clicked, this, [this]() {
+        ui->hubSettings->adjustSize();
+        const QPoint p = ui->btn_hubSettings->mapToGlobal(QPoint(0, ui->btn_hubSettings->height() + 6));
+        ui->hubSettings->move(p.x() + ui->btn_hubSettings->width() - ui->hubSettings->width(), p.y());
+        ui->hubSettings->show();
+    });
+
+    m_viewDowload = new view(this);
+    m_viewDowload->m_delegate->setCardSize(136, 162);
+    ui->verticalLayout->addWidget(m_viewDowload);
 
     m_client = new NetClient("server.fantacy.online", kNetPort);
 
@@ -91,7 +129,7 @@ OnlineClient::OnlineClient(QWidget *parent) :
     ui->label_tip1->setWordWrap(true);
     ui->label_tip2->setWordWrap(true);
     ui->label_Description->setWordWrap(true);
-    ui->label_Name->setWordWrap(true);
+    ui->label_Name->setWordWrap(false);
 
     m_timer = new QTimer(this);
     connect(m_timer, &QTimer::timeout, this, &OnlineClient::readProgressFile);
@@ -116,10 +154,20 @@ OnlineClient::OnlineClient(QWidget *parent) :
 
 #ifdef FANTASCENE_USE_HTTP
      // 上传入口：仅 HTTP 模式可用（Go 服务端提供 /api/upload）
-     QPushButton *btnUpload = new QPushButton(tr("上传"), this);
+     QPushButton *btnUpload = new QPushButton(tr("上传壁纸"), this);
+     btnUpload->setObjectName("btnUpload");
+     btnUpload->setProperty("variant", "primary");
+     btnUpload->setIcon(QIcon(":/icons/upload-white.svg"));
+     btnUpload->setIconSize(QSize(15, 15));
+     btnUpload->setMinimumHeight(36);
      btnUpload->setToolTip(tr("上传视频到审核队列"));
      if (ui->horizontalLayout) {
-         ui->horizontalLayout->addWidget(btnUpload);
+         const int idx = ui->horizontalLayout->indexOf(ui->btn_hubSettings);
+         if (idx >= 0) {
+             ui->horizontalLayout->insertWidget(idx, btnUpload);
+         } else {
+             ui->horizontalLayout->addWidget(btnUpload);
+         }
      }
      connect(btnUpload, &QPushButton::clicked, this, [this]() {
          // 走 Cloudflare 代理的 HTTPS 域名（443），不再用明文 26669 端口。
@@ -258,19 +306,40 @@ void OnlineClient::slotClickedChange(const QString &md5)
     {
 
         VideoData data = m_datas.value(md5);
+        const auto orDash = [](const QString &v) { return v.trimmed().isEmpty() ? QStringLiteral("—") : v; };
 
-        ui->label_Name->setText(data.name);
-        ui->label_Description->setText(data.description);
-        ui->label_Category->setText(data.category);
-        ui->label_Author->setText(data.author);
+        ui->label_Name->setWordWrap(false);
+        QString nameText = orDash(data.name);
+        ui->label_Name->setText(ui->label_Name->fontMetrics().elidedText(nameText, Qt::ElideRight, 264));
+        ui->label_Name->setToolTip(nameText);
+
+        // 清理描述中的 BBCode 链接标记并截断为 3 行内显示
+        QString desc = data.description;
+        desc.replace(QRegularExpression(QStringLiteral("\\[url=[^\\]]*\\](.*?)\\[/url\\]")), QStringLiteral("\\1"));
+        desc.remove(QRegularExpression(QStringLiteral("\\[[^\\]]*\\]")));
+        desc = desc.simplified();
+        const int maxDescChars = 72;
+        if (desc.size() > maxDescChars) {
+            desc = desc.left(maxDescChars).trimmed() + QStringLiteral("…");
+        }
+        ui->label_Description->setText(desc.isEmpty() ? orDash(QString()) : desc);
+        ui->label_Description->setToolTip(data.description);
+        ui->label_Category->setText(orDash(data.category));
+        ui->label_Author->setText(orDash(data.author));
         ui->label_Count->setText(QString::number(data.downloadCount));
-        ui->label_FileName->setText(data.fileName);
+        const QString fileName = orDash(data.fileName);
+        ui->label_FileName->setText(ui->label_FileName->fontMetrics().elidedText(fileName, Qt::ElideMiddle, 160));
+        ui->label_FileName->setToolTip(fileName);
         ui->label_FileSize->setText(fileSizeToMString(data.filesize));
-        ui->label_Width->setText(QString::number(data.width));
-        ui->label_Height->setText(QString::number(data.height));
+        ui->label_Width->setText(data.width > 0 ? QString::number(data.width) : QStringLiteral("—"));
+        ui->label_Height->setText(data.height > 0 ? QString::number(data.height) : QStringLiteral("—"));
 
         QImage a = QImage::fromData(data.picture);
-        ui->label_picPreview->setPixmap(QPixmap::fromImage(a));
+        if (a.isNull()) {
+            ui->label_picPreview->setPixmap(QPixmap());
+        } else {
+            ui->label_picPreview->setPixmap(QPixmap::fromImage(a));
+        }
     }
 }
 
@@ -385,13 +454,7 @@ void OnlineClient::slotShowData(const QList<VideoData> &datas)
         m_datas.insert(data.md5,data);
     }
     m_viewDowload->setOnlienData(datas);
-    int width = this->width();
-    int height = this->height();
-    this->setFixedSize(QSize(width+1,height+1));
-    this->resize(width+1,height+1);
-    this->resize(width,height);
-
-    this->setFixedSize(QSize(width,height));
+    m_viewDowload->refresh();
 }
 
 
@@ -513,7 +576,10 @@ void OnlineClient::on_btn_to_clicked()
 
 void OnlineClient::slotConnected()
 {
-    ui->lbl_status->setText(tr("Online"));
+    ui->lbl_status->setProperty("state", "online");
+    ui->lbl_status->style()->unpolish(ui->lbl_status);
+    ui->lbl_status->style()->polish(ui->lbl_status);
+    ui->lbl_status->setText(QStringLiteral("● ") + tr("Online"));
     if(ui->label_CurrentCount->text().toInt() <= 1)
     {
         Q_EMIT sigSendData(QByteArrayLiteral("GET_VIDEO_RECOMMEND|1"));
@@ -523,7 +589,10 @@ void OnlineClient::slotConnected()
 
 void OnlineClient::slotDisconnected()
 {
-    ui->lbl_status->setText(tr("Not Online"));
+    ui->lbl_status->setProperty("state", "offline");
+    ui->lbl_status->style()->unpolish(ui->lbl_status);
+    ui->lbl_status->style()->polish(ui->lbl_status);
+    ui->lbl_status->setText(QStringLiteral("● ") + tr("Not Online"));
     Q_EMIT sigStart();
     //ui->btn_try->setEnabled(true);
 }

@@ -55,7 +55,7 @@ public:
     void showView();
     void refresh(const QString &path);
 protected:
-    void changeEvent(QEvent *event);
+    void changeEvent(QEvent *event) override;
 private Q_SLOTS:
     void on_setEnginePath_clicked();
 

@@ -1,36 +1,85 @@
 #include "helpdialog.h"
 #include "ui_helpdialog.h"
 
+#include <QDesktopServices>
+#include <QFontMetrics>
+#include <QHBoxLayout>
+#include <QIcon>
+#include <QLabel>
+#include <QPushButton>
+#include <QUrl>
+
+namespace {
+QPushButton *makeLinkRow(QWidget *parent, const QString &iconPath, const QString &title,
+                         const QString &url, int maxUrlWidth)
+{
+    QPushButton *row = new QPushButton(parent);
+    row->setProperty("role", "linkRow");
+    row->setCursor(Qt::PointingHandCursor);
+
+    QLabel *icon = new QLabel(row);
+    icon->setPixmap(QIcon(iconPath).pixmap(15, 15));
+    icon->setFixedSize(16, 16);
+    icon->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    QLabel *name = new QLabel(title, row);
+    name->setObjectName("linkTitle");
+    name->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    QLabel *urlLabel = new QLabel(row);
+    urlLabel->setObjectName("linkUrl");
+    urlLabel->setToolTip(url);
+    urlLabel->setText(urlLabel->fontMetrics().elidedText(url, Qt::ElideMiddle, maxUrlWidth));
+    urlLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    QLabel *ext = new QLabel(row);
+    ext->setPixmap(QIcon(":/icons/external.svg").pixmap(14, 14));
+    ext->setFixedSize(14, 14);
+    ext->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    QHBoxLayout *layout = new QHBoxLayout(row);
+    layout->setContentsMargins(10, 0, 10, 0);
+    layout->setSpacing(8);
+    layout->addWidget(icon);
+    layout->addWidget(name);
+    layout->addStretch();
+    layout->addWidget(urlLabel);
+    layout->addWidget(ext);
+
+    QObject::connect(row, &QPushButton::clicked, row, [url]() {
+        QDesktopServices::openUrl(QUrl(url));
+    });
+    return row;
+}
+}
+
 HelpDialog::HelpDialog(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::HelpDialog)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_StyledBackground, true);
+    setFixedSize(600, 640);
     this->setWindowTitle(tr("Help"));
-    // 设置文本浏览器的内容
-    QString helpText = "<html>"
-                       "<head>"
-                       "<style>"
-                       "body { text-align: center; }"
-                       "</style>"
-                       "</head>"
-                       "<body>"
-                       "<h1>帮助</h1>"
-                       "<p>你可以通过以下地址和qq群了解项目的最新动态和程序</p>"
-                       "<p><a href=\"https://www.fantacy.online/\">官网</a></p>"
-                       "<p><a href=\"https://software.opensuse.org//download.html?project=home%3Aliuminghang&package=fantascene-dynamic-wallpaper\">最新版下载地址</a></p>"
-                       "<p><a href=\"https://gitee.com/liuminghang/fantascene-dynamic-wallpaper\">gitee项目地址</a></p>"
-                       "<p><a href=\"https://github.com/dependon/fantascene-dynamic-wallpaper\">github项目地址</a></p>"
-                       "<p>新建的qq群，期待你的加入</p>"
-                       "<h1>917552088</h1>"
-                       "<p>如有疑问和程序打不开，崩溃，使用问题等的地方请加群问，如果没有对应发行版的程序也可以找我们提供编译方案等等，有想法的代码可以直接合入，新增功能等等，有需求的也可以提出来探讨</p>"
-                       "<p>如果您有linux的动态壁纸方案和改进建议可以探讨交流，望不宁赐教</p>"
-                       "<p>软件可以支持视频格式和html的两种方式打开,可以由本地的html或者一个视频壁纸网址来使用web壁纸，视频壁纸为本地文件 </p>"
-                       "<p>星火视频仓库  1.8.4版本引入，当前为试运行，采用学生云机器和家庭服务器作为下载，视频量比较少，可以向作者发送喜爱的视频  </p>"
-                       "</body>"
-                       "</html>";
-    ui->textBrowser->setHtml(helpText);
-    ui->textBrowser->setOpenExternalLinks(true);
+
+    // ---- QSS v2：图标与变体 ----
+    ui->label_headerIcon->setPixmap(QIcon(":/icons/help.svg").pixmap(16, 16));
+    ui->btnCloseX->setIcon(QIcon(":/icons/close.svg"));
+    ui->btnCloseX->setIconSize(QSize(14, 14));
+    ui->label_linkIcon->setPixmap(QIcon(":/icons/link.svg").pixmap(15, 15));
+    ui->label_aboutIcon->setPixmap(QIcon(":/icons/info.svg").pixmap(15, 15));
+    ui->qqIcon->setPixmap(QIcon(":/icons/chat.svg").pixmap(18, 18));
+    connect(ui->btnCloseX, &QPushButton::clicked, this, &QDialog::close);
+
+    // 项目链接行：保留原有全部链接
+    ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/spark.svg", tr("官网"),
+                                           QStringLiteral("https://www.fantacy.online/"), 250));
+    ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/download.svg", tr("最新版下载"),
+                                           QStringLiteral("https://software.opensuse.org//download.html?project=home%3Aliuminghang&package=fantascene-dynamic-wallpaper"), 250));
+    ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("Gitee 项目"),
+                                           QStringLiteral("https://gitee.com/liuminghang/fantascene-dynamic-wallpaper"), 250));
+    ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("GitHub 项目"),
+                                           QStringLiteral("https://github.com/dependon/fantascene-dynamic-wallpaper"), 250));
 }
 
 HelpDialog::~HelpDialog()

@@ -1,3 +1,13 @@
+fantascene-dynamic-wallpaper (2.1.7-3) unstable; urgency=medium
+
+  * Redesign Qt client UI (Spark-Hub v2): new light/dark QSS and SVG icon set
+  * Rework main settings, local/history/online wallpaper windows and upload dialog
+  * Rework more settings, other display tools, download channels, playlist settings,
+    wallpaper engine plugin, help and tip dialogs
+  * Update zh_CN translations for the new UI
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 23:58:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-2) unstable; urgency=medium
 
   * Fix crash when uploading a local video: keep QFile alive on the heap
