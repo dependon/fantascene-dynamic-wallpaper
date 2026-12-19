@@ -21,6 +21,10 @@ UploadClient::~UploadClient() {}
 
 QString UploadClient::baseUrl() const
 {
+    // 443 端口走 HTTPS 域名（经 Cloudflare），省略端口；其余保留 http://host:port 兼容旧部署。
+    if (m_port == 443) {
+        return QStringLiteral("https://%1").arg(m_host);
+    }
     return QStringLiteral("http://%1:%2").arg(m_host).arg(m_port);
 }
 

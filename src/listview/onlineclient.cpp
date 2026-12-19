@@ -122,7 +122,8 @@ OnlineClient::OnlineClient(QWidget *parent) :
          ui->horizontalLayout->addWidget(btnUpload);
      }
      connect(btnUpload, &QPushButton::clicked, this, [this]() {
-         UploadDialog dlg("server.fantacy.online", 26669, this);
+         // 走 Cloudflare 代理的 HTTPS 域名（443），不再用明文 26669 端口。
+         UploadDialog dlg("download1.fantacy.online", 443, this);
          dlg.exec();
      });
 #endif
