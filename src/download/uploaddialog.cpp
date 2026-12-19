@@ -124,10 +124,10 @@ void UploadDialog::onUpload()
             m_btnUpload->setEnabled(true);
             return;
         }
-        // Cloudflare 免费版单请求上传上限约 100MB，超限会失败，提前提示。
-        const qint64 kCfLimit = 95LL * 1024 * 1024;
-        if (QFileInfo(m_filePath).size() > kCfLimit) {
-            m_result->setText(tr("文件超过 95MB，Cloudflare 免费通道可能拒绝上传；建议压缩后再试，或联系管理员用大文件通道。"));
+        // 上传最大 300MB，超限提前拦截提示。
+        const qint64 kMaxUpload = 300LL * 1024 * 1024;
+        if (QFileInfo(m_filePath).size() > kMaxUpload) {
+            m_result->setText(tr("文件超过 300MB 上限，请压缩后再上传。"));
             m_btnUpload->setEnabled(true);
             return;
         }
