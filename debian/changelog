@@ -1,3 +1,11 @@
+fantascene-dynamic-wallpaper (2.1.7-1) unstable; urgency=medium
+
+  * Bump package and application version to 2.1.7
+  * Qt6 migration, HTTP API and chunked upload support
+  * Fix changelog format, packaging metadata and desktop file version
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 21:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.6-1) unstable; urgency=medium
 
   * Update wallpaper
