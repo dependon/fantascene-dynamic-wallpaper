@@ -115,6 +115,7 @@ DEFINES += FANTASCENE_USE_HTTP
 
 HEADERS += download/uploadclient.h \
     download/uploaddialog.h \
+    download/httpclient.h \
 
 SOURCES += main.cpp \
     download/downloadmanager.cpp \
