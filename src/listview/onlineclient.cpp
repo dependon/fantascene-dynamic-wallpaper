@@ -16,6 +16,10 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #include <QMutexLocker>
 #include "application.h"
 #include "downloadmanager.h"
+#ifdef FANTASCENE_USE_HTTP
+#include "uploaddialog.h"
+#include <QPushButton>
+#endif
 
 #define DelayCount 500
 
@@ -109,6 +113,19 @@ OnlineClient::OnlineClient(QWidget *parent) :
      connect(m_downloadManger,&DownloadManager::downloadError,this,&OnlineClient::downloadError);
 
      ui->label_wTip->setWordWrap(true);
+
+#ifdef FANTASCENE_USE_HTTP
+     // 上传入口：仅 HTTP 模式可用（Go 服务端提供 /api/upload）
+     QPushButton *btnUpload = new QPushButton(tr("上传"), this);
+     btnUpload->setToolTip(tr("上传视频到审核队列"));
+     if (ui->horizontalLayout) {
+         ui->horizontalLayout->addWidget(btnUpload);
+     }
+     connect(btnUpload, &QPushButton::clicked, this, [this]() {
+         UploadDialog dlg("server.fantacy.online", 26669, this);
+         dlg.exec();
+     });
+#endif
 }
 
 OnlineClient::~OnlineClient()

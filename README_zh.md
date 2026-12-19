@@ -233,3 +233,15 @@ export FANTASCENE_HTTP_BASE=https://你的域名
 
 原 TCP 协议用 `|` 分隔字段、`TTTSTART/TTTOVER` 分包，而部分视频的 `downloadPath` 字段本身包含 `|`，会导致客户端解析错位。JSON 天然免疫该问题，同时标准 HTTP 走 80/443 不会被严格网络环境拦截。视频文件下载通道（26668 / nginx）不受影响，仍走原路径。
 
+### 上传投稿功能（仅 HTTP 模式）
+
+在「在线壁纸」界面右上角新增「上传」按钮，点击打开投稿对话框，支持两种模式：
+
+- **上传视频文件**：选本地视频，服务端算 md5、自动生成宽高和预览图，视频本体传到服务器暂存。
+- **提交视频链接**：视频已在 CDN/别处，只登记直链 URL。
+
+填写标题/描述/分类/作者后点「提交审核」。内容进入服务端待审核队列，**不会立即上架**，需管理员在审核后台通过后才会出现在壁纸列表。
+
+实现文件：`src/download/uploadclient.h/.cpp`（对接 `/api/upload`，multipart 文件 + JSON URL）、`src/download/uploaddialog.h/.cpp`（对话框 UI，代码构建不依赖 .ui）。入口按钮在 `onlineclient.cpp` 构造函数中动态添加，用 `FANTASCENE_USE_HTTP` 宏保护——TCP 模式的旧服务端没有上传接口，故不显示。
+
+上传地址固定为 `server.fantacy.online:26669`（与元数据 HTTP 服务同端口）。投稿无鉴权；审核在服务端网页后台 `/admin` 完成（需密码）。

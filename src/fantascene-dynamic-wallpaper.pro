@@ -113,10 +113,15 @@ DEFINES += QT_DEPRECATED_WARNINGS
 # 如需回退到原 TCP 协议，注释掉下面这一行即可
 DEFINES += FANTASCENE_USE_HTTP
 
+HEADERS += download/uploadclient.h \
+    download/uploaddialog.h \
+
 SOURCES += main.cpp \
     download/downloadmanager.cpp \
     download/tcpclient.cpp \
     download/httpclient.cpp \
+    download/uploadclient.cpp \
+    download/uploaddialog.cpp \
     help/tipdeepindialog.cpp \
     listview/onlineclient.cpp \
     media/mediapluginwidget.cpp \
