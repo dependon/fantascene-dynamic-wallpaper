@@ -1295,12 +1295,12 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation>设置新壁纸</translation>
+        <translation>设为壁纸</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation>设置新壁纸2</translation>
+        <translation>设为壁纸</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="382"/>
@@ -1310,7 +1310,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="395"/>
         <source>Close</source>
-        <translation>关闭</translation>
+        <translation>退出</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1023"/>

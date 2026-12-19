@@ -25,7 +25,6 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(1040, 670);
-    ui->checkBoxShow->setVisible(false);
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/sliders.svg").pixmap(18, 18));
@@ -60,14 +59,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     ui->fontSizeEdit->setText(QString::number(FontSize));
 
     bool bVisible = IniManager::instance()->value("TimeDisplay/Visible",false).toBool();
-    if(bVisible)
-    {
-        ui->comboBoxVisible->setCurrentText(tr("True"));
-    }
-    else
-    {
-        ui->comboBoxVisible->setCurrentText(tr("False"));
-    }
+    ui->checkBoxTimeVisible->setChecked(bVisible);
 
 
     bool bCpuVisible = IniManager::instance()->value("CpuDisplay/Visible",false).toBool();
@@ -89,14 +81,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     ui->width_cpu->setText(QString::number(CpuWidth));
     ui->height_cpu->setText(QString::number(CpuHeight));
 
-    if(bCpuVisible)
-    {
-        ui->CpuVcombox->setCurrentText(tr("True"));
-    }
-    else
-    {
-        ui->CpuVcombox->setCurrentText(tr("False"));
-    }
+    ui->checkBoxCpuVisible->setChecked(bCpuVisible);
 
     bool bMemoryVisible = IniManager::instance()->value("MemoryDisplay/Visible",false).toBool();
 
@@ -119,14 +104,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     ui->width_memory->setText(QString::number(MemoryWidth));
     ui->height_memory->setText(QString::number(MemoryHeight));
 
-    if(bMemoryVisible)
-    {
-        ui->MemoryVcombox->setCurrentText(tr("True"));
-    }
-    else
-    {
-        ui->MemoryVcombox->setCurrentText(tr("False"));
-    }
+    ui->checkBoxMemoryVisible->setChecked(bMemoryVisible);
 
 
     bool bNetworkVisible = IniManager::instance()->value("NetworkDisplay/Visible",false).toBool();
@@ -150,14 +128,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     ui->width_network->setText(QString::number(NetworkWidth));
     ui->height_network->setText(QString::number(NetworkHeight));
 
-    if(bNetworkVisible)
-    {
-        ui->NetworkVcombox->setCurrentText(tr("True"));
-    }
-    else
-    {
-        ui->NetworkVcombox->setCurrentText(tr("False"));
-    }
+    ui->checkBoxNetworkVisible->setChecked(bNetworkVisible);
 
     this->setWindowTitle(tr("Other Display Tools"));
 
@@ -238,25 +209,10 @@ void OtherSetDialog::on_fontComboBox_currentTextChanged(const QString &arg1)
 }
 
 
-void OtherSetDialog::on_checkBoxShow_clicked(bool checked)
+void OtherSetDialog::on_checkBoxTimeVisible_toggled(bool checked)
 {
-    IniManager::instance()->setValue("TimeDisplay/Visible",checked);
+    IniManager::instance()->setValue("TimeDisplay/Visible", checked);
     Q_EMIT dApp->setTimeVisible(checked);
-}
-
-
-void OtherSetDialog::on_comboBoxVisible_currentTextChanged(const QString &arg1)
-{
-    if(arg1 == tr("True"))
-    {
-        IniManager::instance()->setValue("TimeDisplay/Visible",true);
-        Q_EMIT dApp->setTimeVisible(true);
-    }
-    else if(arg1 == tr("False"))
-    {
-        IniManager::instance()->setValue("TimeDisplay/Visible",false);
-        Q_EMIT dApp->setTimeVisible(false);
-    }
 }
 
 
@@ -306,32 +262,16 @@ void OtherSetDialog::on_trSlider_sliderReleased()
 
 
 #ifdef USE_CHARTS
-void OtherSetDialog::on_CpuVcombox_currentTextChanged(const QString &arg1)
+void OtherSetDialog::on_checkBoxCpuVisible_toggled(bool checked)
 {
-    if(arg1 == tr("True"))
-    {
-        IniManager::instance()->setValue("CpuDisplay/Visible",true);
-        Q_EMIT dApp->setCpuVisible(true);
-    }
-    else if(arg1 == tr("False"))
-    {
-        IniManager::instance()->setValue("CpuDisplay/Visible",false);
-        Q_EMIT dApp->setCpuVisible(false);
-    }
+    IniManager::instance()->setValue("CpuDisplay/Visible", checked);
+    Q_EMIT dApp->setCpuVisible(checked);
 }
 
-void OtherSetDialog::on_MemoryVcombox_currentTextChanged(const QString &arg1)
+void OtherSetDialog::on_checkBoxMemoryVisible_toggled(bool checked)
 {
-    if(arg1 == tr("True"))
-    {
-        IniManager::instance()->setValue("MemoryDisplay/Visible",true);
-        Q_EMIT dApp->setMemoryVisible(true);
-    }
-    else if(arg1 == tr("False"))
-    {
-        IniManager::instance()->setValue("MemoryDisplay/Visible",false);
-        Q_EMIT dApp->setMemoryVisible(false);
-    }
+    IniManager::instance()->setValue("MemoryDisplay/Visible", checked);
+    Q_EMIT dApp->setMemoryVisible(checked);
 }
 #endif
 
@@ -518,18 +458,10 @@ void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 #endif
 
 
-void OtherSetDialog::on_NetworkVcombox_currentTextChanged(const QString &arg1)
+void OtherSetDialog::on_checkBoxNetworkVisible_toggled(bool checked)
 {
-    if(arg1 == tr("True"))
-    {
-        IniManager::instance()->setValue("NetworkDisplay/Visible",true);
-        Q_EMIT dApp->setNetworkVisible(true);
-    }
-    else if(arg1 == tr("False"))
-    {
-        IniManager::instance()->setValue("NetworkDisplay/Visible",false);
-        Q_EMIT dApp->setNetworkVisible(false);
-    }
+    IniManager::instance()->setValue("NetworkDisplay/Visible", checked);
+    Q_EMIT dApp->setNetworkVisible(checked);
 }
 
 void OtherSetDialog::on_x_network_editingFinished()

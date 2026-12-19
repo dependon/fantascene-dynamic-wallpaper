@@ -774,23 +774,10 @@
              </spacer>
             </item>
             <item>
-             <widget class="QComboBox" name="desktopShowCombox">
-              <property name="minimumSize">
-               <size>
-                <width>110</width>
-                <height>32</height>
-               </size>
+             <widget class="QCheckBox" name="desktopShowSwitch">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>true</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>false</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>
@@ -821,23 +808,10 @@
              </spacer>
             </item>
             <item>
-             <widget class="QComboBox" name="topBox">
-              <property name="minimumSize">
-               <size>
-                <width>110</width>
-                <height>32</height>
-               </size>
+             <widget class="QCheckBox" name="topSwitch">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>true</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>false</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>
@@ -868,23 +842,10 @@
              </spacer>
             </item>
             <item>
-             <widget class="QComboBox" name="eventBox">
-              <property name="minimumSize">
-               <size>
-                <width>110</width>
-                <height>32</height>
-               </size>
+             <widget class="QCheckBox" name="eventSwitch">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>false</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>true</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>

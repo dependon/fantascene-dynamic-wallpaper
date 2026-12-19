@@ -930,6 +930,25 @@
              </property>
             </widget>
            </item>
+           <item>
+            <widget class="QLabel" name="label_transValue">
+             <property name="minimumSize">
+              <size>
+               <width>42</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="text">
+              <string notr="true">70%</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+             </property>
+             <property name="role" stdset="0">
+              <string notr="true">fieldLabel</string>
+             </property>
+            </widget>
+           </item>
           </layout>
          </item>
          <item>

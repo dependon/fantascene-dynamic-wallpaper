@@ -30,9 +30,7 @@ private Q_SLOTS:
 
     void on_fontComboBox_currentTextChanged(const QString &arg1);
 
-    void on_checkBoxShow_clicked(bool checked);
-
-    void on_comboBoxVisible_currentTextChanged(const QString &arg1);
+    void on_checkBoxTimeVisible_toggled(bool checked);
 
     void on_selectBtn_clicked();
 
@@ -43,7 +41,7 @@ private Q_SLOTS:
 
 #ifdef USE_CHARTS
    //Cpu Tool
-    void on_CpuVcombox_currentTextChanged(const QString &arg1);
+    void on_checkBoxCpuVisible_toggled(bool checked);
 
     void on_x_cpu_editingFinished();
 
@@ -63,7 +61,7 @@ private Q_SLOTS:
 
     //Memory tool
 
-    void on_MemoryVcombox_currentTextChanged(const QString &arg1);
+    void on_checkBoxMemoryVisible_toggled(bool checked);
 
     void on_x_memory_editingFinished();
 
@@ -85,7 +83,7 @@ private Q_SLOTS:
 
     //NetWork tool
 
-    void on_NetworkVcombox_currentTextChanged(const QString &arg1);
+    void on_checkBoxNetworkVisible_toggled(bool checked);
 
     void on_x_network_editingFinished();
 

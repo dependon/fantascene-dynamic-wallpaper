@@ -35,6 +35,7 @@
 #include <QDesktopServices>
 #include <QStringList>
 #include <QMessageBox>
+#include <QSignalBlocker>
 
 #include <QDropEvent>
 #include <QMimeData>
@@ -110,8 +111,7 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     dApp->CheckSystem();
     readSettings();
 
-    ui->tansparency_slider->hide();
-    ui->label_8->hide();
+    // 透明度滑杆按设计稿显示在「播放与显示」卡片
     /*qApp->*/installEventFilter(this);
     ui->pathEdit->installEventFilter(this);
     ui->pathEdit->setAcceptDrops(true);
@@ -409,6 +409,12 @@ void settingWindow::readSettings()
     {
         dApp->m_moreData.m_WallpaperTransparency = IniManager::instance()->value("WallPaper/WallpaperTransparency").toDouble();
         dApp->changeMeOpacity(dApp->m_moreData.m_WallpaperTransparency);
+    }
+    {
+        const int transPercent = qBound(1, qRound(dApp->m_moreData.m_WallpaperTransparency * 100.0), 100);
+        QSignalBlocker blocker(ui->tansparency_slider);
+        ui->tansparency_slider->setValue(transPercent);
+        ui->label_transValue->setText(QString::number(transPercent) + "%");
     }
 
     ui->videoBLEdit->setText(QString::number(m_videoAspect));
@@ -1183,7 +1189,11 @@ void settingWindow::activeWindow()
 
 void settingWindow::on_tansparency_slider_valueChanged(int value)
 {
-    Q_EMIT dApp->sigSetTransparency(value);
+    const double opacity = value / 100.0;
+    dApp->changeMeOpacity(opacity);
+    dApp->m_moreData.m_WallpaperTransparency = opacity;
+    IniManager::instance()->setValue("WallPaper/WallpaperTransparency", QString::number(opacity));
+    ui->label_transValue->setText(QString::number(value) + "%");
 }
 
 void settingWindow::slotShowDesktopIcon(bool isIcon)

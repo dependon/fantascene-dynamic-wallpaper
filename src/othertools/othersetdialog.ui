@@ -99,16 +99,6 @@
        </property>
       </spacer>
      </item>
-     <item>
-      <widget class="QCheckBox" name="checkBoxShow">
-       <property name="visible">
-        <bool>false</bool>
-       </property>
-       <property name="text">
-        <string>Visible</string>
-       </property>
-      </widget>
-     </item>
     </layout>
    </item>
    <item>
@@ -188,23 +178,10 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="comboBoxVisible">
-              <property name="minimumSize">
-               <size>
-                <width>86</width>
-                <height>30</height>
-               </size>
+             <widget class="QCheckBox" name="checkBoxTimeVisible">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>True</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>False</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>
@@ -648,23 +625,10 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="CpuVcombox">
-              <property name="minimumSize">
-               <size>
-                <width>86</width>
-                <height>30</height>
-               </size>
+             <widget class="QCheckBox" name="checkBoxCpuVisible">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>True</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>False</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>
@@ -1206,23 +1170,10 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="NetworkVcombox">
-              <property name="minimumSize">
-               <size>
-                <width>86</width>
-                <height>30</height>
-               </size>
+             <widget class="QCheckBox" name="checkBoxNetworkVisible">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>True</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>False</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>
@@ -1678,23 +1629,10 @@
              </widget>
             </item>
             <item>
-             <widget class="QComboBox" name="MemoryVcombox">
-              <property name="minimumSize">
-               <size>
-                <width>86</width>
-                <height>30</height>
-               </size>
+             <widget class="QCheckBox" name="checkBoxMemoryVisible">
+              <property name="text">
+               <string/>
               </property>
-              <item>
-               <property name="text">
-                <string>True</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>False</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>

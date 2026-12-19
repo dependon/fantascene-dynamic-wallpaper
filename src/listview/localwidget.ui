@@ -294,7 +294,7 @@
         </size>
        </property>
        <property name="text">
-        <string>Cancel</string>
+        <string notr="true">取消</string>
        </property>
       </widget>
      </item>

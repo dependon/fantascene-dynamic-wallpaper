@@ -42,6 +42,7 @@
 #include <QLockFile>
 #include <QTranslator>
 #include <QFontDatabase>
+#include <QImage>
 
 #include "ini/inimanager.h"
 #include <QMessageBox>
@@ -124,6 +125,43 @@ const QString toMd5(const QByteArray &data)
     return QCryptographicHash::hash(data, QCryptographicHash::Md5).toHex();
 }
 
+// 清理旧版本（v1）缓存的占位缩略图：白底 + 纯红文字 256x144 PNG。
+// 新占位图不再落盘，但是升级用户的 ~/.config/.../.thumbnail 中仍残留旧图。
+static void cleanupLegacyPlaceholderThumbnails()
+{
+    QDir dir(PIC_DIR_PATH);
+    if (!dir.exists())
+        return;
+
+    int removed = 0;
+    const QStringList files = dir.entryList(QStringList() << QStringLiteral("*.png"), QDir::Files);
+    for (const QString &name : files) {
+        const QString filePath = dir.filePath(name);
+        QImage img(filePath);
+        if (img.isNull() || img.width() != 256 || img.height() != 144)
+            continue;
+        const QColor bg = img.pixelColor(2, 2);
+        if (bg.red() < 248 || bg.green() < 248 || bg.blue() < 248)
+            continue;
+        int redCount = 0;
+        for (int y = 0; y < img.height() && redCount <= 100; ++y) {
+            for (int x = 0; x < img.width(); ++x) {
+                const QColor c = img.pixelColor(x, y);
+                if (c.red() > 200 && c.green() < 80 && c.blue() < 80) {
+                    if (++redCount > 100)
+                        break;
+                }
+            }
+        }
+        if (redCount > 100) {
+            if (QFile::remove(filePath))
+                ++removed;
+        }
+    }
+    if (removed > 0)
+        qDebug() << "Removed legacy placeholder thumbnails:" << removed;
+}
+
 Application::Application(int &argc, char **argv)
     : QApplication(argc, argv)
 {
@@ -194,6 +232,8 @@ Application::Application(int &argc, char **argv)
         }
     });
     m_pplaylistTimer->start(1000 * m_PlaylistTimer);
+
+    cleanupLegacyPlaceholderThumbnails();
 
     setQuitOnLastWindowClosed(false);
 

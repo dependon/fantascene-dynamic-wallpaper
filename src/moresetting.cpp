@@ -159,25 +159,9 @@ void MoreSetting::setData(const MoreSetData &data)
     }
 
 
-    if (data.isShowDesktopIcon) {
-        ui->desktopShowCombox->setCurrentText(tr("true"));
-    } else {
-        ui->desktopShowCombox->setCurrentText(tr("false"));
-    }
-
-    if (data.isTop) {
-        ui->topBox->setCurrentText(tr("true"));
-    } else {
-        ui->topBox->setCurrentText(tr("false"));
-    }
-    if(data.isEventPenetration)
-    {
-        ui->eventBox->setCurrentText(tr("true"));
-    }
-    else
-    {
-        ui->eventBox->setCurrentText(tr("false"));
-    }
+    ui->desktopShowSwitch->setChecked(data.isShowDesktopIcon);
+    ui->topSwitch->setChecked(data.isTop);
+    ui->eventSwitch->setChecked(data.isEventPenetration);
     ui->label_name->setText(dApp->m_currentDesktopName);
     ui->desktop_transparency->setValue(dApp->m_moreData.m_DesktopTransparency *100.0);
     ui->back_transparency->setValue(dApp->m_moreData.m_WallpaperTransparency *100.0);
@@ -247,15 +231,9 @@ void MoreSetting::on_okBtn_clicked()
         dApp->m_moreData.vo = ui->voBox->currentText();
     }
 
-    QString isDesktopIcon = ui->desktopShowCombox->currentText();
-    if (isDesktopIcon.contains(tr("true"))) {
-        dApp->m_moreData.isShowDesktopIcon = true;
-    } else {
-        dApp->m_moreData.isShowDesktopIcon = false;
-    }
+    dApp->m_moreData.isShowDesktopIcon = ui->desktopShowSwitch->isChecked();
 
-    QString isTop = ui->topBox->currentText();
-    if (isTop.contains(tr("true"))) {
+    if (ui->topSwitch->isChecked()) {
         if(dApp->m_moreData.isTop!= true)
         {
             Q_EMIT dApp->sigWallpaperTopChanged(true);
@@ -268,8 +246,7 @@ void MoreSetting::on_okBtn_clicked()
         }
         dApp->m_moreData.isTop = false;
     }
-    QString isEvent = ui->eventBox->currentText();
-    if (isEvent.contains(tr("true"))) {
+    if (ui->eventSwitch->isChecked()) {
         if(dApp->m_moreData.isEventPenetration!= true)
         {
             Q_EMIT dApp->sigWallpaperEventChanged(true);
