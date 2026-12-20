@@ -109,6 +109,8 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
 
     //读配置之前需要判断是否有可以支持的原生桌面
     dApp->CheckSystem();
+    // 自启动副本自愈：升级后安装版 desktop 可能已变化，先刷新过期副本
+    syncAutoStartEntry();
     readSettings();
 
     // 透明度滑杆按设计稿显示在「播放与显示」卡片
@@ -549,8 +551,14 @@ void settingWindow::executeSettings()
     if (m_crrenNumber > 1) {
         //        ui->autoisMScreen->setCheckState(Qt::Checked);
     }
-    if (m_isAutoStart > 0) {
-        ui->autoStartBox->setCheckState(Qt::Checked);
+    // 以 autostart 条目的实际状态为准（副本可能被用户或系统工具删除/禁用），ini 仅作缓存
+    {
+        QSignalBlocker blocker(ui->autoStartBox);
+        m_isAutoStart = autoStartEntryEnabled() ? 1 : 0;
+        IniManager::instance()->setValue("WallPaper/isAutoStart", m_isAutoStart);
+        if (m_isAutoStart > 0) {
+            ui->autoStartBox->setCheckState(Qt::Checked);
+        }
     }
 
     on_videoBLCombox_activated(m_videoASpectStr);
@@ -731,26 +739,131 @@ void settingWindow::on_startScreen_clicked()
 
 }
 
+QString settingWindow::autoStartEntryPath() const
+{
+    return QStandardPaths::writableLocation(QStandardPaths::HomeLocation)
+           + "/.config/autostart/fantascene-dynamic-wallpaper.desktop";
+}
+
+QString settingWindow::installedDesktopPath() const
+{
+    return QStringLiteral("/usr/share/applications/fantascene-dynamic-wallpaper.desktop");
+}
+
+// 系统工具（gnome-tweaks、启动项管理等）通过这些键禁用自启动条目
+static bool autoStartEntryDisabled(const QByteArray &content)
+{
+    const QList<QByteArray> lines = content.split('\n');
+    for (const QByteArray &line : lines) {
+        const QByteArray trimmed = line.trimmed();
+        if (trimmed.compare("Hidden=true", Qt::CaseInsensitive) == 0)
+            return true;
+        if (trimmed.compare("X-GNOME-Autostart-enabled=false", Qt::CaseInsensitive) == 0)
+            return true;
+    }
+    return false;
+}
+
+bool settingWindow::autoStartEntryEnabled() const
+{
+    QFile entry(autoStartEntryPath());
+    if (!entry.open(QIODevice::ReadOnly | QIODevice::Text))
+        return false;
+    return !autoStartEntryDisabled(entry.readAll());
+}
+
+void settingWindow::syncAutoStartEntry()
+{
+    QFile entry(autoStartEntryPath());
+    if (!entry.open(QIODevice::ReadOnly | QIODevice::Text))
+        return; // 副本不存在：用户未开启自启动，无需处理
+
+    const QByteArray current = entry.readAll();
+    entry.close();
+    if (autoStartEntryDisabled(current))
+        return; // 副本已被系统工具禁用：尊重用户选择，不刷新也不重新启用
+
+    QFile source(installedDesktopPath());
+    if (!source.open(QIODevice::ReadOnly | QIODevice::Text))
+        return; // 非 deb 安装（无源 desktop），无法校准
+
+    const QByteArray installed = source.readAll();
+    source.close();
+    if (installed.isEmpty() || current == installed)
+        return;
+
+    // 副本与安装版本不一致（升级后 Exec/字段变化）：原地刷新过期副本
+    if (!entry.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
+        qWarning() << "syncAutoStartEntry: cannot refresh" << autoStartEntryPath()
+                   << entry.errorString();
+        return;
+    }
+    if (entry.write(installed) != installed.size()) {
+        qWarning() << "syncAutoStartEntry: incomplete write" << autoStartEntryPath();
+        return;
+    }
+    qInfo() << "syncAutoStartEntry: refreshed stale autostart entry" << autoStartEntryPath();
+}
+
+bool settingWindow::writeAutoStartEntry(QString *error)
+{
+    QFile source(installedDesktopPath());
+    if (!source.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        if (error)
+            *error = tr("未找到已安装的启动项文件 %1，无法设置开机自启动").arg(installedDesktopPath());
+        return false;
+    }
+    const QByteArray content = source.readAll();
+    source.close();
+    if (content.isEmpty()) {
+        if (error)
+            *error = tr("启动项文件 %1 内容为空").arg(installedDesktopPath());
+        return false;
+    }
+
+    const QString dirPath = QStandardPaths::writableLocation(QStandardPaths::HomeLocation)
+                            + "/.config/autostart";
+    QDir dir(dirPath);
+    if (!dir.exists() && !dir.mkpath(dirPath)) {
+        if (error)
+            *error = tr("无法创建自启动目录 %1").arg(dirPath);
+        return false;
+    }
+
+    // 覆盖写入，保证副本始终与安装版本一致（而非仅在缺失时复制一次）
+    QFile entry(autoStartEntryPath());
+    if (!entry.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {
+        if (error)
+            *error = tr("无法写入自启动条目 %1：%2").arg(autoStartEntryPath(), entry.errorString());
+        return false;
+    }
+    if (entry.write(content) != content.size()) {
+        if (error)
+            *error = tr("自启动条目写入不完整 %1").arg(autoStartEntryPath());
+        return false;
+    }
+    return true;
+}
+
 void settingWindow::on_autoStart_clicked()
 {
-
-    QString path = QStandardPaths::writableLocation(QStandardPaths::HomeLocation) + "/.config/autostart/";
-    QDir folder(path);
-    if (!folder.exists()) {
-        if (folder.mkpath(path)) {
-            qDebug() << "Folder created successfully";
-        } else {
-            qDebug() << "Failed to create folder";
+    QString error;
+    if (!writeAutoStartEntry(&error)) {
+        // 写入失败：回滚勾选框与配置，避免“界面显示已开启但实际不自启”
+        m_isAutoStart = 0;
+        IniManager::instance()->setValue("WallPaper/isAutoStart", m_isAutoStart);
+        {
+            QSignalBlocker blocker(ui->autoStartBox);
+            ui->autoStartBox->setCheckState(Qt::Unchecked);
         }
+        QMessageBox::warning(this, tr("开机自启动"), error);
+        return;
     }
-    if (!QFileInfo(path + "fantascene-dynamic-wallpaper.desktop").isFile())
-        QFile::copy("/usr/share/applications/fantascene-dynamic-wallpaper.desktop",
-                    path + "fantascene-dynamic-wallpaper.desktop");
 }
 
 void settingWindow::on_noAutoStart_clicked()
 {
-    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::HomeLocation) + "/.config/autostart/fantascene-dynamic-wallpaper.desktop");
+    QFile::remove(autoStartEntryPath());
 }
 
 void settingWindow::on_autoStartBox_stateChanged(int arg1)

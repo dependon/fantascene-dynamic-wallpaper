@@ -222,6 +222,13 @@ private:
     QTimer *m_timerSave{nullptr};
 
     void updateSourceInfo();
+
+    // ---- 开机自启动条目管理（XDG autostart）----
+    QString autoStartEntryPath() const;      // ~/.config/autostart/ 下的副本
+    QString installedDesktopPath() const;    // 系统安装的源 desktop 文件
+    bool autoStartEntryEnabled() const;      // 条目存在且未被禁用标记关闭
+    void syncAutoStartEntry();               // 启动时自愈：刷新与安装版本不一致的过期副本
+    bool writeAutoStartEntry(QString *error = nullptr); // 以安装版本覆写副本（可选返回错误信息）
     DownloadWidget * m_downloadWidget{nullptr};
     OnlineClient * m_onlineWidget{nullptr};
 };

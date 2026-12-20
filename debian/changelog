@@ -1,3 +1,25 @@
+fantascene-dynamic-wallpaper (2.1.7-10) unstable; urgency=medium
+
+  * Autostart reliability fixes:
+    - self-heal stale autostart entries: on every launch the
+      ~/.config/autostart copy is compared against the installed
+      /usr/share/applications desktop file and refreshed in-place when
+      it diverges (upgrade-proof; historically caused the stuck
+      "--platform xcb" launcher on Wayland sessions)
+    - externally disabled entries (Hidden=true or
+      X-GNOME-Autostart-enabled=false) are respected: never refreshed
+      nor re-enabled
+    - settings checkbox now reflects the real entry state (file
+      presence + disable flags) instead of the cached ini value, so
+      the UI can no longer claim "enabled" while the entry is missing
+    - enable failures (missing installed desktop file, unwritable
+      path) now show a warning dialog and roll the checkbox back
+      instead of failing silently
+    - desktop files gain TryExec=/usr/bin/fantascene-dynamic-wallpaper
+      so session managers skip dead entries after uninstall
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 14:55:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-9) unstable; urgency=medium
 
   * Desktop icons phase 1-3 feature completion and reliability fixes:

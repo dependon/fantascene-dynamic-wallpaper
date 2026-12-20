@@ -5,6 +5,7 @@ Comment[zh_CN]=星火动态壁纸(xcb)
 Comment[pl]=Tapeta dynamiczna Fantascene(xcb)
 
 Exec=fantascene-dynamic-wallpaper --platform xcb
+TryExec=/usr/bin/fantascene-dynamic-wallpaper
 GenericName=fantascene-dynamic-wallpaper(xcb)
 GenericName[zh_CN]=星火动态壁纸(xcb)
 GenericName[pl]=Tapeta dynamiczna Fantascene(xcb)
