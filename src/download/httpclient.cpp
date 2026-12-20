@@ -11,6 +11,23 @@
 #include <QJsonParseError>
 #include <QDebug>
 
+namespace {
+
+// 手动对每个 key/value 做百分号编码后交给 QUrlQuery，
+// 避免 QUrlQuery::addQueryItem 保留 '+' 被服务端当作空格解析的问题。
+QUrlQuery encodedQuery(const QList<QPair<QString, QString>> &items)
+{
+    QStringList pairs;
+    for (const auto &item : items) {
+        const QByteArray key = QUrl::toPercentEncoding(item.first);
+        const QByteArray value = QUrl::toPercentEncoding(item.second);
+        pairs << QString::fromLatin1(key) + QLatin1Char('=') + QString::fromLatin1(value);
+    }
+    return QUrlQuery(pairs.join(QLatin1Char('&')));
+}
+
+} // namespace
+
 HttpClient::HttpClient(const QString &host, quint16 port, QObject *parent)
     : QObject(parent),
       m_manager(new QNetworkAccessManager(this)),
@@ -33,6 +50,60 @@ QString HttpClient::baseUrl() const
     return QStringLiteral("http://") + m_host + QLatin1Char(':') + QString::number(m_port);
 }
 
+QUrl HttpClient::buildCommandUrl(const QString &baseUrl, const QByteArray &command,
+                                 bool *expectList, QString *error)
+{
+    if (expectList) {
+        *expectList = false;
+    }
+    const auto fail = [error](const QString &message) {
+        if (error) {
+            *error = message;
+        }
+        return QUrl();
+    };
+
+    QUrl url(baseUrl);
+    if (!url.isValid() || url.scheme().isEmpty() || url.host().isEmpty()) {
+        return fail(QStringLiteral("invalid base url: ") + baseUrl);
+    }
+
+    const QString cmd = QString::fromUtf8(command);
+    const QStringList parts = cmd.split(QLatin1Char('|'));
+    const QString name = parts.value(0);
+
+    if (name == QLatin1String("GET_VIDEO_RECOMMEND")) {
+        const int page = qMax(parts.value(1).toInt(), 1);
+        url.setPath(QStringLiteral("/api/videos/recommend"));
+        url.setQuery(encodedQuery({{QStringLiteral("page"), QString::number(page)}}));
+        if (expectList) {
+            *expectList = true;
+        }
+        return url;
+    }
+    if (name == QLatin1String("GET_VIDEO_LIST")) {
+        const QString keyword = parts.value(1);
+        const int page = qMax(parts.value(2).toInt(), 1);
+        url.setPath(QStringLiteral("/api/videos"));
+        url.setQuery(encodedQuery({{QStringLiteral("keyword"), keyword},
+                                   {QStringLiteral("page"), QString::number(page)}}));
+        if (expectList) {
+            *expectList = true;
+        }
+        return url;
+    }
+    if (name == QLatin1String("VIDEO_COUNT_ADD")) {
+        const QString md5 = parts.value(1);
+        url.setPath(QStringLiteral("/api/videos/download"));
+        url.setQuery(encodedQuery({{QStringLiteral("md5"), md5}}));
+        if (expectList) {
+            *expectList = false;
+        }
+        return url;
+    }
+    return fail(QStringLiteral("unsupported command: ") + cmd);
+}
+
 void HttpClient::slotStart()
 {
     // HTTP 无长连接概念，视为已连接，触发上层拉取首屏数据
@@ -41,34 +112,18 @@ void HttpClient::slotStart()
 
 void HttpClient::sendData(const QByteArray &data)
 {
-    // 把管道命令翻译为 HTTP 请求
-    const QString cmd = QString::fromUtf8(data);
-    const QStringList parts = cmd.split(QLatin1Char('|'));
-
-    QUrlQuery query;
-    if (parts.value(0) == QLatin1String("GET_VIDEO_RECOMMEND")) {
-        const int page = qMax(parts.value(1).toInt(), 1);
-        query.addQueryItem(QStringLiteral("page"), QString::number(page));
-        request(QStringLiteral("/api/videos/recommend"), query, true);
-    } else if (parts.value(0) == QLatin1String("GET_VIDEO_LIST")) {
-        const int page = qMax(parts.value(2).toInt(), 1);
-        query.addQueryItem(QStringLiteral("keyword"), parts.value(1));
-        query.addQueryItem(QStringLiteral("page"), QString::number(page));
-        request(QStringLiteral("/api/videos"), query, true);
-    } else if (parts.value(0) == QLatin1String("VIDEO_COUNT_ADD")) {
-        query.addQueryItem(QStringLiteral("md5"), parts.value(1));
-        request(QStringLiteral("/api/videos/download"), query, false);
-    } else {
-        qWarning() << "HttpClient: unsupported command:" << cmd;
+    bool expectList = false;
+    QString error;
+    const QUrl url = buildCommandUrl(baseUrl(), data, &expectList, &error);
+    if (!url.isValid()) {
+        qWarning() << "HttpClient:" << error;
+        return;
     }
+    request(url, expectList);
 }
 
-void HttpClient::request(const QString &path, const QUrlQuery &query, bool expectList)
+void HttpClient::request(const QUrl &url, bool expectList)
 {
-    QUrl url(baseUrl());
-    url.setPath(path);
-    url.setQuery(query);
-
     QNetworkRequest netRequest(url);
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     netRequest.setTransferTimeout(15000); // 15s 超时，避免网络异常时请求永久挂起
@@ -91,18 +146,10 @@ void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
     }
 
     const QByteArray body = reply->readAll();
-    QJsonParseError parseError;
-    const QJsonDocument doc = QJsonDocument::fromJson(body, &parseError);
-    if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
-        qWarning() << "HttpClient: bad JSON:" << parseError.errorString()
-                   << "body:" << body.left(200);
-        Q_EMIT errorOccurred(QStringLiteral("bad JSON response"));
-        return;
-    }
-
-    const QJsonObject root = doc.object();
-    if (root.value(QStringLiteral("code")).toInt(-1) != 0) {
-        Q_EMIT errorOccurred(root.value(QStringLiteral("message")).toString(QStringLiteral("api error")));
+    const ParsedResponse parsed = parseResponse(body, expectList);
+    if (!parsed.ok) {
+        qWarning() << "HttpClient:" << parsed.error << "body:" << body.left(200);
+        Q_EMIT errorOccurred(parsed.error);
         return;
     }
 
@@ -110,7 +157,40 @@ void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
         return; // 计数等无数据接口
     }
 
-    QList<VideoData> datas;
+    Q_EMIT sigShowData(parsed.datas);
+
+    // 与 TCP 一致：仅第一页回传总数
+    if (parsed.hasTotal) {
+        Q_EMIT sigSearchTotalCount(parsed.totalCount);
+    }
+}
+
+HttpClient::ParsedResponse HttpClient::parseResponse(const QByteArray &body, bool expectList)
+{
+    ParsedResponse result;
+
+    QJsonParseError parseError;
+    const QJsonDocument doc = QJsonDocument::fromJson(body, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
+        result.error = QStringLiteral("bad JSON response");
+        return result;
+    }
+
+    const QJsonObject root = doc.object();
+    if (root.value(QStringLiteral("code")).toInt(-1) != 0) {
+        result.error = root.value(QStringLiteral("message")).toString(QStringLiteral("api error"));
+        return result;
+    }
+
+    result.ok = true;
+    result.hasTotal = root.contains(QStringLiteral("count"));
+    if (result.hasTotal) {
+        result.totalCount = root.value(QStringLiteral("count")).toInt();
+    }
+    if (!expectList) {
+        return result;
+    }
+
     const QJsonArray list = root.value(QStringLiteral("list")).toArray();
     for (const QJsonValue &v : list) {
         const QJsonObject o = v.toObject();
@@ -131,13 +211,7 @@ void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
         d.width = o.value(QStringLiteral("width")).toInt();
         d.height = o.value(QStringLiteral("height")).toInt();
         d.picture = QByteArray::fromBase64(o.value(QStringLiteral("pictureBase64")).toString().toLatin1());
-        datas << d;
+        result.datas << d;
     }
-
-    Q_EMIT sigShowData(datas);
-
-    // 与 TCP 一致：仅第一页回传总数
-    if (root.contains(QStringLiteral("count"))) {
-        Q_EMIT sigSearchTotalCount(root.value(QStringLiteral("count")).toInt());
-    }
+    return result;
 }

@@ -174,11 +174,8 @@ void MoreSetting::setData(const MoreSetData &data)
     int videoPlugin = IniManager::instance()->value("Media/CurrentPlugin",0).toInt();
     ui->comboxVideoPlugin->setCurrentIndex(videoPlugin);
 
-    if (data.theme == "white") {
-        ui->themeBox->setCurrentText(tr("white"));
-    } else {
-        ui->themeBox->setCurrentText(tr("dark"));
-    }
+    // themeBox 的显示文本会被翻译，这里按索引（0=dark, 1=white）设置
+    ui->themeBox->setCurrentIndex(data.theme == "white" ? 1 : 0);
 
     ui->DefaultPath1Edit->setText(data.defaultPath1);
     ui->DefaultPath2Edit->setText(data.defaultPath2);
@@ -266,18 +263,16 @@ void MoreSetting::on_okBtn_clicked()
     dApp->m_moreData.fontColor = ui->fontBox->currentText();
     dApp->m_moreData.language  = m_languageMap.key(ui->langbox->currentText());
 
-    if (dApp->m_moreData.theme != ui->themeBox->currentText()) {
+    const int index = ui->themeBox->currentIndex();
+    const QString theme = (index == 1) ? QStringLiteral("white") : QStringLiteral("dark");
+    if (dApp->m_moreData.theme != theme) {
         QMessageBox::information(this, tr("Tips"), tr("The theme change will take effect after restarting this software!"));
     }
-    dApp->m_moreData.theme = ui->themeBox->currentText();
+    dApp->m_moreData.theme = theme;
     dApp->m_moreData.defaultPath1 = ui->DefaultPath1Edit->text();
     dApp->m_moreData.defaultPath2 = ui->DefaultPath2Edit->text();
 
-    int index = ui->themeBox->currentIndex();
-    if (index == 0)  // 第一个选项, dark
-        IniManager::instance()->setValue("WallPaper/theme", "dark");
-    else if (index == 1)  // 第二个选项, white
-        IniManager::instance()->setValue("WallPaper/theme", "white");
+    IniManager::instance()->setValue("WallPaper/theme", theme);
     IniManager::instance()->setValue("WallPaper/defaultPath1",ui->DefaultPath1Edit->text());
     IniManager::instance()->setValue("WallPaper/defaultPath2",ui->DefaultPath2Edit->text());
 

@@ -150,7 +150,8 @@ SOURCES += main.cpp \
     help/helpdialog.cpp \
     download/downloadwidget.cpp \
     download/customwebengineview.cpp \
-    db/dbmanager.cpp
+    db/dbmanager.cpp \
+    utils/clientutils.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -197,7 +198,8 @@ HEADERS += \
     help/helpdialog.h \
     download/downloadwidget.h \
     download/customwebengineview.h \
-    db/dbmanager.h
+    db/dbmanager.h \
+    utils/clientutils.h
 
 RESOURCES += \
     qrc.qrc

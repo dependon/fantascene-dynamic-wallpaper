@@ -45,7 +45,10 @@
 #include <QImage>
 
 #include "ini/inimanager.h"
+#include "utils/clientutils.h"
 #include <QMessageBox>
+#include <QTextStream>
+#include <QFile>
 
 #include "db/dbmanager.h"
 
@@ -120,51 +123,87 @@ int find_pid_by_name1(char *ProcName, int *foundpid)
 }
 #endif
 
-const QString toMd5(const QByteArray &data)
+static QString osVersionId()
 {
-    return QCryptographicHash::hash(data, QCryptographicHash::Md5).toHex();
-}
+    QFile file("/etc/os-release");
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        return QString();
+    }
 
-// 清理旧版本（v1）缓存的占位缩略图：白底 + 纯红文字 256x144 PNG。
-// 新占位图不再落盘，但是升级用户的 ~/.config/.../.thumbnail 中仍残留旧图。
-static void cleanupLegacyPlaceholderThumbnails()
-{
-    QDir dir(PIC_DIR_PATH);
-    if (!dir.exists())
-        return;
-
-    int removed = 0;
-    const QStringList files = dir.entryList(QStringList() << QStringLiteral("*.png"), QDir::Files);
-    for (const QString &name : files) {
-        const QString filePath = dir.filePath(name);
-        QImage img(filePath);
-        if (img.isNull() || img.width() != 256 || img.height() != 144)
-            continue;
-        const QColor bg = img.pixelColor(2, 2);
-        if (bg.red() < 248 || bg.green() < 248 || bg.blue() < 248)
-            continue;
-        int redCount = 0;
-        for (int y = 0; y < img.height() && redCount <= 100; ++y) {
-            for (int x = 0; x < img.width(); ++x) {
-                const QColor c = img.pixelColor(x, y);
-                if (c.red() > 200 && c.green() < 80 && c.blue() < 80) {
-                    if (++redCount > 100)
-                        break;
-                }
-            }
-        }
-        if (redCount > 100) {
-            if (QFile::remove(filePath))
-                ++removed;
+    QTextStream in(&file);
+    while (!in.atEnd()) {
+        QString line = in.readLine();
+        if (line.startsWith("VERSION_ID=")) {
+            file.close();
+            return line.mid(11, line.length() - 12);  // 从 VERSION_ID=" 开始截取到倒数第二个字符
         }
     }
-    if (removed > 0)
-        qDebug() << "Removed legacy placeholder thumbnails:" << removed;
+
+    file.close();
+    return QString();
+}
+
+static QString osName()
+{
+    QFile file("/etc/os-release");
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        return QString();
+    }
+
+    QTextStream in(&file);
+    while (!in.atEnd()) {
+        QString line = in.readLine();
+        if (line.startsWith("NAME=")) {
+            file.close();
+            return line.mid(5, line.length() - 6);  // 从 NAME=" 开始截取到倒数第二个字符
+        }
+    }
+
+    file.close();
+    return QString();
+}
+
+// 按当前桌面环境设置原生桌面相关标记（原先放在 IniManager 构造中，
+// 现移到 Application，避免 IniManager 依赖 dApp，便于单独做单元测试）。
+static void detectDesktopEnvironment()
+{
+    const QString desktop = qgetenv("XDG_CURRENT_DESKTOP");
+    const QString strOsName = osName();
+    qDebug() << strOsName;
+    if (desktop.contains("GNOME", Qt::CaseInsensitive)) {
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
+    } else if (strOsName.contains("GXDE", Qt::CaseInsensitive)) {
+        dApp->m_isGXDE = true;
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
+    } else if (desktop.contains("DDE", Qt::CaseInsensitive)) {
+        QString versionId = osVersionId();
+        versionId.remove("\"");
+        const QStringList versionParts = versionId.split(".");
+        if (versionParts.size() > 0) {
+            const double version = versionParts.at(0).toDouble();
+            if (version >= 23) {
+                dApp->m_isDDE23 = true;
+                dApp->m_moreData.isShowDesktopIcon = false;
+                dApp->m_moreData.isTop = false;
+            }
+        }
+    } else if (desktop.contains("UKUI", Qt::CaseInsensitive)) {
+        dApp->m_isUKUI = true;
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
+    } else if (desktop.contains("Lingmo", Qt::CaseInsensitive)) {
+        dApp->m_isLingMo = true;
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
+    }
 }
 
 Application::Application(int &argc, char **argv)
     : QApplication(argc, argv)
 {
+    detectDesktopEnvironment();
     QString theme = IniManager::instance()->value("WallPaper/theme").toString();
 
     // 供 delegate / 自绘控件判断深浅主题
@@ -233,7 +272,9 @@ Application::Application(int &argc, char **argv)
     });
     m_pplaylistTimer->start(1000 * m_PlaylistTimer);
 
-    cleanupLegacyPlaceholderThumbnails();
+    const int removedLegacy = ClientUtils::cleanupLegacyPlaceholderThumbnails(PIC_DIR_PATH);
+    if (removedLegacy > 0)
+        qDebug() << "Removed legacy placeholder thumbnails:" << removedLegacy;
 
     setQuitOnLastWindowClosed(false);
 
@@ -287,7 +328,7 @@ bool Application::setThumbnail(const QString &path)
     } else {
         url = QUrl(path);
     }
-    const QString md5s = toMd5(url.toString(QUrl::FullyEncoded).toLocal8Bit());
+    const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
     const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
 
 #ifdef Q_OS_WIN
@@ -933,7 +974,7 @@ const QPixmap Application::getThumbnail(const QString &path)
     if (!wallPix.isNull()) {
         return wallPix.scaled(256, 144);
     }
-    const QString md5s = toMd5(url.toString(QUrl::FullyEncoded).toLocal8Bit());
+    const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
     const QString encodePath = cacheP + "/large/" + md5s + ".png";
 
     const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
@@ -983,7 +1024,7 @@ const QPixmap Application::reloadThumbnail(const QString &path)
     } else {
         url = QUrl(path);
     }
-    const QString md5s = toMd5(url.toString(QUrl::FullyEncoded).toLocal8Bit());
+    const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
     const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
     QFileInfo thumbInfo(thumPath);
     if (thumbInfo.exists())
@@ -1007,7 +1048,7 @@ const QPixmap Application::setNewThumbnail(const QString &path, const QString &t
         } else {
             url = QUrl(path);
         }
-        const QString md5s = toMd5(url.toString(QUrl::FullyEncoded).toLocal8Bit());
+        const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
         const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
         QFileInfo thumbInfo(thumPath);
         if (thumbInfo.exists())
@@ -1045,7 +1086,7 @@ QString Application::getThumbnailPath(const QString &path)
     }
     else
     {
-        const QString md5s = toMd5(url.toString(QUrl::FullyEncoded).toLocal8Bit());
+        const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
         const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
         return  thumPath;
     }

@@ -441,6 +441,7 @@ void OnlineClient::slotDoubleClickedChange(const QString &md5)
 void OnlineClient::on_btn_search_clicked()
 {
     m_isRecommd = false;
+    m_currentPage = 1;
     QByteArray str = QByteArrayLiteral("GET_VIDEO_LIST|") + ui->edit_search->text().toUtf8() + QByteArrayLiteral("|1");
     m_searchString = ui->edit_search->text();
     Q_EMIT sigSendData(str);
@@ -460,12 +461,16 @@ void OnlineClient::slotShowData(const QList<VideoData> &datas)
 
 void OnlineClient::on_btn_Recommend_clicked()
 {
+    // 回到推荐列表：后续翻页也必须走推荐接口，而不是沿用上次搜索关键词
+    m_isRecommd = true;
+    m_searchString.clear();
+    m_currentPage = 1;
     Q_EMIT sigSendData(QByteArrayLiteral("GET_VIDEO_RECOMMEND|1"));
 }
 
 void OnlineClient::slotSearchTotalCount(const int &count)
 {
-    int totalPage = count/20+1;
+    int totalPage = qMax(1, (count + 19) / 20);
     ui->label_Total->setText(QString::number(totalPage));
     ui->label_CurrentCount->setText(QString::number(1));
     ui->edit_currentPage->setText(QString::number(1));
@@ -559,6 +564,7 @@ void OnlineClient::on_btn_to_clicked()
     int total = ui->label_Total->text().toInt();
     if(page <= total && page > 0)
     {
+        m_currentPage = page;
         if(m_isRecommd)
         {
             QByteArray str = QByteArrayLiteral("GET_VIDEO_RECOMMEND|") + QString::number(page).toUtf8();

@@ -25,8 +25,7 @@ DBManager::DBManager(QObject *parent) : QObject(parent)
         qDebug() << "file exists !!!";
     } else {
         qDebug() << "file no exists,mkdir file!!!.";
-        QDir a;
-        a.mkdir(SQL_DIR);
+        QDir().mkpath(SQL_DIR);
         file.open(QIODevice::ReadWrite | QIODevice::Text);
         file.close();
     }

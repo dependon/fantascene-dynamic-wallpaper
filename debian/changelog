@@ -1,3 +1,20 @@
+fantascene-dynamic-wallpaper (2.1.7-5) unstable; urgency=medium
+
+  * Add Qt Test unit-test project under tests/ (clientutils, inimanager,
+    dbmanager, httpclient, uploadclient) with run_tests.sh runner
+  * Extract reusable pure logic into ClientUtils (md5, legacy thumbnail
+    cleanup, playlist interval formatting)
+  * Fix DB directory creation on first launch in a fresh HOME (use mkpath)
+  * Fix '+' in online search keywords being decoded as space (percent-encode
+    query values manually)
+  * Fix online pagination: correct page-count rounding and switching from
+    search back to recommend now resets page state
+  * Fix theme combo box mismatch in Chinese locale (use index instead of
+    translated text) and history window using elided path text for
+    reload/select-thumbnail
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 08:50:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-4) unstable; urgency=medium
 
   * Clean legacy red placeholder thumbnails from the thumbnail cache on startup

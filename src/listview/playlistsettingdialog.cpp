@@ -2,6 +2,7 @@
 #include "ui_playlistsettingdialog.h"
 
 #include "application.h"
+#include "utils/clientutils.h"
 #include <QIcon>
 
 PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
@@ -50,24 +51,7 @@ void PlaylistSettingDialog::refreshState()
             }
         }
     }
-    ui->label_current->setText(tr("当前：%1").arg(formatInterval(value > 0 ? value : dApp->m_PlaylistTimer)));
-}
-
-QString PlaylistSettingDialog::formatInterval(int sec) const
-{
-    if (sec <= 0) {
-        return tr("未设置");
-    }
-    if (sec % 3600 == 0) {
-        return tr("每 %1 小时切换").arg(sec / 3600);
-    }
-    if (sec % 60 == 0) {
-        return tr("每 %1 分钟切换").arg(sec / 60);
-    }
-    if (sec > 60) {
-        return tr("每 %1 分 %2 秒切换").arg(sec / 60).arg(sec % 60);
-    }
-    return tr("每 %1 秒切换").arg(sec);
+    ui->label_current->setText(tr("当前：%1").arg(ClientUtils::formatPlaylistInterval(value > 0 ? value : dApp->m_PlaylistTimer)));
 }
 
 void PlaylistSettingDialog::changeEvent(QEvent *event)

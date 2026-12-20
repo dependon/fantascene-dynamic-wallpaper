@@ -16,6 +16,7 @@ public:
     void remove(const QString &key);
     bool contains(const QString &key) const;
     void clear();
+    void sync();
 
 private:
     IniManager(QObject *parent=nullptr);

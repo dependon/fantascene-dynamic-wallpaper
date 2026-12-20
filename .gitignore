@@ -47,3 +47,6 @@ vendor/lib/*
 # openSUSE / RPM 打包产物
 rpmbuild/
 *.tar.gz
+
+# unit tests build dir
+/tests/build/

@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QNetworkAccessManager>
+#include <QUrl>
 #include "data.h"
 
 class QNetworkReply;
@@ -15,8 +16,23 @@ class HttpClient : public QObject
 {
     Q_OBJECT
 public:
+    struct ParsedResponse {
+        bool ok = false;
+        QString error;
+        QList<VideoData> datas;
+        bool hasTotal = false;
+        int totalCount = 0;
+    };
+
     explicit HttpClient(const QString &host, quint16 port, QObject *parent = nullptr);
     ~HttpClient();
+
+    // 纯逻辑接口（供单元测试直接验证）：
+    // 把管道命令转换为完整请求 URL；无法识别时返回空 QUrl 并写入 error。
+    static QUrl buildCommandUrl(const QString &baseUrl, const QByteArray &command,
+                                bool *expectList = nullptr, QString *error = nullptr);
+    // 解析服务端 JSON 响应。
+    static ParsedResponse parseResponse(const QByteArray &body, bool expectList);
 
 Q_SIGNALS:
     void connected();
@@ -31,7 +47,7 @@ public Q_SLOTS:
 
 private:
     QString baseUrl() const;
-    void request(const QString &path, const QUrlQuery &query, bool expectList);
+    void request(const QUrl &url, bool expectList);
     void handleReply(QNetworkReply *reply, bool expectList);
 
     QNetworkAccessManager *m_manager;

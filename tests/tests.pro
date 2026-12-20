@@ -1,0 +1,8 @@
+TEMPLATE = subdirs
+CONFIG += ordered
+SUBDIRS += \
+    tst_clientutils \
+    tst_inimanager \
+    tst_dbmanager \
+    tst_httpclient \
+    tst_uploadclient

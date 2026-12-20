@@ -43,7 +43,6 @@ private Q_SLOTS:
 
 private:
     void refreshState();
-    QString formatInterval(int sec) const;
 
     Ui::PlaylistSettingDialog *ui;
 };

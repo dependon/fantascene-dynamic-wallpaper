@@ -251,7 +251,11 @@ void historyWidget::updateCounts()
 
 void historyWidget::on_btn_reload_clicked()
 {
-    QString path = ui->lbl_Path->text();
+    // 详情区标签显示的是省略后的文本，刷新缩略图必须使用完整路径
+    if (m_fullPath.isEmpty()) {
+        return;
+    }
+    const QString path = m_fullPath;
     QPixmap pix = dApp->reloadThumbnail(path);
     for(int i =0 ; i< m_viewHistory->m_allItemInfo.size();i++)
     {
@@ -281,11 +285,11 @@ void historyWidget::on_btn_select_clicked()
     {
         str = QFileDialog::getOpenFileName();
     }
-    if(str.length() < 0)
+    if(str.isEmpty() || m_fullPath.isEmpty())
     {
         return ;
     }
-    QString path = ui->lbl_Path->text();
+    const QString path = m_fullPath;
     QPixmap pix = dApp->setNewThumbnail(path,str);
     for(int i =0 ; i< m_viewHistory->m_allItemInfo.size();i++)
     {

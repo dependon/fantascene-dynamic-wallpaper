@@ -1,0 +1,36 @@
+#!/bin/sh
+# 构建并运行客户端单元测试（Qt Test）。
+# 每个测试进程使用独立的临时 HOME，不会读写真实用户配置或数据库。
+set -e
+
+ROOT=$(cd "$(dirname "$0")" && pwd)
+BUILD="$ROOT/build"
+QMAKE=${QMAKE:-qmake6}
+
+mkdir -p "$BUILD"
+cd "$BUILD"
+"$QMAKE" "$ROOT/tests.pro" CONFIG+=release
+make -j"$(nproc 2>/dev/null || echo 2)"
+
+failed=0
+for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient; do
+    bin="$BUILD/$t/$t"
+    if [ ! -x "$bin" ]; then
+        echo "FAIL: missing test binary $bin" >&2
+        failed=1
+        continue
+    fi
+    tmpHome=$(mktemp -d)
+    echo "================ $t ================"
+    if ! env -u XDG_CURRENT_DESKTOP HOME="$tmpHome" LC_ALL=C "$bin"; then
+        failed=1
+    fi
+    rm -rf "$tmpHome"
+done
+
+if [ "$failed" -eq 0 ]; then
+    echo "ALL UNIT TESTS PASSED"
+else
+    echo "SOME UNIT TESTS FAILED" >&2
+fi
+exit "$failed"
