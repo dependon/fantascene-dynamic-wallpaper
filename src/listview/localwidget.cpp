@@ -200,7 +200,7 @@ void LocalWidget::on_directoryChanged(const QString &path)
 /**
  * @brief 监听目录变化
  * @param path 路径
- * @param watcher watcher
+ * @param watcher 目录监视器
  */
 void LocalWidget::watchDirectory(const QString& path, QFileSystemWatcher& watcher)
 {

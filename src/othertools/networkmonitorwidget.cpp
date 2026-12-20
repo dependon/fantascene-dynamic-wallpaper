@@ -144,7 +144,7 @@ void NetworkMonitorWidget::setSize(int width, int height)
 
 /**
  * @brief 刷新上行速度显示
- * @param speed speed
+ * @param speed 速度值
  */
 void NetworkMonitorWidget::updateUploadSpeed(const QVector<double>& speed)
 {
@@ -156,7 +156,7 @@ void NetworkMonitorWidget::updateUploadSpeed(const QVector<double>& speed)
 
 /**
  * @brief 刷新下行速度显示
- * @param speed speed
+ * @param speed 速度值
  */
 void NetworkMonitorWidget::updateDownloadSpeed(const QVector<double>& speed)
 {

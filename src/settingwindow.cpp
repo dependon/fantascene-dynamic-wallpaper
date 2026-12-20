@@ -670,7 +670,7 @@ QVector <WId> settingWindow::currentWorkWindow()
 
 /**
  * @brief 设置壁纸显示模式（填充/拉伸/适应等）
- * @param arg arg
+ * @param arg 参数值
  */
 void settingWindow::setScreenMode(const QString &arg)
 {
@@ -890,7 +890,7 @@ void settingWindow::syncAutoStartEntry()
 
 /**
  * @brief 写入AutoStartEntry：文件操作
- * @param error error
+ * @param error 错误对象
  * @return 操作成功返回 true，否则返回 false
  */
 bool settingWindow::writeAutoStartEntry(QString *error)
@@ -1479,7 +1479,7 @@ void settingWindow::on_tansparency_slider_valueChanged(int value)
 
 /**
  * @brief 显示/隐藏桌面图标
- * @param isIcon isIcon
+ * @param isIcon 是否为图标
  */
 void settingWindow::slotShowDesktopIcon(bool isIcon)
 {
@@ -1573,9 +1573,9 @@ void settingWindow::slotTimerSaveSettings()
 #ifdef Q_OS_LINUX
 /**
  * @brief 获取或创建 X11 原子
- * @param connection connection
+ * @param connection X11 连接句柄
  * @param name 名称
- * @param only_if_exists only_if_exists
+ * @param only_if_exists 是否仅查询已有原子
  * @return 处理结果
  */
 xcb_atom_t settingWindow::internAtom(xcb_connection_t *connection, const char *name, bool only_if_exists)
@@ -1637,8 +1637,8 @@ QVector<xcb_window_t> settingWindow::getWindows() const
 }
 /**
  * @brief 返回指定窗口所在的工作区编号
- * @param WId WId
- * @param connection connection
+ * @param WId 窗口 ID
+ * @param connection X11 连接句柄
  * @return 整数结果
  */
 qint32 settingWindow::getWorkspaceForWindow(quint32 WId, xcb_connection_t *connection)
@@ -1756,7 +1756,7 @@ void settingWindow::initAtom()
 
 /**
  * @brief 查询窗口的 _NET_WM_WINDOW_TYPE 类型
- * @param wid wid
+ * @param wid 窗口 ID
  * @return 整数结果
  */
 uint32_t settingWindow::searchWindowType(int wid)

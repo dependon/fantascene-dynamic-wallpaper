@@ -49,7 +49,7 @@ view::view(QWidget *parent)
 
 /**
  * @brief 设置列表显示的文件集合
- * @param pathlist pathlist
+ * @param pathlist 路径列表
  */
 void view::setFiles(const QStringList &pathlist)
 {
@@ -69,7 +69,7 @@ void view::setFiles(const QStringList &pathlist)
 
 /**
  * @brief 设置列表显示的在线壁纸数据
- * @param datalist datalist
+ * @param datalist 数据列表
  */
 void view::setOnlienData(const QList<VideoData> &datalist)
 {
@@ -109,7 +109,7 @@ view::~view()
 
 /**
  * @brief 批量修改图片显示效果
- * @param info info
+ * @param info 信息对象
  */
 void view::modifyAllPic(view::ItemInfo &info)
 {
@@ -124,7 +124,7 @@ void view::modifyAllPic(view::ItemInfo &info)
 
 /**
  * @brief 按显示模式裁剪图片
- * @param iteminfo iteminfo
+ * @param iteminfo 条目信息
  */
 void view::cutPixmap(view::ItemInfo &iteminfo)
 {
@@ -249,7 +249,7 @@ void view::addPath(const QString &path)
 
 /**
  * @brief 尺寸变化事件：重新布局子控件
- * @param e e
+ * @param e 事件对象
  */
 void view::resizeEvent(QResizeEvent *e)
 {
@@ -258,7 +258,7 @@ void view::resizeEvent(QResizeEvent *e)
 
 /**
  * @brief 设置列表项基础高度
- * @param a a
+ * @param a 参数 a
  */
 void view::setBaseHeight(int a)
 {

@@ -123,9 +123,9 @@ bool queryMpvVersion(mpv_handle *mpv, MpvVersion *version)
 
 /**
  * @brief 比较版本号是否不低于指定版本
- * @param v v
- * @param major major
- * @param minor minor
+ * @param v 版本字符串
+ * @param major 主版本号
+ * @param minor 次版本号
  * @return 操作成功返回 true，否则返回 false
  */
 bool versionAtLeast(const MpvVersion &v, int major, int minor)
@@ -136,7 +136,7 @@ bool versionAtLeast(const MpvVersion &v, int major, int minor)
 /**
  * @brief 根据 mpv 版本选择兼容的硬解参数
  * @param hwdec 硬件解码参数
- * @param v v
+ * @param v 版本字符串
  * @return 字符串结果，失败时返回空字符串
  */
 QString compatHwdec(const QString &hwdec, const MpvVersion &v)
@@ -149,7 +149,7 @@ QString compatHwdec(const QString &hwdec, const MpvVersion &v)
 /**
  * @brief 根据 mpv 版本选择兼容的视频输出参数
  * @param vo 视频输出参数
- * @param v v
+ * @param v 版本字符串
  * @return 字符串结果，失败时返回空字符串
  */
 QString compatVo(const QString &vo, const MpvVersion &v)
@@ -161,7 +161,7 @@ QString compatVo(const QString &vo, const MpvVersion &v)
 
 /**
  * @brief 设置 mpv 启动选项
- * @param mpv mpv
+ * @param mpv mpv 句柄
  * @param name 名称
  * @param value 值
  * @return 操作成功返回 true，否则返回 false
@@ -182,7 +182,7 @@ bool setMpvOption(mpv_handle *mpv, const char *name, const QString &value)
 
 /**
  * @brief 唤醒 mpv 事件循环
- * @param ctx ctx
+ * @param ctx mpv 上下文
  */
 static void wakeup(void *ctx)
 {
@@ -367,7 +367,7 @@ MpvWidget::~MpvWidget()
 
 /**
  * @brief 向 mpv 发送控制命令
- * @param params params
+ * @param params 参数列表
  */
 void MpvWidget::command(const QVariant &params)
 {
@@ -562,7 +562,7 @@ void MpvWidget::maybeUpdate()
 
 /**
  * @brief mpv 帧更新回调
- * @param ctx ctx
+ * @param ctx mpv 上下文
  */
 void MpvWidget::on_update(void *ctx)
 {

@@ -22,7 +22,7 @@ QString md5Hex(const QByteArray &data)
 
 /**
  * @brief 判断是否为旧版占位缩略图
- * @param img img
+ * @param img 图片数据
  * @return 操作成功返回 true，否则返回 false
  */
 bool isLegacyPlaceholderThumbnail(const QImage &img)
@@ -74,7 +74,7 @@ int cleanupLegacyPlaceholderThumbnails(const QString &dirPath)
 
 /**
  * @brief 格式化播放列表切换间隔的显示文本
- * @param seconds seconds
+ * @param seconds 秒数
  * @return 字符串结果，失败时返回空字符串
  */
 QString formatPlaylistInterval(int seconds)

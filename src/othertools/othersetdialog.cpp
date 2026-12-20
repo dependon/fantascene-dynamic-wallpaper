@@ -10,7 +10,7 @@
 /**
  * @brief 从配置读取颜色值
  * @param key 键名
- * @param def def
+ * @param def 默认值
  * @return 处理结果
  */
 static QColor otherIniColor(const QString &key, const QColor &def)
@@ -148,8 +148,8 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
 
 /**
  * @brief 应用色板选择
- * @param swatch swatch
- * @param hexLabel hexLabel
+ * @param swatch 色板对象
+ * @param hexLabel 十六进制颜色标签控件
  * @param color 颜色
  */
 void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor &color)

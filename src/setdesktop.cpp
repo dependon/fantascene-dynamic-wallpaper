@@ -25,8 +25,8 @@
 
 /**
  * @brief 返回Atom：
- * @param display display
- * @param atomName atomName
+ * @param display 显示设备名称
+ * @param atomName 原子名称
  * @return 处理结果
  */
 Atom getAtom(Display* display, const char* atomName) {
@@ -35,7 +35,7 @@ Atom getAtom(Display* display, const char* atomName) {
 
 /**
  * @brief 返回Children：
- * @param display display
+ * @param display 显示设备名称
  * @param parent 父对象
  * @return 处理结果
  */
@@ -54,9 +54,9 @@ std::vector<Window> getChildren(Display* display, Window parent) {
 
 /**
  * @brief traverseWindows：
- * @param display display
+ * @param display 显示设备名称
  * @param parent 父对象
- * @param desktopWindows desktopWindows
+ * @param desktopWindows 桌面窗口列表
  */
 void traverseWindows(Display* display, Window parent, std::vector<WindowInfo>& desktopWindows) {
     Atom netWmWindowType = getAtom(display, "_NET_WM_WINDOW_TYPE");

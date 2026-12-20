@@ -208,7 +208,7 @@ void CpuMonitorWidget::setSize(int width, int height)
 
 /**
  * @brief 刷新 CPU 使用率显示
- * @param usage usage
+ * @param usage 使用率
  */
 void CpuMonitorWidget::updateCpuUsage(const QVector<double> &usage)
 {

@@ -61,7 +61,7 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
 
 /**
  * @brief 递归查找指定文件
- * @param _filePath _filePath
+ * @param _filePath 文件路径
  */
 void wallpaperEnginePlugin::FindFile(const QString &_filePath)
 {

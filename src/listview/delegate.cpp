@@ -15,8 +15,8 @@ delegate::delegate(QObject *parent, bool compact)
 
 /**
  * @brief 自定义绘制图标项
- * @param painter painter
- * @param option option
+ * @param painter 绘图上下文
+ * @param option 选项
  * @param index 索引
  */
 void delegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
@@ -128,7 +128,7 @@ void delegate::paint(QPainter *painter, const QStyleOptionViewItem &option, cons
 
 /**
  * @brief 返回控件推荐尺寸
- * @param option option
+ * @param option 选项
  * @param index 索引
  * @return 处理结果
  */

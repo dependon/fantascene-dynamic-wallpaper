@@ -7,8 +7,8 @@
 /**
  * @brief 提取两个标记之间的字符串
  * @param data 数据
- * @param startMarker startMarker
- * @param endMarker endMarker
+ * @param startMarker 起始标记
+ * @param endMarker 结束标记
  * @return 处理结果
  */
 QByteArray extractBetweenMarkers(const QByteArray &data, const QByteArray &startMarker, const QByteArray &endMarker) {
@@ -300,7 +300,7 @@ void TcpClient::onDisconnected()
 
 /**
  * @brief 网络错误处理
- * @param socketError socketError
+ * @param socketError 套接字错误码
  */
 void TcpClient::onErrorOccurred(QAbstractSocket::SocketError socketError)
 {

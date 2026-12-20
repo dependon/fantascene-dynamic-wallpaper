@@ -271,8 +271,8 @@ void FileOperationJob::jobStart()
 
 /**
  * @brief 递归复制目录及其内容
- * @param srcFilePath srcFilePath
- * @param tgtFilePath tgtFilePath
+ * @param srcFilePath 源文件路径
+ * @param tgtFilePath 目标文件路径
  * @return 操作成功返回 true，否则返回 false
  */
 bool copyRecursively(QString srcFilePath, QString tgtFilePath)

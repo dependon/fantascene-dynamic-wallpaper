@@ -914,7 +914,7 @@ void *Application::getDisplay()
 
 /**
  * @brief 设置应用主题色并持久化
- * @param strColor strColor
+ * @param strColor 颜色字符串
  */
 void Application::setAppColor(const QString &strColor)
 {
@@ -1143,7 +1143,7 @@ const QPixmap Application::reloadThumbnail(const QString &path)
 /**
  * @brief 按新路径生成缩略图并更新缓存
  * @param path 路径
- * @param thumbnailPath thumbnailPath
+ * @param thumbnailPath 缩略图路径
  * @return 图片对象
  */
 const QPixmap Application::setNewThumbnail(const QString &path, const QString &thumbnailPath)

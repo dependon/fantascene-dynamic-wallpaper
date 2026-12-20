@@ -59,7 +59,7 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
 
 /**
  * @brief 设置时间组件字体
- * @param font font
+ * @param font 字体
  */
 void TimeDisplayWidget::setFont(const QFont &font)
 {
@@ -117,7 +117,7 @@ void TimeDisplayWidget::setTimeMove(int x, int y)
 
 /**
  * @brief 设置时间显示格式
- * @param format format
+ * @param format 格式字符串
  */
 void TimeDisplayWidget::setTimeFormat(const QString &format)
 {

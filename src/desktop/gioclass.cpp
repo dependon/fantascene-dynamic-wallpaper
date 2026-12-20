@@ -19,7 +19,7 @@ GioClass::GioClass()
 
 /**
  * @brief 返回指定文件类型的默认打开程序
- * @param mimeType mimeType
+ * @param mimeType MIME 类型
  * @return 字符串结果，失败时返回空字符串
  */
 QString GioClass::getDefaultApp(const QString &mimeType)
@@ -42,8 +42,8 @@ QString GioClass::getDefaultApp(const QString &mimeType)
 
 /**
  * @brief 设置指定文件类型的默认打开程序
- * @param mimeType mimeType
- * @param appPath appPath
+ * @param mimeType MIME 类型
+ * @param appPath 应用安装路径
  * @return 操作成功返回 true，否则返回 false
  */
 bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
@@ -99,7 +99,7 @@ bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
 
 /**
  * @brief 返回可用于打开指定文件的应用程序列表
- * @param mimeType mimeType
+ * @param mimeType MIME 类型
  * @return 结果列表
  */
 QStringList GioClass::getCanUseApps(const QMimeType &mimeType)
@@ -111,7 +111,7 @@ QStringList GioClass::getCanUseApps(const QMimeType &mimeType)
 
 /**
  * @brief 返回可用于打开指定文件的应用程序列表
- * @param mimeType mimeType
+ * @param mimeType MIME 类型
  * @return 结果列表
  */
 QStringList GioClass::getCanUseApps(const QString &mimeType)
@@ -178,7 +178,7 @@ QStringList GioClass::getAllApplicationsFolders()
 
 /**
  * @brief 返回指定桌面条目或文件的图标
- * @param info info
+ * @param info 信息对象
  * @return 处理结果
  */
 QIcon GioClass::getIcon(const QFileInfo &info)
@@ -254,7 +254,7 @@ QIcon GioClass::getIcon(const QFileInfo &info)
 
 /**
  * @brief 返回桌面条目的本地化名称
- * @param strName strName
+ * @param strName 名称字符串
  * @return 字符串结果，失败时返回空字符串
  */
 QString GioClass::getDesktop2Name(const QString &strName)

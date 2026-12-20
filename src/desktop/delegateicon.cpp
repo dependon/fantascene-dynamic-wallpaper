@@ -50,7 +50,7 @@ DelegateIcon::DelegateIcon()
 /**
  * @brief 返回图标项在编辑器中显示的文本
  * @param value 值
- * @param locale locale
+ * @param locale 区域设置
  * @return 字符串结果，失败时返回空字符串
  */
 QString DelegateIcon::displayText(const QVariant &value, const QLocale &locale) const
@@ -117,8 +117,8 @@ QWidget *DelegateIcon::createEditor(QWidget *parent, const QStyleOptionViewItem 
 
 /**
  * @brief 把模型数据加载到编辑器控件
- * @param QWidget * QWidget *
- * @param const QModelIndex & const QModelIndex &
+ * @param 编辑器控件（匿名参数）
+ * @param 模型索引（匿名参数）
  */
 void DelegateIcon::setEditorData(QWidget *, const QModelIndex &) const
 {
@@ -127,9 +127,9 @@ void DelegateIcon::setEditorData(QWidget *, const QModelIndex &) const
 
 /**
  * @brief 把编辑器中的修改写回模型
- * @param QWidget * QWidget *
- * @param QAbstractItemModel * QAbstractItemModel *
- * @param const QModelIndex & const QModelIndex &
+ * @param 编辑器控件（匿名参数）
+ * @param 数据模型（匿名参数）
+ * @param 模型索引（匿名参数）
  */
 void DelegateIcon::setModelData(QWidget *, QAbstractItemModel *, const QModelIndex &) const
 {
@@ -138,8 +138,8 @@ void DelegateIcon::setModelData(QWidget *, QAbstractItemModel *, const QModelInd
 
 /**
  * @brief 设置编辑器控件的几何位置
- * @param editor editor
- * @param option option
+ * @param editor 编辑器控件
+ * @param option 选项
  * @param index 索引
  */
 void DelegateIcon::updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &index) const
@@ -149,7 +149,7 @@ void DelegateIcon::updateEditorGeometry(QWidget *editor, const QStyleOptionViewI
 
 /**
  * @brief 返回控件推荐尺寸
- * @param option option
+ * @param option 选项
  * @param index 索引
  * @return 处理结果
  */
@@ -162,8 +162,8 @@ QSize DelegateIcon::sizeHint(const QStyleOptionViewItem &option, const QModelInd
 
 /**
  * @brief 自定义绘制图标项
- * @param painter painter
- * @param option option
+ * @param painter 绘图上下文
+ * @param option 选项
  * @param index 索引
  */
 void DelegateIcon::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const

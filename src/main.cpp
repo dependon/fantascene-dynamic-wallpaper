@@ -125,8 +125,8 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
 
 /**
  * @brief 应用入口：初始化平台插件、翻译、单实例锁与窗口
- * @param argc argc
- * @param char *argv[] char *argv[]
+ * @param argc 命令行参数个数
+ * @param argv 命令行参数数组
  * @return 整数结果
  */
 int main(int argc, char *argv[])

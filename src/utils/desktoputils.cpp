@@ -53,8 +53,8 @@ QMap<QString, QPoint> loadIconPositions()
 
 /**
  * @brief 保存图标位置到配置文件
- * @param QString QString
- * @param positions positions
+ * @param 字符串参数
+ * @param positions 图标位置映射
  * @return 操作成功返回 true，否则返回 false
  */
 bool saveIconPositions(const QMap<QString, QPoint> &positions)
@@ -114,8 +114,8 @@ double luminance(const QImage &image)
 
 /**
  * @brief 按键入字符前缀查找匹配的图标项
- * @param names names
- * @param prefix prefix
+ * @param names 名称列表
+ * @param prefix 前缀
  * @return 字符串结果，失败时返回空字符串
  */
 QString findTypeAheadMatch(const QStringList &names, const QString &prefix)
@@ -134,7 +134,7 @@ QString findTypeAheadMatch(const QStringList &names, const QString &prefix)
 
 /**
  * @brief 返回桌面模板文件列表
- * @param homePath homePath
+ * @param homePath 用户主目录路径
  * @return 结果列表
  */
 QStringList templateFiles(const QString &homePath)
@@ -235,8 +235,8 @@ QVector<DesktopAction> parseActionFiles(const QString &dirPath)
 /**
  * @brief 生成不与现有文件冲突的唯一路径
  * @param dir 目录
- * @param baseName baseName
- * @param suffix suffix
+ * @param baseName 基础名称
+ * @param suffix 后缀名
  * @return 字符串结果，失败时返回空字符串
  */
 QString uniqueFilePath(const QString &dir, const QString &baseName, const QString &suffix)

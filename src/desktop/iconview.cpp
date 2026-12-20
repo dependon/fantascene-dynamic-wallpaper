@@ -640,7 +640,7 @@ void IconView::slotsTextColorChanged()
 
 /**
  * @brief 刷新背景亮度采样值（用于自动文字颜色）
- * @param wallpaperPath wallpaperPath
+ * @param wallpaperPath 壁纸文件路径
  */
 void IconView::refreshBgLuminance(const QString &wallpaperPath)
 {
@@ -967,7 +967,7 @@ void IconView::setIconTextSize(int size)
 
 /**
  * @brief 以默认程序打开可执行文件
- * @param isExe isExe
+ * @param isExe 是否为可执行文件
  */
 void IconView::openExeFile(bool isExe)
 {
@@ -1075,8 +1075,8 @@ void IconView::scaleDragPositions(double factor)
 
 /**
  * @brief 把文件移动到指定图标位置（实际移动文件）
- * @param listView listView
- * @param proxyModel proxyModel
+ * @param listView 列表视图控件
+ * @param proxyModel 代理模型
  * @param filePath 文件路径
  * @param x X 坐标
  * @param y Y 坐标
@@ -1147,7 +1147,7 @@ int IconView::flipX(int x) const
 
 /**
  * @brief 水平翻转图标布局
- * @param p p
+ * @param p 指针参数
  * @return 整数结果
  */
 QPoint IconView::flipX(const QPoint &p) const
@@ -1482,7 +1482,7 @@ void IconView::slotsSort()
 
 /**
  * @brief 重绘事件：绘制控件内容
- * @param e e
+ * @param e 事件对象
  */
 void IconView::paintEvent(QPaintEvent *e)
 {
@@ -1491,7 +1491,7 @@ void IconView::paintEvent(QPaintEvent *e)
 
 /**
  * @brief 鼠标按下事件：处理选中与拖拽起始
- * @param e e
+ * @param e 事件对象
  */
 void IconView::mousePressEvent(QMouseEvent *e)
 {
@@ -1502,7 +1502,7 @@ void IconView::mousePressEvent(QMouseEvent *e)
 
 /**
  * @brief 鼠标移动事件：处理拖拽与多选
- * @param e e
+ * @param e 事件对象
  */
 void IconView::mouseMoveEvent(QMouseEvent *e)
 {
@@ -1511,7 +1511,7 @@ void IconView::mouseMoveEvent(QMouseEvent *e)
 
 /**
  * @brief 鼠标释放事件：完成拖拽或点击选择
- * @param e e
+ * @param e 事件对象
  */
 void IconView::mouseReleaseEvent(QMouseEvent *e)
 {
@@ -1521,7 +1521,7 @@ void IconView::mouseReleaseEvent(QMouseEvent *e)
 
 /**
  * @brief 焦点离开事件：清理键入搜索缓冲
- * @param e e
+ * @param e 事件对象
  */
 void IconView::focusOutEvent(QFocusEvent *e)
 {
@@ -1530,7 +1530,7 @@ void IconView::focusOutEvent(QFocusEvent *e)
 
 /**
  * @brief 关闭事件：保存状态并清理资源
- * @param e e
+ * @param e 事件对象
  */
 void IconView::closeEvent(QCloseEvent *e)
 {
@@ -1560,7 +1560,7 @@ void IconView::wheelEvent(QWheelEvent *e)
 
 /**
  * @brief 拖拽进入事件：判断是否接受拖入的数据
- * @param e e
+ * @param e 事件对象
  */
 void IconView::dragEnterEvent(QDragEnterEvent *e)
 {
@@ -1578,7 +1578,7 @@ void IconView::dragEnterEvent(QDragEnterEvent *e)
 
 /**
  * @brief 拖拽移动事件：更新拖拽目标反馈
- * @param e e
+ * @param e 事件对象
  */
 void IconView::dragMoveEvent(QDragMoveEvent *e)
 {
@@ -1590,7 +1590,7 @@ void IconView::dragMoveEvent(QDragMoveEvent *e)
 
 /**
  * @brief 拖放事件：处理文件或图标位置落下
- * @param e e
+ * @param e 事件对象
  */
 void IconView::dropEvent(QDropEvent *e)
 {
@@ -1703,7 +1703,7 @@ DesktopMenu::DesktopMenu(QWidget *parent)
 
 /**
  * @brief 标记危险操作（如删除确认）
- * @param action action
+ * @param action 动作对象
  */
 void DesktopMenu::markDanger(QAction *action)
 {

@@ -136,7 +136,7 @@ void HttpClient::sendData(const QByteArray &data)
 /**
  * @brief 构造并发送 HTTP 请求
  * @param url 地址
- * @param expectList expectList
+ * @param expectList 期望接收的数据标识列表
  */
 void HttpClient::request(const QUrl &url, bool expectList)
 {
@@ -155,7 +155,7 @@ void HttpClient::request(const QUrl &url, bool expectList)
 /**
  * @brief 处理网络应答数据
  * @param reply 网络应答
- * @param expectList expectList
+ * @param expectList 期望接收的数据标识列表
  */
 void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
 {
@@ -188,8 +188,8 @@ void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
 
 /**
  * @brief 解析服务端返回的 JSON 数据
- * @param body body
- * @param expectList expectList
+ * @param body 响应正文
+ * @param expectList 期望接收的数据标识列表
  * @return 处理结果
  */
 HttpClient::ParsedResponse HttpClient::parseResponse(const QByteArray &body, bool expectList)

@@ -60,7 +60,7 @@ int IconProvider::getIconSize()
 
 /**
  * @brief 返回指定索引处的图标
- * @param info info
+ * @param info 信息对象
  * @return 处理结果
  */
 QIcon IconProvider::icon(const QFileInfo &info) const

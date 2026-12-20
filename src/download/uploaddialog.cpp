@@ -337,9 +337,9 @@ void UploadDialog::onUpload()
 
 /**
  * @brief 显示上传结果
- * @param success success
+ * @param success 是否成功
  * @param msg 消息
- * @param md5 md5
+ * @param md5 MD5 校验值
  * @param id 标识符
  */
 void UploadDialog::onResult(bool success, const QString &msg, const QString &md5, int id)

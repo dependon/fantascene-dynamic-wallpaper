@@ -37,7 +37,7 @@ void IniManager::setValue(const QString &key, const QVariant &value)
 /**
  * @brief 读取配置项
  * @param key 键名
- * @param defaultValue defaultValue
+ * @param defaultValue 默认值
  * @return 处理结果
  */
 QVariant IniManager::value(const QString &key, const QVariant &defaultValue) const

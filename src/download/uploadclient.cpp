@@ -39,7 +39,7 @@ QString UploadClient::baseUrl() const
 /**
  * @brief 上传文件到服务端
  * @param filePath 文件路径
- * @param meta meta
+ * @param meta 元数据
  */
 void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
 {
@@ -100,7 +100,7 @@ void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
 /**
  * @brief 构造上传接口地址
  * @param url 地址
- * @param meta meta
+ * @param meta 元数据
  */
 void UploadClient::uploadUrl(const QString &url, const Meta &meta)
 {
@@ -124,7 +124,7 @@ void UploadClient::uploadUrl(const QString &url, const Meta &meta)
 /**
  * @brief 启动分片上传流程
  * @param filePath 文件路径
- * @param meta meta
+ * @param meta 元数据
  */
 void UploadClient::startChunked(const QString &filePath, const Meta &meta)
 {

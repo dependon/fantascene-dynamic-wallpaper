@@ -9,8 +9,8 @@ CustomSortFilterProxyModel::CustomSortFilterProxyModel(QObject *parent)
 
 /**
  * @brief 代理模型排序规则：决定两个图标项的先后顺序
- * @param left left
- * @param right right
+ * @param left 左边界值
+ * @param right 右边界值
  * @return 操作成功返回 true，否则返回 false
  */
 bool CustomSortFilterProxyModel::lessThan(const QModelIndex &left, const QModelIndex &right) const

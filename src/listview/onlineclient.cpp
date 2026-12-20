@@ -189,9 +189,9 @@ OnlineClient::~OnlineClient()
 
 /**
  * @brief 使用 curl 下载文件到本地
- * @param oldurl oldurl
- * @param outputFilePath outputFilePath
- * @param extraPath extraPath
+ * @param oldurl 原始 URL
+ * @param outputFilePath 输出文件路径
+ * @param extraPath 附加路径
  * @return 操作成功返回 true，否则返回 false
  */
 bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &outputFilePath, const QString &extraPath)
@@ -286,7 +286,7 @@ bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &ou
 
 /**
  * @brief 把字节数格式化为易读的体积字符串
- * @param fileNameSize fileNameSize
+ * @param fileNameSize 文件名长度（字节）
  * @return 字符串结果，失败时返回空字符串
  */
 QString OnlineClient::fileSizeToMString(const qint64  &fileNameSize)
@@ -330,7 +330,7 @@ void OnlineClient::on_btn_download_clicked()
 
 /**
  * @brief 槽函数：ClickedChange  
- * @param md5 md5
+ * @param md5 MD5 校验值
  */
 void OnlineClient::slotClickedChange(const QString &md5)
 {
@@ -378,7 +378,7 @@ void OnlineClient::slotClickedChange(const QString &md5)
 
 /**
  * @brief 槽函数：DoubleClickedChange  
- * @param md5 md5
+ * @param md5 MD5 校验值
  */
 void OnlineClient::slotDoubleClickedChange(const QString &md5)
 {
@@ -489,7 +489,7 @@ void OnlineClient::on_btn_search_clicked()
 
 /**
  * @brief 槽函数：ShowData  
- * @param datas datas
+ * @param datas 数据列表
  */
 void OnlineClient::slotShowData(const QList<VideoData> &datas)
 {
@@ -754,7 +754,7 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
 /**
  * @brief 下载失败时的处理
  * @param data 数据
- * @param errorMessage errorMessage
+ * @param errorMessage 错误信息
  */
 void OnlineClient::downloadError(const DownloadInfo &data, const QString &errorMessage)
 {

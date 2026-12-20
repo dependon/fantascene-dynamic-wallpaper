@@ -206,7 +206,7 @@ void MemoryMonitorWidget::setSize(int width, int height)
 
 /**
  * @brief 刷新内存使用率显示
- * @param usage usage
+ * @param usage 使用率
  */
 void MemoryMonitorWidget::updateMemoryUsage(const QVector<double> &usage)
 {

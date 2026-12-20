@@ -721,9 +721,9 @@ WId viewId;
 
 /**
  * @brief Windows 下挂钩截屏 Desktop Duplication 相关处理
- * @param nCode nCode
- * @param wParam wParam
- * @param lParam lParam
+ * @param nCode Windows 消息码
+ * @param wParam 消息参数（字）
+ * @param lParam 消息参数（长字）
  * @return 处理结果
  */
 LRESULT CALLBACK HookShoot(_In_ int nCode, _In_ WPARAM wParam,LPARAM lParam){
@@ -738,8 +738,8 @@ HWND _WORKERW = nullptr;
 
 /**
  * @brief Windows 枚举窗口回调：查找 WorkerW 桌面窗口
- * @param tophandle tophandle
- * @param topparamhandle topparamhandle
+ * @param tophandle 顶层窗口句柄
+ * @param topparamhandle 顶层参数窗口句柄
  * @return 处理结果
  */
 inline BOOL CALLBACK EnumWindowsProc(_In_ HWND tophandle, _In_ LPARAM topparamhandle)
@@ -1010,9 +1010,9 @@ void Wallpaper::showEvent(QShowEvent *event)
 
 /**
  * @brief 系统锁定/解锁状态变化处理
- * @param QString QString
- * @param key2value key2value
- * @param QStringList QStringList
+ * @param 字符串参数
+ * @param key2value 键值映射
+ * @param 字符串列表参数
  */
 void Wallpaper::onSysLockState(QString, QVariantMap key2value, QStringList) {
     if (key2value.value("Locked").value<bool>()) {
@@ -1529,7 +1529,7 @@ void Wallpaper::slotWallpaperEventChanged(bool bRet) {
 
 /**
  * @brief 显示/隐藏桌面时间组件
- * @param bVisible bVisible
+ * @param bVisible 是否可见
  */
 void Wallpaper::setTimeVisible(bool bVisible) {
     m_TimeVisible = bVisible;
@@ -1548,7 +1548,7 @@ void Wallpaper::setTimeVisible(bool bVisible) {
 #ifdef USE_CHARTS
 /**
  * @brief 显示/隐藏桌面 CPU 组件
- * @param bVisible bVisible
+ * @param bVisible 是否可见
  */
 void Wallpaper::setCpuVisible(bool bVisible) {
     m_CpuVisible = bVisible;
@@ -1570,7 +1570,7 @@ void Wallpaper::setCpuVisible(bool bVisible) {
 
 /**
  * @brief 显示/隐藏桌面内存组件
- * @param bVisible bVisible
+ * @param bVisible 是否可见
  */
 void Wallpaper::setMemoryVisible(bool bVisible) {
     m_MemoryVisible = bVisible;
@@ -1590,7 +1590,7 @@ void Wallpaper::setMemoryVisible(bool bVisible) {
 #endif
 /**
  * @brief 显示/隐藏桌面网速组件
- * @param bVisible bVisible
+ * @param bVisible 是否可见
  */
 void Wallpaper::setNetworkVisible(bool bVisible) {
     m_NetworkVisible = bVisible;
@@ -1648,7 +1648,7 @@ QCoreApplication::postEvent(eventsReciverWidget, press
 
 /**
  * @brief 显示/隐藏桌面图标
- * @param visble visble
+ * @param visble 是否可见
  */
 void Wallpaper::setIconVisble(bool visble) {
     if (m_iconView) {
