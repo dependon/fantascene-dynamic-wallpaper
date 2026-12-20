@@ -17,6 +17,7 @@
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QStyle>
+#include "utils/customtitlebar.h"
 
 UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
     : QDialog(parent), m_client(new UploadClient(host, port, this))
@@ -193,6 +194,7 @@ UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
     connect(m_client, &UploadClient::sigUploadResult, this, &UploadDialog::onResult);
 
     onModeChanged();
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 UploadDialog::~UploadDialog() {}

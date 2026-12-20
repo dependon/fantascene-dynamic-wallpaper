@@ -14,6 +14,7 @@
 #include "view.h"
 #include "application.h"
 #include "inimanager.h"
+#include "utils/customtitlebar.h"
 
 wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     QWidget(parent),
@@ -22,7 +23,7 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(680, 380);
-    setWindowTitle(tr("Wallpaper Engine Plugin"));
+    setWindowTitle(tr("壁纸引擎插件"));
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/film.svg").pixmap(16, 16));
@@ -57,6 +58,7 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     }
     ui->enginePath->setText(path);
     refresh(path);
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 /**
@@ -135,12 +137,12 @@ void wallpaperEnginePlugin::showView()
     m_view->setFiles(list);
     if (list.isEmpty()) {
         ui->viewContainer->hide();
-        setFixedSize(680, 380);
+        setFixedSize(680, 380 + TITLEBAR_HEIGHT);
         return;
     }
     ui->viewContainer->show();
     m_view->refresh();
-    setFixedSize(680, 640);
+    setFixedSize(680, 640 + TITLEBAR_HEIGHT);
 }
 
 /**

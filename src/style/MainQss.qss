@@ -33,6 +33,39 @@ QLabel {
     color: #18212F;
 }
 
+/* ---------- 自绘标题栏 ---------- */
+QWidget#appTitleBar {
+    background-color: #F7F9FC;
+    border-bottom: 1px solid #E3E8F0;
+}
+QLabel#appTitleText {
+    background: transparent;
+    color: #18212F;
+    font-size: 13px;
+    font-weight: 600;
+}
+QPushButton#titleBarBtn, QPushButton#titleCloseBtn {
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 0;
+    min-height: 28px;
+    max-height: 28px;
+    min-width: 34px;
+    max-width: 34px;
+    color: #5C6779;
+    font-size: 15px;
+    font-weight: 400;
+}
+QPushButton#titleBarBtn:hover {
+    background-color: #E9EEF6;
+    color: #18212F;
+}
+QPushButton#titleCloseBtn:hover {
+    background-color: #E5484D;
+    color: #FFFFFF;
+}
+
 /* ---------- 状态胶囊 ---------- */
 QLabel#lbl_status {
     padding: 3px 10px;

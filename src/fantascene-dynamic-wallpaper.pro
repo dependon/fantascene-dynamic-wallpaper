@@ -152,6 +152,7 @@ SOURCES += main.cpp \
     download/customwebengineview.cpp \
     db/dbmanager.cpp \
     utils/clientutils.cpp \
+    utils/customtitlebar.cpp \
     utils/desktoputils.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
@@ -201,6 +202,7 @@ HEADERS += \
     download/customwebengineview.h \
     db/dbmanager.h \
     utils/clientutils.h \
+    utils/customtitlebar.h \
     utils/desktoputils.h
 
 RESOURCES += \

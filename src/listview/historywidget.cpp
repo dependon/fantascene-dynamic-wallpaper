@@ -2,6 +2,7 @@
 #include "ui_historywidget.h"
 #include "view.h"
 #include "application.h"
+#include "utils/customtitlebar.h"
 #include "playlistsettingdialog.h"
 #include "db/dbmanager.h"
 #include <QFileDialog>
@@ -48,7 +49,7 @@ historyWidget::historyWidget(QWidget *parent) :
 
     m_viewHistory = new view(this);
     ui->verticalLayout->addWidget(m_viewHistory);
-    setWindowTitle(tr("Wallpaper History"));
+    setWindowTitle(tr("历史壁纸"));
 
     connect(dApp, &Application::addPaperView, m_viewHistory, &view::addPath);
     //文件
@@ -81,6 +82,7 @@ historyWidget::historyWidget(QWidget *parent) :
     connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::hide);
     updateCounts();
 
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 historyWidget::~historyWidget()

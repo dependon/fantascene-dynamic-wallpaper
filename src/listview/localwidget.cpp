@@ -2,6 +2,7 @@
 #include "ui_localwidget.h"
 #include "view.h"
 #include "../application.h"
+#include "utils/customtitlebar.h"
 #include <QStandardPaths>
 #include <QDirIterator>
 #include <QFileSystemWatcher>
@@ -29,7 +30,7 @@ LocalWidget::LocalWidget(QWidget *parent) :
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    setWindowTitle(tr("Wallpaper Local"));
+    setWindowTitle(tr("本地壁纸"));
     resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
 
     // ---- QSS v2：图标与变体 ----
@@ -80,6 +81,7 @@ LocalWidget::LocalWidget(QWidget *parent) :
 
     QString str=tr("Please place the local video on:");
     ui->label->setText(str+m_strLocalPATH);
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 /**

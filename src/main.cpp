@@ -25,6 +25,7 @@
 #include "wallpaper.h"
 #include "dbuswallpaperservice.h"
 #include "settingwindow.h"
+#include "utils/customtitlebar.h"
 #ifdef HAVE_LAYER_SHELL_QT
 #include "utils/wayland_utils.h"
 #endif
@@ -234,9 +235,9 @@ int main(int argc, char *argv[])
     QMainWindow *mainwindw = new QMainWindow();
     settingWindow *window = new settingWindow(mainwindw, mainwindw);
     mainwindw->setCentralWidget(window);
-    mainwindw->setFixedSize(QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT));
-    mainwindw->setWindowTitle(QObject::tr("fantacy"));
+    mainwindw->setWindowTitle(QObject::tr("星火壁纸"));
     mainwindw->setWindowIcon(QIcon(":/install/wallpaper.png"));
+    FramelessWindowHelper::installOnMainWindow(mainwindw, mainwindw->windowTitle());
     mainwindw->move(QGuiApplication::primaryScreen()->geometry().center() - mainwindw->rect().center());
 
     if (layerShellUnavailable) {

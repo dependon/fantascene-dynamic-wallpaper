@@ -4,6 +4,7 @@
 #include <QIcon>
 #include <QUrl>
 #include <QScreen>
+#include "utils/customtitlebar.h"
 
 DownloadWidget::DownloadWidget(QWidget *parent) :
     QWidget(parent),
@@ -43,7 +44,8 @@ DownloadWidget::DownloadWidget(QWidget *parent) :
         // 当前语言环境不是中文
         ui->comboBox->setCurrentIndex(0);
     }
-    setWindowTitle(tr("Download"));
+    setWindowTitle(tr("下载渠道"));
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 DownloadWidget::~DownloadWidget()

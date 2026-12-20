@@ -2,6 +2,7 @@
 #include "ui_othersetdialog.h"
 #include "ini/inimanager.h"
 #include "application.h"
+#include "utils/customtitlebar.h"
 #include <QColorDialog>
 #include <QIcon>
 #include <QLabel>
@@ -136,7 +137,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
 
     ui->checkBoxNetworkVisible->setChecked(bNetworkVisible);
 
-    this->setWindowTitle(tr("Other Display Tools"));
+    this->setWindowTitle(tr("其他显示控件"));
 
     connect(ui->trSlider, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     connect(ui->trSlider_cpu, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
@@ -144,6 +145,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     connect(ui->trSlider_network, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     refreshColorUi();
     updateTransparencyLabels();
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 /**

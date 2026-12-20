@@ -46,6 +46,7 @@ const QString PIC_DIR_PATH =   QDir::homePath() +
 
 #define APP_VERSION "2.1.7"
 
+#define TITLEBAR_HEIGHT 36
 #define MAINWINDOWWIDTH 1060
 #define MAINWINDOWHEIGHT 720
 #define LOCALWINDOWWIDTH 900

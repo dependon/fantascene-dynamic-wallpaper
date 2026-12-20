@@ -3,6 +3,7 @@
 
 #include "application.h"
 #include "utils/clientutils.h"
+#include "utils/customtitlebar.h"
 #include <QIcon>
 
 PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
@@ -12,7 +13,7 @@ PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(460, 270);
-    setWindowTitle(tr("Playlist Settings"));
+    setWindowTitle(tr("循环播放设置"));
 
     ui->label_headerIcon->setPixmap(QIcon(":/icons/refresh.svg").pixmap(16, 16));
     ui->okBtn->setIcon(QIcon(":/icons/check-white.svg"));
@@ -31,6 +32,7 @@ PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
     int timer = dApp->m_PlaylistTimer > 0 ? dApp->m_PlaylistTimer : 600;
     ui->timeEdit->setText(QString::number(timer));
     refreshState();
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 PlaylistSettingDialog::~PlaylistSettingDialog()

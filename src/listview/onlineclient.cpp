@@ -15,6 +15,7 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #include <QMessageBox>
 #include <QMutexLocker>
 #include "application.h"
+#include "utils/customtitlebar.h"
 #include "downloadmanager.h"
 #ifdef FANTASCENE_USE_HTTP
 #include "uploaddialog.h"
@@ -57,7 +58,7 @@ OnlineClient::OnlineClient(QWidget *parent) :
     ui(new Ui::OnlineClient)
 {
     ui->setupUi(this);
-    setWindowTitle(tr("Spark-Hub"));
+    setWindowTitle(tr("星火仓库"));
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(1090, 700);
 
@@ -180,6 +181,7 @@ OnlineClient::OnlineClient(QWidget *parent) :
          dlg.exec();
      });
 #endif
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 OnlineClient::~OnlineClient()

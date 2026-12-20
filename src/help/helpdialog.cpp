@@ -8,6 +8,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QUrl>
+#include "utils/customtitlebar.h"
 
 namespace {
 QPushButton *makeLinkRow(QWidget *parent, const QString &iconPath, const QString &title,
@@ -60,7 +61,7 @@ HelpDialog::HelpDialog(QWidget *parent) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(600, 640);
-    this->setWindowTitle(tr("Help"));
+    this->setWindowTitle(tr("帮助"));
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/help.svg").pixmap(16, 16));
@@ -79,7 +80,9 @@ HelpDialog::HelpDialog(QWidget *parent) :
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("Gitee 项目"),
                                            QStringLiteral("https://gitee.com/liuminghang/fantascene-dynamic-wallpaper"), 250));
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("GitHub 项目"),
-                                           QStringLiteral("https://github.com/dependon/fantascene-dynamic-wallpaper"), 250));
+                                            QStringLiteral("https://github.com/dependon/fantascene-dynamic-wallpaper"), 250));
+
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 HelpDialog::~HelpDialog()

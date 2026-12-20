@@ -21,6 +21,7 @@
 #include "moresetting.h"
 #include "ui_moresetting.h"
 #include "application.h"
+#include "utils/customtitlebar.h"
 
 #include <QTimer>
 #include <QDBusInterface>
@@ -36,7 +37,7 @@ MoreSetting::MoreSetting(QWidget *parent) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     resize(1000, 640);
-    this->setWindowTitle(tr("Advanced Settings"));
+    this->setWindowTitle(tr("高级设置"));
 
     // ---- QSS v2：图标与变体 ----
     ui->moreIcon->setPixmap(QIcon(":/icons/sliders.svg").pixmap(18, 18));
@@ -113,6 +114,7 @@ MoreSetting::MoreSetting(QWidget *parent) :
     m_languageMap["el"] = u8"Ελληνική γλώσσα";
 
     setLanguageCombox();
+    FramelessWindowHelper::install(this, windowTitle());
 }
 
 MoreSetting::~MoreSetting()

@@ -684,7 +684,7 @@ void settingWindow::showMe()
 {
     if (m_parentMainWindow)
     {
-        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT);
+        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT);
         m_parentMainWindow->show();
         m_parentMainWindow->activateWindow();
     }
@@ -1126,7 +1126,7 @@ void settingWindow::on_history_clicked()
 {
     if (!m_history) {
         m_history = new historyWidget();
-        m_history->resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
+        m_history->resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT + TITLEBAR_HEIGHT);
         m_history->showNormal();
         m_history->move(QGuiApplication::primaryScreen()->geometry().center() - m_history->rect().center());
     } else {
@@ -1310,9 +1310,9 @@ void settingWindow::showEvent(QShowEvent *event)
 {
     if(m_parentMainWindow)
     {
-        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH-1, MAINWINDOWHEIGHT));
+        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH-1, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT));
         repaint();
-        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT));
+        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT));
     }
 
     QWidget::showEvent(event);
@@ -1458,7 +1458,7 @@ void settingWindow::activeWindow()
 {
     this->show();
     if (m_parentMainWindow) {
-        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT);
+        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT);
         m_parentMainWindow->show();
         m_parentMainWindow->activateWindow();
     }
@@ -1810,7 +1810,7 @@ void settingWindow::on_localBtn_clicked()
 {
     if (!m_local) {
         m_local = new LocalWidget();
-        m_local->resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
+        m_local->resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT + TITLEBAR_HEIGHT);
         m_local->showNormal();
         m_local->move(QGuiApplication::primaryScreen()->geometry().center() - m_local->rect().center());
     } else {
