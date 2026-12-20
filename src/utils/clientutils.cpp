@@ -10,11 +10,21 @@
 
 namespace ClientUtils {
 
+/**
+ * @brief 计算文件的 MD5 校验值（十六进制字符串）
+ * @param data 数据
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString md5Hex(const QByteArray &data)
 {
     return QCryptographicHash::hash(data, QCryptographicHash::Md5).toHex();
 }
 
+/**
+ * @brief 判断是否为旧版占位缩略图
+ * @param img img
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool isLegacyPlaceholderThumbnail(const QImage &img)
 {
     if (img.isNull() || img.width() != 256 || img.height() != 144) {
@@ -38,6 +48,11 @@ bool isLegacyPlaceholderThumbnail(const QImage &img)
     return redCount > 100;
 }
 
+/**
+ * @brief 清理旧版占位缩略图文件
+ * @param dirPath 目录路径
+ * @return 整数结果
+ */
 int cleanupLegacyPlaceholderThumbnails(const QString &dirPath)
 {
     QDir dir(dirPath);
@@ -57,6 +72,11 @@ int cleanupLegacyPlaceholderThumbnails(const QString &dirPath)
     return removed;
 }
 
+/**
+ * @brief 格式化播放列表切换间隔的显示文本
+ * @param seconds seconds
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString formatPlaylistInterval(int seconds)
 {
     const auto translate = [](const char *text) {

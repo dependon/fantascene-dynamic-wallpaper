@@ -18,6 +18,10 @@ MediaPluginWidget::~MediaPluginWidget()
     delete ui;
 }
 
+/**
+ * @brief 设置播放器后端类型
+ * @param type 类型
+ */
 void MediaPluginWidget::setType(VideoWidgetType type)
 {
     if (type == Type_Mpv)
@@ -57,6 +61,10 @@ void MediaPluginWidget::setType(VideoWidgetType type)
     }
 }
 
+/**
+ * @brief 设置并播放指定壁纸文件（DBus 接口）
+ * @param path 路径
+ */
 void MediaPluginWidget::setFile(const QString &path)
 {
     m_currentVideo = path;
@@ -75,6 +83,9 @@ void MediaPluginWidget::setFile(const QString &path)
     }
 }
 
+/**
+ * @brief 开始播放当前壁纸
+ */
 void MediaPluginWidget::play()
 {
     if (m_currentType == Type_Mpv)
@@ -89,6 +100,9 @@ void MediaPluginWidget::play()
     }
 }
 
+/**
+ * @brief 停止线程或网络请求
+ */
 void MediaPluginWidget::stop()
 {
     if (m_currentType == Type_Mpv)
@@ -103,6 +117,9 @@ void MediaPluginWidget::stop()
     }
 }
 
+/**
+ * @brief 暂停播放
+ */
 void MediaPluginWidget::pause()
 {
     if (m_currentType == Type_Mpv)
@@ -117,6 +134,10 @@ void MediaPluginWidget::pause()
     }
 }
 
+/**
+ * @brief 设置播放器音量
+ * @param value 值
+ */
 void MediaPluginWidget::setVolume(int value)
 {
     if (m_currentType == Type_Mpv)
@@ -136,6 +157,10 @@ void MediaPluginWidget::setVolume(int value)
     }
 }
 
+/**
+ * @brief 设置视频宽高比
+ * @param value 值
+ */
 void MediaPluginWidget::setAspect(double value)
 {
     if(m_mpv)
@@ -146,6 +171,11 @@ void MediaPluginWidget::setAspect(double value)
 
 }
 
+/**
+ * @brief 设置播放器属性
+ * @param name 名称
+ * @param value 值
+ */
 void MediaPluginWidget::setProperty(const QString &name, const QVariant &value)
 {
     if(m_mpv)
@@ -154,6 +184,11 @@ void MediaPluginWidget::setProperty(const QString &name, const QVariant &value)
     }
 }
 
+/**
+ * @brief 获取播放器属性
+ * @param name 名称
+ * @return 处理结果
+ */
 QVariant MediaPluginWidget::getProperty(const QString &name) const
 {
     QVariant reValue;

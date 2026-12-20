@@ -197,6 +197,11 @@ UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
 
 UploadDialog::~UploadDialog() {}
 
+/**
+ * @brief 设置结果文本标签
+ * @param text 文本
+ * @param state 状态
+ */
 void UploadDialog::setResultText(const QString &text, const QString &state)
 {
     m_result->setText(text);
@@ -205,6 +210,10 @@ void UploadDialog::setResultText(const QString &text, const QString &state)
     m_result->style()->polish(m_result);
 }
 
+/**
+ * @brief 应用用户选择的文件到界面
+ * @param path 路径
+ */
 void UploadDialog::applyChosenFile(const QString &path)
 {
     if (path.isEmpty())
@@ -218,6 +227,9 @@ void UploadDialog::applyChosenFile(const QString &path)
     }
 }
 
+/**
+ * @brief 上传模式切换处理
+ */
 void UploadDialog::onModeChanged()
 {
     const bool fileMode = m_btnFile->isChecked();
@@ -234,6 +246,10 @@ void UploadDialog::onModeChanged()
     setResultText(tr("提交后进入审核队列，审核通过后自动上架"));
 }
 
+/**
+ * @brief 拖拽进入事件：判断是否接受拖入的数据
+ * @param event 事件
+ */
 void UploadDialog::dragEnterEvent(QDragEnterEvent *event)
 {
     if (m_btnFile->isChecked() && event->mimeData()->hasUrls()) {
@@ -243,6 +259,10 @@ void UploadDialog::dragEnterEvent(QDragEnterEvent *event)
     }
 }
 
+/**
+ * @brief 拖放事件：处理文件或图标位置落下
+ * @param event 事件
+ */
 void UploadDialog::dropEvent(QDropEvent *event)
 {
     if (!m_btnFile->isChecked()) {
@@ -261,6 +281,9 @@ void UploadDialog::dropEvent(QDropEvent *event)
     QDialog::dropEvent(event);
 }
 
+/**
+ * @brief 打开文件选择对话框
+ */
 void UploadDialog::onChooseFile()
 {
     QString path = QFileDialog::getOpenFileName(this, tr("选择视频文件"), QString(),
@@ -268,6 +291,9 @@ void UploadDialog::onChooseFile()
     applyChosenFile(path);
 }
 
+/**
+ * @brief 开始上传操作
+ */
 void UploadDialog::onUpload()
 {
     UploadClient::Meta meta;
@@ -309,6 +335,13 @@ void UploadDialog::onUpload()
     }
 }
 
+/**
+ * @brief 显示上传结果
+ * @param success success
+ * @param msg 消息
+ * @param md5 md5
+ * @param id 标识符
+ */
 void UploadDialog::onResult(bool success, const QString &msg, const QString &md5, int id)
 {
     m_btnUpload->setEnabled(true);

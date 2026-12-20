@@ -51,6 +51,9 @@ DownloadWidget::~DownloadWidget()
     delete ui;
 }
 
+/**
+ * @brief 响应界面元素「loadBtn」点击的槽函数
+ */
 void DownloadWidget::on_loadBtn_clicked()
 {
     QUrl url(ui->comboBox->currentText());

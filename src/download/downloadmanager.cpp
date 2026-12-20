@@ -9,6 +9,10 @@ DownloadManager::DownloadManager(QObject *parent) : QObject(parent)
     thread->start();
 }
 
+/**
+ * @brief 添加下载任务到队列
+ * @param data 数据
+ */
 void DownloadManager::addDownload(const DownloadInfo &data)
 {
     bool isNull =false;
@@ -33,6 +37,9 @@ void DownloadManager::addDownload(const DownloadInfo &data)
     }
 }
 
+/**
+ * @brief 按队列顺序启动下载任务
+ */
 void DownloadManager::processDownloadQueue()
 {
     QMutexLocker locker(&m_mutex);

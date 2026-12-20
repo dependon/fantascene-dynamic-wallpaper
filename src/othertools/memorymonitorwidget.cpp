@@ -107,6 +107,11 @@ MemoryMonitorWidget::MemoryMonitorWidget(QWidget *parent) : QWidget(parent)
 
 }
 
+/**
+ * @brief 移动监控组件位置
+ * @param x X 坐标
+ * @param y Y 坐标
+ */
 void MemoryMonitorWidget::setMove(int x, int y)
 {
     if( x <= 0 && y <= 0 )
@@ -125,6 +130,10 @@ void MemoryMonitorWidget::setMove(int x, int y)
     }
 }
 
+/**
+ * @brief 设置监控组件颜色
+ * @param color 颜色
+ */
 void MemoryMonitorWidget::setColor(const QColor &color)
 {
     // 设置轮廓颜色和宽度
@@ -135,6 +144,10 @@ void MemoryMonitorWidget::setColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置字体颜色
+ * @param color 颜色
+ */
 void MemoryMonitorWidget::setFontColor(const QColor &color)
 {
     if(m_memoryChart && m_memoryAxisX && m_memoryAxisY)
@@ -155,6 +168,10 @@ void MemoryMonitorWidget::setFontColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置背景颜色
+ * @param color 颜色
+ */
 void MemoryMonitorWidget::setBackgroundColor(const QColor &color)
 {
     if(m_memoryChart && m_memoryAxisX && m_memoryAxisY)
@@ -170,6 +187,11 @@ void MemoryMonitorWidget::setBackgroundColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置组件尺寸
+ * @param width 宽度
+ * @param height 高度
+ */
 void MemoryMonitorWidget::setSize(int width, int height)
 {
     if(width>0 && height > 0)
@@ -182,6 +204,10 @@ void MemoryMonitorWidget::setSize(int width, int height)
     }
 }
 
+/**
+ * @brief 刷新内存使用率显示
+ * @param usage usage
+ */
 void MemoryMonitorWidget::updateMemoryUsage(const QVector<double> &usage)
 {
     m_memorySeries->clear();
@@ -195,6 +221,9 @@ void MemoryMonitorWidget::updateMemoryUsage(const QVector<double> &usage)
     }
 }
 
+/**
+ * @brief 刷新内存监控标题文本
+ */
 void MemoryMonitorWidget::updateMemoryTitle()
 {
     m_memoryChart->setTitle(QString("Memory (%1)").arg(m_monitor->memoryInfo));

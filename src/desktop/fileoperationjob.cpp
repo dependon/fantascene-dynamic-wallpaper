@@ -37,6 +37,9 @@ FileOperationJob::FileOperationJob(QObject *parent) : QObject(parent)
 
 }
 
+/**
+ * @brief 文件操作任务开始执行
+ */
 void FileOperationJob::jobStart()
 {
     if (origList.isEmpty() && origList1.isEmpty()) {
@@ -266,6 +269,12 @@ void FileOperationJob::jobStart()
     Q_EMIT jobDone();
 }
 
+/**
+ * @brief 递归复制目录及其内容
+ * @param srcFilePath srcFilePath
+ * @param tgtFilePath tgtFilePath
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool copyRecursively(QString srcFilePath, QString tgtFilePath)
 {
     QFileInfo srcFileInfo(srcFilePath);

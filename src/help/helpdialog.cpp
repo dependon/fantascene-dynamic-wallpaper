@@ -87,6 +87,9 @@ HelpDialog::~HelpDialog()
     delete ui;
 }
 
+/**
+ * @brief 响应界面元素「closeBtn」点击的槽函数
+ */
 void HelpDialog::on_closeBtn_clicked()
 {
     close();

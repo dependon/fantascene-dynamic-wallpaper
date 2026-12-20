@@ -103,6 +103,13 @@ static QIcon dangerTrashIcon()
     return QIcon(pm);
 }
 
+/**
+ * @brief 读取桌面图标视图设置
+ * @param path 路径
+ * @param group 分组
+ * @param key 键名
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString IconView::readSettings(const QString &path, const QString &group, const QString &key)
 {
     QSettings settings(path, QSettings::IniFormat);
@@ -596,18 +603,27 @@ void IconView::showContextMenu()
     m_menu->exec(QCursor::pos());
 }
 
+/**
+ * @brief 打开桌面设置对话框
+ */
 void IconView::slotsDesktopSettings()
 {
     // 直达主设置窗口
     Q_EMIT dApp->sigActiveWindow();
 }
 
+/**
+ * @brief 将选中图片设为壁纸
+ */
 void IconView::slotsChangeWallpaper()
 {
     // 空白处「更改壁纸」：复用 F3 的主窗口唤起通路
     Q_EMIT dApp->sigWallpaperAction();
 }
 
+/**
+ * @brief 响应图标文字颜色模式变化
+ */
 void IconView::slotsTextColorChanged()
 {
     QAction *action = qobject_cast<QAction*>(sender());
@@ -622,6 +638,10 @@ void IconView::slotsTextColorChanged()
     viewport()->update();
 }
 
+/**
+ * @brief 刷新背景亮度采样值（用于自动文字颜色）
+ * @param wallpaperPath wallpaperPath
+ */
 void IconView::refreshBgLuminance(const QString &wallpaperPath)
 {
     // 图片壁纸：估算平均亮度；视频/无效路径：交由委托回退到默认阴影方案
@@ -630,6 +650,9 @@ void IconView::refreshBgLuminance(const QString &wallpaperPath)
     viewport()->update();
 }
 
+/**
+ * @brief 执行用户注册的桌面动作
+ */
 void IconView::slotsCustomActionTriggered()
 {
     QAction *action = qobject_cast<QAction*>(sender());
@@ -660,6 +683,9 @@ void IconView::slotsCustomActionTriggered()
     }
 }
 
+/**
+ * @brief 显示选中文件的属性窗口
+ */
 void IconView::showProperties()
 {
     QModelIndexList indexes = selectedIndexes();
@@ -726,6 +752,9 @@ void IconView::showProperties()
     QMessageBox::information(this, tr("Properties"), body);
 }
 
+/**
+ * @brief 响应系统文件动作触发
+ */
 void IconView::onActionTriggered()
 {
     QAction* action = qobject_cast<QAction*>(sender());
@@ -748,6 +777,9 @@ void IconView::onActionTriggered()
     }
 }
 
+/**
+ * @brief 响应“设为壁纸”之外的自定义动作
+ */
 void IconView::onSetOhterActionTriggered()
 {
     QString filePath = QFileDialog::getOpenFileName(nullptr,tr("Please Select App"),"/usr/share/applications/");
@@ -780,6 +812,9 @@ void IconView::onSetOhterActionTriggered()
     }
 }
 
+/**
+ * @brief 响应新建动作（新建文件夹/文本等）
+ */
 void IconView::onNewActionTriggered()
 {
     QAction* action = qobject_cast<QAction*>(sender());
@@ -794,6 +829,9 @@ void IconView::onNewActionTriggered()
     }
 }
 
+/**
+ * @brief 启动目录变化监听
+ */
 void IconView::startFileSystemWatcher()
 {
     fileSystemWatcher = new QFileSystemWatcher(this);
@@ -801,6 +839,10 @@ void IconView::startFileSystemWatcher()
     fileSystemWatcher->addPath(m_rootPath);
 }
 
+/**
+ * @brief 目录内容变化时的刷新处理
+ * @param path 路径
+ */
 void IconView::handleDirectoryChanged(const QString &path)
 {
     // QFileSystemModel 自带目录监视会自动刷新条目；已保存的图标位置在
@@ -808,6 +850,10 @@ void IconView::handleDirectoryChanged(const QString &path)
     Q_UNUSED(path)
 }
 
+/**
+ * @brief 图标项位置变化后的处理
+ * @param indexes 索引集合
+ */
 void IconView::onindexesMoved(const QModelIndexList &indexes)
 {
     QMutexLocker locker(&m_mutex);
@@ -821,6 +867,9 @@ void IconView::onindexesMoved(const QModelIndexList &indexes)
     saveDragPositions();
 }
 
+/**
+ * @brief 刷新图标视图
+ */
 void IconView::onIconRefreash()
 {
     // F5：清空手动位置，恢复自动排列
@@ -829,6 +878,11 @@ void IconView::onIconRefreash()
     QListView::doItemsLayout();
 }
 
+/**
+ * @brief 把图片复制到系统剪贴板
+ * @param paths 路径列表
+ * @param type 类型
+ */
 void IconView::copyImageToClipboard(const QStringList &paths ,CopyOrCut type )
 {
     //  Get clipboard
@@ -862,6 +916,10 @@ void IconView::copyImageToClipboard(const QStringList &paths ,CopyOrCut type )
     cb->setMimeData(newMimeData, QClipboard::Clipboard);
 }
 
+/**
+ * @brief 在选中目录打开终端
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString IconView::terminalPath()
 {
     const static QString deepin_default_term = QStringLiteral("/usr/lib/deepin-daemon/default-terminal");
@@ -897,12 +955,20 @@ QString IconView::terminalPath()
     return QStandardPaths::findExecutable("xterm");
 }
 
+/**
+ * @brief 设置图标文字字号
+ * @param size 尺寸
+ */
 void IconView::setIconTextSize(int size)
 {
     setGridSize(QSize(size, size));
     setIconSize(QSize(size/2, size/2));
 }
 
+/**
+ * @brief 以默认程序打开可执行文件
+ * @param isExe isExe
+ */
 void IconView::openExeFile(bool isExe)
 {
     QProcess *proc = new QProcess;
@@ -938,6 +1004,9 @@ void IconView::saveDragPositions()
     DesktopUtils::saveIconPositions(dragPositions);
 }
 
+/**
+ * @brief 加载持久化的图标位置
+ */
 void IconView::loadDragPositions()
 {
     QMutexLocker locker(&m_mutex);
@@ -945,6 +1014,9 @@ void IconView::loadDragPositions()
     applyPositionsToLayout();
 }
 
+/**
+ * @brief 把保存的位置应用到图标布局
+ */
 void IconView::applyPositionsToLayout()
 {
     // 基类构造期间的 polish 事件会虚调用 doItemsLayout()，此时 setModel()
@@ -978,6 +1050,10 @@ void IconView::applyPositionsToLayout()
     }
 }
 
+/**
+ * @brief 按屏幕分辨率缩放已保存的位置
+ * @param factor 缩放系数
+ */
 void IconView::scaleDragPositions(double factor)
 {
     if (qFuzzyCompare(factor, 1.0)) {
@@ -997,6 +1073,14 @@ void IconView::scaleDragPositions(double factor)
     saveDragPositions();
 }
 
+/**
+ * @brief 把文件移动到指定图标位置（实际移动文件）
+ * @param listView listView
+ * @param proxyModel proxyModel
+ * @param filePath 文件路径
+ * @param x X 坐标
+ * @param y Y 坐标
+ */
 void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *proxyModel, const QString &filePath, int x, int y)
 {
     QTimer::singleShot(1000,[=]
@@ -1037,6 +1121,9 @@ void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *pr
     });
 }
 
+/**
+ * @brief 执行图标项布局（重排并应用位置）
+ */
 void IconView::doItemsLayout()
 {
     if (model() == nullptr) {
@@ -1048,16 +1135,29 @@ void IconView::doItemsLayout()
     applyPositionsToLayout();
 }
 
+/**
+ * @brief 水平翻转图标布局
+ * @param x X 坐标
+ * @return 整数结果
+ */
 int IconView::flipX(int x) const
 {
     return qMax(viewport()->width(), contentsSize().width()) - x;
 }
 
+/**
+ * @brief 水平翻转图标布局
+ * @param p p
+ * @return 整数结果
+ */
 QPoint IconView::flipX(const QPoint &p) const
 {
     return QPoint(flipX(p.x()), p.y());
 }
 
+/**
+ * @brief 复制选中文件
+ */
 void IconView::copyFile()
 {
     QModelIndexList list = this->selectedIndexes();
@@ -1070,6 +1170,9 @@ void IconView::copyFile()
     copyImageToClipboard(addlist,CopyOrCut_COPY);
 }
 
+/**
+ * @brief 剪切选中文件
+ */
 void IconView::cutFile()
 {
     QModelIndexList list = this->selectedIndexes();
@@ -1082,6 +1185,9 @@ void IconView::cutFile()
     copyImageToClipboard(addlist,CopyOrCut_CUT);
 }
 
+/**
+ * @brief 暂停或恢复文件操作
+ */
 void IconView::pauseFile()
 {
     const QMimeData *mime = QApplication::clipboard()->mimeData();
@@ -1121,6 +1227,9 @@ void IconView::pauseFile()
     fileOpThread->start();
 }
 
+/**
+ * @brief 打开选中文件或目录
+ */
 void IconView::openFile()
 {
     openExeFile(true);
@@ -1142,6 +1251,9 @@ QString parseTrashInfoPath(const QString &content)
 }
 }
 
+/**
+ * @brief 删除文件到回收站并弹确认框
+ */
 void IconView::deleteFile()
 {
     QModelIndexList list = this->selectedIndexes();
@@ -1200,6 +1312,9 @@ void IconView::deleteFile()
     }
 }
 
+/**
+ * @brief 撤销删除（从回收站恢复）
+ */
 void IconView::undoDelete()
 {
     if (m_undoTrash.isEmpty()) {
@@ -1237,11 +1352,17 @@ void IconView::undoDelete()
     Q_UNUSED(restored)
 }
 
+/**
+ * @brief 重命名选中文件
+ */
 void IconView::renameFile()
 {
     edit(selectedIndexes().first());
 }
 
+/**
+ * @brief 新建文件夹
+ */
 void IconView::slotsnewFolder()
 {
     QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
@@ -1256,6 +1377,9 @@ void IconView::slotsnewFolder()
     }
 }
 
+/**
+ * @brief 新建文本文件
+ */
 void IconView::slotsnewTxt()
 {
     QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
@@ -1276,6 +1400,9 @@ void IconView::slotsnewTxt()
     }
 }
 
+/**
+ * @brief 在桌面打开终端
+ */
 void IconView::slotsopenTerminal()
 {
     QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
@@ -1283,6 +1410,9 @@ void IconView::slotsopenTerminal()
     QProcess::startDetached(terminalPath());
 }
 
+/**
+ * @brief 切换为小图标
+ */
 void IconView::slotsIconSizeSmall()
 {
     scaleDragPositions(double(ICONSIZE_SMALL) / double(m_currentSize));
@@ -1294,6 +1424,9 @@ void IconView::slotsIconSizeSmall()
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_SMALL);
 }
 
+/**
+ * @brief 切换为中图标
+ */
 void IconView::slotsIconSizeMedium()
 {
     scaleDragPositions(double(ICONSIZE_MEDIUM) / double(m_currentSize));
@@ -1305,6 +1438,9 @@ void IconView::slotsIconSizeMedium()
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_MEDIUM);
 }
 
+/**
+ * @brief 切换为大图标
+ */
 void IconView::slotsIconSizeBig()
 {
     scaleDragPositions(double(ICONSIZE_BIG) / double(m_currentSize));
@@ -1316,12 +1452,18 @@ void IconView::slotsIconSizeBig()
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_BIG);
 }
 
+/**
+ * @brief 显示壁纸相关右键菜单动作
+ */
 void IconView::slotsWallpaperAction()
 {
     //设置壁纸
     Q_EMIT dApp->sigWallpaperAction();
 }
 
+/**
+ * @brief 按指定方式排序图标
+ */
 void IconView::slotsSort()
 {
     dragPositions.clear();
@@ -1338,11 +1480,19 @@ void IconView::slotsSort()
 
 }
 
+/**
+ * @brief 重绘事件：绘制控件内容
+ * @param e e
+ */
 void IconView::paintEvent(QPaintEvent *e)
 {
     return QListView::paintEvent(e);
 }
 
+/**
+ * @brief 鼠标按下事件：处理选中与拖拽起始
+ * @param e e
+ */
 void IconView::mousePressEvent(QMouseEvent *e)
 {
     mLastPos = e->pos();
@@ -1350,22 +1500,38 @@ void IconView::mousePressEvent(QMouseEvent *e)
     QListView::mousePressEvent(e);
 }
 
+/**
+ * @brief 鼠标移动事件：处理拖拽与多选
+ * @param e e
+ */
 void IconView::mouseMoveEvent(QMouseEvent *e)
 {
     return QListView::mouseMoveEvent(e);
 }
 
+/**
+ * @brief 鼠标释放事件：完成拖拽或点击选择
+ * @param e e
+ */
 void IconView::mouseReleaseEvent(QMouseEvent *e)
 {
     Q_EMIT sigMouseClick(1);
     return QListView::mouseReleaseEvent(e);
 }
 
+/**
+ * @brief 焦点离开事件：清理键入搜索缓冲
+ * @param e e
+ */
 void IconView::focusOutEvent(QFocusEvent *e)
 {
     return QListView::focusOutEvent(e);
 }
 
+/**
+ * @brief 关闭事件：保存状态并清理资源
+ * @param e e
+ */
 void IconView::closeEvent(QCloseEvent *e)
 {
     return QListView::closeEvent(e);
@@ -1392,6 +1558,10 @@ void IconView::wheelEvent(QWheelEvent *e)
     return QListView::wheelEvent(e);
 }
 
+/**
+ * @brief 拖拽进入事件：判断是否接受拖入的数据
+ * @param e e
+ */
 void IconView::dragEnterEvent(QDragEnterEvent *e)
 {
     if (e->mimeData()->hasUrls()) {
@@ -1406,6 +1576,10 @@ void IconView::dragEnterEvent(QDragEnterEvent *e)
     }
 }
 
+/**
+ * @brief 拖拽移动事件：更新拖拽目标反馈
+ * @param e e
+ */
 void IconView::dragMoveEvent(QDragMoveEvent *e)
 {
     if (this == e->source()) {
@@ -1414,6 +1588,10 @@ void IconView::dragMoveEvent(QDragMoveEvent *e)
     e->accept();
 }
 
+/**
+ * @brief 拖放事件：处理文件或图标位置落下
+ * @param e e
+ */
 void IconView::dropEvent(QDropEvent *e)
 {
     if (this != e->source()) {
@@ -1443,6 +1621,10 @@ void IconView::dropEvent(QDropEvent *e)
     QListView::dropEvent(e);
 }
 
+/**
+ * @brief 键盘按下事件：处理快捷键与键入搜索
+ * @param event 事件
+ */
 void IconView::keyPressEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_F2) {
@@ -1519,6 +1701,10 @@ DesktopMenu::DesktopMenu(QWidget *parent)
     setStyle(new DesktopMenuStyle);
 }
 
+/**
+ * @brief 标记危险操作（如删除确认）
+ * @param action action
+ */
 void DesktopMenu::markDanger(QAction *action)
 {
     if (action) {
@@ -1526,6 +1712,10 @@ void DesktopMenu::markDanger(QAction *action)
     }
 }
 
+/**
+ * @brief 重绘事件：绘制控件内容
+ * @param event 事件
+ */
 void DesktopMenu::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event)

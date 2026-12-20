@@ -57,6 +57,10 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
     this->setStyleSheet("background: transparent;");
 }
 
+/**
+ * @brief 设置时间组件字体
+ * @param font font
+ */
 void TimeDisplayWidget::setFont(const QFont &font)
 {
     timeLabel->setFont(font);
@@ -88,6 +92,11 @@ void TimeDisplayWidget::setFontColor(const QColor &color)
     timeLabel->setPalette(palette);
 }
 
+/**
+ * @brief 移动时间组件位置
+ * @param x X 坐标
+ * @param y Y 坐标
+ */
 void TimeDisplayWidget::setTimeMove(int x, int y)
 {
     if( x == 0 && y == 0 )
@@ -106,11 +115,18 @@ void TimeDisplayWidget::setTimeMove(int x, int y)
     }
 }
 
+/**
+ * @brief 设置时间显示格式
+ * @param format format
+ */
 void TimeDisplayWidget::setTimeFormat(const QString &format)
 {
     timeFormat = format;
 }
 
+/**
+ * @brief 刷新时间显示
+ */
 void TimeDisplayWidget::updateTime()
 {
     // 获取当前时间并按照设定格式格式化

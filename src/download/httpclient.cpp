@@ -40,6 +40,10 @@ HttpClient::HttpClient(const QString &host, quint16 port, QObject *parent)
 
 HttpClient::~HttpClient() = default;
 
+/**
+ * @brief 返回 HTTP 服务基础地址
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString HttpClient::baseUrl() const
 {
     // 部署到 nginx/443 后可用 FANTASCENE_HTTP_BASE 覆盖入口
@@ -104,12 +108,19 @@ QUrl HttpClient::buildCommandUrl(const QString &baseUrl, const QByteArray &comma
     return fail(QStringLiteral("unsupported command: ") + cmd);
 }
 
+/**
+ * @brief 启动网络请求线程
+ */
 void HttpClient::slotStart()
 {
     // HTTP 无长连接概念，视为已连接，触发上层拉取首屏数据
     Q_EMIT connected();
 }
 
+/**
+ * @brief 向服务端发送数据
+ * @param data 数据
+ */
 void HttpClient::sendData(const QByteArray &data)
 {
     bool expectList = false;
@@ -122,6 +133,11 @@ void HttpClient::sendData(const QByteArray &data)
     request(url, expectList);
 }
 
+/**
+ * @brief 构造并发送 HTTP 请求
+ * @param url 地址
+ * @param expectList expectList
+ */
 void HttpClient::request(const QUrl &url, bool expectList)
 {
     QNetworkRequest netRequest(url);
@@ -136,6 +152,11 @@ void HttpClient::request(const QUrl &url, bool expectList)
     });
 }
 
+/**
+ * @brief 处理网络应答数据
+ * @param reply 网络应答
+ * @param expectList expectList
+ */
 void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
 {
     if (reply->error() != QNetworkReply::NoError) {
@@ -165,6 +186,12 @@ void HttpClient::handleReply(QNetworkReply *reply, bool expectList)
     }
 }
 
+/**
+ * @brief 解析服务端返回的 JSON 数据
+ * @param body body
+ * @param expectList expectList
+ * @return 处理结果
+ */
 HttpClient::ParsedResponse HttpClient::parseResponse(const QByteArray &body, bool expectList)
 {
     ParsedResponse result;

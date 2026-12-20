@@ -34,36 +34,59 @@ Wallpaper *DBusWallpaperService::parent() const
     return m_parent;
 }
 
+/**
+ * @brief 设置并播放指定壁纸文件（DBus 接口）
+ * @param path 路径
+ */
 void DBusWallpaperService::setFile(const QString &path)
 {
     m_parent->setFile(path);
 }
 
+/**
+ * @brief 设置播放器音量
+ * @param volume 音量
+ */
 void DBusWallpaperService::setVolume(const qint32 volume)
 {
     m_parent->setVolume(volume);
 }
 
+/**
+ * @brief 停止播放并清空当前壁纸
+ */
 void DBusWallpaperService::clear()
 {
     m_parent->clear();
 }
 
+/**
+ * @brief 开始播放当前壁纸
+ */
 void DBusWallpaperService::play()
 {
     m_parent->play();
 }
 
+/**
+ * @brief 暂停播放
+ */
 void DBusWallpaperService::pause()
 {
     m_parent->pause();
 }
 
+/**
+ * @brief 停止线程或网络请求
+ */
 void DBusWallpaperService::stop()
 {
     m_parent->stop();
 }
 
+/**
+ * @brief 激活并展示应用主窗口（DBus 接口）
+ */
 void DBusWallpaperService::activeWindow()
 {
     Q_EMIT dApp->sigActiveWindow();

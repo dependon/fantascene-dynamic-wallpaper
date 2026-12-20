@@ -88,11 +88,19 @@ historyWidget::~historyWidget()
     delete ui;
 }
 
+/**
+ * @brief 窗口显示事件：同步界面状态
+ * @param event 事件
+ */
 void historyWidget::showEvent(QShowEvent *event)
 {
     return QWidget::showEvent(event);
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void historyWidget::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -101,6 +109,9 @@ void historyWidget::changeEvent(QEvent *event)
     QWidget::changeEvent(event);
 }
 
+/**
+ * @brief 响应界面元素「setWallPaper」点击的槽函数
+ */
 void historyWidget::on_setWallPaper_clicked()
 {
     if (m_viewHistory->m_allItemInfo.size() > m_viewHistory->currentIndex().row() && m_viewHistory->currentIndex().row() >= 0) {
@@ -112,6 +123,9 @@ void historyWidget::on_setWallPaper_clicked()
 
 }
 
+/**
+ * @brief 响应界面元素「delWallPaper」点击的槽函数：弹窗提示
+ */
 void historyWidget::on_delWallPaper_clicked()
 {
     if (m_viewHistory->m_allItemInfo.size() > m_viewHistory->currentIndex().row() && m_viewHistory->currentIndex().row() >= 0) {
@@ -130,6 +144,9 @@ void historyWidget::on_delWallPaper_clicked()
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief 响应界面元素「importBtn」点击的槽函数：文件操作
+ */
 void historyWidget::on_importBtn_clicked()
 {
     QStringList list ;
@@ -152,6 +169,9 @@ void historyWidget::on_importBtn_clicked()
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief 响应界面元素「addPlaylistBtn」点击的槽函数
+ */
 void historyWidget::on_addPlaylistBtn_clicked()
 {
     if (m_viewHistory->m_allItemInfo.size() > m_viewHistory->currentIndex().row() && m_viewHistory->currentIndex().row() >= 0) {
@@ -165,12 +185,19 @@ void historyWidget::on_addPlaylistBtn_clicked()
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief 响应界面元素「moreSetting」点击的槽函数
+ */
 void historyWidget::on_moreSetting_clicked()
 {
     PlaylistSettingDialog a;
     a.exec();
 }
 
+/**
+ * @brief 响应界面元素「loopBox」点击的槽函数
+ * @param checked 选中状态
+ */
 void historyWidget::on_loopBox_clicked(bool checked)
 {
     dApp->setisPlayList(checked);
@@ -178,6 +205,9 @@ void historyWidget::on_loopBox_clicked(bool checked)
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief 响应界面元素「deletePlaylist」点击的槽函数：弹窗提示
+ */
 void historyWidget::on_deletePlaylist_clicked()
 {
     if (m_viewPlayList->m_allItemInfo.size() > m_viewPlayList->currentIndex().row() && m_viewPlayList->currentIndex().row() >= 0) {
@@ -196,6 +226,9 @@ void historyWidget::on_deletePlaylist_clicked()
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief 响应界面元素「setWallPaper2」点击的槽函数
+ */
 void historyWidget::on_setWallPaper2_clicked()
 {
     if (m_viewHistory->m_allItemInfo.size() > m_viewHistory->currentIndex().row() && m_viewHistory->currentIndex().row() >= 0) {
@@ -206,6 +239,10 @@ void historyWidget::on_setWallPaper2_clicked()
     Q_EMIT dApp->saveSetting();
 }
 
+/**
+ * @brief on_clickedChange：
+ * @param path 路径
+ */
 void historyWidget::on_clickedChange(const QString &path)
 {
     WallpaperData wallpaperData = DBManager::instance()->getData(path);
@@ -218,6 +255,9 @@ void historyWidget::on_clickedChange(const QString &path)
     updateCounts();
 }
 
+/**
+ * @brief 更新DetailTexts：
+ */
 void historyWidget::updateDetailTexts()
 {
     const auto elide = [](QLabel *lbl, const QString &text) {
@@ -229,12 +269,19 @@ void historyWidget::updateDetailTexts()
     elide(ui->lbl_thumbPath, m_fullThumb);
 }
 
+/**
+ * @brief 尺寸变化事件：重新布局子控件
+ * @param event 事件
+ */
 void historyWidget::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
     updateDetailTexts();
 }
 
+/**
+ * @brief 更新Counts：
+ */
 void historyWidget::updateCounts()
 {
     const int total = m_viewHistory->m_allItemInfo.size();
@@ -249,6 +296,9 @@ void historyWidget::updateCounts()
     }
 }
 
+/**
+ * @brief 响应界面元素「btn reload」点击的槽函数
+ */
 void historyWidget::on_btn_reload_clicked()
 {
     // 详情区标签显示的是省略后的文本，刷新缩略图必须使用完整路径
@@ -269,6 +319,9 @@ void historyWidget::on_btn_reload_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「btn select」点击的槽函数：文件操作
+ */
 void historyWidget::on_btn_select_clicked()
 {
     QString str;

@@ -7,6 +7,12 @@
 #include <QLabel>
 #include <QStyle>
 
+/**
+ * @brief 从配置读取颜色值
+ * @param key 键名
+ * @param def def
+ * @return 处理结果
+ */
 static QColor otherIniColor(const QString &key, const QColor &def)
 {
     QVariant v = IniManager::instance()->value(key, def);
@@ -140,6 +146,12 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     updateTransparencyLabels();
 }
 
+/**
+ * @brief 应用色板选择
+ * @param swatch swatch
+ * @param hexLabel hexLabel
+ * @param color 颜色
+ */
 void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor &color)
 {
     const QString name = color.name(QColor::HexRgb).toUpper();
@@ -147,6 +159,9 @@ void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor 
     swatch->setStyleSheet(QString("background-color: %1; border: 1px solid #D2DAE6; border-radius: 5px;").arg(name));
 }
 
+/**
+ * @brief 刷新颜色选择界面
+ */
 void OtherSetDialog::refreshColorUi()
 {
     applySwatch(ui->sw_time, ui->hex_time, otherIniColor("TimeDisplay/Color", QColor(170, 255, 255)));
@@ -160,6 +175,9 @@ void OtherSetDialog::refreshColorUi()
     applySwatch(ui->sw_netDown, ui->hex_netDown, otherIniColor("NetworkDisplay/Color_Down", QColor(170, 255, 255)));
 }
 
+/**
+ * @brief 更新透明度标签文本
+ */
 void OtherSetDialog::updateTransparencyLabels()
 {
     const auto percent = [](int v) { return QString::number(qRound(v * 100.0 / 255.0)) + "%"; };
@@ -174,11 +192,18 @@ OtherSetDialog::~OtherSetDialog()
     delete ui;
 }
 
+/**
+ * @brief 响应界面元素「closeBtn」点击的槽函数
+ */
 void OtherSetDialog::on_closeBtn_clicked()
 {
     this->close();
 }
 
+/**
+ * @brief 响应界面元素「comboBoxFormat」当前文本变化的槽函数：持久化配置
+ * @param arg1 参数一
+ */
 void OtherSetDialog::on_comboBoxFormat_currentTextChanged(const QString &arg1)
 {
     IniManager::instance()->setValue("TimeDisplay/TimeFormat",arg1);
@@ -188,6 +213,9 @@ void OtherSetDialog::on_comboBoxFormat_currentTextChanged(const QString &arg1)
 }
 
 
+/**
+ * @brief 响应界面元素「x」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_x_editingFinished()
 {
     IniManager::instance()->setValue("TimeDisplay/X",ui->x->text().toInt());
@@ -195,6 +223,9 @@ void OtherSetDialog::on_x_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「y」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_y_editingFinished()
 {
     IniManager::instance()->setValue("TimeDisplay/Y",ui->y->text().toInt());
@@ -202,6 +233,10 @@ void OtherSetDialog::on_y_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「fontComboBox」当前文本变化的槽函数：持久化配置
+ * @param arg1 参数一
+ */
 void OtherSetDialog::on_fontComboBox_currentTextChanged(const QString &arg1)
 {
     IniManager::instance()->setValue("TimeDisplay/FontName",arg1);
@@ -209,6 +244,10 @@ void OtherSetDialog::on_fontComboBox_currentTextChanged(const QString &arg1)
 }
 
 
+/**
+ * @brief 响应界面元素「checkBoxTimeVisible」开关状态变化的槽函数：持久化配置
+ * @param checked 选中状态
+ */
 void OtherSetDialog::on_checkBoxTimeVisible_toggled(bool checked)
 {
     IniManager::instance()->setValue("TimeDisplay/Visible", checked);
@@ -216,6 +255,9 @@ void OtherSetDialog::on_checkBoxTimeVisible_toggled(bool checked)
 }
 
 
+/**
+ * @brief 响应界面元素「selectBtn」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_clicked()
 {
     QColor color = QColorDialog::getColor(otherIniColor("TimeDisplay/Color", QColor(170,255,255)));
@@ -230,6 +272,9 @@ void OtherSetDialog::on_selectBtn_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「fontSizeEdit」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_fontSizeEdit_editingFinished()
 {
     int FontSize = ui->fontSizeEdit->text().toInt();
@@ -241,6 +286,9 @@ void OtherSetDialog::on_fontSizeEdit_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「trSlider」滑杆释放的槽函数：持久化配置
+ */
 void OtherSetDialog::on_trSlider_sliderReleased()
 {
     QColor color = QColor(170,255,255);
@@ -262,12 +310,20 @@ void OtherSetDialog::on_trSlider_sliderReleased()
 
 
 #ifdef USE_CHARTS
+/**
+ * @brief 响应界面元素「checkBoxCpuVisible」开关状态变化的槽函数：持久化配置
+ * @param checked 选中状态
+ */
 void OtherSetDialog::on_checkBoxCpuVisible_toggled(bool checked)
 {
     IniManager::instance()->setValue("CpuDisplay/Visible", checked);
     Q_EMIT dApp->setCpuVisible(checked);
 }
 
+/**
+ * @brief 响应界面元素「checkBoxMemoryVisible」开关状态变化的槽函数：持久化配置
+ * @param checked 选中状态
+ */
 void OtherSetDialog::on_checkBoxMemoryVisible_toggled(bool checked)
 {
     IniManager::instance()->setValue("MemoryDisplay/Visible", checked);
@@ -276,18 +332,27 @@ void OtherSetDialog::on_checkBoxMemoryVisible_toggled(bool checked)
 #endif
 
 #ifdef USE_CHARTS
+/**
+ * @brief 响应界面元素「x memory」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_x_memory_editingFinished()
 {
     IniManager::instance()->setValue("MemoryDisplay/X",ui->x_memory->text().toInt());
     Q_EMIT dApp->setMemoryMove(ui->x_memory->text().toInt(),ui->y_memory->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「y memory」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_y_memory_editingFinished()
 {
     IniManager::instance()->setValue("MemoryDisplay/Y",ui->y_memory->text().toInt());
     Q_EMIT dApp->setMemoryMove(ui->x_memory->text().toInt(),ui->y_memory->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「selectBtn memory」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_memory_clicked()
 {
     QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color", QColor(170,255,255)));
@@ -301,6 +366,9 @@ void OtherSetDialog::on_selectBtn_memory_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「trSlider memory」滑杆释放的槽函数：持久化配置
+ */
 void OtherSetDialog::on_trSlider_memory_sliderReleased()
 {
     QColor color = QColor(170,255,255);
@@ -321,18 +389,27 @@ void OtherSetDialog::on_trSlider_memory_sliderReleased()
 }
 
 
+/**
+ * @brief 响应界面元素「x cpu」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_x_cpu_editingFinished()
 {
     IniManager::instance()->setValue("CpuDisplay/X",ui->x_cpu->text().toInt());
     Q_EMIT dApp->setCpuMove(ui->x_cpu->text().toInt(),ui->y_cpu->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「y cpu」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_y_cpu_editingFinished()
 {
     IniManager::instance()->setValue("CpuDisplay/Y",ui->y_cpu->text().toInt());
     Q_EMIT dApp->setCpuMove(ui->x_cpu->text().toInt(),ui->y_cpu->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「trSlider cpu」滑杆释放的槽函数：持久化配置
+ */
 void OtherSetDialog::on_trSlider_cpu_sliderReleased()
 {
     {
@@ -353,6 +430,9 @@ void OtherSetDialog::on_trSlider_cpu_sliderReleased()
         }
     }
 }
+/**
+ * @brief 响应界面元素「selectBtn cpu」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_cpu_clicked()
 {
     QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color", QColor(170,255,255)));
@@ -366,6 +446,9 @@ void OtherSetDialog::on_selectBtn_cpu_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「width cpu」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_width_cpu_editingFinished()
 {
     IniManager::instance()->setValue("CpuDisplay/Width",ui->width_cpu->text().toInt());
@@ -373,6 +456,9 @@ void OtherSetDialog::on_width_cpu_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「height cpu」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_height_cpu_editingFinished()
 {
     IniManager::instance()->setValue("CpuDisplay/Height",ui->height_cpu->text().toInt());
@@ -380,6 +466,9 @@ void OtherSetDialog::on_height_cpu_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「width memory」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_width_memory_editingFinished()
 {
     IniManager::instance()->setValue("MemoryDisplay/Width",ui->width_memory->text().toInt());
@@ -387,6 +476,9 @@ void OtherSetDialog::on_width_memory_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「height memory」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_height_memory_editingFinished()
 {
     IniManager::instance()->setValue("MemoryDisplay/Height",ui->height_memory->text().toInt());
@@ -394,6 +486,9 @@ void OtherSetDialog::on_height_memory_editingFinished()
 }
 
 
+/**
+ * @brief 响应界面元素「selectBtn memory 2」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_memory_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
@@ -409,6 +504,9 @@ void OtherSetDialog::on_selectBtn_memory_2_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「selectBtn memory 3」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_memory_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
@@ -424,6 +522,9 @@ void OtherSetDialog::on_selectBtn_memory_3_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「selectBtn cpu 2」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
@@ -439,6 +540,9 @@ void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「selectBtn cpu 3」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
@@ -458,24 +562,37 @@ void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 #endif
 
 
+/**
+ * @brief 响应界面元素「checkBoxNetworkVisible」开关状态变化的槽函数：持久化配置
+ * @param checked 选中状态
+ */
 void OtherSetDialog::on_checkBoxNetworkVisible_toggled(bool checked)
 {
     IniManager::instance()->setValue("NetworkDisplay/Visible", checked);
     Q_EMIT dApp->setNetworkVisible(checked);
 }
 
+/**
+ * @brief 响应界面元素「x network」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_x_network_editingFinished()
 {
     IniManager::instance()->setValue("NetworkDisplay/X",ui->x_network->text().toInt());
     Q_EMIT dApp->setNetworkMove(ui->x_network->text().toInt(),ui->y_network->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「y network」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_y_network_editingFinished()
 {
     IniManager::instance()->setValue("NetworkDisplay/Y",ui->y_network->text().toInt());
     Q_EMIT dApp->setNetworkMove(ui->x_network->text().toInt(),ui->y_network->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「selectBtn networkUp」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_networkUp_clicked()
 {
     QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Up", QColor(170,255,255)));
@@ -489,6 +606,9 @@ void OtherSetDialog::on_selectBtn_networkUp_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「selectBtn networkDown」点击的槽函数：持久化配置
+ */
 void OtherSetDialog::on_selectBtn_networkDown_clicked()
 {
     QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Down", QColor(170,255,255)));
@@ -502,6 +622,9 @@ void OtherSetDialog::on_selectBtn_networkDown_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「trSlider network」滑杆释放的槽函数：持久化配置
+ */
 void OtherSetDialog::on_trSlider_network_sliderReleased()
 {
     {
@@ -542,12 +665,18 @@ void OtherSetDialog::on_trSlider_network_sliderReleased()
 
 }
 
+/**
+ * @brief 响应界面元素「width network」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_width_network_editingFinished()
 {
     IniManager::instance()->setValue("NetworkDisplay/Width",ui->width_network->text().toInt());
     Q_EMIT dApp->setNetworkSize(ui->width_network->text().toInt(),ui->height_network->text().toInt());
 }
 
+/**
+ * @brief 响应界面元素「height network」编辑完成的槽函数：持久化配置
+ */
 void OtherSetDialog::on_height_network_editingFinished()
 {
     IniManager::instance()->setValue("NetworkDisplay/Height",ui->height_network->text().toInt());

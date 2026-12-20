@@ -47,6 +47,12 @@ DelegateIcon::DelegateIcon()
 
 }
 
+/**
+ * @brief 返回图标项在编辑器中显示的文本
+ * @param value 值
+ * @param locale locale
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString DelegateIcon::displayText(const QVariant &value, const QLocale &locale) const
 {
     QString text = value.toString();
@@ -109,21 +115,44 @@ QWidget *DelegateIcon::createEditor(QWidget *parent, const QStyleOptionViewItem 
     return textEdit;
 }
 
+/**
+ * @brief 把模型数据加载到编辑器控件
+ * @param QWidget * QWidget *
+ * @param const QModelIndex & const QModelIndex &
+ */
 void DelegateIcon::setEditorData(QWidget *, const QModelIndex &) const
 {
     return;
 }
 
+/**
+ * @brief 把编辑器中的修改写回模型
+ * @param QWidget * QWidget *
+ * @param QAbstractItemModel * QAbstractItemModel *
+ * @param const QModelIndex & const QModelIndex &
+ */
 void DelegateIcon::setModelData(QWidget *, QAbstractItemModel *, const QModelIndex &) const
 {
     return;
 }
 
+/**
+ * @brief 设置编辑器控件的几何位置
+ * @param editor editor
+ * @param option option
+ * @param index 索引
+ */
 void DelegateIcon::updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     return QStyledItemDelegate::updateEditorGeometry(editor, option, index);
 }
 
+/**
+ * @brief 返回控件推荐尺寸
+ * @param option option
+ * @param index 索引
+ * @return 处理结果
+ */
 QSize DelegateIcon::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     return QStyledItemDelegate::sizeHint(option,index);
@@ -131,6 +160,12 @@ QSize DelegateIcon::sizeHint(const QStyleOptionViewItem &option, const QModelInd
     return QSize(option.rect.width(), option.rect.height());
 }
 
+/**
+ * @brief 自定义绘制图标项
+ * @param painter painter
+ * @param option option
+ * @param index 索引
+ */
 void DelegateIcon::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     if(!index.isValid())

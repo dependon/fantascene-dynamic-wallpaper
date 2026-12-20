@@ -4,6 +4,13 @@
 #include <QtConcurrent/QtConcurrent>
 #include <QImage>
 
+/**
+ * @brief 提取两个标记之间的字符串
+ * @param data 数据
+ * @param startMarker startMarker
+ * @param endMarker endMarker
+ * @return 处理结果
+ */
 QByteArray extractBetweenMarkers(const QByteArray &data, const QByteArray &startMarker, const QByteArray &endMarker) {
     // 查找起始和结束标记的位置
     int startPos = data.indexOf(startMarker);
@@ -49,6 +56,9 @@ TcpClient::~TcpClient()
     socket = nullptr;
 }
 
+/**
+ * @brief 线程主循环：接收 TCP 数据
+ */
 void TcpClient::run()
 {
 
@@ -97,12 +107,19 @@ void TcpClient::run()
 
 }
 
+/**
+ * @brief 停止线程或网络请求
+ */
 void TcpClient::stop()
 {
     running = false;
     queueNotEmpty.wakeAll();
 }
 
+/**
+ * @brief 向服务端发送数据
+ * @param data 数据
+ */
 void TcpClient::sendData(const QByteArray& data)
 {
     socket->write(data);
@@ -112,11 +129,19 @@ void TcpClient::sendData(const QByteArray& data)
     queueNotEmpty.wakeOne();
 }
 
+/**
+ * @brief 判断收到的数据包是否完整
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool TcpClient::TcpClient::isCompleteDataPacket()
 {
     return dataBuffer.contains("TTTOVER") && dataBuffer.contains("TTTSTART");
 }
 
+/**
+ * @brief 解析 TCP 数据包内容
+ * @param data 数据
+ */
 void TcpClient::parseData(const QByteArray &data)
 {
     QList<VideoData> datas;
@@ -218,11 +243,17 @@ void TcpClient::parseData(const QByteArray &data)
 
 }
 
+/**
+ * @brief 启动网络请求线程
+ */
 void TcpClient::slotStart()
 {
     run();
 }
 
+/**
+ * @brief TCP 套接字可读时的数据处理
+ */
 void TcpClient::onReadyRead()
 {
     QByteArray dataAll = socket->readAll();
@@ -258,12 +289,19 @@ void TcpClient::onReadyRead()
 
 }
 
+/**
+ * @brief TCP 连接断开处理
+ */
 void TcpClient::onDisconnected()
 {
     Q_EMIT disconnected();
     running = false;
 }
 
+/**
+ * @brief 网络错误处理
+ * @param socketError socketError
+ */
 void TcpClient::onErrorOccurred(QAbstractSocket::SocketError socketError)
 {
     Q_UNUSED(socketError)

@@ -59,6 +59,10 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     refresh(path);
 }
 
+/**
+ * @brief 递归查找指定文件
+ * @param _filePath _filePath
+ */
 void wallpaperEnginePlugin::FindFile(const QString &_filePath)
 {
     QDir folder(_filePath);
@@ -80,6 +84,10 @@ void wallpaperEnginePlugin::FindFile(const QString &_filePath)
     }
 }
 
+/**
+ * @brief 读取并解析 JSON 配置文件
+ * @param path 路径
+ */
 void wallpaperEnginePlugin::readJson(const QString &path)
 {
     QFile loadFile(path);
@@ -111,6 +119,9 @@ void wallpaperEnginePlugin::readJson(const QString &path)
     m_map.insert(data.JsonPath, data);
 }
 
+/**
+ * @brief 显示插件视图
+ */
 void wallpaperEnginePlugin::showView()
 {
     QStringList list ;
@@ -132,6 +143,10 @@ void wallpaperEnginePlugin::showView()
     setFixedSize(680, 640);
 }
 
+/**
+ * @brief 刷新界面显示
+ * @param path 路径
+ */
 void wallpaperEnginePlugin::refresh(const QString &path)
 {
     m_JasonList.clear();
@@ -159,6 +174,10 @@ void wallpaperEnginePlugin::refresh(const QString &path)
 #endif
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void wallpaperEnginePlugin::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -172,6 +191,9 @@ wallpaperEnginePlugin::~wallpaperEnginePlugin()
     delete ui;
 }
 
+/**
+ * @brief 响应界面元素「setEnginePath」点击的槽函数：文件操作，弹窗提示
+ */
 void wallpaperEnginePlugin::on_setEnginePath_clicked()
 {
     QString path = QFileDialog::getExistingDirectory();
@@ -184,6 +206,9 @@ void wallpaperEnginePlugin::on_setEnginePath_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「setBtn」点击的槽函数：持久化配置，弹窗提示
+ */
 void wallpaperEnginePlugin::on_setBtn_clicked()
 {
     QString path = ui->enginePath->text();

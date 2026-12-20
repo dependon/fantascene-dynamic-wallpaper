@@ -13,6 +13,12 @@ delegate::delegate(QObject *parent, bool compact)
 {
 }
 
+/**
+ * @brief 自定义绘制图标项
+ * @param painter painter
+ * @param option option
+ * @param index 索引
+ */
 void delegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     if (!index.isValid())
@@ -120,6 +126,12 @@ void delegate::paint(QPainter *painter, const QStyleOptionViewItem &option, cons
     painter->restore();
 }
 
+/**
+ * @brief 返回控件推荐尺寸
+ * @param option option
+ * @param index 索引
+ * @return 处理结果
+ */
 QSize delegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
     Q_UNUSED(option);
@@ -127,6 +139,11 @@ QSize delegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &
     return m_compact ? QSize(98, 110) : QSize(m_cardWidth, m_cardHeight);
 }
 
+/**
+ * @brief itemData：
+ * @param index 索引
+ * @return 处理结果
+ */
 delegate::ItemData delegate::itemData(const QModelIndex &index) const
 {
     QVariantList datas = index.model()->data(index, Qt::DisplayRole).toList();

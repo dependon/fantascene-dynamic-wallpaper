@@ -20,6 +20,10 @@ PDH_HCOUNTER txCounterPDH;
 
 SystemMonitor* SystemMonitor::instance = nullptr;
 
+/**
+ * @brief 返回系统监控单例
+ * @return 处理结果
+ */
 SystemMonitor* SystemMonitor::getInstance()
 {
     if (instance == nullptr) {
@@ -118,6 +122,10 @@ double SystemMonitor::getCpuUsage()
 #endif
 }
 
+/**
+ * @brief 返回当前内存使用率
+ * @return 处理结果
+ */
 double SystemMonitor::getMemoryUsage()
 {
 #ifdef Q_OS_WIN
@@ -162,6 +170,10 @@ double SystemMonitor::getMemoryUsage()
 #endif
 }
 
+/**
+ * @brief 返回 CPU 型号名称
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString SystemMonitor::getCpuModel()
 {
 #ifdef Q_OS_WIN
@@ -197,6 +209,10 @@ QString SystemMonitor::getCpuModel()
 #endif
 }
 
+/**
+ * @brief 返回内存总量与可用量信息
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString SystemMonitor::getMemoryInfo()
 {
 #ifdef Q_OS_WIN
@@ -255,16 +271,27 @@ QString SystemMonitor::getMemoryInfo()
 #endif
 }
 
+/**
+ * @brief 返回当前上传速度
+ * @return 处理结果
+ */
 double SystemMonitor::getUploadSpeed()
 {
     return uploadSpeedData.last();
 }
 
+/**
+ * @brief 返回当前下载速度
+ * @return 处理结果
+ */
 double SystemMonitor::getDownloadSpeed()
 {
     return downloadSpeedData.last();
 }
 
+/**
+ * @brief 更新网络速率采样
+ */
 void SystemMonitor::updateNetworkSpeed()
 {
 #ifdef Q_OS_WIN
@@ -323,6 +350,9 @@ void SystemMonitor::updateNetworkSpeed()
     Q_EMIT downloadSpeedChanged(downloadSpeedData);
 }
 
+/**
+ * @brief 更新 CPU/内存占用采样
+ */
 void SystemMonitor::updateUsage()
 {
     if(m_readCpu)

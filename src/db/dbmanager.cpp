@@ -48,6 +48,11 @@ DBManager::DBManager(QObject *parent) : QObject(parent)
      querycreate.exec("CREATE TABLE IF NOT EXISTS PlaylistPath(path Text primary key)");
 }
 
+/**
+ * @brief 执行 SQL 语句并返回是否成功
+ * @param str 字符串
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::execSql(const QString &str)
 {
     bool bRet =false;
@@ -59,6 +64,10 @@ bool DBManager::execSql(const QString &str)
     return bRet;
 }
 
+/**
+ * @brief 返回数据库中所有壁纸路径
+ * @return 结果列表
+ */
 QStringList DBManager::getAllPath()
 {
     QStringList list;
@@ -76,6 +85,10 @@ QStringList DBManager::getAllPath()
     return list;
 }
 
+/**
+ * @brief 返回数据库中所有壁纸数据
+ * @return 结果列表
+ */
 QList<WallpaperData> DBManager::getAllData()
 {
     QList <WallpaperData> list;
@@ -97,6 +110,11 @@ QList<WallpaperData> DBManager::getAllData()
     return list;
 }
 
+/**
+ * @brief 按路径查询壁纸数据
+ * @param path 路径
+ * @return 处理结果
+ */
 WallpaperData DBManager::getData(const QString &path)
 {
     WallpaperData tmpData;
@@ -124,6 +142,10 @@ WallpaperData DBManager::getData(const QString &path)
     return tmpData;
 }
 
+/**
+ * @brief 返回壁纸记录总数
+ * @return 整数结果
+ */
 int DBManager::getAllCount()
 {
     int i=0;
@@ -138,6 +160,10 @@ int DBManager::getAllCount()
     return i;
 }
 
+/**
+ * @brief 返回当前播放的壁纸路径
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString DBManager::getCurrentPath()
 {
     QString str;
@@ -155,6 +181,11 @@ QString DBManager::getCurrentPath()
     return str;
 }
 
+/**
+ * @brief 设置当前播放的壁纸路径（持久化）
+ * @param path 路径
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::setCurrentPath(const QString & path)
 {
     bool bRet=false;
@@ -164,6 +195,11 @@ bool DBManager::setCurrentPath(const QString & path)
     return bRet;
 }
 
+/**
+ * @brief 判断数据库中是否已存在指定路径
+ * @param path 路径
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::isContainsPath(const QString &path)
 {
     bool bRet=false;
@@ -178,6 +214,11 @@ bool DBManager::isContainsPath(const QString &path)
     return bRet;
 }
 
+/**
+ * @brief 批量插入壁纸数据（去重）
+ * @param list 列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::addDatas(const QList<WallpaperData> &list)
 {
     bool bRet=false;
@@ -192,11 +233,20 @@ bool DBManager::addDatas(const QList<WallpaperData> &list)
     return bRet;
 }
 
+/**
+ * @brief 清空本地壁纸路径记录
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::clearLocalPaths()
 {
     return execSql("DELETE FROM WallpaperData");
 }
 
+/**
+ * @brief 删除指定的本地壁纸路径记录
+ * @param paths 路径列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::deleteLocalPaths(const QStringList &paths)
 {
     bool bRet = false;
@@ -208,6 +258,10 @@ bool DBManager::deleteLocalPaths(const QStringList &paths)
    return bRet;
 }
 
+/**
+ * @brief 返回所有播放列表数据
+ * @return 结果列表
+ */
 QStringList DBManager::getAllPlayList()
 {
     QStringList list;
@@ -225,6 +279,11 @@ QStringList DBManager::getAllPlayList()
     return list;
 }
 
+/**
+ * @brief 添加播放列表数据
+ * @param paths 路径列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::addPlayList(const QStringList &paths)
 {
      bool bRet = false;
@@ -236,6 +295,10 @@ bool DBManager::addPlayList(const QStringList &paths)
     return bRet;
 }
 
+/**
+ * @brief 清空播放列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::clearPlayList()
 {
     bool bRet = false;
@@ -243,6 +306,11 @@ bool DBManager::clearPlayList()
     return bRet;
 }
 
+/**
+ * @brief 删除指定的播放列表记录
+ * @param paths 路径列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool DBManager::deletePlayList(const QStringList &paths)
 {
     bool bRet = false;

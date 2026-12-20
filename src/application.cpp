@@ -62,6 +62,12 @@
 
 Display *display = nullptr;
 xcb_connection_t *connection = nullptr;
+/**
+ * @brief 按进程名在 /proc 中查找进程 PID，找到后写入 foundpid
+ * @param ProcName 进程名
+ * @param foundpid 输出进程 ID（找到时写入）
+ * @return 整数结果
+ */
 int find_pid_by_name1(char *ProcName, int *foundpid)
 {
     DIR             *dir;
@@ -123,6 +129,10 @@ int find_pid_by_name1(char *ProcName, int *foundpid)
 }
 #endif
 
+/**
+ * @brief 读取 /etc/os-release 获取发行版 ID
+ * @return 字符串结果，失败时返回空字符串
+ */
 static QString osVersionId()
 {
     QFile file("/etc/os-release");
@@ -143,6 +153,10 @@ static QString osVersionId()
     return QString();
 }
 
+/**
+ * @brief 读取 /etc/os-release 获取发行版pretty名称
+ * @return 字符串结果，失败时返回空字符串
+ */
 static QString osName()
 {
     QFile file("/etc/os-release");
@@ -297,6 +311,10 @@ Application::~Application()
     Q_EMIT quitApp();
 }
 
+/**
+ * @brief 返回缩略图缓存目录（优先使用环境变量指定的路径）
+ * @return 字符串结果，失败时返回空字符串
+ */
 const QString Application::thumbnailCachePath()
 {
     QString cacheP;
@@ -320,6 +338,11 @@ const QString Application::thumbnailCachePath()
     return thumbCacheP;
 }
 
+/**
+ * @brief 为视频文件生成缩略图并缓存，返回是否成功
+ * @param path 路径
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::setThumbnail(const QString &path)
 {
     QUrl url;
@@ -357,6 +380,10 @@ bool Application::setThumbnail(const QString &path)
     return true;
 }
 
+/**
+ * @brief 设置播放列表自动切换间隔（秒）
+ * @param s 秒数
+ */
 void Application::setPlayListTimer(int s)
 {
     m_PlaylistTimer = s; //s
@@ -366,11 +393,18 @@ void Application::setPlayListTimer(int s)
     m_pplaylistTimer->start(1000 * m_PlaylistTimer);
 }
 
+/**
+ * @brief 设置是否启用播放列表模式
+ * @param bRet 是否启用
+ */
 void Application::setisPlayList(bool bRet)
 {
     m_isPlayList = bRet;
 }
 
+/**
+ * @brief 根据当前桌面环境配置壁纸显示方式
+ */
 void Application::setSpecialDesktop()
 {
 #ifndef Q_OS_WIN
@@ -590,6 +624,11 @@ void Application::setSpecialDesktop()
 #endif
 }
 
+/**
+ * @brief 生成带文字水印的缩略图
+ * @param path 路径
+ * @return 图片对象
+ */
 const QPixmap Application::getThumbnailText(const QString &path)
 {
     QString text;
@@ -620,6 +659,11 @@ const QPixmap Application::getThumbnailText(const QString &path)
     return QPixmap::fromImage(image);
 }
 
+/**
+ * @brief 向本地壁纸路径列表添加路径（去重）
+ * @param strList 字符串列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::addLocalPaths(QStringList strList)
 {
     bool bRet =false;
@@ -643,6 +687,11 @@ bool Application::addLocalPaths(QStringList strList)
 
 }
 
+/**
+ * @brief 从本地壁纸路径列表移除路径
+ * @param strList 字符串列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::removeLocalPaths(QStringList strList)
 {
     for(QString str : strList)
@@ -652,12 +701,21 @@ bool Application::removeLocalPaths(QStringList strList)
     return DBManager::instance()->deleteLocalPaths(strList);
 }
 
+/**
+ * @brief 清空本地壁纸路径列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::clearLocalPaths()
 {
     m_allPath.clear();
     return DBManager::instance()->clearLocalPaths();
 }
 
+/**
+ * @brief 向播放列表路径集合添加路径
+ * @param strList 字符串列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::addPlayListaths(QStringList strList)
 {
     QStringList  addlist;
@@ -672,6 +730,11 @@ bool Application::addPlayListaths(QStringList strList)
     return DBManager::instance()->addPlayList(addlist);
 }
 
+/**
+ * @brief 从播放列表路径集合移除路径
+ * @param strList 字符串列表
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::removePlayListPaths(QStringList strList)
 {
     for(QString str : strList)
@@ -681,6 +744,10 @@ bool Application::removePlayListPaths(QStringList strList)
     return DBManager::instance()->deletePlayList(strList);
 }
 
+/**
+ * @brief 清空播放列表路径集合
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Application::clearPlayListPaths()
 {
     m_playlistPath.clear();
@@ -688,6 +755,9 @@ bool Application::clearPlayListPaths()
 }
 
 
+/**
+ * @brief 检测当前桌面环境与显示服务器类型（X11/Wayland）
+ */
 void Application::CheckSystem()
 {
 #ifndef Q_OS_WIN
@@ -770,6 +840,10 @@ void Application::CheckSystem()
 #endif
 }
 
+/**
+ * @brief 调整指定进程窗口的透明度
+ * @param opacity 不透明度
+ */
 void Application::changePidOpacity( const double &opacity)
 {
     if(m_screenDesktopWid.size()>0)
@@ -785,6 +859,10 @@ void Application::changePidOpacity( const double &opacity)
     }
 }
 
+/**
+ * @brief 调整本程序窗口的透明度
+ * @param opacity 不透明度
+ */
 void Application::changeMeOpacity(const double &opacity)
 {
     if(m_screenDesktopWid.size()>0)
@@ -801,6 +879,11 @@ void Application::changeMeOpacity(const double &opacity)
 
 }
 
+/**
+ * @brief 将 QStringList 转换为去重集合
+ * @param list 列表
+ * @return 字符串结果，失败时返回空字符串
+ */
 QSet<QString> Application::convertQStringListToSet(const QStringList &list) {
     QSet<QString> set;
     for (const QString &str: list) {
@@ -829,6 +912,10 @@ void *Application::getDisplay()
 }
 #endif
 
+/**
+ * @brief 设置应用主题色并持久化
+ * @param strColor strColor
+ */
 void Application::setAppColor(const QString &strColor)
 {
     // 设置文本颜色为红色
@@ -914,12 +1001,21 @@ void Application::setAppColor(const QString &strColor)
     qApp->setPalette(palette);
 }
 
+/**
+ * @brief 加载系统安装目录下的翻译文件
+ * @param path 路径
+ */
 void Application::load_translation_sys_files(const QString path)
 {
     m_moreData.language = QLocale::system().name();
     load_translation_files(path,QLocale::system().name());
 }
 
+/**
+ * @brief 从指定目录加载翻译文件
+ * @param path 路径
+ * @param code 错误码
+ */
 void Application::load_translation_files(const QString path, const QString code)
 {
     QDir dir(path);
@@ -951,6 +1047,11 @@ void Application::load_translation_files(const QString path, const QString code)
     }
 }
 
+/**
+ * @brief 获取视频缩略图，必要时生成
+ * @param path 路径
+ * @return 图片对象
+ */
 const QPixmap Application::getThumbnail(const QString &path)
 {
     QMutexLocker locker(&mutex);
@@ -1007,6 +1108,11 @@ const QPixmap Application::getThumbnail(const QString &path)
     return tmpA;
 }
 
+/**
+ * @brief 清除并重新生成缩略图缓存
+ * @param path 路径
+ * @return 图片对象
+ */
 const QPixmap Application::reloadThumbnail(const QString &path)
 {
     QFileInfo info(path);
@@ -1034,6 +1140,12 @@ const QPixmap Application::reloadThumbnail(const QString &path)
     return getThumbnail(path);
 }
 
+/**
+ * @brief 按新路径生成缩略图并更新缓存
+ * @param path 路径
+ * @param thumbnailPath thumbnailPath
+ * @return 图片对象
+ */
 const QPixmap Application::setNewThumbnail(const QString &path, const QString &thumbnailPath)
 {
     QMutexLocker locker(&mutex);
@@ -1061,6 +1173,11 @@ const QPixmap Application::setNewThumbnail(const QString &path, const QString &t
     return pixRe;
 }
 
+/**
+ * @brief 返回指定视频对应的缩略图文件路径
+ * @param path 路径
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString Application::getThumbnailPath(const QString &path)
 {
     QMutexLocker locker(&mutex);
@@ -1092,6 +1209,9 @@ QString Application::getThumbnailPath(const QString &path)
     }
 }
 
+/**
+ * @brief 设置桌面背景透明模式
+ */
 void Application::setDesktopTransparent()
 {
 //    //dbus开启壁纸透明

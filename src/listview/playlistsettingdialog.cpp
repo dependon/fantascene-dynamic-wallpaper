@@ -38,6 +38,9 @@ PlaylistSettingDialog::~PlaylistSettingDialog()
     delete ui;
 }
 
+/**
+ * @brief 刷新State：
+ */
 void PlaylistSettingDialog::refreshState()
 {
     const int value = ui->timeEdit->text().toInt();
@@ -54,6 +57,10 @@ void PlaylistSettingDialog::refreshState()
     ui->label_current->setText(tr("当前：%1").arg(ClientUtils::formatPlaylistInterval(value > 0 ? value : dApp->m_PlaylistTimer)));
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void PlaylistSettingDialog::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -62,6 +69,9 @@ void PlaylistSettingDialog::changeEvent(QEvent *event)
     QDialog::changeEvent(event);
 }
 
+/**
+ * @brief 响应界面元素「okBtn」点击的槽函数
+ */
 void PlaylistSettingDialog::on_okBtn_clicked()
 {
     bool ok = false;
@@ -75,6 +85,9 @@ void PlaylistSettingDialog::on_okBtn_clicked()
     close();
 }
 
+/**
+ * @brief 响应界面元素「cancelBtn」点击的槽函数
+ */
 void PlaylistSettingDialog::on_cancelBtn_clicked()
 {
     close();

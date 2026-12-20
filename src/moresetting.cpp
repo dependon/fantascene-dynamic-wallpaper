@@ -120,6 +120,10 @@ MoreSetting::~MoreSetting()
     delete ui;
 }
 
+/**
+ * @brief 加载设置数据到界面控件
+ * @param data 数据
+ */
 void MoreSetting::setData(const MoreSetData &data)
 {
     if (data.isAuto == 0) {
@@ -181,6 +185,9 @@ void MoreSetting::setData(const MoreSetData &data)
     ui->DefaultPath2Edit->setText(data.defaultPath2);
 }
 
+/**
+ * @brief 初始化语言下拉框并选中当前语言
+ */
 void MoreSetting::setLanguageCombox()
 {
 
@@ -189,6 +196,10 @@ void MoreSetting::setLanguageCombox()
     }
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void MoreSetting::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -197,6 +208,9 @@ void MoreSetting::changeEvent(QEvent *event)
     QWidget::changeEvent(event);
 }
 
+/**
+ * @brief 响应界面元素「okBtn」点击的槽函数
+ */
 void MoreSetting::on_okBtn_clicked()
 {
     dApp->m_moreData.fps = ui->fpsbox->currentText().toInt();
@@ -287,11 +301,18 @@ void MoreSetting::on_okBtn_clicked()
     close();
 }
 
+/**
+ * @brief 响应界面元素「cancelBtn」点击的槽函数
+ */
 void MoreSetting::on_cancelBtn_clicked()
 {
     close();
 }
 
+/**
+ * @brief 响应界面元素「hwdecBox」选中的槽函数
+ * @param arg1 参数一
+ */
 void MoreSetting::on_hwdecBox_activated(const QString &arg1)
 {
     if (arg1.contains("other")) {
@@ -302,6 +323,10 @@ void MoreSetting::on_hwdecBox_activated(const QString &arg1)
 }
 
 
+/**
+ * @brief 响应界面元素「desktop transparency」数值变化的槽函数：持久化配置
+ * @param value 值
+ */
 void MoreSetting::on_desktop_transparency_valueChanged(int value)
 {
     double dop = (double)value/100.0;
@@ -311,6 +336,10 @@ void MoreSetting::on_desktop_transparency_valueChanged(int value)
 
 }
 
+/**
+ * @brief 响应界面元素「back transparency」数值变化的槽函数：持久化配置
+ * @param value 值
+ */
 void MoreSetting::on_back_transparency_valueChanged(int value)
 {
     double dop = (double)value/100.0;
@@ -319,6 +348,10 @@ void MoreSetting::on_back_transparency_valueChanged(int value)
     IniManager::instance()->setValue("WallPaper/WallpaperTransparency",QString::number(dop));
 }
 
+/**
+ * @brief 响应界面元素「voBox」当前文本变化的槽函数
+ * @param arg1 参数一
+ */
 void MoreSetting::on_voBox_currentTextChanged(const QString &arg1)
 {
     if (arg1.contains("other")) {
@@ -329,12 +362,19 @@ void MoreSetting::on_voBox_currentTextChanged(const QString &arg1)
 }
 
 
+/**
+ * @brief 响应界面元素「check deepin」状态变化的槽函数
+ * @param arg1 参数一
+ */
 void MoreSetting::on_check_deepin_stateChanged(int arg1)
 {
     dApp->m_isDDE23 = ui->check_deepin->isChecked();
 }
 
 
+/**
+ * @brief 响应界面元素「setWorkPaper」点击的槽函数：文件操作，DBus 通信
+ */
 void MoreSetting::on_setWorkPaper_clicked()
 {
     QDBusInterface iface("com.deepin.daemon.Appearance",
@@ -360,6 +400,9 @@ void MoreSetting::on_setWorkPaper_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「setWorkPaper 2」点击的槽函数：DBus 通信
+ */
 void MoreSetting::on_setWorkPaper_2_clicked()
 {
     QDBusInterface iface("com.deepin.daemon.Appearance",
@@ -378,6 +421,10 @@ void MoreSetting::on_setWorkPaper_2_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「comboxVideoPlugin」当前索引变化的槽函数
+ * @param index 索引
+ */
 void MoreSetting::on_comboxVideoPlugin_currentIndexChanged(int index)
 {
 

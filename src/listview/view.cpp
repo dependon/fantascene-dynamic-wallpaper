@@ -47,6 +47,10 @@ view::view(QWidget *parent)
 
 }
 
+/**
+ * @brief 设置列表显示的文件集合
+ * @param pathlist pathlist
+ */
 void view::setFiles(const QStringList &pathlist)
 {
     m_allItemInfo.clear();
@@ -63,6 +67,10 @@ void view::setFiles(const QStringList &pathlist)
     }
 }
 
+/**
+ * @brief 设置列表显示的在线壁纸数据
+ * @param datalist datalist
+ */
 void view::setOnlienData(const QList<VideoData> &datalist)
 {
     m_isOnline = true;
@@ -99,6 +107,10 @@ view::~view()
 {
 }
 
+/**
+ * @brief 批量修改图片显示效果
+ * @param info info
+ */
 void view::modifyAllPic(view::ItemInfo &info)
 {
     int i_totalwidth = width();
@@ -110,6 +122,10 @@ void view::modifyAllPic(view::ItemInfo &info)
     }
 }
 
+/**
+ * @brief 按显示模式裁剪图片
+ * @param iteminfo iteminfo
+ */
 void view::cutPixmap(view::ItemInfo &iteminfo)
 {
     int width = iteminfo.image.width();
@@ -132,6 +148,9 @@ void view::cutPixmap(view::ItemInfo &iteminfo)
     }
 }
 
+/**
+ * @brief 计算网格视图中每项的宽度
+ */
 void view::calgridItemsWidth()
 {
     qDebug() << "----calgridItemsWidth----调整图片大小1 " << width() << m_iBaseHeight << m_allItemInfo.length();
@@ -161,6 +180,9 @@ void view::calgridItemsWidth()
     }
 }
 
+/**
+ * @brief 刷新界面显示
+ */
 void view::refresh()
 {
     m_model->clear();
@@ -186,6 +208,10 @@ void view::refresh()
     this->setSpacing(ITEM_SPACING);     //重新布局
 }
 
+/**
+ * @brief 从列表移除指定路径
+ * @param path 路径
+ */
 void view::removePath(const QString &path)
 {
     for (ItemInfo info : m_allItemInfo) {
@@ -195,6 +221,10 @@ void view::removePath(const QString &path)
     }
 }
 
+/**
+ * @brief 向列表添加路径
+ * @param path 路径
+ */
 void view::addPath(const QString &path)
 {
     bool bRet = true;
@@ -217,16 +247,28 @@ void view::addPath(const QString &path)
 
 }
 
+/**
+ * @brief 尺寸变化事件：重新布局子控件
+ * @param e e
+ */
 void view::resizeEvent(QResizeEvent *e)
 {
     refresh();
 }
 
+/**
+ * @brief 设置列表项基础高度
+ * @param a a
+ */
 void view::setBaseHeight(int a)
 {
     m_iBaseHeight = a;
 }
 
+/**
+ * @brief 列表项双击处理
+ * @param index 索引
+ */
 void view::onDoubleClicked(const QModelIndex &index)
 {
     if(m_isOnline)
@@ -272,6 +314,10 @@ void view::onDoubleClicked(const QModelIndex &index)
 
 }
 
+/**
+ * @brief 列表项单击处理
+ * @param index 索引
+ */
 void view::onClicked(const QModelIndex &index)
 {
     qDebug() << index.row();
@@ -279,6 +325,10 @@ void view::onClicked(const QModelIndex &index)
     sigClickedChange(m_allItemInfo.at(m_currentModelIndex).path);
 }
 
+/**
+ * @brief 键盘按下事件：处理快捷键与键入搜索
+ * @param event 事件
+ */
 void view::keyPressEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Delete) {

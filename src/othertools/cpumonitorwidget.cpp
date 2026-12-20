@@ -104,6 +104,11 @@ CpuMonitorWidget::CpuMonitorWidget(QWidget *parent) : QWidget(parent)
     setAttribute(Qt::WA_TransparentForMouseEvents);
 }
 
+/**
+ * @brief 移动监控组件位置
+ * @param x X 坐标
+ * @param y Y 坐标
+ */
 void CpuMonitorWidget::setMove(int x, int y)
 {
     if( x <= 0 && y <= 0 )
@@ -122,6 +127,10 @@ void CpuMonitorWidget::setMove(int x, int y)
     }
 }
 
+/**
+ * @brief 设置监控组件颜色
+ * @param color 颜色
+ */
 void CpuMonitorWidget::setColor(const QColor &color)
 {
     // 设置轮廓颜色和宽度
@@ -137,6 +146,10 @@ void CpuMonitorWidget::setColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置字体颜色
+ * @param color 颜色
+ */
 void CpuMonitorWidget::setFontColor(const QColor &color)
 {
     if(m_cpuChart && m_cpuAxisX && m_cpuAxisY)
@@ -157,6 +170,10 @@ void CpuMonitorWidget::setFontColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置背景颜色
+ * @param color 颜色
+ */
 void CpuMonitorWidget::setBackgroundColor(const QColor &color)
 {
     if(m_cpuChart && m_cpuAxisX && m_cpuAxisY)
@@ -172,6 +189,11 @@ void CpuMonitorWidget::setBackgroundColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置组件尺寸
+ * @param width 宽度
+ * @param height 高度
+ */
 void CpuMonitorWidget::setSize(int width, int height)
 {
     if(width>0 && height > 0)
@@ -184,6 +206,10 @@ void CpuMonitorWidget::setSize(int width, int height)
     }
 }
 
+/**
+ * @brief 刷新 CPU 使用率显示
+ * @param usage usage
+ */
 void CpuMonitorWidget::updateCpuUsage(const QVector<double> &usage)
 {
     m_cpuSeries->clear();

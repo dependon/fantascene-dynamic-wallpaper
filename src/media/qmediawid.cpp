@@ -66,6 +66,10 @@ QMediaWid::~QMediaWid()
     delete ui;
 }
 
+/**
+ * @brief 设置并播放指定壁纸文件（DBus 接口）
+ * @param path 路径
+ */
 void QMediaWid::setFile(const QString &path)
 {
 #if QT_VERSION_MAJOR == 5
@@ -75,21 +79,34 @@ void QMediaWid::setFile(const QString &path)
 #endif
 }
 
+/**
+ * @brief 开始播放当前壁纸
+ */
 void QMediaWid::play()
 {
     m_player->play();
 }
 
+/**
+ * @brief 停止线程或网络请求
+ */
 void QMediaWid::stop()
 {
     m_player->stop();
 }
 
+/**
+ * @brief 暂停播放
+ */
 void QMediaWid::pause()
 {
     m_player->pause();
 }
 
+/**
+ * @brief 设置播放器音量
+ * @param value 值
+ */
 void QMediaWid::setVolume(int value)
 {
 #if QT_VERSION_MAJOR == 5
@@ -104,6 +121,10 @@ void QMediaWid::setVolume(int value)
 
 }
 
+/**
+ * @brief 尺寸变化事件：重新布局子控件
+ * @param event 事件
+ */
 void QMediaWid::resizeEvent(QResizeEvent *event)
 {
     videoItem->setSize(event->size());

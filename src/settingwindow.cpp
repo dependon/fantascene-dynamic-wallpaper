@@ -269,6 +269,9 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     updateSourceInfo();
 }
 
+/**
+ * @brief 刷新壁纸来源信息显示
+ */
 void settingWindow::updateSourceInfo()
 {
     const QPair<QLabel *, QLabel *> items[2] = {
@@ -296,6 +299,10 @@ void settingWindow::updateSourceInfo()
         }
     }
 }
+/**
+ * @brief 响应主壁纸路径编辑框变化
+ * @param path 路径
+ */
 void settingWindow::pathChanged(const QString &path)
 {
     dApp->m_currentPath = path;
@@ -309,6 +316,10 @@ void settingWindow::pathChanged(const QString &path)
     updateSourceInfo();
 }
 
+/**
+ * @brief 响应副屏壁纸路径编辑框变化
+ * @param path 路径
+ */
 void settingWindow::pathChanged2(const QString &path)
 {
     dApp->m_currentPath2 = path;
@@ -331,6 +342,9 @@ settingWindow::~settingWindow()
     delete ui;
 }
 
+/**
+ * @brief 读取桌面图标视图设置
+ */
 void settingWindow::readSettings()
 {
     dApp->m_currentPath = IniManager::instance()->value("WallPaper/CurrentPath").toString();
@@ -513,6 +527,9 @@ void settingWindow::readSettings()
     dApp->m_manual.setRect(widthPY, heightPY, width, height);
 }
 
+/**
+ * @brief 按已读取的设置初始化界面与运行状态
+ */
 void settingWindow::executeSettings()
 {
 
@@ -581,6 +598,9 @@ void settingWindow::executeSettings()
 
 }
 
+/**
+ * @brief 将当前设置保存到配置文件
+ */
 void settingWindow::saveSettings()
 {
     if(!m_timerSave){
@@ -591,21 +611,37 @@ void settingWindow::saveSettings()
     m_timerSave->start(1000);
 }
 
+/**
+ * @brief 返回当前播放的壁纸路径
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString settingWindow::getCurrentPath()
 {
     return dApp->m_currentPath;
 }
 
+/**
+ * @brief 返回当前屏幕编号
+ * @return 整数结果
+ */
 int settingWindow::getCurrentNumber()
 {
     return m_crrenNumber;
 }
 
+/**
+ * @brief 返回是否启用开机自启动
+ * @return 整数结果
+ */
 int settingWindow::isAutoStart()
 {
     return m_isAutoStart;
 }
 #ifdef Q_OS_LINUX
+/**
+ * @brief 返回当前工作区的窗口 ID 列表（X11）
+ * @return 结果列表
+ */
 QVector <WId> settingWindow::currentWorkWindow()
 {
     QList<WId> currentApplicationList;
@@ -632,11 +668,18 @@ QVector <WId> settingWindow::currentWorkWindow()
 }
 #endif
 
+/**
+ * @brief 设置壁纸显示模式（填充/拉伸/适应等）
+ * @param arg arg
+ */
 void settingWindow::setScreenMode(const QString &arg)
 {
     Q_EMIT dApp->setScreenMode(arg);
 }
 
+/**
+ * @brief 显示并激活设置窗口
+ */
 void settingWindow::showMe()
 {
     if (m_parentMainWindow)
@@ -647,6 +690,9 @@ void settingWindow::showMe()
     }
 }
 
+/**
+ * @brief 响应界面元素「pathBtn」点击的槽函数：文件操作
+ */
 void settingWindow::on_pathBtn_clicked()
 {
     QString path ;
@@ -669,6 +715,9 @@ void settingWindow::on_pathBtn_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「setBtn」点击的槽函数
+ */
 void settingWindow::on_setBtn_clicked()
 {
     if (ui->pathEdit->text() != nullptr) {
@@ -691,6 +740,9 @@ void settingWindow::on_setBtn_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「cancelBtn」点击的槽函数
+ */
 void settingWindow::on_cancelBtn_clicked()
 {
     if (m_parentMainWindow) {
@@ -698,18 +750,28 @@ void settingWindow::on_cancelBtn_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「pauseBtn」点击的槽函数
+ */
 void settingWindow::on_pauseBtn_clicked()
 {
     Q_EMIT dApp->setMpvpause();
     dApp->m_isNoMpvPause = false;
 }
 
+/**
+ * @brief 响应界面元素「stopBtn」点击的槽函数
+ */
 void settingWindow::on_stopBtn_clicked()
 {
     Q_EMIT dApp->setMpvstop();
     dApp->m_isNoMpvPause = false;
 }
 
+/**
+ * @brief 响应界面元素「Slider」数值变化的槽函数：持久化配置
+ * @param value 值
+ */
 void settingWindow::on_Slider_valueChanged(int value)
 {
     ui->label_volValue->setText(QString::number(value) + "%");
@@ -719,12 +781,18 @@ void settingWindow::on_Slider_valueChanged(int value)
     saveSettings();
 }
 
+/**
+ * @brief 响应界面元素「startBtn」点击的槽函数
+ */
 void settingWindow::on_startBtn_clicked()
 {
     Q_EMIT dApp->setMpvPlay();
     dApp->m_isNoMpvPause = true;
 }
 
+/**
+ * @brief 响应界面元素「startScreen」点击的槽函数
+ */
 void settingWindow::on_startScreen_clicked()
 {
     if (index == 1) {
@@ -739,12 +807,20 @@ void settingWindow::on_startScreen_clicked()
 
 }
 
+/**
+ * @brief autoStartEntryPath：
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString settingWindow::autoStartEntryPath() const
 {
     return QStandardPaths::writableLocation(QStandardPaths::HomeLocation)
            + "/.config/autostart/fantascene-dynamic-wallpaper.desktop";
 }
 
+/**
+ * @brief installedDesktopPath：
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString settingWindow::installedDesktopPath() const
 {
     return QStringLiteral("/usr/share/applications/fantascene-dynamic-wallpaper.desktop");
@@ -764,6 +840,10 @@ static bool autoStartEntryDisabled(const QByteArray &content)
     return false;
 }
 
+/**
+ * @brief autoStartEntryEnabled：文件操作
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool settingWindow::autoStartEntryEnabled() const
 {
     QFile entry(autoStartEntryPath());
@@ -772,6 +852,9 @@ bool settingWindow::autoStartEntryEnabled() const
     return !autoStartEntryDisabled(entry.readAll());
 }
 
+/**
+ * @brief syncAutoStartEntry：文件操作
+ */
 void settingWindow::syncAutoStartEntry()
 {
     QFile entry(autoStartEntryPath());
@@ -805,6 +888,11 @@ void settingWindow::syncAutoStartEntry()
     qInfo() << "syncAutoStartEntry: refreshed stale autostart entry" << autoStartEntryPath();
 }
 
+/**
+ * @brief 写入AutoStartEntry：文件操作
+ * @param error error
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool settingWindow::writeAutoStartEntry(QString *error)
 {
     QFile source(installedDesktopPath());
@@ -845,6 +933,9 @@ bool settingWindow::writeAutoStartEntry(QString *error)
     return true;
 }
 
+/**
+ * @brief 响应界面元素「autoStart」点击的槽函数：持久化配置，弹窗提示
+ */
 void settingWindow::on_autoStart_clicked()
 {
     QString error;
@@ -861,11 +952,18 @@ void settingWindow::on_autoStart_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「noAutoStart」点击的槽函数：文件操作
+ */
 void settingWindow::on_noAutoStart_clicked()
 {
     QFile::remove(autoStartEntryPath());
 }
 
+/**
+ * @brief 响应界面元素「autoStartBox」状态变化的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_autoStartBox_stateChanged(int arg1)
 {
     if (arg1 == 0) {
@@ -878,12 +976,19 @@ void settingWindow::on_autoStartBox_stateChanged(int arg1)
     saveSettings();
 }
 
+/**
+ * @brief 响应界面元素「comboBox」选中的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_comboBox_activated(const QString &arg1)
 {
     setScreenMode(arg1);
     saveSettings();
 }
 
+/**
+ * @brief 响应界面元素「setManual」点击的槽函数
+ */
 void settingWindow::on_setManual_clicked()
 {
     int widthPY = ui->widthPY->text().toInt();
@@ -905,6 +1010,9 @@ void settingWindow::on_setManual_clicked()
     saveSettings();
 }
 
+/**
+ * @brief 退出应用并清理托盘图标
+ */
 void settingWindow::quitApp()
 {
 
@@ -1003,11 +1111,17 @@ void settingWindow::quitApp()
 
 
 
+/**
+ * @brief 响应界面元素「mainWeb」点击的槽函数
+ */
 void settingWindow::on_mainWeb_clicked()
 {
     QDesktopServices::openUrl(QUrl(QLatin1String("https://github.com/dependon/fantascene-dynamic-wallpaper")));
 }
 
+/**
+ * @brief 响应界面元素「history」点击的槽函数
+ */
 void settingWindow::on_history_clicked()
 {
     if (!m_history) {
@@ -1021,6 +1135,10 @@ void settingWindow::on_history_clicked()
     }
 }
 
+/**
+ * @brief 文件选择对话框返回后设置主壁纸路径
+ * @param path 路径
+ */
 void settingWindow::slotWallPaper(const QString &path)
 {
     if (!path.isEmpty()) {
@@ -1044,6 +1162,10 @@ void settingWindow::slotWallPaper(const QString &path)
         on_Slider_valueChanged(m_voiceVolume);
     }
 }
+/**
+ * @brief 文件选择对话框返回后设置副屏壁纸路径
+ * @param path 路径
+ */
 void settingWindow::slotWallPaper2(const QString &path)
 {
     if (!path.isEmpty()) {
@@ -1069,6 +1191,10 @@ void settingWindow::slotWallPaper2(const QString &path)
     }
 }
 
+/**
+ * @brief 响应界面元素「videoBLCombox」选中的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_videoBLCombox_activated(const QString &arg1)
 {
     ui->videoBLEdit->setVisible(false);
@@ -1099,6 +1225,9 @@ void settingWindow::on_videoBLCombox_activated(const QString &arg1)
     saveSettings();
 }
 
+/**
+ * @brief 响应界面元素「videoBZDY」点击的槽函数
+ */
 void settingWindow::on_videoBZDY_clicked()
 {
     double value = ui->videoBLEdit->text().toDouble();
@@ -1107,6 +1236,12 @@ void settingWindow::on_videoBZDY_clicked()
     saveSettings();
 }
 
+/**
+ * @brief 事件过滤器：处理拖放与键盘快捷键
+ * @param obj 对象
+ * @param event 事件
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool settingWindow::eventFilter(QObject *obj, QEvent *event)
 {
     if (obj->objectName() == "pathEdit") {
@@ -1155,6 +1290,10 @@ bool settingWindow::eventFilter(QObject *obj, QEvent *event)
     return false;
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void settingWindow::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -1163,6 +1302,10 @@ void settingWindow::changeEvent(QEvent *event)
     QWidget::changeEvent(event);
 }
 
+/**
+ * @brief 窗口显示事件：同步界面状态
+ * @param event 事件
+ */
 void settingWindow::showEvent(QShowEvent *event)
 {
     if(m_parentMainWindow)
@@ -1175,6 +1318,9 @@ void settingWindow::showEvent(QShowEvent *event)
     QWidget::showEvent(event);
 }
 
+/**
+ * @brief 应用“更多设置”对话框的修改
+ */
 void settingWindow::slotMoreSettingSave()
 {
     on_checkBox_stateChanged(dApp->m_moreData.isAuto);
@@ -1187,6 +1333,10 @@ void settingWindow::slotMoreSettingSave()
 
 }
 
+/**
+ * @brief 响应界面元素「pathEdit」文本变化的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_pathEdit_textChanged(const QString &arg1)
 {
     QPixmap pix = dApp->getThumbnail(arg1);
@@ -1196,6 +1346,10 @@ void settingWindow::on_pathEdit_textChanged(const QString &arg1)
     updateSourceInfo();
 }
 
+/**
+ * @brief 响应界面元素「checkBox」状态变化的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_checkBox_stateChanged(int arg1)
 {
 
@@ -1265,6 +1419,9 @@ void settingWindow::on_checkBox_stateChanged(int arg1)
 
 
 #include "moresetting.h"
+/**
+ * @brief 响应界面元素「moreSettingBtn」点击的槽函数
+ */
 void settingWindow::on_moreSettingBtn_clicked()
 {
     if (!m_moreSetting) {
@@ -1279,6 +1436,9 @@ void settingWindow::on_moreSettingBtn_clicked()
     m_moreSetting->move(screenWidth/2 - m_moreSetting->width()/2,screenHeight/2 - m_moreSetting->height()/2);
 }
 
+/**
+ * @brief 响应界面元素「pluginBtn」点击的槽函数
+ */
 void settingWindow::on_pluginBtn_clicked()
 {
     if (!m_wallpaperEnginePlugin) {
@@ -1291,6 +1451,9 @@ void settingWindow::on_pluginBtn_clicked()
     }
 }
 
+/**
+ * @brief 激活并展示应用主窗口（DBus 接口）
+ */
 void settingWindow::activeWindow()
 {
     this->show();
@@ -1301,6 +1464,10 @@ void settingWindow::activeWindow()
     }
 }
 
+/**
+ * @brief 响应界面元素「tansparency slider」数值变化的槽函数：持久化配置
+ * @param value 值
+ */
 void settingWindow::on_tansparency_slider_valueChanged(int value)
 {
     const double opacity = value / 100.0;
@@ -1310,6 +1477,10 @@ void settingWindow::on_tansparency_slider_valueChanged(int value)
     ui->label_transValue->setText(QString::number(value) + "%");
 }
 
+/**
+ * @brief 显示/隐藏桌面图标
+ * @param isIcon isIcon
+ */
 void settingWindow::slotShowDesktopIcon(bool isIcon)
 {
     if (m_wallpaper) {
@@ -1317,6 +1488,9 @@ void settingWindow::slotShowDesktopIcon(bool isIcon)
     }
 }
 
+/**
+ * @brief 定时保存设置的槽函数
+ */
 void settingWindow::slotTimerSaveSettings()
 {
     int iconSize = 0;
@@ -1397,6 +1571,13 @@ void settingWindow::slotTimerSaveSettings()
 }
 
 #ifdef Q_OS_LINUX
+/**
+ * @brief 获取或创建 X11 原子
+ * @param connection connection
+ * @param name 名称
+ * @param only_if_exists only_if_exists
+ * @return 处理结果
+ */
 xcb_atom_t settingWindow::internAtom(xcb_connection_t *connection, const char *name, bool only_if_exists)
 {
     if (!name || *name == 0)
@@ -1414,6 +1595,10 @@ xcb_atom_t settingWindow::internAtom(xcb_connection_t *connection, const char *n
     return atom;
 }
 
+/**
+ * @brief 返回当前桌面上的窗口列表
+ * @return 结果列表
+ */
 QVector<xcb_window_t> settingWindow::getWindows() const
 {
     QVector<xcb_window_t> window_list_stacking;
@@ -1450,6 +1635,12 @@ QVector<xcb_window_t> settingWindow::getWindows() const
 
     return window_list_stacking;
 }
+/**
+ * @brief 返回指定窗口所在的工作区编号
+ * @param WId WId
+ * @param connection connection
+ * @return 整数结果
+ */
 qint32 settingWindow::getWorkspaceForWindow(quint32 WId, xcb_connection_t *connection)
 {
     xcb_get_property_cookie_t cookie = xcb_get_property(connection, false, WId,
@@ -1463,6 +1654,10 @@ qint32 settingWindow::getWorkspaceForWindow(quint32 WId, xcb_connection_t *conne
     return 0;
 }
 
+/**
+ * @brief 返回当前工作区的所有窗口
+ * @return 结果列表
+ */
 QVector<uint> settingWindow::getCurrentWorkspaceWindows()
 {
 
@@ -1490,6 +1685,11 @@ QVector<uint> settingWindow::getCurrentWorkspaceWindows()
     return windows;
 }
 
+/**
+ * @brief 返回指定窗口的几何区域
+ * @param id 标识符
+ * @return 处理结果
+ */
 QRect settingWindow::geometry(WId id) const
 {
     XWindowAttributes bute;
@@ -1504,6 +1704,11 @@ QRect settingWindow::geometry(WId id) const
     return rect;
 }
 
+/**
+ * @brief 返回指定窗口的状态（最大化/最小化/正常）
+ * @param id 标识符
+ * @return 处理结果
+ */
 Qt::WindowState settingWindow::getWindowState(WId id)
 {
     xcb_window_t window = id;
@@ -1533,6 +1738,9 @@ Qt::WindowState settingWindow::getWindowState(WId id)
     return newState;
 }
 
+/**
+ * @brief 初始化 X11 EWMH 原子
+ */
 void settingWindow::initAtom()
 {
     if(QGuiApplication::platformName() == "xcb") {
@@ -1546,6 +1754,11 @@ void settingWindow::initAtom()
 }
 
 
+/**
+ * @brief 查询窗口的 _NET_WM_WINDOW_TYPE 类型
+ * @param wid wid
+ * @return 整数结果
+ */
 uint32_t settingWindow::searchWindowType(int wid)
 {
     uint32_t reId = 0;
@@ -1573,6 +1786,9 @@ uint32_t settingWindow::searchWindowType(int wid)
     return reId;
 }
 #endif
+/**
+ * @brief 初始化壁纸显示组件
+ */
 void settingWindow::initWallpaperWidget()
 {
     m_wallpaper = new Wallpaper(this->getCurrentPath(), this->getCurrentNumber());
@@ -1587,6 +1803,9 @@ void settingWindow::initWallpaperWidget()
 
 
 
+/**
+ * @brief 响应界面元素「localBtn」点击的槽函数
+ */
 void settingWindow::on_localBtn_clicked()
 {
     if (!m_local) {
@@ -1600,6 +1819,9 @@ void settingWindow::on_localBtn_clicked()
     }
 }
 #include "listview/onlineclient.h"
+/**
+ * @brief 响应界面元素「liveBtn」点击的槽函数
+ */
 void settingWindow::on_liveBtn_clicked()
 {
     if(!m_downloadWidget)
@@ -1614,6 +1836,10 @@ void settingWindow::on_liveBtn_clicked()
     m_downloadWidget->activateWindow();
 }
 
+/**
+ * @brief 响应界面元素「checkBox2Inde」状态变化的槽函数：持久化配置
+ * @param arg1 参数一
+ */
 void settingWindow::on_checkBox2Inde_stateChanged(int arg1)
 {
     ui->pathBtn2->setVisible(arg1);
@@ -1635,6 +1861,9 @@ void settingWindow::on_checkBox2Inde_stateChanged(int arg1)
     }
 }
 
+/**
+ * @brief 响应界面元素「pathBtn2」点击的槽函数：文件操作
+ */
 void settingWindow::on_pathBtn2_clicked()
 {
     QString path ;
@@ -1656,6 +1885,10 @@ void settingWindow::on_pathBtn2_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「pathEdit2」文本变化的槽函数
+ * @param arg1 参数一
+ */
 void settingWindow::on_pathEdit2_textChanged(const QString &arg1)
 {
     QPixmap pix = dApp->getThumbnail(arg1);
@@ -1665,6 +1898,9 @@ void settingWindow::on_pathEdit2_textChanged(const QString &arg1)
     updateSourceInfo();
 }
 
+/**
+ * @brief 响应界面元素「setBtn2」点击的槽函数：文件操作，弹窗提示
+ */
 void settingWindow::on_setBtn2_clicked()
 {
     if (ui->pathEdit2->text() != nullptr) {
@@ -1688,6 +1924,9 @@ void settingWindow::on_setBtn2_clicked()
     }
 }
 
+/**
+ * @brief 响应界面元素「downBtn」点击的槽函数
+ */
 void settingWindow::on_downBtn_clicked()
 {
     if(!m_onlineWidget)
@@ -1703,6 +1942,9 @@ void settingWindow::on_downBtn_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「otherToolsBtn」点击的槽函数
+ */
 void settingWindow::on_otherToolsBtn_clicked()
 {
     OtherSetDialog dialog;
@@ -1710,6 +1952,9 @@ void settingWindow::on_otherToolsBtn_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「closeBtn」点击的槽函数：弹窗提示
+ */
 void settingWindow::on_closeBtn_clicked()
 {
     if (QMessageBox::Yes == QMessageBox::information(nullptr, tr("Close!!"), tr("Close the App ?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes))
@@ -1719,6 +1964,9 @@ void settingWindow::on_closeBtn_clicked()
 
 }
 
+/**
+ * @brief 响应界面元素「helpBtn」点击的槽函数
+ */
 void settingWindow::on_helpBtn_clicked()
 {
     HelpDialog dialog(this);

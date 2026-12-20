@@ -64,6 +64,11 @@ NetworkMonitorWidget::NetworkMonitorWidget(QWidget *parent) : QWidget(parent)
     setAttribute(Qt::WA_TransparentForMouseEvents);
 }
 
+/**
+ * @brief 移动监控组件位置
+ * @param x X 坐标
+ * @param y Y 坐标
+ */
 void NetworkMonitorWidget::setMove(int x, int y)
 {
     if( x <= 0 && y <= 0 )
@@ -82,6 +87,10 @@ void NetworkMonitorWidget::setMove(int x, int y)
     }
 }
 
+/**
+ * @brief 设置上行速度字体颜色
+ * @param color 颜色
+ */
 void NetworkMonitorWidget::setFontUpColor(const QColor &color)
 {
     if(uploadLabel)
@@ -97,6 +106,10 @@ void NetworkMonitorWidget::setFontUpColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置下行速度字体颜色
+ * @param color 颜色
+ */
 void NetworkMonitorWidget::setFontDownColor(const QColor &color)
 {
     if(downloadLabel)
@@ -112,6 +125,11 @@ void NetworkMonitorWidget::setFontDownColor(const QColor &color)
     }
 }
 
+/**
+ * @brief 设置组件尺寸
+ * @param width 宽度
+ * @param height 高度
+ */
 void NetworkMonitorWidget::setSize(int width, int height)
 {
     if(width>0 && height > 0)
@@ -124,6 +142,10 @@ void NetworkMonitorWidget::setSize(int width, int height)
     }
 }
 
+/**
+ * @brief 刷新上行速度显示
+ * @param speed speed
+ */
 void NetworkMonitorWidget::updateUploadSpeed(const QVector<double>& speed)
 {
     double current = speed.isEmpty() ? 0 : speed.last();
@@ -132,6 +154,10 @@ void NetworkMonitorWidget::updateUploadSpeed(const QVector<double>& speed)
     uploadLabel->setText(QString("↑ %1 %2").arg(value, 0, 'f', 1).arg(unit));
 }
 
+/**
+ * @brief 刷新下行速度显示
+ * @param speed speed
+ */
 void NetworkMonitorWidget::updateDownloadSpeed(const QVector<double>& speed)
 {
     double current = speed.isEmpty() ? 0 : speed.last();

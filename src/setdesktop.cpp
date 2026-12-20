@@ -23,10 +23,22 @@
 #include <X11/Xlib.h>
 #include <limits.h>
 
+/**
+ * @brief 返回Atom：
+ * @param display display
+ * @param atomName atomName
+ * @return 处理结果
+ */
 Atom getAtom(Display* display, const char* atomName) {
     return XInternAtom(display, atomName, False);
 }
 
+/**
+ * @brief 返回Children：
+ * @param display display
+ * @param parent 父对象
+ * @return 处理结果
+ */
 std::vector<Window> getChildren(Display* display, Window parent) {
     std::vector<Window> children;
     Window child, root, *childList;
@@ -40,6 +52,12 @@ std::vector<Window> getChildren(Display* display, Window parent) {
     return children;
 }
 
+/**
+ * @brief traverseWindows：
+ * @param display display
+ * @param parent 父对象
+ * @param desktopWindows desktopWindows
+ */
 void traverseWindows(Display* display, Window parent, std::vector<WindowInfo>& desktopWindows) {
     Atom netWmWindowType = getAtom(display, "_NET_WM_WINDOW_TYPE");
     Atom netWmWindowTypeDesktop = getAtom(display, "_NET_WM_WINDOW_TYPE_DESKTOP");
@@ -91,6 +109,10 @@ void traverseWindows(Display* display, Window parent, std::vector<WindowInfo>& d
     }
 }
 
+/**
+ * @brief 返回AllDesktopWindows：
+ * @return 处理结果
+ */
 std::vector<WindowInfo> getAllDesktopWindows() {
     Display*  display = XOpenDisplay(0);
     std::vector<WindowInfo> desktopWindows;
@@ -119,6 +141,10 @@ const std::list<Window> &X11MatchingPid::result() const { return _result; }
 
 const std::list<Window> &X11MatchingPid::allresult() const { return _allresult; }
 
+/**
+ * @brief search：
+ * @param w 宽度
+ */
 void X11MatchingPid::search(unsigned long w)
 {
     // Get the PID for the current Window.

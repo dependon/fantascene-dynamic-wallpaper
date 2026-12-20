@@ -291,6 +291,10 @@ Wallpaper::~Wallpaper()
 #endif
 }
 
+/**
+ * @brief 判断当前 Wayland 合成器是否支持 layer-shell 协议
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Wallpaper::isLayerShellController() const
 {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -301,6 +305,9 @@ bool Wallpaper::isLayerShellController() const
 }
 
 #ifdef HAVE_LAYER_SHELL_QT
+/**
+ * @brief 同步 Wayland 屏幕列表与配置
+ */
 void Wallpaper::syncWaylandScreens()
 {
     if (!isLayerShellController() ||
@@ -335,6 +342,9 @@ void Wallpaper::syncWaylandScreens()
     updateWaylandScreenFiles();
 }
 
+/**
+ * @brief 更新各 Wayland 屏幕对应的壁纸文件
+ */
 void Wallpaper::updateWaylandScreenFiles()
 {
     if (!isLayerShellController() ||
@@ -366,6 +376,10 @@ void Wallpaper::updateWaylandScreenFiles()
 }
 #endif
 
+/**
+ * @brief 切换屏幕显示模式
+ * @param mode 模式
+ */
 void Wallpaper::changeScreenMode(ScreenMode mode) {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -421,10 +435,18 @@ void Wallpaper::changeScreenMode(ScreenMode mode) {
     updateGeometry();
 }
 
+/**
+ * @brief 设置壁纸渲染到指定屏幕
+ * @param index 索引
+ */
 void Wallpaper::setScreen(const int &index) {
     m_currentScreen = index;
 }
 
+/**
+ * @brief 设置并播放指定壁纸文件（DBus 接口）
+ * @param path 路径
+ */
 void Wallpaper::setFile(const QString &path) {
     dApp->m_currentPath = path;
     if (isLayerShellController()) {
@@ -486,6 +508,10 @@ void Wallpaper::setFile(const QString &path) {
     updateGeometry();
 }
 
+/**
+ * @brief 设置副屏壁纸文件
+ * @param path 路径
+ */
 void Wallpaper::setFile2(const QString &path) {
     dApp->m_currentPath2 = path;
     if (isLayerShellController()) {
@@ -538,6 +564,10 @@ void Wallpaper::setFile2(const QString &path) {
     updateGeometry();
 }
 
+/**
+ * @brief 设置播放器音量
+ * @param volume 音量
+ */
 void Wallpaper::setVolume(const qint32 volume) {
     m_volume = volume;
     if (isLayerShellController()) {
@@ -557,6 +587,9 @@ void Wallpaper::setVolume(const qint32 volume) {
 
 }
 
+/**
+ * @brief 停止播放并清空当前壁纸
+ */
 void Wallpaper::clear() {
     stop();
     if (isLayerShellController()) {
@@ -570,6 +603,9 @@ void Wallpaper::clear() {
     hide();
 }
 
+/**
+ * @brief 开始播放当前壁纸
+ */
 void Wallpaper::play() {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -591,6 +627,9 @@ void Wallpaper::play() {
     }
 }
 
+/**
+ * @brief 暂停播放
+ */
 void Wallpaper::pause() {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -610,6 +649,9 @@ void Wallpaper::pause() {
     }
 }
 
+/**
+ * @brief 停止线程或网络请求
+ */
 void Wallpaper::stop() {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -628,12 +670,20 @@ void Wallpaper::stop() {
     }
 }
 
+/**
+ * @brief 刷新壁纸像素缓存
+ * @param pix 图片
+ */
 void Wallpaper::slotrefreshPix(const QPixmap &pix) {
     if (m_label2) {
         m_label2->setPixmap(pix);
     }
 }
 
+/**
+ * @brief 切换屏幕模式的槽函数
+ * @param mode 模式
+ */
 void Wallpaper::slotsetScreenMode(const QString &mode) {
     if (mode == tr("Copy")) {
         if (dApp->m_cuurentMode != IdCopyScreen) {
@@ -669,6 +719,13 @@ void Wallpaper::slotsetScreenMode(const QString &mode) {
 #include "WinUser.h"
 WId viewId;
 
+/**
+ * @brief Windows 下挂钩截屏 Desktop Duplication 相关处理
+ * @param nCode nCode
+ * @param wParam wParam
+ * @param lParam lParam
+ * @return 处理结果
+ */
 LRESULT CALLBACK HookShoot(_In_ int nCode, _In_ WPARAM wParam,LPARAM lParam){
     if(wParam == WM_MOUSEMOVE || wParam == WM_NCMOUSEMOVE){
          MOUSEHOOKSTRUCT * mshook = (MOUSEHOOKSTRUCT *)lParam;
@@ -679,6 +736,12 @@ LRESULT CALLBACK HookShoot(_In_ int nCode, _In_ WPARAM wParam,LPARAM lParam){
 
 HWND _WORKERW = nullptr;
 
+/**
+ * @brief Windows 枚举窗口回调：查找 WorkerW 桌面窗口
+ * @param tophandle tophandle
+ * @param topparamhandle topparamhandle
+ * @return 处理结果
+ */
 inline BOOL CALLBACK EnumWindowsProc(_In_ HWND tophandle, _In_ LPARAM topparamhandle)
 {
     HWND defview = FindWindowEx(tophandle, 0, L"SHELLDLL_DefView", nullptr);
@@ -690,6 +753,10 @@ inline BOOL CALLBACK EnumWindowsProc(_In_ HWND tophandle, _In_ LPARAM topparamha
 }
 
 
+/**
+ * @brief 确保壁纸窗口句柄在 Windows 桌面上有效
+ * @return 处理结果
+ */
 BOOL sws_WindowHelpers_EnsureWallpaperHWND()
 {
     // See: https://github.com/valinet/ExplorerPatcher/issues/525
@@ -714,6 +781,10 @@ BOOL sws_WindowHelpers_EnsureWallpaperHWND()
     return FALSE;
 }
 
+/**
+ * @brief 获取 Windows WorkerW 桌面窗口句柄
+ * @return 处理结果
+ */
 HWND GetWorkerDesktop(){
     int result;
     HWND windowHandle = FindWindow(L"Progman", nullptr);
@@ -766,6 +837,9 @@ HWND GetWorkerDesktop(){
 
 #define ATOM(a) XInternAtom(static_cast<Display *>(dApp->getDisplay()), #a, False)
 
+/**
+ * @brief 将本程序窗口注册为桌面层级窗口
+ */
 void Wallpaper::registerDesktop() {
 #ifdef Q_OS_LINUX
     if (isLayerShellController()) {
@@ -887,6 +961,11 @@ void Wallpaper::registerDesktop() {
 
 }
 
+/**
+ * @brief 处理应用级事件（屏幕锁定、电源状态等）
+ * @param event 事件
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool Wallpaper::event(QEvent *event) {
     if (event->type() == QEvent::Close) {
         qDebug() << "qApp->quit();";
@@ -914,6 +993,10 @@ bool Wallpaper::event(QEvent *event) {
     return QWidget::event(event);
 }
 
+/**
+ * @brief 窗口显示事件：同步界面状态
+ * @param event 事件
+ */
 void Wallpaper::showEvent(QShowEvent *event)
 {
 #if QT_VERSION_MAJOR == 6
@@ -925,6 +1008,12 @@ void Wallpaper::showEvent(QShowEvent *event)
     return QWidget::showEvent(event);
 }
 
+/**
+ * @brief 系统锁定/解锁状态变化处理
+ * @param QString QString
+ * @param key2value key2value
+ * @param QStringList QStringList
+ */
 void Wallpaper::onSysLockState(QString, QVariantMap key2value, QStringList) {
     if (key2value.value("Locked").value<bool>()) {
         dApp->m_isNoMpvPause = false;
@@ -935,6 +1024,11 @@ void Wallpaper::onSysLockState(QString, QVariantMap key2value, QStringList) {
     }
 }
 
+/**
+ * @brief 设置 mpv 播放器属性的槽函数
+ * @param key 键名
+ * @param value 值
+ */
 void Wallpaper::slotSetMpvValue(const QString &key, const QString &value) {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -960,6 +1054,10 @@ void Wallpaper::slotSetMpvValue(const QString &key, const QString &value) {
     }
 }
 
+/**
+ * @brief 设置壁纸透明度的槽函数
+ * @param value 值
+ */
 void Wallpaper::slotSetTransparency(const int value) {
     return;
 //    QWindow *win = QWindow::fromWinId(winId());
@@ -968,6 +1066,9 @@ void Wallpaper::slotSetTransparency(const int value) {
 //    win->setOpacity(dvalueOpacity);
 }
 
+/**
+ * @brief 更新壁纸窗口的位置与尺寸
+ */
 void Wallpaper::updateGeometry() {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -1160,6 +1261,9 @@ void Wallpaper::updateGeometry() {
     });
 }
 
+/**
+ * @brief 处理壁纸区域鼠标事件
+ */
 void Wallpaper::slotMouseEvent() {
     if (m_webView) {
         QPoint pos = QCursor::pos();
@@ -1185,6 +1289,10 @@ void Wallpaper::slotMouseEvent() {
     }
 }
 
+/**
+ * @brief 处理壁纸区域鼠标点击
+ * @param index 索引
+ */
 void Wallpaper::slotMouseClick(const int &index) {
     if (m_webView) {
         QPoint pos = QCursor::pos();
@@ -1217,6 +1325,10 @@ void Wallpaper::slotMouseClick(const int &index) {
 
 }
 
+/**
+ * @brief 激活壁纸窗口（置顶显示）
+ * @param bRet 是否启用
+ */
 void Wallpaper::slotActiveWallpaper(bool bRet) {
     if (isLayerShellController()) {
         Q_UNUSED(bRet);
@@ -1343,6 +1455,10 @@ void Wallpaper::updateWindowTypeForLayering() {
 #endif
 }
 
+/**
+ * @brief 壁纸文件变化后的处理
+ * @param bRet 是否启用
+ */
 void Wallpaper::slotWallpaperEventChanged(bool bRet) {
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -1411,6 +1527,10 @@ void Wallpaper::slotWallpaperEventChanged(bool bRet) {
 #endif
 }
 
+/**
+ * @brief 显示/隐藏桌面时间组件
+ * @param bVisible bVisible
+ */
 void Wallpaper::setTimeVisible(bool bVisible) {
     m_TimeVisible = bVisible;
     if (m_TimeVisible) {
@@ -1426,6 +1546,10 @@ void Wallpaper::setTimeVisible(bool bVisible) {
     }
 }
 #ifdef USE_CHARTS
+/**
+ * @brief 显示/隐藏桌面 CPU 组件
+ * @param bVisible bVisible
+ */
 void Wallpaper::setCpuVisible(bool bVisible) {
     m_CpuVisible = bVisible;
     SystemMonitor::getInstance()->m_readCpu = bVisible;
@@ -1444,6 +1568,10 @@ void Wallpaper::setCpuVisible(bool bVisible) {
     }
 }
 
+/**
+ * @brief 显示/隐藏桌面内存组件
+ * @param bVisible bVisible
+ */
 void Wallpaper::setMemoryVisible(bool bVisible) {
     m_MemoryVisible = bVisible;
     SystemMonitor::getInstance()->m_readMemory = bVisible;
@@ -1460,6 +1588,10 @@ void Wallpaper::setMemoryVisible(bool bVisible) {
     }
 }
 #endif
+/**
+ * @brief 显示/隐藏桌面网速组件
+ * @param bVisible bVisible
+ */
 void Wallpaper::setNetworkVisible(bool bVisible) {
     m_NetworkVisible = bVisible;
     SystemMonitor::getInstance()->m_readNetwork = bVisible;
@@ -1514,6 +1646,10 @@ QCoreApplication::postEvent(eventsReciverWidget, press
 
 }
 
+/**
+ * @brief 显示/隐藏桌面图标
+ * @param visble visble
+ */
 void Wallpaper::setIconVisble(bool visble) {
     if (m_iconView) {
         m_iconView->setVisible(visble);

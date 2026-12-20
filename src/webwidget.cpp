@@ -27,6 +27,10 @@ webWidget::webWidget(QWidget *parent)
 {
 
 }
+/**
+ * @brief 加载网页或数据
+ * @param url 地址
+ */
 void webWidget::load(const QUrl &url)
 {
     QWebEngineView::load(url);
@@ -38,6 +42,10 @@ webWidget::webWidget(QWidget *parent)
 {
 
 }
+/**
+ * @brief 加载网页或数据
+ * @param url 地址
+ */
 void webWidget::load(const QUrl &url)
 {
     QWebView::load(url);
@@ -50,6 +58,10 @@ webWidget::webWidget(QWidget *parent)
 
 }
 
+/**
+ * @brief 加载网页或数据
+ * @param url 地址
+ */
 void webWidget::load(const QUrl &url)
 {
     Q_UNUSED(url);

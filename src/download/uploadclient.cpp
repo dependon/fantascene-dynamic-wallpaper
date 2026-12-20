@@ -23,6 +23,10 @@ UploadClient::UploadClient(const QString &host, quint16 port, QObject *parent)
 
 UploadClient::~UploadClient() {}
 
+/**
+ * @brief 返回 HTTP 服务基础地址
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString UploadClient::baseUrl() const
 {
     // 443 端口走 HTTPS 域名（经 Cloudflare），省略端口；其余保留 http://host:port 兼容旧部署。
@@ -32,6 +36,11 @@ QString UploadClient::baseUrl() const
     return QStringLiteral("http://%1:%2").arg(m_host).arg(m_port);
 }
 
+/**
+ * @brief 上传文件到服务端
+ * @param filePath 文件路径
+ * @param meta meta
+ */
 void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
 {
     QFileInfo fi(filePath);
@@ -88,6 +97,11 @@ void UploadClient::uploadFile(const QString &filePath, const Meta &meta)
     mp->setParent(reply);
 }
 
+/**
+ * @brief 构造上传接口地址
+ * @param url 地址
+ * @param meta meta
+ */
 void UploadClient::uploadUrl(const QString &url, const Meta &meta)
 {
     QJsonObject obj;
@@ -107,6 +121,11 @@ void UploadClient::uploadUrl(const QString &url, const Meta &meta)
     reply->setProperty("wbOp", QStringLiteral("url"));
 }
 
+/**
+ * @brief 启动分片上传流程
+ * @param filePath 文件路径
+ * @param meta meta
+ */
 void UploadClient::startChunked(const QString &filePath, const Meta &meta)
 {
     QFileInfo fi(filePath);
@@ -136,6 +155,9 @@ void UploadClient::startChunked(const QString &filePath, const Meta &meta)
     reply->setProperty("wbOp", QStringLiteral("init"));
 }
 
+/**
+ * @brief 发送下一个分片
+ */
 void UploadClient::sendNextChunk()
 {
     if (m_chunkIndex >= m_totalChunks) {
@@ -178,6 +200,9 @@ void UploadClient::sendNextChunk()
     reply->setProperty("wbOp", QStringLiteral("chunk"));
 }
 
+/**
+ * @brief 通知服务端上传完成
+ */
 void UploadClient::sendComplete()
 {
     QJsonObject obj;
@@ -191,6 +216,10 @@ void UploadClient::sendComplete()
     reply->setProperty("wbOp", QStringLiteral("complete"));
 }
 
+/**
+ * @brief 网络请求完成处理
+ * @param reply 网络应答
+ */
 void UploadClient::onFinished(QNetworkReply *reply)
 {
     const QString op = reply->property("wbOp").toString();

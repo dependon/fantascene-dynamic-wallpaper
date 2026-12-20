@@ -82,6 +82,9 @@ LocalWidget::LocalWidget(QWidget *parent) :
     ui->label->setText(str+m_strLocalPATH);
 }
 
+/**
+ * @brief 按关键字过滤壁纸列表
+ */
 void LocalWidget::applyFilter()
 {
     if (!m_viewLocal)
@@ -98,6 +101,9 @@ void LocalWidget::applyFilter()
     ui->label_selected->setText(tr("已选：未选择"));
 }
 
+/**
+ * @brief 重新扫描本地壁纸目录
+ */
 void LocalWidget::rescan()
 {
     m_allPath.clear();
@@ -111,6 +117,10 @@ LocalWidget::~LocalWidget()
     delete ui;
 }
 
+/**
+ * @brief 返回所有本地壁纸路径
+ * @return 结果列表
+ */
 QStringList LocalWidget::getAllpath()
 {
     QDir dir(m_strLocalPATH);
@@ -127,6 +137,10 @@ QStringList LocalWidget::getAllpath()
     }
     return reStrList;
 }
+/**
+ * @brief 递归搜索目录下的视频文件
+ * @param path 路径
+ */
 void LocalWidget::searchVideoFiles(const QString& path)
 {
     QDir dir(path);
@@ -152,6 +166,10 @@ void LocalWidget::searchVideoFiles(const QString& path)
     }
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void LocalWidget::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
@@ -160,11 +178,18 @@ void LocalWidget::changeEvent(QEvent *event)
     QWidget::changeEvent(event);
 }
 
+/**
+ * @brief 响应界面元素「playBtn」点击的槽函数
+ */
 void LocalWidget::on_playBtn_clicked()
 {
 
 }
 
+/**
+ * @brief on_directoryChanged：
+ * @param path 路径
+ */
 void LocalWidget::on_directoryChanged(const QString &path)
 {
     qDebug()<< path;
@@ -172,6 +197,11 @@ void LocalWidget::on_directoryChanged(const QString &path)
     watchDirectory(m_strLocalPATH,*m_fileWacher);
 }
 
+/**
+ * @brief 监听目录变化
+ * @param path 路径
+ * @param watcher watcher
+ */
 void LocalWidget::watchDirectory(const QString& path, QFileSystemWatcher& watcher)
 {
     QDir dir(path);
@@ -189,6 +219,10 @@ void LocalWidget::watchDirectory(const QString& path, QFileSystemWatcher& watche
     }
 }
 
+/**
+ * @brief on_fileChanged：文件操作
+ * @param path 路径
+ */
 void LocalWidget::on_fileChanged(const QString &path)
 {
     //未知原因,不触发

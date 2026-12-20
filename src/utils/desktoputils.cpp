@@ -20,12 +20,19 @@
 
 namespace DesktopUtils {
 
+/**
+ * @brief 返回桌面图标位置配置文件路径
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString positionsFilePath()
 {
     return QStandardPaths::writableLocation(QStandardPaths::HomeLocation)
            + "/.config/fantascene-dynamic-wallpaper/desktop_positions.ini";
 }
 
+/**
+ * @brief 从配置文件加载图标位置
+ */
 QMap<QString, QPoint> loadIconPositions()
 {
     QMap<QString, QPoint> result;
@@ -44,6 +51,12 @@ QMap<QString, QPoint> loadIconPositions()
     return result;
 }
 
+/**
+ * @brief 保存图标位置到配置文件
+ * @param QString QString
+ * @param positions positions
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool saveIconPositions(const QMap<QString, QPoint> &positions)
 {
     QJsonObject obj;
@@ -57,6 +70,11 @@ bool saveIconPositions(const QMap<QString, QPoint> &positions)
     return settings.status() == QSettings::NoError;
 }
 
+/**
+ * @brief 把图标尺寸限制在允许范围内
+ * @param size 尺寸
+ * @return 整数结果
+ */
 int clampIconSize(int size)
 {
     if (size < 80) {
@@ -68,6 +86,11 @@ int clampIconSize(int size)
     return size;
 }
 
+/**
+ * @brief 计算颜色或图片的亮度值
+ * @param image 图片
+ * @return 处理结果
+ */
 double luminance(const QImage &image)
 {
     if (image.isNull()) {
@@ -89,6 +112,12 @@ double luminance(const QImage &image)
     return count > 0 ? double(sum) / double(count) / 255.0 : -1.0;
 }
 
+/**
+ * @brief 按键入字符前缀查找匹配的图标项
+ * @param names names
+ * @param prefix prefix
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString findTypeAheadMatch(const QStringList &names, const QString &prefix)
 {
     if (prefix.isEmpty()) {
@@ -103,6 +132,11 @@ QString findTypeAheadMatch(const QStringList &names, const QString &prefix)
     return QString();
 }
 
+/**
+ * @brief 返回桌面模板文件列表
+ * @param homePath homePath
+ * @return 结果列表
+ */
 QStringList templateFiles(const QString &homePath)
 {
     QStringList result;
@@ -127,12 +161,22 @@ QStringList templateFiles(const QString &homePath)
     return result;
 }
 
+/**
+ * @brief 反转义 desktop 文件中的键值
+ * @param value 值
+ * @return 字符串结果，失败时返回空字符串
+ */
 static QString unescapeKeyValue(QString value)
 {
     value.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\");
     return value;
 }
 
+/**
+ * @brief 解析桌面动作配置文件
+ * @param dirPath 目录路径
+ * @return 结果列表
+ */
 QVector<DesktopAction> parseActionFiles(const QString &dirPath)
 {
     QVector<DesktopAction> result;
@@ -188,6 +232,13 @@ QVector<DesktopAction> parseActionFiles(const QString &dirPath)
     return result;
 }
 
+/**
+ * @brief 生成不与现有文件冲突的唯一路径
+ * @param dir 目录
+ * @param baseName baseName
+ * @param suffix suffix
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString uniqueFilePath(const QString &dir, const QString &baseName, const QString &suffix)
 {
     const QString sep = suffix.isEmpty() ? QString() : QStringLiteral(".");

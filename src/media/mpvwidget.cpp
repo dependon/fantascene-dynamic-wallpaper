@@ -38,6 +38,11 @@
 
 namespace {
 
+/**
+ * @brief 规范化硬件解码参数名称
+ * @param hwdec 硬件解码参数
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString normalizedHwdec(QString hwdec)
 {
     hwdec = hwdec.trimmed();
@@ -116,11 +121,24 @@ bool queryMpvVersion(mpv_handle *mpv, MpvVersion *version)
     return true;
 }
 
+/**
+ * @brief 比较版本号是否不低于指定版本
+ * @param v v
+ * @param major major
+ * @param minor minor
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool versionAtLeast(const MpvVersion &v, int major, int minor)
 {
     return v.major > major || (v.major == major && v.minor >= minor);
 }
 
+/**
+ * @brief 根据 mpv 版本选择兼容的硬解参数
+ * @param hwdec 硬件解码参数
+ * @param v v
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString compatHwdec(const QString &hwdec, const MpvVersion &v)
 {
     if (!versionAtLeast(v, 0, 31) && hwdec == QLatin1String("auto-safe"))
@@ -128,6 +146,12 @@ QString compatHwdec(const QString &hwdec, const MpvVersion &v)
     return hwdec;
 }
 
+/**
+ * @brief 根据 mpv 版本选择兼容的视频输出参数
+ * @param vo 视频输出参数
+ * @param v v
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString compatVo(const QString &vo, const MpvVersion &v)
 {
     if (!versionAtLeast(v, 0, 32) && vo == QLatin1String("gpu-next"))
@@ -135,6 +159,13 @@ QString compatVo(const QString &vo, const MpvVersion &v)
     return vo;
 }
 
+/**
+ * @brief 设置 mpv 启动选项
+ * @param mpv mpv
+ * @param name 名称
+ * @param value 值
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool setMpvOption(mpv_handle *mpv, const char *name, const QString &value)
 {
     const QByteArray utf8Value = value.toUtf8();
@@ -149,6 +180,10 @@ bool setMpvOption(mpv_handle *mpv, const char *name, const QString &value)
 
 } // namespace
 
+/**
+ * @brief 唤醒 mpv 事件循环
+ * @param ctx ctx
+ */
 static void wakeup(void *ctx)
 {
     QMetaObject::invokeMethod((MpvWidget *)ctx, "on_mpv_events", Qt::QueuedConnection);
@@ -330,21 +365,38 @@ MpvWidget::~MpvWidget()
 
 }
 
+/**
+ * @brief 向 mpv 发送控制命令
+ * @param params params
+ */
 void MpvWidget::command(const QVariant &params)
 {
     mpv::qt::command_variant(mpv, params);
 }
 
+/**
+ * @brief 设置播放器属性
+ * @param name 名称
+ * @param value 值
+ */
 void MpvWidget::setProperty(const QString &name, const QVariant &value)
 {
     mpv::qt::set_property_variant(mpv, name, value);
 }
 
+/**
+ * @brief 获取播放器属性
+ * @param name 名称
+ * @return 处理结果
+ */
 QVariant MpvWidget::getProperty(const QString &name) const
 {
     return mpv::qt::get_property_variant(mpv, name);
 }
 
+/**
+ * @brief 初始化 OpenGL 上下文和 mpv 渲染
+ */
 void MpvWidget::initializeGL()
 {
 #if MPV_MAKE_VERSION(1,108) < MPV_CLIENT_API_VERSION
@@ -375,6 +427,9 @@ void MpvWidget::initializeGL()
 
 }
 
+/**
+ * @brief OpenGL 绘制回调：渲染 mpv 帧
+ */
 void MpvWidget::paintGL()
 {
     int iwidth = width();
@@ -419,11 +474,17 @@ void MpvWidget::paintGL()
 }
 #if MPV_MAKE_VERSION(1,108) < MPV_CLIENT_API_VERSION
 #else
+/**
+ * @brief 交换渲染缓冲区后的回调
+ */
 void MpvWidget::swapped()
 {
     mpv_opengl_cb_report_flip(mpv_gl, 0);
 }
 #endif
+/**
+ * @brief mpv 事件回调入口
+ */
 void MpvWidget::on_mpv_events()
 {
     // Process all events, until the event queue is empty.
@@ -436,6 +497,10 @@ void MpvWidget::on_mpv_events()
     }
 }
 
+/**
+ * @brief 处理单个 mpv 事件
+ * @param event 事件
+ */
 void MpvWidget::handle_mpv_event(mpv_event *event)
 {
     switch (event->event_id) {
@@ -495,6 +560,10 @@ void MpvWidget::maybeUpdate()
     }
 }
 
+/**
+ * @brief mpv 帧更新回调
+ * @param ctx ctx
+ */
 void MpvWidget::on_update(void *ctx)
 {
     QMetaObject::invokeMethod((MpvWidget *)ctx, "maybeUpdate");

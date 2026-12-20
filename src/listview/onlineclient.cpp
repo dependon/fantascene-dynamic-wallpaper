@@ -31,6 +31,11 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 const QString downlog = QDir::homePath() +
         "/.config/fantascene-dynamic-wallpaper/downlog.txt";
 
+/**
+ * @brief 若目标文件已存在则先删除再替换
+ * @param input 输入
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString replaceIfExists(const QString &input)
 {
     QString result = input;
@@ -182,6 +187,13 @@ OnlineClient::~OnlineClient()
     delete ui;
 }
 
+/**
+ * @brief 使用 curl 下载文件到本地
+ * @param oldurl oldurl
+ * @param outputFilePath outputFilePath
+ * @param extraPath extraPath
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &outputFilePath, const QString &extraPath)
 {
     QString url = replaceIfExists(oldurl);
@@ -272,6 +284,11 @@ bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &ou
     return true;
 }
 
+/**
+ * @brief 把字节数格式化为易读的体积字符串
+ * @param fileNameSize fileNameSize
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString OnlineClient::fileSizeToMString(const qint64  &fileNameSize)
 {
     qint64 size = fileNameSize;
@@ -279,6 +296,11 @@ QString OnlineClient::fileSizeToMString(const qint64  &fileNameSize)
     return QString::number(sizeInM, 'f', 2) + " M";
 }
 
+/**
+ * @brief 去掉文件名中的 .zip 后缀
+ * @param str 字符串
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString OnlineClient::removeZipSuffix(const QString &str) {
     if (str.endsWith(".zip")) {
         return str.left(str.length() - 4);
@@ -286,6 +308,10 @@ QString OnlineClient::removeZipSuffix(const QString &str) {
     return str;
 }
 
+/**
+ * @brief 处理 Qt 事件（主要是语言/主题变更事件）
+ * @param event 事件
+ */
 void OnlineClient::changeEvent(QEvent *event)
 {
 //    if (event->type() == QEvent::LanguageChange) {
@@ -294,11 +320,18 @@ void OnlineClient::changeEvent(QEvent *event)
     QWidget::changeEvent(event);
 }
 
+/**
+ * @brief 响应界面元素「btn download」点击的槽函数
+ */
 void OnlineClient::on_btn_download_clicked()
 {
     slotDoubleClickedChange(m_currentMd5);
 }
 
+/**
+ * @brief 槽函数：ClickedChange  
+ * @param md5 md5
+ */
 void OnlineClient::slotClickedChange(const QString &md5)
 {
     m_currentMd5 = md5;
@@ -343,6 +376,10 @@ void OnlineClient::slotClickedChange(const QString &md5)
     }
 }
 
+/**
+ * @brief 槽函数：DoubleClickedChange  
+ * @param md5 md5
+ */
 void OnlineClient::slotDoubleClickedChange(const QString &md5)
 {
     slotClickedChange(md5);
@@ -438,6 +475,9 @@ void OnlineClient::slotDoubleClickedChange(const QString &md5)
 }
 
 
+/**
+ * @brief 响应界面元素「btn search」点击的槽函数
+ */
 void OnlineClient::on_btn_search_clicked()
 {
     m_isRecommd = false;
@@ -447,6 +487,10 @@ void OnlineClient::on_btn_search_clicked()
     Q_EMIT sigSendData(str);
 }
 
+/**
+ * @brief 槽函数：ShowData  
+ * @param datas datas
+ */
 void OnlineClient::slotShowData(const QList<VideoData> &datas)
 {
     m_datas.clear();
@@ -459,6 +503,9 @@ void OnlineClient::slotShowData(const QList<VideoData> &datas)
 }
 
 
+/**
+ * @brief 响应界面元素「btn Recommend」点击的槽函数
+ */
 void OnlineClient::on_btn_Recommend_clicked()
 {
     // 回到推荐列表：后续翻页也必须走推荐接口，而不是沿用上次搜索关键词
@@ -468,6 +515,10 @@ void OnlineClient::on_btn_Recommend_clicked()
     Q_EMIT sigSendData(QByteArrayLiteral("GET_VIDEO_RECOMMEND|1"));
 }
 
+/**
+ * @brief 槽函数：SearchTotalCount  
+ * @param count 数量
+ */
 void OnlineClient::slotSearchTotalCount(const int &count)
 {
     int totalPage = qMax(1, (count + 19) / 20);
@@ -477,6 +528,9 @@ void OnlineClient::slotSearchTotalCount(const int &count)
 }
 
 
+/**
+ * @brief 响应界面元素「btn Right」点击的槽函数
+ */
 void OnlineClient::on_btn_Right_clicked()
 {
     int current = ui->label_CurrentCount->text().toInt();
@@ -493,6 +547,9 @@ void OnlineClient::on_btn_Right_clicked()
 }
 
 
+/**
+ * @brief 响应界面元素「btn Left」点击的槽函数
+ */
 void OnlineClient::on_btn_Left_clicked()
 {
     int current = ui->label_CurrentCount->text().toInt();
@@ -508,6 +565,9 @@ void OnlineClient::on_btn_Left_clicked()
     m_timerFunction->start();
 }
 
+/**
+ * @brief 读取下载进度记录文件
+ */
 void OnlineClient::readProgressFile()
 {
  //   QFile dfile(m_downlaodData.outputFilePath);
@@ -558,6 +618,9 @@ void OnlineClient::readProgressFile()
 }
 
 
+/**
+ * @brief 响应界面元素「btn to」点击的槽函数
+ */
 void OnlineClient::on_btn_to_clicked()
 {
     int page = ui->edit_currentPage->text().toInt();
@@ -580,6 +643,9 @@ void OnlineClient::on_btn_to_clicked()
 
 }
 
+/**
+ * @brief 槽函数：Connected  
+ */
 void OnlineClient::slotConnected()
 {
     ui->lbl_status->setProperty("state", "online");
@@ -593,6 +659,9 @@ void OnlineClient::slotConnected()
     //ui->btn_try->setEnabled(false);
 }
 
+/**
+ * @brief 槽函数：Disconnected  
+ */
 void OnlineClient::slotDisconnected()
 {
     ui->lbl_status->setProperty("state", "offline");
@@ -603,11 +672,17 @@ void OnlineClient::slotDisconnected()
     //ui->btn_try->setEnabled(true);
 }
 
+/**
+ * @brief 响应界面元素「btn try」点击的槽函数
+ */
 void OnlineClient::on_btn_try_clicked()
 {
     Q_EMIT sigStart();
 }
 
+/**
+ * @brief 延迟执行翻页请求
+ */
 void OnlineClient::delayedPageFunction()
 {
     if(m_isRecommd)
@@ -622,12 +697,20 @@ void OnlineClient::delayedPageFunction()
     }
 }
 
+/**
+ * @brief 下载开始时的处理
+ * @param data 数据
+ */
 void OnlineClient::downloadStarted(const DownloadInfo &data)
 {
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
     m_downlaodData = data;
 }
 
+/**
+ * @brief 下载完成时的处理
+ * @param data 数据
+ */
 void OnlineClient::downloadFinished(const DownloadInfo &data)
 {
     //Q_EMIT dApp->sigSetDownloadIng(false);
@@ -668,12 +751,21 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
     //Q_EMIT dApp->sigSetDownloadIng(true);
 }
 
+/**
+ * @brief 下载失败时的处理
+ * @param data 数据
+ * @param errorMessage errorMessage
+ */
 void OnlineClient::downloadError(const DownloadInfo &data, const QString &errorMessage)
 {
     Q_EMIT dApp->sigDownloadError();
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
 }
 
+/**
+ * @brief 响应界面元素「com tool」当前索引变化的槽函数
+ * @param arg1 参数一
+ */
 void OnlineClient::on_com_tool_currentIndexChanged(const QString &arg1)
 {
     if(arg1 == "wget")

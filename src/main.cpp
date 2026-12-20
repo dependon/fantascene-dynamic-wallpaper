@@ -56,6 +56,12 @@
 
 #include <QHostAddress>
 
+/**
+ * @brief 自定义 Qt 日志处理器：将日志写入应用缓存目录并按时间命名
+ * @param type 类型
+ * @param context 上下文
+ * @param msg 消息
+ */
 void customMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
     QString txt;
@@ -117,6 +123,12 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
     }
 }
 
+/**
+ * @brief 应用入口：初始化平台插件、翻译、单实例锁与窗口
+ * @param argc argc
+ * @param char *argv[] char *argv[]
+ * @return 整数结果
+ */
 int main(int argc, char *argv[])
 {
 

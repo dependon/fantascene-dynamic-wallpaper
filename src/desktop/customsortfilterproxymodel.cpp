@@ -7,6 +7,12 @@ CustomSortFilterProxyModel::CustomSortFilterProxyModel(QObject *parent)
 
 }
 
+/**
+ * @brief 代理模型排序规则：决定两个图标项的先后顺序
+ * @param left left
+ * @param right right
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool CustomSortFilterProxyModel::lessThan(const QModelIndex &left, const QModelIndex &right) const
 {
     QFileSystemModel *model = qobject_cast<QFileSystemModel*>(sourceModel());

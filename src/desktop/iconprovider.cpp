@@ -40,16 +40,29 @@ IconProvider::~IconProvider()
     delete mimeDatabase;
 }
 
+/**
+ * @brief 设置图标尺寸
+ * @param size 尺寸
+ */
 void IconProvider::setIconSize(int size)
 {
     mIconSize = size;
 }
 
+/**
+ * @brief 返回当前图标尺寸
+ * @return 整数结果
+ */
 int IconProvider::getIconSize()
 {
     return mIconSize;
 }
 
+/**
+ * @brief 返回指定索引处的图标
+ * @param info info
+ * @return 处理结果
+ */
 QIcon IconProvider::icon(const QFileInfo &info) const
 {
 

@@ -17,6 +17,11 @@ GioClass::GioClass()
 
 }
 
+/**
+ * @brief 返回指定文件类型的默认打开程序
+ * @param mimeType mimeType
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString GioClass::getDefaultApp(const QString &mimeType)
 {
     GAppInfo* defaultApp = g_app_info_get_default_for_type(mimeType.toLocal8Bit().constData(), FALSE);
@@ -35,6 +40,12 @@ QString GioClass::getDefaultApp(const QString &mimeType)
     return desktopFile;
 }
 
+/**
+ * @brief 设置指定文件类型的默认打开程序
+ * @param mimeType mimeType
+ * @param appPath appPath
+ * @return 操作成功返回 true，否则返回 false
+ */
 bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
 {
     GAppInfo* app = nullptr;
@@ -86,6 +97,11 @@ bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
     return true;
 }
 
+/**
+ * @brief 返回可用于打开指定文件的应用程序列表
+ * @param mimeType mimeType
+ * @return 结果列表
+ */
 QStringList GioClass::getCanUseApps(const QMimeType &mimeType)
 {
     qDebug()<<mimeType.iconName();
@@ -93,6 +109,11 @@ QStringList GioClass::getCanUseApps(const QMimeType &mimeType)
 }
 
 
+/**
+ * @brief 返回可用于打开指定文件的应用程序列表
+ * @param mimeType mimeType
+ * @return 结果列表
+ */
 QStringList GioClass::getCanUseApps(const QString &mimeType)
 {
     QStringList canUseApps;
@@ -115,6 +136,10 @@ QStringList GioClass::getCanUseApps(const QString &mimeType)
     return canUseApps;
 }
 
+/**
+ * @brief 返回所有桌面条目文件
+ * @return 结果列表
+ */
 QStringList GioClass::getAllDesktopFiles()
 {
       QStringList desktopFiles;
@@ -131,6 +156,10 @@ QStringList GioClass::getAllDesktopFiles()
       return desktopFiles;
 }
 
+/**
+ * @brief 返回应用程序目录列表
+ * @return 结果列表
+ */
 QStringList GioClass::getAllApplicationsFolders()
 {
     QStringList desktopFolders;
@@ -147,6 +176,11 @@ QStringList GioClass::getAllApplicationsFolders()
     return desktopFolders;
 }
 
+/**
+ * @brief 返回指定桌面条目或文件的图标
+ * @param info info
+ * @return 处理结果
+ */
 QIcon GioClass::getIcon(const QFileInfo &info)
 {
     QIcon fileIcon;
@@ -218,6 +252,11 @@ QIcon GioClass::getIcon(const QFileInfo &info)
     return icon;
 }
 
+/**
+ * @brief 返回桌面条目的本地化名称
+ * @param strName strName
+ * @return 字符串结果，失败时返回空字符串
+ */
 QString GioClass::getDesktop2Name(const QString &strName)
 {
     QString text = strName;
