@@ -41,17 +41,17 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="70"/>
         <source>下载壁纸渠道</source>
-        <translation>下载壁纸渠道</translation>
+        <translation>下載壁紙渠道</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="80"/>
         <source>从第三方动态壁纸站获取视频素材，下载后可作为本地壁纸</source>
-        <translation>从第三方动态壁纸站获取视频素材，下载后可作为本地壁纸</translation>
+        <translation>從第三方動態壁紙站獲取視頻素材，下載後可作爲本地壁紙</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="169"/>
         <source>下载地址均来自网络，可能存在无法打开的地址</source>
-        <translation>下载地址均来自网络，可能存在无法打开的地址</translation>
+        <translation>下載地址均來自網絡，可能存在無法打開的地址</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="206"/>
@@ -66,7 +66,7 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="255"/>
         <source>点击「加载」将使用系统默认浏览器打开所选地址；下载的视频可放入本地壁纸目录或通过「星火壁纸仓库」上传。</source>
-        <translation>点击「加载」将使用系统默认浏览器打开所选地址；下载的视频可放入本地壁纸目录或通过「星火壁纸仓库」上传。</translation>
+        <translation>點擊「加載」將使用系統默認瀏覽器打開所選地址；下載的視頻可放入本地壁紙目錄或通過「星火壁紙倉庫」上傳。</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="308"/>
@@ -76,7 +76,7 @@
     <message>
         <location filename="../download/downloadwidget.cpp" line="47"/>
         <source>下载渠道</source>
-        <translation>下载渠道</translation>
+        <translation>下載渠道</translation>
     </message>
 </context>
 <context>
@@ -90,57 +90,57 @@
         <location filename="../help/helpdialog.ui" line="70"/>
         <location filename="../help/helpdialog.cpp" line="64"/>
         <source>帮助</source>
-        <translation>帮助</translation>
+        <translation>幫助</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="80"/>
         <source>项目动态、下载与交流</source>
-        <translation>项目动态、下载与交流</translation>
+        <translation>項目動態、下載與交流</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="174"/>
         <source>项目与下载</source>
-        <translation>项目与下载</translation>
+        <translation>項目與下載</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="254"/>
         <source>QQ 交流群（新建，期待你的加入）</source>
-        <translation>QQ 交流群（新建，期待你的加入）</translation>
+        <translation>QQ 交流羣（新建，期待你的加入）</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
         <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</translation>
+        <translation>使用問題、程序打不開/崩潰、發行版編譯方案、代碼合入與功能建議都可以在羣裏交流。</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
         <source>关于软件</source>
-        <translation>关于软件</translation>
+        <translation>關於軟件</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="378"/>
         <source>&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</source>
-        <translation>&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</translation>
+        <translation>&lt;b&gt;軟件支持視頻&lt;/b&gt;與 &lt;b&gt;HTML&lt;/b&gt; 兩種壁紙方式：可以由本地的 HTML 或一個視頻壁紙網址來使用 Web 壁紙，視頻壁紙爲本地文件。</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="394"/>
         <source>&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</source>
-        <translation>&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</translation>
+        <translation>&lt;b&gt;星火視頻倉庫&lt;/b&gt; 1.8.4 版本引入，當前爲試運行，採用學生雲機器和家庭服務器提供下載；視頻量較少，可以向作者發送喜愛的視頻。</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="410"/>
         <source>如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</source>
-        <translation>如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</translation>
+        <translation>如果你有 Linux 動態壁紙方案和改進建議，歡迎進羣探討交流。</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="444"/>
         <source>点击链接将使用系统默认浏览器打开</source>
-        <translation>点击链接将使用系统默认浏览器打开</translation>
+        <translation>點擊鏈接將使用系統默認瀏覽器打開</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="473"/>
         <source>关闭</source>
-        <translation>关闭</translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="76"/>
@@ -407,7 +407,7 @@
         <location filename="../listview/localwidget.ui" line="76"/>
         <location filename="../listview/localwidget.cpp" line="33"/>
         <source>本地壁纸</source>
-        <translation>本地壁纸</translation>
+        <translation>本地壁紙</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="79"/>
@@ -417,7 +417,7 @@
     <message>
         <location filename="../listview/localwidget.ui" line="86"/>
         <source>自动扫描本地视频目录，双击卡片可直接播放</source>
-        <translation>自动扫描本地视频目录，双击卡片可直接播放</translation>
+        <translation>自動掃描本地視頻目錄，雙擊卡片可直接播放</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="89"/>
@@ -444,12 +444,12 @@
     <message>
         <location filename="../listview/localwidget.ui" line="204"/>
         <source>共 0 个视频</source>
-        <translation>共 0 个视频</translation>
+        <translation>共 0 個視頻</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="222"/>
         <source>搜索本地壁纸名称...</source>
-        <translation>搜索本地壁纸名称...</translation>
+        <translation>搜索本地壁紙名稱...</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="238"/>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../listview/localwidget.ui" line="310"/>
         <source>使用所选壁纸</source>
-        <translation>使用所选壁纸</translation>
+        <translation>使用所選壁紙</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="14"/>
@@ -535,27 +535,27 @@
     <message>
         <location filename="../moresetting.ui" line="635"/>
         <source>当前工作区</source>
-        <translation>当前工作区</translation>
+        <translation>當前工作區</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="651"/>
         <source>设为动态壁纸</source>
-        <translation>设为动态壁纸</translation>
+        <translation>設爲動態壁紙</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="664"/>
         <source>恢复普通壁纸</source>
-        <translation>恢复普通壁纸</translation>
+        <translation>恢復普通壁紙</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="729"/>
         <source>桌面显示</source>
-        <translation>桌面显示</translation>
+        <translation>桌面顯示</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1148"/>
         <source>当前桌面</source>
-        <translation>当前桌面</translation>
+        <translation>當前桌面</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1219"/>
@@ -567,7 +567,7 @@
     <message>
         <location filename="../moresetting.cpp" line="40"/>
         <source>高级设置</source>
-        <translation>高级设置</translation>
+        <translation>高級設置</translation>
     </message>
     <message>
         <location filename="../moresetting.cpp" line="75"/>
@@ -650,17 +650,17 @@
     <message>
         <location filename="../moresetting.ui" line="67"/>
         <source>更多设置界面</source>
-        <translation>更多设置界面</translation>
+        <translation>更多設置界面</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="74"/>
         <source>播放、桌面显示、语言与默认壁纸路径</source>
-        <translation>播放、桌面显示、语言与默认壁纸路径</translation>
+        <translation>播放、桌面顯示、語言與默認壁紙路徑</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="160"/>
         <source>播放与解码</source>
-        <translation>播放与解码</translation>
+        <translation>播放與解碼</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="303"/>
@@ -671,17 +671,17 @@
         <location filename="../moresetting.ui" line="407"/>
         <location filename="../moresetting.ui" line="513"/>
         <source>自定义参数（可空）</source>
-        <translation>自定义参数（可空）</translation>
+        <translation>自定義參數（可空）</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="522"/>
         <source>解码与 VO 更改后需重启软件生效</source>
-        <translation>解码与 VO 更改后需重启软件生效</translation>
+        <translation>解碼與 VO 更改後需重啓軟件生效</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="568"/>
         <source>语言与 Deepin 环境</source>
-        <translation>语言与 Deepin 环境</translation>
+        <translation>語言與 Deepin 環境</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="623"/>
@@ -722,7 +722,7 @@
     <message>
         <location filename="../moresetting.ui" line="1351"/>
         <source>所有更改保存后立即生效（除注明需重启项）</source>
-        <translation>所有更改保存后立即生效（除注明需重启项）</translation>
+        <translation>所有更改保存後立即生效（除註明需重啓項）</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1393"/>
@@ -793,18 +793,18 @@
         <location filename="../listview/onlineclient.ui" line="59"/>
         <location filename="../listview/onlineclient.cpp" line="61"/>
         <source>星火仓库</source>
-        <translation>星火仓库</translation>
+        <translation>星火倉庫</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="104"/>
         <location filename="../listview/onlineclient.ui" line="791"/>
         <source>仓库设置</source>
-        <translation>仓库设置</translation>
+        <translation>倉庫設置</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="124"/>
         <source>搜索壁纸名称、描述或作者...</source>
-        <translation>搜索壁纸名称、描述或作者...</translation>
+        <translation>搜索壁紙名稱、描述或作者...</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="415"/>
@@ -856,7 +856,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="827"/>
         <source>下载工具</source>
-        <translation>下载工具</translation>
+        <translation>下載工具</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="678"/>
@@ -952,12 +952,12 @@
         <location filename="../othertools/othersetdialog.ui" line="70"/>
         <location filename="../othertools/othersetdialog.cpp" line="140"/>
         <source>其他显示控件</source>
-        <translation>其他显示控件</translation>
+        <translation>其他顯示控件</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="80"/>
         <source>桌面上叠加的时间、网络、CPU 与内存监控小组件</source>
-        <translation>桌面上叠加的时间、网络、CPU 与内存监控小组件</translation>
+        <translation>桌面上疊加的時間、網絡、CPU 與內存監控小組件</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="323"/>
@@ -1038,7 +1038,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1542"/>
         <source>实时显示上/下行速率，单位自动切换 KB/s、MB/s</source>
-        <translation>实时显示上/下行速率，单位自动切换 KB/s、MB/s</translation>
+        <translation>即時顯示上/下行速率，單位自動切換 KB/s、MB/s</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1601"/>
@@ -1048,7 +1048,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
         <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</translation>
+        <translation>顏色選擇沿用系統 QColorDialog；修改後點擊關閉自動保存</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -1072,12 +1072,12 @@
         <location filename="../listview/playlistsettingdialog.ui" line="70"/>
         <location filename="../listview/playlistsettingdialog.cpp" line="16"/>
         <source>循环播放设置</source>
-        <translation>循环播放设置</translation>
+        <translation>循環播放設置</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="80"/>
         <source>播放列表自动切换间隔</source>
-        <translation>播放列表自动切换间隔</translation>
+        <translation>播放列表自動切換間隔</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="139"/>
@@ -1092,12 +1092,12 @@
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="191"/>
         <source>当前：每 10 分钟切换</source>
-        <translation>当前：每 10 分钟切换</translation>
+        <translation>當前：每 10 分鐘切換</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="288"/>
         <source>点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</source>
-        <translation>点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</translation>
+        <translation>點擊預設快速填入；也可直接輸入自定義秒數（建議 ≥ 10 秒）</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="344"/>
@@ -1153,7 +1153,7 @@
     <message>
         <location filename="../main.cpp" line="230"/>
         <source>星火壁纸</source>
-        <translation>星火壁纸</translation>
+        <translation>星火壁紙</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="240"/>
@@ -1188,8 +1188,8 @@
         <location filename="../help/tipdeepindialog.ui" line="132"/>
         <source>当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
 若不需要，可在「更多设置界面 → Deepin/UOS 系统环境」中关闭。</source>
-        <translation>当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
-若不需要，可在「更多设置界面 → Deepin/UOS 系统环境」中关闭。</translation>
+        <translation>當前桌面環境爲 Deepin/UOS，將當前工作區設置爲動態壁紙後，部分桌面改動需要重啓軟件才能生效；
+若不需要，可在「更多設置界面 → Deepin/UOS 系統環境」中關閉。</translation>
     </message>
     <message>
         <location filename="../help/tipdeepindialog.ui" line="183"/>
@@ -1263,7 +1263,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="50"/>
         <source>审核通过后上架星火仓库，可被所有用户下载</source>
-        <translation>審核通過後上架星火倉庫，可被所有用户下載</translation>
+        <translation>審核通過後上架星火倉庫，可被所有用戶下載</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="73"/>
@@ -1472,12 +1472,12 @@ md5: %3
     <message>
         <location filename="../listview/historywidget.ui" line="490"/>
         <source>循环播放列表</source>
-        <translation>循环播放列表</translation>
+        <translation>循環播放列表</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="513"/>
         <source>0 个</source>
-        <translation>0 个</translation>
+        <translation>0 個</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="556"/>
@@ -1493,17 +1493,17 @@ md5: %3
         <location filename="../listview/historywidget.ui" line="67"/>
         <location filename="../listview/historywidget.cpp" line="52"/>
         <source>历史壁纸</source>
-        <translation>历史壁纸</translation>
+        <translation>歷史壁紙</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="77"/>
         <source>已导入的壁纸与循环播放列表</source>
-        <translation>已导入的壁纸与循环播放列表</translation>
+        <translation>已導入的壁紙與循環播放列表</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="203"/>
         <source>共 0 个</source>
-        <translation>共 0 个</translation>
+        <translation>共 0 個</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="326"/>
@@ -1528,7 +1528,7 @@ md5: %3
     <message>
         <location filename="../listview/historywidget.ui" line="616"/>
         <source>每 600 秒切换</source>
-        <translation>每 600 秒切换</translation>
+        <translation>每 600 秒切換</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="14"/>
@@ -1635,7 +1635,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="133"/>
         <source>壁纸</source>
-        <translation>壁纸</translation>
+        <translation>壁紙</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="136"/>
@@ -1652,7 +1652,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="198"/>
         <source>设置</source>
-        <translation>设置</translation>
+        <translation>設置</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="238"/>
@@ -1664,7 +1664,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="265"/>
         <source>● 运行中</source>
-        <translation>● 运行中</translation>
+        <translation>● 運行中</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="268"/>
@@ -1682,7 +1682,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="341"/>
         <source>动态壁纸</source>
-        <translation>动态壁纸</translation>
+        <translation>動態壁紙</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="344"/>
@@ -1692,7 +1692,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="351"/>
         <source>选择视频壁纸，调节播放、透明度与多屏显示</source>
-        <translation>选择视频壁纸，调节播放、透明度与多屏显示</translation>
+        <translation>選擇視頻壁紙，調節播放、透明度與多屏顯示</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="354"/>
@@ -1714,7 +1714,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="458"/>
         <source>壁纸源</source>
-        <translation>壁纸源</translation>
+        <translation>壁紙源</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="461"/>
@@ -1742,7 +1742,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="587"/>
         <source>选择或拖入视频文件路径</source>
-        <translation>选择或拖入视频文件路径</translation>
+        <translation>選擇或拖入視頻文件路徑</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="676"/>
@@ -1752,17 +1752,17 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="719"/>
         <source>独立播放</source>
-        <translation>独立播放</translation>
+        <translation>獨立播放</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="757"/>
         <source>选择或拖入副屏视频文件路径</source>
-        <translation>选择或拖入副屏视频文件路径</translation>
+        <translation>選擇或拖入副屏視頻文件路徑</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="826"/>
         <source>播放与显示</source>
-        <translation>播放与显示</translation>
+        <translation>播放與顯示</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="849"/>
@@ -1809,12 +1809,12 @@ md5: %3
         <location filename="../settingwindow.ui" line="1421"/>
         <location filename="../settingwindow.cpp" line="942"/>
         <source>开机自启动</source>
-        <translation>开机自启动</translation>
+        <translation>開機自啓動</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1431"/>
         <source>登录系统后自动启动并播放壁纸</source>
-        <translation>登录系统后自动启动并播放壁纸</translation>
+        <translation>登錄系統後自動啓動並播放壁紙</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1077"/>
@@ -1841,12 +1841,12 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="1180"/>
         <source>保持画面比例，铺满屏幕</source>
-        <translation>保持画面比例，铺满屏幕</translation>
+        <translation>保持畫面比例，鋪滿屏幕</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1203"/>
         <source>自定义尺寸</source>
-        <translation>自定义尺寸</translation>
+        <translation>自定義尺寸</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1284"/>
@@ -1967,27 +1967,27 @@ md5: %3
     <message>
         <location filename="../settingwindow.cpp" line="893"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
-        <translation>未找到已安装的启动项文件 %1，无法设置开机自启动</translation>
+        <translation>未找到已安裝的啓動項文件 %1，無法設置開機自啓動</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="900"/>
         <source>启动项文件 %1 内容为空</source>
-        <translation>启动项文件 %1 内容为空</translation>
+        <translation>啓動項文件 %1 內容爲空</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="909"/>
         <source>无法创建自启动目录 %1</source>
-        <translation>无法创建自启动目录 %1</translation>
+        <translation>無法創建自啓動目錄 %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="917"/>
         <source>无法写入自启动条目 %1：%2</source>
-        <translation>无法写入自启动条目 %1：%2</translation>
+        <translation>無法寫入自啓動條目 %1：%2</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="922"/>
         <source>自启动条目写入不完整 %1</source>
-        <translation>自启动条目写入不完整 %1</translation>
+        <translation>自啓動條目寫入不完整 %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="1896"/>
@@ -2045,12 +2045,12 @@ md5: %3
         <location filename="../listview/wallpaperengineplugin.ui" line="70"/>
         <location filename="../listview/wallpaperengineplugin.cpp" line="26"/>
         <source>壁纸引擎插件</source>
-        <translation>壁纸引擎插件</translation>
+        <translation>壁紙引擎插件</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="80"/>
         <source>读取 Wallpaper Engine 壁纸素材</source>
-        <translation>读取 Wallpaper Engine 壁纸素材</translation>
+        <translation>讀取 Wallpaper Engine 壁紙素材</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
@@ -2070,7 +2070,7 @@ md5: %3
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="225"/>
         <source>选择包含 steamapps 的 Wallpaper Engine 安装目录后点击「执行」，软件会扫描其中的视频/场景素材。</source>
-        <translation>选择包含 steamapps 的 Wallpaper Engine 安装目录后点击「执行」，软件会扫描其中的视频/场景素材。</translation>
+        <translation>選擇包含 steamapps 的 Wallpaper Engine 安裝目錄後點擊「執行」，軟件會掃描其中的視頻/場景素材。</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="293"/>

@@ -41,17 +41,17 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="70"/>
         <source>下载壁纸渠道</source>
-        <translation>Download Wallpaper Channels</translation>
+        <translation>Downloadkanaler til baggrunde</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="80"/>
         <source>从第三方动态壁纸站获取视频素材，下载后可作为本地壁纸</source>
-        <translation>Fetch video assets from third-party dynamic wallpaper sites and use the downloaded files as local wallpapers</translation>
+        <translation>Hent videoer fra tredjepartssider med dynamiske baggrunde, og brug dem som lokale baggrunde efter download</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="169"/>
         <source>下载地址均来自网络，可能存在无法打开的地址</source>
-        <translation>Download links come from the internet and some may be unavailable</translation>
+        <translation>Downloadadresser kommer fra internettet, og nogle kan være utilgængelige</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="206"/>
@@ -66,7 +66,7 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="255"/>
         <source>点击「加载」将使用系统默认浏览器打开所选地址；下载的视频可放入本地壁纸目录或通过「星火壁纸仓库」上传。</source>
-        <translation>Click "Load" to open the selected address in your default browser; downloaded videos can be placed in the local wallpaper folder or uploaded through Spark Wallpaper Hub.</translation>
+        <translation>Klik på »Indlæs« for at åbne den valgte adresse i standardbrowseren; downloadede videoer kan lægges i mappen til lokale baggrunde eller uploades via Spark Wallpaper Hub.</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="308"/>
@@ -76,7 +76,7 @@
     <message>
         <location filename="../download/downloadwidget.cpp" line="47"/>
         <source>下载渠道</source>
-        <translation>Download Channels</translation>
+        <translation>Downloadkanaler</translation>
     </message>
 </context>
 <context>
@@ -90,57 +90,57 @@
         <location filename="../help/helpdialog.ui" line="70"/>
         <location filename="../help/helpdialog.cpp" line="64"/>
         <source>帮助</source>
-        <translation>Help</translation>
+        <translation>Hjælp</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="80"/>
         <source>项目动态、下载与交流</source>
-        <translation>Project updates, downloads, and community</translation>
+        <translation>Projektnyheder, downloads og fællesskab</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="174"/>
         <source>项目与下载</source>
-        <translation>Project and Downloads</translation>
+        <translation>Projekt og downloads</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="254"/>
         <source>QQ 交流群（新建，期待你的加入）</source>
-        <translation>QQ Group (new, join us)</translation>
+        <translation>QQ-gruppe (ny, vær med)</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
         <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Ask about usage issues, crashes, distro builds, code contributions, and feature ideas in the group.</translation>
+        <translation>Spørgsmål om brug, nedbrud eller startfejl, build-løsninger til distributioner, kodebidrag og funktionsforslag kan drøftes i gruppen.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
         <source>关于软件</source>
-        <translation>About the Software</translation>
+        <translation>Om softwaren</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="378"/>
         <source>&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</source>
-        <translation>&lt;b&gt;Video&lt;/b&gt; and &lt;b&gt;HTML&lt;/b&gt; wallpapers are supported: use Web wallpapers from a local HTML file or a video wallpaper URL, while video wallpapers are local files.</translation>
+        <translation>&lt;b&gt;Video&lt;/b&gt;- og &lt;b&gt;HTML&lt;/b&gt;-baggrunde understøttes: brug webbagrunde fra en lokal HTML-fil eller en video-URL, mens videobagrunde er lokale filer.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="394"/>
         <source>&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</source>
-        <translation>&lt;b&gt;Spark Video Repository&lt;/b&gt; was introduced in version 1.8.4 and is currently in trial operation, using a student cloud host and home server for downloads; with a small video library, you can send your favorite videos to the author.</translation>
+        <translation>&lt;b&gt;Spark Video Repository&lt;/b&gt; blev introduceret i version 1.8.4 og er i øjeblikket i prøvedrift: downloads bruger en studentersky og en hjemmeserver; der er få videoer, du kan sende dine yndlingsvideoer til forfatteren.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="410"/>
         <source>如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</source>
-        <translation>If you have Linux dynamic wallpaper solutions or improvement suggestions, join the group to discuss.</translation>
+        <translation>Hvis du har Linux-løsninger til dynamiske baggrunde eller forbedringsforslag, er du velkommen i gruppen.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="444"/>
         <source>点击链接将使用系统默认浏览器打开</source>
-        <translation>Links open in your default browser</translation>
+        <translation>Links åbnes i standardbrowseren</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="473"/>
         <source>关闭</source>
-        <translation>Close</translation>
+        <translation>Luk</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="76"/>
@@ -407,7 +407,7 @@
         <location filename="../listview/localwidget.ui" line="76"/>
         <location filename="../listview/localwidget.cpp" line="33"/>
         <source>本地壁纸</source>
-        <translation>Local Wallpaper</translation>
+        <translation>Lokal baggrund</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="79"/>
@@ -417,7 +417,7 @@
     <message>
         <location filename="../listview/localwidget.ui" line="86"/>
         <source>自动扫描本地视频目录，双击卡片可直接播放</source>
-        <translation>Local video folders are scanned automatically; double-click a card to play it</translation>
+        <translation>Lokale videomapper scannes automatisk; dobbeltklik på et kort for at afspille det</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="89"/>
@@ -444,27 +444,27 @@
     <message>
         <location filename="../listview/localwidget.ui" line="204"/>
         <source>共 0 个视频</source>
-        <translation>0 videos</translation>
+        <translation>0 videoer</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="222"/>
         <source>搜索本地壁纸名称...</source>
-        <translation>Search local wallpapers...</translation>
+        <translation>Søg efter lokalt baggrundsnavn...</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="238"/>
         <source>刷新</source>
-        <translation>Refresh</translation>
+        <translation>Opdater</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="297"/>
         <source>取消</source>
-        <translation>Cancel</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="310"/>
         <source>使用所选壁纸</source>
-        <translation>Use Selected Wallpaper</translation>
+        <translation>Brug valgt baggrund</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="14"/>
@@ -541,7 +541,7 @@
         <location filename="../moresetting.ui" line="407"/>
         <location filename="../moresetting.ui" line="513"/>
         <source>自定义参数（可空）</source>
-        <translation>Custom arguments (optional)</translation>
+        <translation>Brugerdefinerede argumenter (valgfrit)</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="427"/>
@@ -551,32 +551,32 @@
     <message>
         <location filename="../moresetting.ui" line="522"/>
         <source>解码与 VO 更改后需重启软件生效</source>
-        <translation>Decoder and VO changes require a restart</translation>
+        <translation>Ændringer af dekoder og VO kræver genstart af appen</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="568"/>
         <source>语言与 Deepin 环境</source>
-        <translation>Language and Deepin Environment</translation>
+        <translation>Sprog og Deepin-miljø</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="635"/>
         <source>当前工作区</source>
-        <translation>Current Workspace</translation>
+        <translation>Aktuel arbejdsflade</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="651"/>
         <source>设为动态壁纸</source>
-        <translation>Set as Dynamic Wallpaper</translation>
+        <translation>Sæt som dynamisk baggrund</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="664"/>
         <source>恢复普通壁纸</source>
-        <translation>Restore Normal Wallpaper</translation>
+        <translation>Gendan normal baggrund</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="729"/>
         <source>桌面显示</source>
-        <translation>Desktop Display</translation>
+        <translation>Skrivebordsvisning</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="756"/>
@@ -621,17 +621,17 @@
     <message>
         <location filename="../moresetting.ui" line="67"/>
         <source>更多设置界面</source>
-        <translation>More Settings</translation>
+        <translation>Flere indstillinger</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="74"/>
         <source>播放、桌面显示、语言与默认壁纸路径</source>
-        <translation>Playback, desktop display, language, and default wallpaper paths</translation>
+        <translation>Afspilning, skrivebordsvisning, sprog og standardstier til baggrunde</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="160"/>
         <source>播放与解码</source>
-        <translation>Playback &amp; Decoding</translation>
+        <translation>Afspilning &amp; dekodning</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="303"/>
@@ -661,7 +661,7 @@
     <message>
         <location filename="../moresetting.ui" line="1148"/>
         <source>当前桌面</source>
-        <translation>Current Desktop</translation>
+        <translation>Aktuelt skrivebord</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1249"/>
@@ -682,7 +682,7 @@
     <message>
         <location filename="../moresetting.ui" line="1351"/>
         <source>所有更改保存后立即生效（除注明需重启项）</source>
-        <translation>Changes take effect immediately after saving (except items marked as requiring a restart)</translation>
+        <translation>Alle ændringer træder i kraft efter gemning (undtagen elementer markeret som krævende genstart)</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1393"/>
@@ -709,7 +709,7 @@
     <message>
         <location filename="../moresetting.cpp" line="40"/>
         <source>高级设置</source>
-        <translation>Advanced Settings</translation>
+        <translation>Avancerede indstillinger</translation>
     </message>
     <message>
         <location filename="../moresetting.cpp" line="75"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="621"/>
         <source>分辨率</source>
-        <translation>Resolution</translation>
+        <translation>Opløsning</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="755"/>
@@ -815,12 +815,12 @@
         <location filename="../listview/onlineclient.ui" line="104"/>
         <location filename="../listview/onlineclient.ui" line="791"/>
         <source>仓库设置</source>
-        <translation>Repository Settings</translation>
+        <translation>Indstillinger for lager</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="124"/>
         <source>搜索壁纸名称、描述或作者...</source>
-        <translation>Search wallpaper name, description, or author...</translation>
+        <translation>Søg efter baggrundsnavn, beskrivelse eller forfatter...</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="415"/>
@@ -862,7 +862,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="827"/>
         <source>下载工具</source>
-        <translation>Download Tools</translation>
+        <translation>Downloadværktøjer</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="678"/>
@@ -952,12 +952,12 @@
         <location filename="../othertools/othersetdialog.ui" line="70"/>
         <location filename="../othertools/othersetdialog.cpp" line="140"/>
         <source>其他显示控件</source>
-        <translation>Other Display Tools</translation>
+        <translation>Andre visningswidgets</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="80"/>
         <source>桌面上叠加的时间、网络、CPU 与内存监控小组件</source>
-        <translation>Desktop overlays for time, network, CPU, and memory monitoring</translation>
+        <translation>Widgets oven på skrivebordet til tid, netværk, CPU og hukommelse</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="323"/>
@@ -1038,7 +1038,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1542"/>
         <source>实时显示上/下行速率，单位自动切换 KB/s、MB/s</source>
-        <translation>Shows real-time upload/download speed, automatically switching between KB/s and MB/s</translation>
+        <translation>Viser upload-/downloadhastighed i realtid og skifter automatisk mellem KB/s og MB/s</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1601"/>
@@ -1048,7 +1048,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
         <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Color selection uses the system QColorDialog; changes are saved automatically when closing</translation>
+        <translation>Farvevalg bruger systemets QColorDialog; ændringer gemmes automatisk ved lukning</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -1072,12 +1072,12 @@
         <location filename="../listview/playlistsettingdialog.ui" line="70"/>
         <location filename="../listview/playlistsettingdialog.cpp" line="16"/>
         <source>循环播放设置</source>
-        <translation>Playlist Settings</translation>
+        <translation>Playlisteindstillinger</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="80"/>
         <source>播放列表自动切换间隔</source>
-        <translation>Playlist auto-switch interval</translation>
+        <translation>Interval for automatisk skift af playliste</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="139"/>
@@ -1092,12 +1092,12 @@
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="191"/>
         <source>当前：每 10 分钟切换</source>
-        <translation>Current: switch every 10 minutes</translation>
+        <translation>Aktuelt: skift hvert 10. minut</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="288"/>
         <source>点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</source>
-        <translation>Click a preset to fill quickly, or enter a custom number of seconds (10 s or more recommended)</translation>
+        <translation>Klik på en forudindstilling for hurtigt at udfylde, eller indtast egne sekunder (≥ 10 sekunder anbefales)</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="344"/>
@@ -1188,8 +1188,8 @@
         <location filename="../help/tipdeepindialog.ui" line="132"/>
         <source>当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
 若不需要，可在「更多设置界面 → Deepin/UOS 系统环境」中关闭。</source>
-        <translation>This desktop is Deepin/UOS. After setting the current workspace as a dynamic wallpaper, some desktop changes take effect only after restarting the app;
-if not needed, disable this in "More Settings → Deepin/UOS Environment".</translation>
+        <translation>Dette skrivebord er Deepin/UOS. Når den aktuelle arbejdsflade er sat som dynamisk baggrund, træder nogle skrivebordsændringer først i kraft efter genstart af appen;
+hvis det ikke er nødvendigt, kan du slå det fra under »Flere indstillinger → Deepin/UOS-systemmiljø«.</translation>
     </message>
     <message>
         <location filename="../help/tipdeepindialog.ui" line="183"/>
@@ -1472,12 +1472,12 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../listview/historywidget.ui" line="490"/>
         <source>循环播放列表</source>
-        <translation>Playlist</translation>
+        <translation>Playliste</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="513"/>
         <source>0 个</source>
-        <translation>0 items</translation>
+        <translation>0 elementer</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="556"/>
@@ -1493,17 +1493,17 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
         <location filename="../listview/historywidget.ui" line="67"/>
         <location filename="../listview/historywidget.cpp" line="52"/>
         <source>历史壁纸</source>
-        <translation>Wallpaper History</translation>
+        <translation>Baggrundshistorik</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="77"/>
         <source>已导入的壁纸与循环播放列表</source>
-        <translation>Imported wallpapers and playlist</translation>
+        <translation>Importerede baggrunde og playliste</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="203"/>
         <source>共 0 个</source>
-        <translation>0 items</translation>
+        <translation>0 elementer</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="326"/>
@@ -1528,7 +1528,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../listview/historywidget.ui" line="616"/>
         <source>每 600 秒切换</source>
-        <translation>Switch every 600 seconds</translation>
+        <translation>Skift hvert 600. sekund</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="14"/>
@@ -1635,7 +1635,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="133"/>
         <source>壁纸</source>
-        <translation>Wallpaper</translation>
+        <translation>Baggrundsbillede</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="136"/>
@@ -1647,12 +1647,12 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="174"/>
         <source>工具</source>
-        <translation>Tools</translation>
+        <translation>Værktøjer</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="198"/>
         <source>设置</source>
-        <translation>Settings</translation>
+        <translation>Indstillinger</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="238"/>
@@ -1664,7 +1664,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="265"/>
         <source>● 运行中</source>
-        <translation>● Running</translation>
+        <translation>● Kører</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="268"/>
@@ -1682,7 +1682,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="341"/>
         <source>动态壁纸</source>
-        <translation>Dynamic Wallpaper</translation>
+        <translation>Dynamisk baggrund</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="344"/>
@@ -1692,7 +1692,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="351"/>
         <source>选择视频壁纸，调节播放、透明度与多屏显示</source>
-        <translation>Choose a video wallpaper and adjust playback, transparency, and multi-display settings</translation>
+        <translation>Vælg en videobaggrund, og juster afspilning, gennemsigtighed og visning på flere skærme</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="354"/>
@@ -1714,7 +1714,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="458"/>
         <source>壁纸源</source>
-        <translation>Wallpaper Source</translation>
+        <translation>Baggrundskilde</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="461"/>
@@ -1725,7 +1725,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="513"/>
         <source>屏幕 1</source>
-        <translation>Screen 1</translation>
+        <translation>Skærm 1</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="516"/>
@@ -1742,32 +1742,32 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="587"/>
         <source>选择或拖入视频文件路径</source>
-        <translation>Choose or drop a video file path</translation>
+        <translation>Vælg eller træk videofilets sti ind</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="676"/>
         <source>屏幕 2</source>
-        <translation>Screen 2</translation>
+        <translation>Skærm 2</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="719"/>
         <source>独立播放</source>
-        <translation>Independent Playback</translation>
+        <translation>Uafhængig afspilning</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="757"/>
         <source>选择或拖入副屏视频文件路径</source>
-        <translation>Choose or drop a secondary screen video file path</translation>
+        <translation>Vælg eller træk videofilets sti for den anden skærm ind</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="826"/>
         <source>播放与显示</source>
-        <translation>Playback &amp; Display</translation>
+        <translation>Afspilning &amp; visning</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="849"/>
         <source>播放控制</source>
-        <translation>Playback Controls</translation>
+        <translation>Afspilningskontroller</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="852"/>
@@ -1809,12 +1809,12 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
         <location filename="../settingwindow.ui" line="1421"/>
         <location filename="../settingwindow.cpp" line="942"/>
         <source>开机自启动</source>
-        <translation>Launch at Login</translation>
+        <translation>Start ved login</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1431"/>
         <source>登录系统后自动启动并播放壁纸</source>
-        <translation>Start automatically and play the wallpaper after login</translation>
+        <translation>Start og afspil baggrunden automatisk efter login</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1077"/>
@@ -1841,12 +1841,12 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.ui" line="1180"/>
         <source>保持画面比例，铺满屏幕</source>
-        <translation>Keep aspect ratio and fill the screen</translation>
+        <translation>Bevar billedforholdet og udfyld skærmen</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1203"/>
         <source>自定义尺寸</source>
-        <translation>Custom Size</translation>
+        <translation>Brugerdefineret størrelse</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1284"/>
@@ -1967,27 +1967,27 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../settingwindow.cpp" line="893"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
-        <translation>Installed autostart file %1 not found; cannot configure launch at login</translation>
+        <translation>Installeret autostartfil %1 blev ikke fundet; kan ikke konfigurere start ved login</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="900"/>
         <source>启动项文件 %1 内容为空</source>
-        <translation>Autostart file %1 is empty</translation>
+        <translation>Autostartfilen %1 er tom</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="909"/>
         <source>无法创建自启动目录 %1</source>
-        <translation>Unable to create autostart directory %1</translation>
+        <translation>Kan ikke oprette autostartmappen %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="917"/>
         <source>无法写入自启动条目 %1：%2</source>
-        <translation>Unable to write autostart entry %1: %2</translation>
+        <translation>Kan ikke skrive autostartposten %1: %2</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="922"/>
         <source>自启动条目写入不完整 %1</source>
-        <translation>Autostart entry write incomplete: %1</translation>
+        <translation>Autostartposten blev skrevet ufuldstændigt: %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="1896"/>
@@ -2045,12 +2045,12 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
         <location filename="../listview/wallpaperengineplugin.ui" line="70"/>
         <location filename="../listview/wallpaperengineplugin.cpp" line="26"/>
         <source>壁纸引擎插件</source>
-        <translation>Wallpaper Engine Plugin</translation>
+        <translation>Wallpaper Engine-plugin</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="80"/>
         <source>读取 Wallpaper Engine 壁纸素材</source>
-        <translation>Read Wallpaper Engine assets</translation>
+        <translation>Læs Wallpaper Engine-assets</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
@@ -2070,7 +2070,7 @@ Indholdet er i gennemgangskøen og publiceres først efter godkendelse.</transla
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="225"/>
         <source>选择包含 steamapps 的 Wallpaper Engine 安装目录后点击「执行」，软件会扫描其中的视频/场景素材。</source>
-        <translation>Choose the Wallpaper Engine installation folder containing steamapps and click "Run" to scan for video/scene assets.</translation>
+        <translation>Vælg installationsmappen for Wallpaper Engine med steamapps, og klik på »Kør« for at scanne video-/scenemateriale.</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="293"/>

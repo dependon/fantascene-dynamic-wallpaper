@@ -41,17 +41,17 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="70"/>
         <source>下载壁纸渠道</source>
-        <translation>Download Wallpaper Channels</translation>
+        <translation>Канали за изтегляне на тапети</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="80"/>
         <source>从第三方动态壁纸站获取视频素材，下载后可作为本地壁纸</source>
-        <translation>Fetch video assets from third-party dynamic wallpaper sites and use the downloaded files as local wallpapers</translation>
+        <translation>Вземете видеа от сайтове на трети страни за динамични тапети и ги използвайте като локални тапети след изтегляне</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="169"/>
         <source>下载地址均来自网络，可能存在无法打开的地址</source>
-        <translation>Download links come from the internet and some may be unavailable</translation>
+        <translation>Адресите за изтегляне идват от интернет и някои може да не се отварят</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="206"/>
@@ -66,7 +66,7 @@
     <message>
         <location filename="../download/downloadwidget.ui" line="255"/>
         <source>点击「加载」将使用系统默认浏览器打开所选地址；下载的视频可放入本地壁纸目录或通过「星火壁纸仓库」上传。</source>
-        <translation>Click "Load" to open the selected address in your default browser; downloaded videos can be placed in the local wallpaper folder or uploaded through Spark Wallpaper Hub.</translation>
+        <translation>Кликнете „Зареждане“, за да отворите избрания адрес в браузъра по подразбиране; изтеглените видеа могат да се поставят в папката за локални тапети или да се качат чрез Spark Wallpaper Hub.</translation>
     </message>
     <message>
         <location filename="../download/downloadwidget.ui" line="308"/>
@@ -76,7 +76,7 @@
     <message>
         <location filename="../download/downloadwidget.cpp" line="47"/>
         <source>下载渠道</source>
-        <translation>Download Channels</translation>
+        <translation>Канали за изтегляне</translation>
     </message>
 </context>
 <context>
@@ -90,57 +90,57 @@
         <location filename="../help/helpdialog.ui" line="70"/>
         <location filename="../help/helpdialog.cpp" line="64"/>
         <source>帮助</source>
-        <translation>Help</translation>
+        <translation>Помощ</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="80"/>
         <source>项目动态、下载与交流</source>
-        <translation>Project updates, downloads, and community</translation>
+        <translation>Новини, изтегляния и общност на проекта</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="174"/>
         <source>项目与下载</source>
-        <translation>Project and Downloads</translation>
+        <translation>Проект и изтегляния</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="254"/>
         <source>QQ 交流群（新建，期待你的加入）</source>
-        <translation>QQ Group (new, join us)</translation>
+        <translation>QQ група (нова, присъединете се)</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
         <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Ask about usage issues, crashes, distro builds, code contributions, and feature ideas in the group.</translation>
+        <translation>Въпроси при употреба, сривове или проблеми при стартиране, решения за компилация за дистрибуции, приноси към кода и предложения за функции могат да се обсъждат в групата.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
         <source>关于软件</source>
-        <translation>About the Software</translation>
+        <translation>За софтуера</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="378"/>
         <source>&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</source>
-        <translation>&lt;b&gt;Video&lt;/b&gt; and &lt;b&gt;HTML&lt;/b&gt; wallpapers are supported: use Web wallpapers from a local HTML file or a video wallpaper URL, while video wallpapers are local files.</translation>
+        <translation>Поддържат се тапети &lt;b&gt;видео&lt;/b&gt; и &lt;b&gt;HTML&lt;/b&gt;: използвайте уеб тапети от локален HTML файл или URL на видео, а видео тапетите са локални файлове.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="394"/>
         <source>&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</source>
-        <translation>&lt;b&gt;Spark Video Repository&lt;/b&gt; was introduced in version 1.8.4 and is currently in trial operation, using a student cloud host and home server for downloads; with a small video library, you can send your favorite videos to the author.</translation>
+        <translation>&lt;b&gt;Spark Video Repository&lt;/b&gt; беше въведен във версия 1.8.4 и в момента е в пробен режим: изтеглянията използват студентски облачен сървър и домашен сървър; видеата са малко, можете да изпратите любимите си видеа на автора.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="410"/>
         <source>如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</source>
-        <translation>If you have Linux dynamic wallpaper solutions or improvement suggestions, join the group to discuss.</translation>
+        <translation>Ако имате решения за динамични тапети за Linux или предложения за подобрения, заповядайте в групата.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="444"/>
         <source>点击链接将使用系统默认浏览器打开</source>
-        <translation>Links open in your default browser</translation>
+        <translation>Връзките се отварят в браузъра по подразбиране</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="473"/>
         <source>关闭</source>
-        <translation>Close</translation>
+        <translation>Затваряне</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="76"/>
@@ -407,7 +407,7 @@
         <location filename="../listview/localwidget.ui" line="76"/>
         <location filename="../listview/localwidget.cpp" line="33"/>
         <source>本地壁纸</source>
-        <translation>Local Wallpaper</translation>
+        <translation>Локален тапет</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="79"/>
@@ -417,7 +417,7 @@
     <message>
         <location filename="../listview/localwidget.ui" line="86"/>
         <source>自动扫描本地视频目录，双击卡片可直接播放</source>
-        <translation>Local video folders are scanned automatically; double-click a card to play it</translation>
+        <translation>Локалните видео папки се сканират автоматично; двойно кликване върху карта за възпроизвеждане</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="89"/>
@@ -444,27 +444,27 @@
     <message>
         <location filename="../listview/localwidget.ui" line="204"/>
         <source>共 0 个视频</source>
-        <translation>0 videos</translation>
+        <translation>0 видеа</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="222"/>
         <source>搜索本地壁纸名称...</source>
-        <translation>Search local wallpapers...</translation>
+        <translation>Търсене на име на локален тапет...</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="238"/>
         <source>刷新</source>
-        <translation>Refresh</translation>
+        <translation>Обновяване</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="297"/>
         <source>取消</source>
-        <translation>Cancel</translation>
+        <translation>Отказ</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="310"/>
         <source>使用所选壁纸</source>
-        <translation>Use Selected Wallpaper</translation>
+        <translation>Използване на избрания тапет</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.ui" line="14"/>
@@ -541,7 +541,7 @@
         <location filename="../moresetting.ui" line="407"/>
         <location filename="../moresetting.ui" line="513"/>
         <source>自定义参数（可空）</source>
-        <translation>Custom arguments (optional)</translation>
+        <translation>Персонализирани аргументи (по избор)</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="427"/>
@@ -551,32 +551,32 @@
     <message>
         <location filename="../moresetting.ui" line="522"/>
         <source>解码与 VO 更改后需重启软件生效</source>
-        <translation>Decoder and VO changes require a restart</translation>
+        <translation>Промени в декодера и VO изискват рестарт на приложението</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="568"/>
         <source>语言与 Deepin 环境</source>
-        <translation>Language and Deepin Environment</translation>
+        <translation>Език и среда Deepin</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="635"/>
         <source>当前工作区</source>
-        <translation>Current Workspace</translation>
+        <translation>Текущо работно пространство</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="651"/>
         <source>设为动态壁纸</source>
-        <translation>Set as Dynamic Wallpaper</translation>
+        <translation>Задаване като динамичен тапет</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="664"/>
         <source>恢复普通壁纸</source>
-        <translation>Restore Normal Wallpaper</translation>
+        <translation>Възстановяване на обикновения тапет</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="729"/>
         <source>桌面显示</source>
-        <translation>Desktop Display</translation>
+        <translation>Показване на работния плот</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="756"/>
@@ -621,17 +621,17 @@
     <message>
         <location filename="../moresetting.ui" line="67"/>
         <source>更多设置界面</source>
-        <translation>More Settings</translation>
+        <translation>Разширени настройки</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="74"/>
         <source>播放、桌面显示、语言与默认壁纸路径</source>
-        <translation>Playback, desktop display, language, and default wallpaper paths</translation>
+        <translation>Възпроизвеждане, показване на работния плот, език и пътища по подразбиране за тапети</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="160"/>
         <source>播放与解码</source>
-        <translation>Playback &amp; Decoding</translation>
+        <translation>Възпроизвеждане &amp; декодиране</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="303"/>
@@ -661,7 +661,7 @@
     <message>
         <location filename="../moresetting.ui" line="1148"/>
         <source>当前桌面</source>
-        <translation>Current Desktop</translation>
+        <translation>Текущ работен плот</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1249"/>
@@ -682,7 +682,7 @@
     <message>
         <location filename="../moresetting.ui" line="1351"/>
         <source>所有更改保存后立即生效（除注明需重启项）</source>
-        <translation>Changes take effect immediately after saving (except items marked as requiring a restart)</translation>
+        <translation>Всички промени влизат в сила веднага след запазване (освен отбелязаните като изискващи рестарт)</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1393"/>
@@ -709,7 +709,7 @@
     <message>
         <location filename="../moresetting.cpp" line="40"/>
         <source>高级设置</source>
-        <translation>Advanced Settings</translation>
+        <translation>Разширени настройки</translation>
     </message>
     <message>
         <location filename="../moresetting.cpp" line="75"/>
@@ -756,7 +756,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="621"/>
         <source>分辨率</source>
-        <translation>Resolution</translation>
+        <translation>Резолюция</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="755"/>
@@ -815,12 +815,12 @@
         <location filename="../listview/onlineclient.ui" line="104"/>
         <location filename="../listview/onlineclient.ui" line="791"/>
         <source>仓库设置</source>
-        <translation>Repository Settings</translation>
+        <translation>Настройки на хранилището</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="124"/>
         <source>搜索壁纸名称、描述或作者...</source>
-        <translation>Search wallpaper name, description, or author...</translation>
+        <translation>Търсене на име, описание или автор на тапет...</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="415"/>
@@ -862,7 +862,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="827"/>
         <source>下载工具</source>
-        <translation>Download Tools</translation>
+        <translation>Инструменти за изтегляне</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="678"/>
@@ -952,12 +952,12 @@
         <location filename="../othertools/othersetdialog.ui" line="70"/>
         <location filename="../othertools/othersetdialog.cpp" line="140"/>
         <source>其他显示控件</source>
-        <translation>Other Display Tools</translation>
+        <translation>Други джаджи за показване</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="80"/>
         <source>桌面上叠加的时间、网络、CPU 与内存监控小组件</source>
-        <translation>Desktop overlays for time, network, CPU, and memory monitoring</translation>
+        <translation>Джаджи върху работния плот за час, мрежа, CPU и памет</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="323"/>
@@ -1038,7 +1038,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1542"/>
         <source>实时显示上/下行速率，单位自动切换 KB/s、MB/s</source>
-        <translation>Shows real-time upload/download speed, automatically switching between KB/s and MB/s</translation>
+        <translation>Показва в реално време скоростта на качване/сваляне и автоматично превключва между KB/s и MB/s</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1601"/>
@@ -1048,7 +1048,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
         <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Color selection uses the system QColorDialog; changes are saved automatically when closing</translation>
+        <translation>Изборът на цвят използва системния QColorDialog; промените се запазват автоматично при затваряне</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -1072,12 +1072,12 @@
         <location filename="../listview/playlistsettingdialog.ui" line="70"/>
         <location filename="../listview/playlistsettingdialog.cpp" line="16"/>
         <source>循环播放设置</source>
-        <translation>Playlist Settings</translation>
+        <translation>Настройки на плейлиста</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="80"/>
         <source>播放列表自动切换间隔</source>
-        <translation>Playlist auto-switch interval</translation>
+        <translation>Интервал за автоматично превключване на плейлиста</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="139"/>
@@ -1092,12 +1092,12 @@
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="191"/>
         <source>当前：每 10 分钟切换</source>
-        <translation>Current: switch every 10 minutes</translation>
+        <translation>Текущо: превключване на всеки 10 минути</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="288"/>
         <source>点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</source>
-        <translation>Click a preset to fill quickly, or enter a custom number of seconds (10 s or more recommended)</translation>
+        <translation>Кликнете върху предварителна настройка за бързо попълване или въведете свои секунди (препоръчително ≥ 10 сек.)</translation>
     </message>
     <message>
         <location filename="../listview/playlistsettingdialog.ui" line="344"/>
@@ -1188,8 +1188,8 @@
         <location filename="../help/tipdeepindialog.ui" line="132"/>
         <source>当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
 若不需要，可在「更多设置界面 → Deepin/UOS 系统环境」中关闭。</source>
-        <translation>This desktop is Deepin/UOS. After setting the current workspace as a dynamic wallpaper, some desktop changes take effect only after restarting the app;
-if not needed, disable this in "More Settings → Deepin/UOS Environment".</translation>
+        <translation>Тази среда на работния плот е Deepin/UOS. След задаване на текущото работно пространство като динамичен тапет някои промени по работния плот влизат в сила само след рестарт на приложението;
+ако не е нужно, изключете го от „Разширени настройки → Системна среда Deepin/UOS“.</translation>
     </message>
     <message>
         <location filename="../help/tipdeepindialog.ui" line="183"/>
@@ -1472,12 +1472,12 @@ md5: %3
     <message>
         <location filename="../listview/historywidget.ui" line="490"/>
         <source>循环播放列表</source>
-        <translation>Playlist</translation>
+        <translation>Плейлист</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="513"/>
         <source>0 个</source>
-        <translation>0 items</translation>
+        <translation>0 елемента</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="556"/>
@@ -1493,17 +1493,17 @@ md5: %3
         <location filename="../listview/historywidget.ui" line="67"/>
         <location filename="../listview/historywidget.cpp" line="52"/>
         <source>历史壁纸</source>
-        <translation>Wallpaper History</translation>
+        <translation>История на тапетите</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="77"/>
         <source>已导入的壁纸与循环播放列表</source>
-        <translation>Imported wallpapers and playlist</translation>
+        <translation>Импортирани тапети и плейлист</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="203"/>
         <source>共 0 个</source>
-        <translation>0 items</translation>
+        <translation>0 елемента</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="326"/>
@@ -1528,7 +1528,7 @@ md5: %3
     <message>
         <location filename="../listview/historywidget.ui" line="616"/>
         <source>每 600 秒切换</source>
-        <translation>Switch every 600 seconds</translation>
+        <translation>Превключване на всеки 600 секунди</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="14"/>
@@ -1635,7 +1635,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="133"/>
         <source>壁纸</source>
-        <translation>Wallpaper</translation>
+        <translation>Тапет</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="136"/>
@@ -1647,12 +1647,12 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="174"/>
         <source>工具</source>
-        <translation>Tools</translation>
+        <translation>Инструменти</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="198"/>
         <source>设置</source>
-        <translation>Settings</translation>
+        <translation>Настройки</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="238"/>
@@ -1664,7 +1664,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="265"/>
         <source>● 运行中</source>
-        <translation>● Running</translation>
+        <translation>● Работи</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="268"/>
@@ -1682,7 +1682,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="341"/>
         <source>动态壁纸</source>
-        <translation>Dynamic Wallpaper</translation>
+        <translation>Динамичен тапет</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="344"/>
@@ -1692,7 +1692,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="351"/>
         <source>选择视频壁纸，调节播放、透明度与多屏显示</source>
-        <translation>Choose a video wallpaper and adjust playback, transparency, and multi-display settings</translation>
+        <translation>Изберете видео тапет и настройте възпроизвеждане, прозрачност и показване на няколко екрана</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="354"/>
@@ -1714,7 +1714,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="458"/>
         <source>壁纸源</source>
-        <translation>Wallpaper Source</translation>
+        <translation>Източник на тапета</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="461"/>
@@ -1725,7 +1725,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="513"/>
         <source>屏幕 1</source>
-        <translation>Screen 1</translation>
+        <translation>Екран 1</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="516"/>
@@ -1742,32 +1742,32 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="587"/>
         <source>选择或拖入视频文件路径</source>
-        <translation>Choose or drop a video file path</translation>
+        <translation>Изберете или плъзнете пътя на видео файла</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="676"/>
         <source>屏幕 2</source>
-        <translation>Screen 2</translation>
+        <translation>Екран 2</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="719"/>
         <source>独立播放</source>
-        <translation>Independent Playback</translation>
+        <translation>Независимо възпроизвеждане</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="757"/>
         <source>选择或拖入副屏视频文件路径</source>
-        <translation>Choose or drop a secondary screen video file path</translation>
+        <translation>Изберете или плъзнете пътя на видео файла за втория екран</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="826"/>
         <source>播放与显示</source>
-        <translation>Playback &amp; Display</translation>
+        <translation>Възпроизвеждане &amp; показване</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="849"/>
         <source>播放控制</source>
-        <translation>Playback Controls</translation>
+        <translation>Контроли за възпроизвеждане</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="852"/>
@@ -1809,12 +1809,12 @@ md5: %3
         <location filename="../settingwindow.ui" line="1421"/>
         <location filename="../settingwindow.cpp" line="942"/>
         <source>开机自启动</source>
-        <translation>Launch at Login</translation>
+        <translation>Стартиране при вход</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1431"/>
         <source>登录系统后自动启动并播放壁纸</source>
-        <translation>Start automatically and play the wallpaper after login</translation>
+        <translation>Автоматично стартиране и възпроизвеждане на тапета след вход</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1077"/>
@@ -1841,12 +1841,12 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="1180"/>
         <source>保持画面比例，铺满屏幕</source>
-        <translation>Keep aspect ratio and fill the screen</translation>
+        <translation>Запазване на съотношението и запълване на екрана</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1203"/>
         <source>自定义尺寸</source>
-        <translation>Custom Size</translation>
+        <translation>Персонализиран размер</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1284"/>
@@ -1967,27 +1967,27 @@ md5: %3
     <message>
         <location filename="../settingwindow.cpp" line="893"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
-        <translation>Installed autostart file %1 not found; cannot configure launch at login</translation>
+        <translation>Инсталираният файл за автоматично стартиране %1 не е намерен; не може да се настрои стартиране при вход</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="900"/>
         <source>启动项文件 %1 内容为空</source>
-        <translation>Autostart file %1 is empty</translation>
+        <translation>Файлът за автоматично стартиране %1 е празен</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="909"/>
         <source>无法创建自启动目录 %1</source>
-        <translation>Unable to create autostart directory %1</translation>
+        <translation>Не може да се създаде папка за автоматично стартиране %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="917"/>
         <source>无法写入自启动条目 %1：%2</source>
-        <translation>Unable to write autostart entry %1: %2</translation>
+        <translation>Не може да се запише записът за автоматично стартиране %1: %2</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="922"/>
         <source>自启动条目写入不完整 %1</source>
-        <translation>Autostart entry write incomplete: %1</translation>
+        <translation>Записът за автоматично стартиране е непълен: %1</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="1896"/>
@@ -2045,12 +2045,12 @@ md5: %3
         <location filename="../listview/wallpaperengineplugin.ui" line="70"/>
         <location filename="../listview/wallpaperengineplugin.cpp" line="26"/>
         <source>壁纸引擎插件</source>
-        <translation>Wallpaper Engine Plugin</translation>
+        <translation>Плъгин Wallpaper Engine</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="80"/>
         <source>读取 Wallpaper Engine 壁纸素材</source>
-        <translation>Read Wallpaper Engine assets</translation>
+        <translation>Четене на ресурси на Wallpaper Engine</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
@@ -2070,7 +2070,7 @@ md5: %3
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="225"/>
         <source>选择包含 steamapps 的 Wallpaper Engine 安装目录后点击「执行」，软件会扫描其中的视频/场景素材。</source>
-        <translation>Choose the Wallpaper Engine installation folder containing steamapps and click "Run" to scan for video/scene assets.</translation>
+        <translation>Изберете папката за инсталация на Wallpaper Engine, съдържаща steamapps, и кликнете „Изпълнение“, за да сканирате видеа/сцени.</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="293"/>

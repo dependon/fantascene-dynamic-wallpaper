@@ -1,3 +1,15 @@
+fantascene-dynamic-wallpaper (2.1.7-13) unstable; urgency=medium
+
+  * Complete translations for all languages:
+    - translate all remaining Chinese-sourced UI strings into 25 languages
+      instead of falling back to English
+    - fill leftover untranslated entries in every .ts file
+    - convert Traditional Chinese (zh_TW / zh_HK) text to traditional
+      characters and remove simplified-character remnants
+    - rebuild all .qm files
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 23:36:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-12) unstable; urgency=medium
 
   * Fix incomplete localization in the v2 UI and custom title bar:
