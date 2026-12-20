@@ -67,7 +67,7 @@
        <item>
         <widget class="QLabel" name="label_title">
          <property name="text">
-          <string notr="true">其他显示控件</string>
+          <string>其他显示控件</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageTitle</string>
@@ -77,7 +77,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">桌面上叠加的时间、网络、CPU 与内存监控小组件</string>
+          <string>桌面上叠加的时间、网络、CPU 与内存监控小组件</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageSub</string>
@@ -320,7 +320,7 @@
             <item>
              <widget class="QLabel" name="label_px">
               <property name="text">
-               <string notr="true">像素</string>
+               <string>像素</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">hint</string>
@@ -1539,7 +1539,7 @@
           <item>
            <widget class="QLabel" name="netHint">
             <property name="text">
-             <string notr="true">实时显示上/下行速率，单位自动切换 KB/s、MB/s</string>
+             <string>实时显示上/下行速率，单位自动切换 KB/s、MB/s</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">hint</string>
@@ -2109,7 +2109,7 @@
      <item>
       <widget class="QLabel" name="label_footerHint">
        <property name="text">
-        <string notr="true">颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</string>
+        <string>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</string>
        </property>
        <property name="role" stdset="0">
         <string notr="true">hint</string>

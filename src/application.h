@@ -113,6 +113,15 @@ public:
 
 
 
+    /**
+     * @brief 解析可用的翻译目录
+     * @details 优先使用应用目录下的 translations，但仅当其中确实存在对应语言的 .qm 文件时才采用，
+     *          避免空的或不完整的 translations 目录屏蔽系统安装目录中的翻译文件。
+     * @param code 语言代码，例如 zh_CN、en；为空时只要存在任意 .qm 即可
+     * @return 翻译目录的绝对路径
+     */
+    static QString resolveTranslationPath(const QString &code = QString());
+
     void load_translation_sys_files(const QString path);
 
     void load_translation_files(const QString path,const QString code);

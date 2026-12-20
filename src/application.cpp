@@ -1005,6 +1005,24 @@ void Application::setAppColor(const QString &strColor)
  * @brief 加载系统安装目录下的翻译文件
  * @param path 路径
  */
+QString Application::resolveTranslationPath(const QString &code)
+{
+    const QString appTransPath = QApplication::applicationDirPath() + QStringLiteral("/translations");
+    const QDir appTransDir(appTransPath);
+    if (appTransDir.exists()) {
+        QStringList filters;
+        if (code.isEmpty()) {
+            filters << QStringLiteral("*.qm");
+        } else {
+            filters << QStringLiteral("*_%1.qm").arg(code) << QStringLiteral("%1.qm").arg(code);
+        }
+        if (!appTransDir.entryList(filters, QDir::Files).isEmpty()) {
+            return appTransPath;
+        }
+    }
+    return QStringLiteral(TRANSALTION_PATH);
+}
+
 void Application::load_translation_sys_files(const QString path)
 {
     m_moreData.language = QLocale::system().name();

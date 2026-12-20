@@ -64,14 +64,14 @@
        <item>
         <widget class="QLabel" name="moreTitle">
          <property name="text">
-          <string notr="true">更多设置界面</string>
+          <string>更多设置界面</string>
          </property>
         </widget>
        </item>
        <item>
         <widget class="QLabel" name="moreSub">
          <property name="text">
-          <string notr="true">播放、桌面显示、语言与默认壁纸路径</string>
+          <string>播放、桌面显示、语言与默认壁纸路径</string>
          </property>
         </widget>
        </item>
@@ -157,7 +157,7 @@
             <item>
              <widget class="QLabel" name="playTitle">
               <property name="text">
-               <string notr="true">播放与解码</string>
+               <string>播放与解码</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">cardTitle</string>
@@ -404,7 +404,7 @@
                </size>
               </property>
               <property name="placeholderText">
-               <string notr="true">自定义参数（可空）</string>
+               <string>自定义参数（可空）</string>
               </property>
              </widget>
             </item>
@@ -510,7 +510,7 @@
                </size>
               </property>
               <property name="placeholderText">
-               <string notr="true">自定义参数（可空）</string>
+               <string>自定义参数（可空）</string>
               </property>
              </widget>
             </item>
@@ -519,7 +519,7 @@
           <item>
            <widget class="QLabel" name="playHint">
             <property name="text">
-             <string notr="true">解码与 VO 更改后需重启软件生效</string>
+             <string>解码与 VO 更改后需重启软件生效</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">hint</string>
@@ -565,7 +565,7 @@
             <item>
              <widget class="QLabel" name="langTitle">
               <property name="text">
-               <string notr="true">语言与 Deepin 环境</string>
+               <string>语言与 Deepin 环境</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">cardTitle</string>
@@ -632,7 +632,7 @@
             <item>
              <widget class="QLabel" name="label_work">
               <property name="text">
-               <string notr="true">当前工作区</string>
+               <string>当前工作区</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">fieldLabel</string>
@@ -648,7 +648,7 @@
                </size>
               </property>
               <property name="text">
-               <string notr="true">设为动态壁纸</string>
+               <string>设为动态壁纸</string>
               </property>
              </widget>
             </item>
@@ -661,7 +661,7 @@
                </size>
               </property>
               <property name="text">
-               <string notr="true">恢复普通壁纸</string>
+               <string>恢复普通壁纸</string>
               </property>
              </widget>
             </item>
@@ -726,7 +726,7 @@
             <item>
              <widget class="QLabel" name="desktopTitle">
               <property name="text">
-               <string notr="true">桌面显示</string>
+               <string>桌面显示</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">cardTitle</string>
@@ -1145,7 +1145,7 @@
             <item>
              <widget class="QLabel" name="label_desktopNow">
               <property name="text">
-               <string notr="true">当前桌面</string>
+               <string>当前桌面</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">hint</string>
@@ -1216,7 +1216,7 @@
             <item>
              <widget class="QLabel" name="pathsTitle">
               <property name="text">
-               <string notr="true">默认壁纸路径</string>
+               <string>默认壁纸路径</string>
               </property>
               <property name="role" stdset="0">
                <string notr="true">cardTitle</string>
@@ -1348,7 +1348,7 @@
      <item>
       <widget class="QLabel" name="footerHint">
        <property name="text">
-        <string notr="true">所有更改保存后立即生效（除注明需重启项）</string>
+        <string>所有更改保存后立即生效（除注明需重启项）</string>
        </property>
        <property name="role" stdset="0">
         <string notr="true">hint</string>

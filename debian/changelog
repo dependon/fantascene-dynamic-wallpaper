@@ -1,3 +1,14 @@
+fantascene-dynamic-wallpaper (2.1.7-12) unstable; urgency=medium
+
+  * Fix incomplete localization in the v2 UI and custom title bar:
+    - fall back to the system translation directory when the app-local
+      translations directory is empty or missing the requested language
+    - make previously hard-coded Chinese UI strings translatable
+    - add complete English translations for all Chinese source strings
+    - fill missing translations and refresh all .ts files with lupdate
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 23:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-11) unstable; urgency=medium
 
   * Replace the window-manager title bar with an in-app custom title bar:

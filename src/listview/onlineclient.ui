@@ -56,7 +56,7 @@
      <item>
       <widget class="QLabel" name="label_brandName">
        <property name="text">
-        <string notr="true">星火仓库</string>
+        <string>星火仓库</string>
        </property>
        <property name="role" stdset="0">
         <string notr="true">pageTitle</string>
@@ -101,7 +101,7 @@
         <string/>
        </property>
        <property name="toolTip">
-        <string notr="true">仓库设置</string>
+        <string>仓库设置</string>
        </property>
       </widget>
      </item>
@@ -121,7 +121,7 @@
         </size>
        </property>
        <property name="placeholderText">
-        <string notr="true">搜索壁纸名称、描述或作者...</string>
+        <string>搜索壁纸名称、描述或作者...</string>
        </property>
        <property name="clearButtonEnabled">
         <bool>true</bool>
@@ -618,7 +618,7 @@
           <item>
            <widget class="QLabel" name="kResolution">
             <property name="text">
-             <string notr="true">分辨率</string>
+             <string>分辨率</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">key</string>
@@ -788,7 +788,7 @@
       <item>
        <widget class="QLabel" name="label_hubSettingsTitle">
         <property name="text">
-         <string notr="true">仓库设置</string>
+         <string>仓库设置</string>
         </property>
         <property name="role" stdset="0">
          <string notr="true">cardTitle</string>
@@ -824,7 +824,7 @@
       <item>
        <widget class="QLabel" name="label_tool">
         <property name="text">
-         <string notr="true">下载工具</string>
+         <string>下载工具</string>
         </property>
         <property name="role" stdset="0">
          <string notr="true">fieldLabel</string>

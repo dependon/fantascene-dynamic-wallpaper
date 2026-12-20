@@ -64,7 +64,7 @@
        <item>
         <widget class="QLabel" name="label_title">
          <property name="text">
-          <string notr="true">历史壁纸</string>
+          <string>历史壁纸</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageTitle</string>
@@ -74,7 +74,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">已导入的壁纸与循环播放列表</string>
+          <string>已导入的壁纸与循环播放列表</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageSub</string>
@@ -200,7 +200,7 @@
          <item>
           <widget class="QLabel" name="label_count">
            <property name="text">
-            <string notr="true">共 0 个</string>
+            <string>共 0 个</string>
            </property>
            <property name="role" stdset="0">
             <string notr="true">hint</string>
@@ -487,7 +487,7 @@
           <item>
            <widget class="QLabel" name="label_playTitle">
             <property name="text">
-             <string notr="true">循环播放列表</string>
+             <string>循环播放列表</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">cardTitle</string>
@@ -510,7 +510,7 @@
           <item>
            <widget class="QLabel" name="label_playCount">
             <property name="text">
-             <string notr="true">0 个</string>
+             <string>0 个</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">chip</string>
@@ -613,7 +613,7 @@
           <item>
            <widget class="QLabel" name="label_loopTip">
             <property name="text">
-             <string notr="true">每 600 秒切换</string>
+             <string>每 600 秒切换</string>
             </property>
             <property name="role" stdset="0">
              <string notr="true">hint</string>

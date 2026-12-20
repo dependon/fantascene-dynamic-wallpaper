@@ -129,7 +129,7 @@
    <item>
     <widget class="QLabel" name="tipBody">
      <property name="text">
-      <string notr="true">当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
+      <string>当前桌面环境为 Deepin/UOS，将当前工作区设置为动态壁纸后，部分桌面改动需要重启软件才能生效；
 若不需要，可在「更多设置界面 → Deepin/UOS 系统环境」中关闭。</string>
      </property>
      <property name="alignment">

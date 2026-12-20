@@ -198,15 +198,7 @@ int main(int argc, char *argv[])
     qDebug()<<"start " <<QGuiApplication::platformName();
 
     qDebug()<< QApplication::applicationDirPath();
-    QString transPath = QApplication::applicationDirPath() + "/translations";
-    QDir myDir(transPath);
-    if(myDir.exists())
-    {
-        a.load_translation_sys_files(transPath);
-    }
-    else {
-        a.load_translation_sys_files(TRANSALTION_PATH);
-    }
+    a.load_translation_sys_files(Application::resolveTranslationPath(QLocale::system().name()));
 
     setlocale(LC_NUMERIC, "C");
 

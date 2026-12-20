@@ -67,7 +67,7 @@
        <item>
         <widget class="QLabel" name="label_title">
          <property name="text">
-          <string notr="true">循环播放设置</string>
+          <string>循环播放设置</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageTitle</string>
@@ -77,7 +77,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">播放列表自动切换间隔</string>
+          <string>播放列表自动切换间隔</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageSub</string>
@@ -188,7 +188,7 @@
         <item>
          <widget class="QLabel" name="label_current">
           <property name="text">
-           <string notr="true">当前：每 10 分钟切换</string>
+           <string>当前：每 10 分钟切换</string>
           </property>
           <property name="role" stdset="0">
            <string notr="true">hint</string>
@@ -285,7 +285,7 @@
       <item>
        <widget class="QLabel" name="label_hint">
         <property name="text">
-         <string notr="true">点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</string>
+         <string>点击预设快速填入；也可直接输入自定义秒数（建议 ≥ 10 秒）</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>

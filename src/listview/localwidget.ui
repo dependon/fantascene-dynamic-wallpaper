@@ -73,7 +73,7 @@
        <item>
         <widget class="QLabel" name="label_title">
          <property name="text">
-          <string notr="true">本地壁纸</string>
+          <string>本地壁纸</string>
          </property>
          <property name="role" stdset="0">
           <string>pageTitle</string>
@@ -83,7 +83,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">自动扫描本地视频目录，双击卡片可直接播放</string>
+          <string>自动扫描本地视频目录，双击卡片可直接播放</string>
          </property>
          <property name="role" stdset="0">
           <string>pageSub</string>
@@ -201,7 +201,7 @@
       <item>
        <widget class="QLabel" name="label_count">
         <property name="text">
-         <string notr="true">共 0 个视频</string>
+         <string>共 0 个视频</string>
         </property>
         <property name="role" stdset="0">
          <string>hint</string>
@@ -219,7 +219,7 @@
      <item>
       <widget class="QLineEdit" name="edit_search">
        <property name="placeholderText">
-        <string notr="true">搜索本地壁纸名称...</string>
+        <string>搜索本地壁纸名称...</string>
        </property>
        <property name="clearButtonEnabled">
         <bool>true</bool>
@@ -235,7 +235,7 @@
         </size>
        </property>
        <property name="text">
-        <string notr="true">刷新</string>
+        <string>刷新</string>
        </property>
       </widget>
      </item>
@@ -265,7 +265,7 @@
      <item>
       <widget class="QLabel" name="label_selected">
        <property name="text">
-        <string notr="true">已选：未选择</string>
+        <string>已选：未选择</string>
        </property>
        <property name="role" stdset="0">
         <string>hint</string>
@@ -294,7 +294,7 @@
         </size>
        </property>
        <property name="text">
-        <string notr="true">取消</string>
+        <string>取消</string>
        </property>
       </widget>
      </item>
@@ -307,7 +307,7 @@
         </size>
        </property>
        <property name="text">
-        <string notr="true">使用所选壁纸</string>
+        <string>使用所选壁纸</string>
        </property>
       </widget>
      </item>

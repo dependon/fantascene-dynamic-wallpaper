@@ -106,7 +106,7 @@
           <item>
            <widget class="QLabel" name="label_brandName">
             <property name="text">
-             <string notr="true">星火壁纸</string>
+             <string>星火壁纸</string>
             </property>
             <property name="role" stdset="0">
              <string>brandName</string>
@@ -130,7 +130,7 @@
       <item>
        <widget class="QLabel" name="label_secWallpaper">
         <property name="text">
-         <string notr="true">壁纸</string>
+         <string>壁纸</string>
         </property>
         <property name="role" stdset="0">
          <string>navSection</string>
@@ -171,7 +171,7 @@
       <item>
        <widget class="QLabel" name="label_secTool">
         <property name="text">
-         <string notr="true">工具</string>
+         <string>工具</string>
         </property>
         <property name="role" stdset="0">
          <string>navSection</string>
@@ -195,7 +195,7 @@
       <item>
        <widget class="QLabel" name="label_secSetting">
         <property name="text">
-         <string notr="true">设置</string>
+         <string>设置</string>
         </property>
         <property name="role" stdset="0">
          <string>navSection</string>
@@ -262,7 +262,7 @@
         <item>
          <widget class="QLabel" name="label_runState">
           <property name="text">
-           <string notr="true">● 运行中</string>
+           <string>● 运行中</string>
           </property>
           <property name="role" stdset="0">
            <string>runState</string>
@@ -338,7 +338,7 @@
           <item>
            <widget class="QLabel" name="label_title">
             <property name="text">
-             <string notr="true">动态壁纸</string>
+             <string>动态壁纸</string>
             </property>
             <property name="role" stdset="0">
              <string>pageTitle</string>
@@ -348,7 +348,7 @@
           <item>
            <widget class="QLabel" name="label_subtitle">
             <property name="text">
-             <string notr="true">选择视频壁纸，调节播放、透明度与多屏显示</string>
+             <string>选择视频壁纸，调节播放、透明度与多屏显示</string>
             </property>
             <property name="role" stdset="0">
              <string>pageSub</string>
@@ -455,7 +455,7 @@
            <item>
             <widget class="QLabel" name="label_sourceTitle">
              <property name="text">
-              <string notr="true">壁纸源</string>
+              <string>壁纸源</string>
              </property>
              <property name="role" stdset="0">
               <string>cardTitle</string>
@@ -510,7 +510,7 @@
                <item>
                 <widget class="QLabel" name="label_screen1">
                  <property name="text">
-                  <string notr="true">屏幕 1</string>
+                  <string>屏幕 1</string>
                  </property>
                  <property name="role" stdset="0">
                   <string>chip</string>
@@ -520,7 +520,7 @@
                <item>
                 <widget class="QLabel" name="label_sourceName1">
                  <property name="text">
-                  <string notr="true">未选择壁纸</string>
+                  <string>未选择壁纸</string>
                  </property>
                  <property name="styleSheet">
                   <string notr="true">font-weight: 600; font-size: 13px;</string>
@@ -584,7 +584,7 @@
                 <string notr="true">/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
                </property>
                <property name="placeholderText">
-                <string notr="true">选择或拖入视频文件路径</string>
+                <string>选择或拖入视频文件路径</string>
                </property>
               </widget>
              </item>
@@ -673,7 +673,7 @@
                 <item>
                  <widget class="QLabel" name="label_screen2">
                   <property name="text">
-                   <string notr="true">屏幕 2</string>
+                   <string>屏幕 2</string>
                   </property>
                   <property name="role" stdset="0">
                    <string>chip</string>
@@ -683,7 +683,7 @@
                 <item>
                  <widget class="QLabel" name="label_sourceName2">
                   <property name="text">
-                   <string notr="true">未选择壁纸</string>
+                   <string>未选择壁纸</string>
                   </property>
                   <property name="styleSheet">
                    <string notr="true">font-weight: 600; font-size: 13px;</string>
@@ -716,7 +716,7 @@
                 <item>
                  <widget class="QCheckBox" name="checkBox2Inde">
                   <property name="text">
-                   <string notr="true">独立播放</string>
+                   <string>独立播放</string>
                   </property>
                  </widget>
                 </item>
@@ -754,7 +754,7 @@
                  <string notr="true">/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</string>
                 </property>
                 <property name="placeholderText">
-                 <string notr="true">选择或拖入副屏视频文件路径</string>
+                 <string>选择或拖入副屏视频文件路径</string>
                 </property>
                </widget>
               </item>
@@ -823,7 +823,7 @@
            <item>
             <widget class="QLabel" name="label_playTitle">
              <property name="text">
-              <string notr="true">播放与显示</string>
+              <string>播放与显示</string>
              </property>
              <property name="role" stdset="0">
               <string>cardTitle</string>
@@ -846,7 +846,7 @@
               </size>
              </property>
              <property name="text">
-              <string notr="true">播放控制</string>
+              <string>播放控制</string>
              </property>
              <property name="role" stdset="0">
               <string>fieldLabel</string>
@@ -1177,7 +1177,7 @@
            <item>
             <widget class="QLabel" name="label_aspectHint">
              <property name="text">
-              <string notr="true">保持画面比例，铺满屏幕</string>
+              <string>保持画面比例，铺满屏幕</string>
              </property>
              <property name="role" stdset="0">
               <string>hint</string>
@@ -1200,7 +1200,7 @@
               </size>
              </property>
              <property name="text">
-              <string notr="true">自定义尺寸</string>
+              <string>自定义尺寸</string>
              </property>
              <property name="role" stdset="0">
               <string>fieldLabel</string>
@@ -1418,7 +1418,7 @@
          <item>
           <widget class="QLabel" name="label_startupTitle">
            <property name="text">
-            <string notr="true">开机自启动</string>
+            <string>开机自启动</string>
            </property>
            <property name="styleSheet">
             <string notr="true">font-weight: 600; font-size: 13px;</string>
@@ -1428,7 +1428,7 @@
          <item>
           <widget class="QLabel" name="label_startupSub">
            <property name="text">
-            <string notr="true">登录系统后自动启动并播放壁纸</string>
+            <string>登录系统后自动启动并播放壁纸</string>
            </property>
            <property name="role" stdset="0">
             <string>hint</string>

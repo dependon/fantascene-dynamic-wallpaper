@@ -393,15 +393,7 @@ void settingWindow::readSettings()
     if(IniManager::instance()->contains("Wallpaper/Language"))
     {
         dApp->m_moreData.language =IniManager::instance()->value("Wallpaper/Language").toString();
-        QString transPath = QApplication::applicationDirPath() + "/translations";
-        QDir myDir(transPath);
-        if(myDir.exists())
-        {
-            dApp->load_translation_files(transPath,dApp->m_moreData.language);
-        }
-        else {
-            dApp->load_translation_files(TRANSALTION_PATH,dApp->m_moreData.language);
-        }
+        dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language), dApp->m_moreData.language);
     }
     dApp->m_moreData.theme = IniManager::instance()->value("WallPaper/theme").toString();
     dApp->m_moreData.defaultPath1 = IniManager::instance()->value("WallPaper/defaultPath1").toString();
@@ -1545,15 +1537,7 @@ void settingWindow::slotTimerSaveSettings()
     dApp->setAppColor(dApp->m_moreData.fontColor);
 
     IniManager::instance()->setValue("Wallpaper/Language",dApp->m_moreData.language);
-    QString transPath = QApplication::applicationDirPath() + "/translations";
-    QDir myDir(transPath);
-    if(myDir.exists())
-    {
-        dApp->load_translation_files(transPath,dApp->m_moreData.language);
-    }
-    else {
-        dApp->load_translation_files(TRANSALTION_PATH,dApp->m_moreData.language);
-    }
+    dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language), dApp->m_moreData.language);
 
     int indexLocal = 1;
 //    //去重

@@ -67,7 +67,7 @@
        <item>
         <widget class="QLabel" name="label_title">
          <property name="text">
-          <string notr="true">帮助</string>
+          <string>帮助</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageTitle</string>
@@ -77,7 +77,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string notr="true">项目动态、下载与交流</string>
+          <string>项目动态、下载与交流</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageSub</string>
@@ -171,7 +171,7 @@
         <item>
          <widget class="QLabel" name="label_cardTitle">
           <property name="text">
-           <string notr="true">项目与下载</string>
+           <string>项目与下载</string>
           </property>
           <property name="role" stdset="0">
            <string notr="true">cardHeadTitle</string>
@@ -251,7 +251,7 @@
         <item>
          <widget class="QLabel" name="label_qqTitle">
           <property name="text">
-           <string notr="true">QQ 交流群（新建，期待你的加入）</string>
+           <string>QQ 交流群（新建，期待你的加入）</string>
           </property>
           <property name="role" stdset="0">
            <string notr="true">hint</string>
@@ -289,7 +289,7 @@
          </size>
         </property>
         <property name="text">
-         <string notr="true">使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</string>
+         <string>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>
@@ -350,7 +350,7 @@
         <item>
          <widget class="QLabel" name="label_aboutTitle">
           <property name="text">
-           <string notr="true">关于软件</string>
+           <string>关于软件</string>
           </property>
           <property name="role" stdset="0">
            <string notr="true">cardHeadTitle</string>
@@ -375,7 +375,7 @@
       <item>
        <widget class="QLabel" name="helpBody1">
         <property name="text">
-         <string notr="true">&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</string>
+         <string>&lt;b&gt;软件支持视频&lt;/b&gt;与 &lt;b&gt;HTML&lt;/b&gt; 两种壁纸方式：可以由本地的 HTML 或一个视频壁纸网址来使用 Web 壁纸，视频壁纸为本地文件。</string>
         </property>
         <property name="textFormat">
          <enum>Qt::RichText</enum>
@@ -391,7 +391,7 @@
       <item>
        <widget class="QLabel" name="helpBody2">
         <property name="text">
-         <string notr="true">&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</string>
+         <string>&lt;b&gt;星火视频仓库&lt;/b&gt; 1.8.4 版本引入，当前为试运行，采用学生云机器和家庭服务器提供下载；视频量较少，可以向作者发送喜爱的视频。</string>
         </property>
         <property name="textFormat">
          <enum>Qt::RichText</enum>
@@ -407,7 +407,7 @@
       <item>
        <widget class="QLabel" name="helpBody3">
         <property name="text">
-         <string notr="true">如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</string>
+         <string>如果你有 Linux 动态壁纸方案和改进建议，欢迎进群探讨交流。</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>
@@ -441,7 +441,7 @@
      <item>
       <widget class="QLabel" name="label_footerHint">
        <property name="text">
-        <string notr="true">点击链接将使用系统默认浏览器打开</string>
+        <string>点击链接将使用系统默认浏览器打开</string>
        </property>
        <property name="role" stdset="0">
         <string notr="true">hint</string>
@@ -470,7 +470,7 @@
         </size>
        </property>
        <property name="text">
-        <string notr="true">关闭</string>
+        <string>关闭</string>
        </property>
        <property name="variant" stdset="0">
         <string notr="true">primary</string>
