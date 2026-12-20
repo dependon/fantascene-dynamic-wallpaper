@@ -744,7 +744,8 @@ void settingWindow::on_autoStart_clicked()
         }
     }
     if (!QFileInfo(path + "fantascene-dynamic-wallpaper.desktop").isFile())
-        QProcess::execute("cp /usr/share/applications/fantascene-dynamic-wallpaper.desktop " + QStandardPaths::writableLocation(QStandardPaths::HomeLocation) + "/.config/autostart/");
+        QFile::copy("/usr/share/applications/fantascene-dynamic-wallpaper.desktop",
+                    path + "fantascene-dynamic-wallpaper.desktop");
 }
 
 void settingWindow::on_noAutoStart_clicked()
