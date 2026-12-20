@@ -1,202 +1,259 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.0" language="de_DE">
+<TS version="2.1" language="de_DE">
 <context>
     <name>Application</name>
     <message>
-        <location filename="../application.cpp" line="173"/>
-        <location filename="../application.cpp" line="174"/>
         <source>fantascene-dynamic-wallpaper</source>
-        <translation>fantascene-dynamic-wallpaper</translation>
+        <translation type="vanished">fantascene-dynamic-wallpaper</translation>
     </message>
 </context>
 <context>
     <name>Desktop</name>
     <message>
-        <location filename="../desktop.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
 </context>
 <context>
     <name>DownloadManager</name>
     <message>
-        <location filename="../download/downloadmanager.cpp" line="50"/>
         <source>Failed to start wget.</source>
-        <translation>wget konnte nicht gestartet werden.</translation>
+        <translation type="vanished">wget konnte nicht gestartet werden.</translation>
     </message>
     <message>
-        <location filename="../download/downloadmanager.cpp" line="55"/>
         <source>Download failed.</source>
-        <translation>Download fehlgeschlagen.</translation>
+        <translation type="vanished">Download fehlgeschlagen.</translation>
     </message>
 </context>
 <context>
     <name>DownloadWidget</name>
     <message>
-        <location filename="../download/downloadwidget.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../download/downloadwidget.ui" line="25"/>
         <source>Load</source>
-        <translation>Laden</translation>
+        <translation type="vanished">Laden</translation>
     </message>
     <message>
-        <location filename="../download/downloadwidget.cpp" line="11"/>
         <source>The download address comes from the network and may not be usable</source>
-        <translation>Die Download-Adresse stammt aus dem Netzwerk und ist möglicherweise nicht verwendbar</translation>
+        <translation type="vanished">Die Download-Adresse stammt aus dem Netzwerk und ist möglicherweise nicht verwendbar</translation>
     </message>
 </context>
 <context>
     <name>HelpDialog</name>
     <message>
-        <location filename="../help/helpdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation type="vanished">Dialog</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.ui" line="53"/>
         <source>Close</source>
-        <translation>Schließen</translation>
+        <translation type="vanished">Schließen</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.cpp" line="9"/>
         <source>Help</source>
-        <translation>Hilfe</translation>
+        <translation type="vanished">Hilfe</translation>
     </message>
 </context>
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="185"/>
+        <location filename="../desktop/iconview.cpp" line="211"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="191"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Open With</source>
         <translation>Öffnen mit</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="197"/>
+        <location filename="../desktop/iconview.cpp" line="244"/>
+        <source>Delete</source>
+        <translation type="unfinished">Löschen</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="256"/>
+        <location filename="../desktop/iconview.cpp" line="553"/>
+        <source>Properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Desktop Settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="273"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="277"/>
+        <source>Large Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="281"/>
+        <source>Medium Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="285"/>
+        <source>Small Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="334"/>
         <source>New Built</source>
         <translation>Neu gebaut</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="202"/>
+        <location filename="../desktop/iconview.cpp" line="412"/>
+        <source>New Text Document</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Select all</source>
-        <translation>Alle auswählen</translation>
+        <translation type="vanished">Alle auswählen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open Terminal</source>
-        <translation>Terminal öffnen</translation>
+        <translation type="vanished">Terminal öffnen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="213"/>
-        <location filename="../desktop/iconview.cpp" line="937"/>
+        <location filename="../desktop/iconview.cpp" line="406"/>
+        <location filename="../desktop/iconview.cpp" line="1001"/>
         <source>New Folder</source>
         <translation>Neuer Ordner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="219"/>
+        <location filename="../desktop/iconview.cpp" line="298"/>
         <source>Sort Order</source>
         <translation>Sortierreihenfolge</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="223"/>
         <source>Refresh Sort</source>
-        <translation>Sortieren auffrischen</translation>
+        <translation type="vanished">Sortieren auffrischen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="227"/>
+        <location filename="../desktop/iconview.cpp" line="302"/>
+        <location filename="../desktop/iconview.cpp" line="548"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="231"/>
+        <location filename="../desktop/iconview.cpp" line="306"/>
         <source>Change Date</source>
         <translation>Änderungsdatum</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="235"/>
+        <location filename="../desktop/iconview.cpp" line="310"/>
         <source>File Size</source>
         <translation>Dateigröße</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="239"/>
+        <location filename="../desktop/iconview.cpp" line="314"/>
         <source>File Type</source>
         <translation>Dateityp</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
         <source>Icon Size</source>
-        <translation>Icon-Größe</translation>
+        <translation type="vanished">Icon-Größe</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="248"/>
         <source>Small</source>
-        <translation>Klein</translation>
+        <translation type="vanished">Klein</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="252"/>
         <source>Medium</source>
-        <translation>Mittel</translation>
+        <translation type="vanished">Mittel</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
         <source>Big</source>
-        <translation>Groß</translation>
+        <translation type="vanished">Groß</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="262"/>
+        <location filename="../desktop/iconview.cpp" line="220"/>
         <source>Copy</source>
         <translation>Kopieren</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="267"/>
+        <location filename="../desktop/iconview.cpp" line="226"/>
         <source>Cut</source>
         <translation>Ausschneiden</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="272"/>
+        <location filename="../desktop/iconview.cpp" line="232"/>
         <source>Paste</source>
         <translation>Einfügen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="238"/>
         <source>Rename</source>
         <translation>Umbenennen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="282"/>
         <source>Trash</source>
-        <translation>Papierkorb</translation>
+        <translation type="vanished">Papierkorb</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="287"/>
+        <location filename="../desktop/iconview.cpp" line="250"/>
         <source>Set Wallpaper</source>
         <translation>Wallpaper festlegen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="300"/>
         <source>New TXT</source>
-        <translation>TXT neu</translation>
+        <translation type="vanished">TXT neu</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="369"/>
+        <location filename="../desktop/iconview.cpp" line="488"/>
         <source>Select Other Application</source>
         <translation>Andere Anwendung auswählen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="493"/>
+        <location filename="../desktop/iconview.cpp" line="535"/>
+        <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="537"/>
+        <source>%1 items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="549"/>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="550"/>
+        <source>Size</source>
+        <translation type="unfinished">Größe</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="551"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="552"/>
+        <source>Modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="580"/>
         <source>Please Select App</source>
         <translation>Bitte wählen Sie eine App aus</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="951"/>
+        <location filename="../desktop/iconview.cpp" line="1015"/>
         <source>New Txt Files</source>
         <translation>Neue Txt-Dateien</translation>
     </message>
@@ -204,1088 +261,807 @@
 <context>
     <name>LocalWidget</name>
     <message>
-        <location filename="../listview/localwidget.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../listview/localwidget.ui" line="20"/>
         <source>Local</source>
-        <translation>Lokal</translation>
+        <translation type="vanished">Lokal</translation>
     </message>
     <message>
-        <location filename="../listview/localwidget.ui" line="45"/>
         <source>Play</source>
-        <translation>Abspielen</translation>
+        <translation type="vanished">Abspielen</translation>
     </message>
     <message>
-        <location filename="../listview/localwidget.cpp" line="34"/>
         <source>Wallpaper Local</source>
-        <translation>Wallpaper lokal</translation>
+        <translation type="vanished">Wallpaper lokal</translation>
     </message>
     <message>
-        <location filename="../listview/localwidget.cpp" line="43"/>
         <source>Please place the local video on:</source>
-        <translation>Bitte platzieren Sie das lokale Video in:</translation>
+        <translation type="vanished">Bitte platzieren Sie das lokale Video in:</translation>
     </message>
 </context>
 <context>
     <name>MediaPluginWidget</name>
     <message>
-        <location filename="../media/mediapluginwidget.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
 </context>
 <context>
     <name>MoreSetting</name>
     <message>
-        <location filename="../moresetting.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="22"/>
         <source>When desktop is hidden</source>
-        <translation>Wenn Desktop ausgeblendet ist</translation>
+        <translation type="vanished">Wenn Desktop ausgeblendet ist</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="30"/>
-        <location filename="../moresetting.cpp" line="78"/>
-        <location filename="../moresetting.cpp" line="169"/>
         <source>continue playing</source>
-        <translation>Wiedergabe fortsetzen</translation>
+        <translation type="vanished">Wiedergabe fortsetzen</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="35"/>
-        <location filename="../moresetting.cpp" line="80"/>
         <source>pause</source>
-        <translation>Pausieren</translation>
+        <translation type="vanished">Pausieren</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="47"/>
         <source>Video FPS</source>
-        <translation>Video-FPS</translation>
+        <translation type="vanished">Video-FPS</translation>
     </message>
     <message>
-        <location filename="../moresetting.cpp" line="85"/>
-        <location filename="../moresetting.cpp" line="177"/>
         <source>default</source>
-        <translation>Default</translation>
+        <translation type="vanished">Default</translation>
     </message>
     <message>
-        <location filename="../moresetting.cpp" line="234"/>
-        <location filename="../moresetting.cpp" line="240"/>
         <source>Tips</source>
-        <translation>Tipps</translation>
+        <translation type="vanished">Tipps</translation>
     </message>
     <message>
-        <location filename="../moresetting.cpp" line="234"/>
         <source>The text color change will take effect after restarting this software!</source>
-        <translation>Die Textfarbänderung wird nach dem Neustart dieser Software wirksam!</translation>
+        <translation type="vanished">Die Textfarbänderung wird nach dem Neustart dieser Software wirksam!</translation>
     </message>
     <message>
-        <location filename="../moresetting.cpp" line="240"/>
         <source>The theme change will take effect after restarting this software!</source>
-        <translation>Die Theme-Änderung wird nach dem Neustart dieser Software wirksam!</translation>
+        <translation type="vanished">Die Theme-Änderung wird nach dem Neustart dieser Software wirksam!</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="102"/>
         <source>Decoder</source>
-        <translation>Decoder</translation>
+        <translation type="vanished">Decoder</translation>
     </message>
     <message>
         <source>other</source>
-        <translation>Andere</translation>
+        <translation type="vanished">Andere</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="162"/>
         <source>VO</source>
-        <translation>VO</translation>
+        <translation type="vanished">VO</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="247"/>
         <source>Show desktop icon</source>
-        <translation>Desktop-Icon zeigen</translation>
+        <translation type="vanished">Desktop-Icon zeigen</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="255"/>
-        <location filename="../moresetting.ui" line="280"/>
-        <location filename="../moresetting.ui" line="395"/>
-        <location filename="../moresetting.cpp" line="115"/>
-        <location filename="../moresetting.cpp" line="121"/>
-        <location filename="../moresetting.cpp" line="127"/>
-        <location filename="../moresetting.cpp" line="198"/>
-        <location filename="../moresetting.cpp" line="205"/>
-        <location filename="../moresetting.cpp" line="219"/>
         <source>true</source>
-        <translation>True</translation>
+        <translation type="vanished">True</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="260"/>
-        <location filename="../moresetting.ui" line="285"/>
-        <location filename="../moresetting.ui" line="390"/>
-        <location filename="../moresetting.cpp" line="117"/>
-        <location filename="../moresetting.cpp" line="123"/>
-        <location filename="../moresetting.cpp" line="131"/>
         <source>false</source>
-        <translation>False</translation>
+        <translation type="vanished">False</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="272"/>
         <source>Place on top of the original desktop</source>
-        <translation>Oben auf des ursprünglichen Desktops platzieren</translation>
+        <translation type="vanished">Oben auf des ursprünglichen Desktops platzieren</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="297"/>
         <source>Desktop transparency </source>
-        <translation>Desktop-Transparenz</translation>
+        <translation type="vanished">Desktop-Transparenz</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="304"/>
         <source>DESKTOP</source>
-        <translation>DESKTOP</translation>
+        <translation type="vanished">DESKTOP</translation>
     </message>
     <message>
         <source>xx</source>
-        <translation>xx</translation>
+        <translation type="vanished">xx</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="340"/>
         <source>Wallpaper transparency </source>
-        <translation>Wallpaper-Transparenz</translation>
+        <translation type="vanished">Wallpaper-Transparenz</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="376"/>
         <source>Event penetration</source>
-        <translation>Ereignisdurchdringung</translation>
+        <translation type="vanished">Ereignisdurchdringung</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="407"/>
         <source>Spark Desktop font color</source>
-        <translation>Schriftfarbe für Spark-Desktop</translation>
+        <translation type="vanished">Schriftfarbe für Spark-Desktop</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="512"/>
         <source>Language</source>
-        <translation>Sprache</translation>
+        <translation type="vanished">Sprache</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="541"/>
         <source>Video Plugin</source>
-        <translation>Video-Plugin</translation>
+        <translation type="vanished">Video-Plugin</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="566"/>
         <source>Deepin/Uos desktop environment</source>
-        <translation>Deepin/Uos-Desktop-Umgebung</translation>
+        <translation type="vanished">Deepin/Uos-Desktop-Umgebung</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="579"/>
         <source>Set deepin current work region to dynamic wallpaper</source>
-        <translation>Deepin aktuelle Arbeitsregion auf dynamisches Wallpaper setzen</translation>
+        <translation type="vanished">Deepin aktuelle Arbeitsregion auf dynamisches Wallpaper setzen</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="609"/>
         <source>Set deepin current work region to normal wallpaper</source>
-        <translation>Deepin aktuelle Arbeitsregion auf normales Wallpaper setzen</translation>
+        <translation type="vanished">Deepin aktuelle Arbeitsregion auf normales Wallpaper setzen</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="620"/>
         <source>Theme</source>
-        <translation>Theme</translation>
+        <translation type="vanished">Theme</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="628"/>
         <source>dark</source>
-        <translation>Dunkel</translation>
+        <translation type="vanished">Dunkel</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="633"/>
         <source>white</source>
-        <translation>Weiß</translation>
+        <translation type="vanished">Weiß</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="645"/>
         <source>DefaultUrl-screen0</source>
-        <translation>DefaultUrl-screen0</translation>
+        <translation type="vanished">DefaultUrl-screen0</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="652"/>
-        <location filename="../moresetting.ui" line="670"/>
         <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-        <translation>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</translation>
+        <translation type="vanished">/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="663"/>
         <source>DefaultUrl-screen1</source>
-        <translation>DefaultUrl-screen1</translation>
+        <translation type="vanished">DefaultUrl-screen1</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="681"/>
         <source>Confirm</source>
-        <translation>Bestätigen</translation>
+        <translation type="vanished">Bestätigen</translation>
     </message>
     <message>
-        <location filename="../moresetting.ui" line="688"/>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="vanished">Abbrechen</translation>
     </message>
     <message>
-        <location filename="../moresetting.cpp" line="35"/>
         <source>Advanced Settings</source>
-        <translation>Erweiterte Einstellungen</translation>
+        <translation type="vanished">Erweiterte Einstellungen</translation>
     </message>
 </context>
 <context>
     <name>OnlineClient</name>
     <message>
-        <location filename="../listview/onlineclient.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="27"/>
         <source>Recommend</source>
-        <translation>Empfehlen</translation>
+        <translation type="vanished">Empfehlen</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="34"/>
         <source>Status:</source>
-        <translation>Status:</translation>
+        <translation type="vanished">Status:</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="48"/>
         <source>Try Connected</source>
-        <translation>Verbindung versuchen</translation>
+        <translation type="vanished">Verbindung versuchen</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="55"/>
         <source>Download Tool</source>
-        <translation>Download-Tool</translation>
+        <translation type="vanished">Download-Tool</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="115"/>
-        <location filename="../listview/onlineclient.cpp" line="576"/>
-        <location filename="../listview/onlineclient.cpp" line="584"/>
         <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
-        <translation>Wenn der Download nicht möglich ist, überprüfen Sie bitte, ob &apos;wget&apos; auf der Kommandozeile installiert ist.</translation>
+        <translation type="vanished">Wenn der Download nicht möglich ist, überprüfen Sie bitte, ob &apos;wget&apos; auf der Kommandozeile installiert ist.</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="127"/>
         <source>Search</source>
-        <translation>Suche</translation>
+        <translation type="vanished">Suche</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="145"/>
         <source>Page</source>
-        <translation>Seite</translation>
+        <translation type="vanished">Seite</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="164"/>
-        <location filename="../listview/onlineclient.ui" line="202"/>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="vanished">0</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="183"/>
         <source>/</source>
-        <translation>/</translation>
+        <translation type="vanished">/</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="215"/>
         <source>&lt;</source>
-        <translation>&lt;</translation>
+        <translation type="vanished">&lt;</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="228"/>
         <source>&gt;</source>
-        <translation>&gt;</translation>
+        <translation type="vanished">&gt;</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="245"/>
         <source>To</source>
-        <translation>Springen</translation>
+        <translation type="vanished">Springen</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="279"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation>Für Assistanz beim Hochladen von Wallpaper-Dateien oder irgendeinem anderen Support senden Sie bitte eine E-Mail an entweder liuminghang0821@gmail.com oder 523633637@qq.com.</translation>
+        <translation type="vanished">Für Assistanz beim Hochladen von Wallpaper-Dateien oder irgendeinem anderen Support senden Sie bitte eine E-Mail an entweder liuminghang0821@gmail.com oder 523633637@qq.com.</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="298"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation>Der Content oberhalb stammt aus dem Internet. Wenn irgendwelcher Content Ihre Rechte verletzt, senden Sie bitte eine E-Mail an entweder liuminghang0821@gmail.com oder 523633637@qq.com, um die Entfernung zu beantragen. Entschuldigen Sie etwaige Unannehmlichkeiten.</translation>
+        <translation type="vanished">Der Content oberhalb stammt aus dem Internet. Wenn irgendwelcher Content Ihre Rechte verletzt, senden Sie bitte eine E-Mail an entweder liuminghang0821@gmail.com oder 523633637@qq.com, um die Entfernung zu beantragen. Entschuldigen Sie etwaige Unannehmlichkeiten.</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="331"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation type="vanished">Name</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="353"/>
-        <location filename="../listview/onlineclient.ui" line="398"/>
-        <location filename="../listview/onlineclient.ui" line="440"/>
-        <location filename="../listview/onlineclient.ui" line="482"/>
-        <location filename="../listview/onlineclient.ui" line="524"/>
-        <location filename="../listview/onlineclient.ui" line="566"/>
-        <location filename="../listview/onlineclient.ui" line="608"/>
-        <location filename="../listview/onlineclient.ui" line="650"/>
-        <location filename="../listview/onlineclient.ui" line="692"/>
-        <location filename="../listview/onlineclient.ui" line="734"/>
         <source>Unknown</source>
-        <translation>Unbekannt</translation>
+        <translation type="vanished">Unbekannt</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="376"/>
         <source>Description</source>
-        <translation>Deskription</translation>
+        <translation type="vanished">Deskription</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="421"/>
         <source>Category</source>
-        <translation>Kategorie</translation>
+        <translation type="vanished">Kategorie</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="463"/>
         <source>Author</source>
-        <translation>Autor</translation>
+        <translation type="vanished">Autor</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="505"/>
         <source>Download Count</source>
-        <translation>Download-Anzahl</translation>
+        <translation type="vanished">Download-Anzahl</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="547"/>
         <source>File Name</source>
-        <translation>Dateiname</translation>
+        <translation type="vanished">Dateiname</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="589"/>
         <source>File Size</source>
-        <translation>Dateigröße</translation>
+        <translation type="vanished">Dateigröße</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="631"/>
         <source>Width</source>
-        <translation>Breite</translation>
+        <translation type="vanished">Breite</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="673"/>
         <source>Height</source>
-        <translation>Höhe</translation>
+        <translation type="vanished">Höhe</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="715"/>
         <source>Wait Download Task</source>
-        <translation>Warten auf Download-Task</translation>
+        <translation type="vanished">Warten auf Download-Task</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="894"/>
         <source>Download</source>
-        <translation>Download</translation>
+        <translation type="vanished">Download</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="41"/>
         <source>Spark-Hub</source>
-        <translation>Spark-Hub</translation>
+        <translation type="vanished">Spark-Hub</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="97"/>
         <source>Error</source>
-        <translation>Fehler</translation>
+        <translation type="vanished">Fehler</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="97"/>
         <source>Downlaod Error!</source>
-        <translation>Download-Fehler!</translation>
+        <translation type="vanished">Download-Fehler!</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="263"/>
         <source>Download Ing.....</source>
-        <translation>Wird heruntergeladen ...</translation>
+        <translation type="vanished">Wird heruntergeladen ...</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="486"/>
         <source>Online</source>
-        <translation>Online</translation>
+        <translation type="vanished">Online</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.cpp" line="580"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation>Wenn der Download nicht möglich ist, überprüfen Sie bitte, ob &apos;aria2&apos; auf der Kommandozeile installiert ist. Aber zum Herunterladen von HTML-Web-Wallpapers benötigen Sie &apos;wget&apos;.</translation>
+        <translation type="vanished">Wenn der Download nicht möglich ist, überprüfen Sie bitte, ob &apos;aria2&apos; auf der Kommandozeile installiert ist. Aber zum Herunterladen von HTML-Web-Wallpapers benötigen Sie &apos;wget&apos;.</translation>
     </message>
     <message>
-        <location filename="../listview/onlineclient.ui" line="41"/>
-        <location filename="../listview/onlineclient.cpp" line="496"/>
         <source>Not Online</source>
-        <translation>Nicht online</translation>
+        <translation type="vanished">Nicht online</translation>
     </message>
 </context>
 <context>
     <name>OtherSetDialog</name>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation type="vanished">Dialog</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="22"/>
         <source>DateTime Tool</source>
-        <translation>DateTime-Tool</translation>
+        <translation type="vanished">DateTime-Tool</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="30"/>
-        <location filename="../othertools/othersetdialog.ui" line="319"/>
-        <location filename="../othertools/othersetdialog.ui" line="589"/>
-        <location filename="../othertools/othersetdialog.ui" line="884"/>
         <source>Visible</source>
-        <translation>Sichtbar</translation>
+        <translation type="vanished">Sichtbar</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="49"/>
-        <location filename="../othertools/othersetdialog.ui" line="53"/>
-        <location filename="../othertools/othersetdialog.ui" line="338"/>
-        <location filename="../othertools/othersetdialog.ui" line="342"/>
-        <location filename="../othertools/othersetdialog.ui" line="608"/>
-        <location filename="../othertools/othersetdialog.ui" line="612"/>
-        <location filename="../othertools/othersetdialog.ui" line="903"/>
-        <location filename="../othertools/othersetdialog.ui" line="907"/>
-        <location filename="../othertools/othersetdialog.cpp" line="38"/>
-        <location filename="../othertools/othersetdialog.cpp" line="67"/>
-        <location filename="../othertools/othersetdialog.cpp" line="97"/>
-        <location filename="../othertools/othersetdialog.cpp" line="128"/>
-        <location filename="../othertools/othersetdialog.cpp" line="188"/>
-        <location filename="../othertools/othersetdialog.cpp" line="247"/>
-        <location filename="../othertools/othersetdialog.cpp" line="261"/>
-        <location filename="../othertools/othersetdialog.cpp" line="391"/>
         <source>True</source>
-        <translation>True</translation>
+        <translation type="vanished">True</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="58"/>
-        <location filename="../othertools/othersetdialog.ui" line="347"/>
-        <location filename="../othertools/othersetdialog.ui" line="617"/>
-        <location filename="../othertools/othersetdialog.ui" line="912"/>
-        <location filename="../othertools/othersetdialog.cpp" line="42"/>
-        <location filename="../othertools/othersetdialog.cpp" line="71"/>
-        <location filename="../othertools/othersetdialog.cpp" line="101"/>
-        <location filename="../othertools/othersetdialog.cpp" line="132"/>
-        <location filename="../othertools/othersetdialog.cpp" line="193"/>
-        <location filename="../othertools/othersetdialog.cpp" line="252"/>
-        <location filename="../othertools/othersetdialog.cpp" line="266"/>
-        <location filename="../othertools/othersetdialog.cpp" line="396"/>
         <source>False</source>
-        <translation>False</translation>
+        <translation type="vanished">False</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="77"/>
         <source>Format</source>
-        <translation>Format</translation>
+        <translation type="vanished">Format</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="132"/>
-        <location filename="../othertools/othersetdialog.ui" line="362"/>
-        <location filename="../othertools/othersetdialog.ui" line="632"/>
-        <location filename="../othertools/othersetdialog.ui" line="927"/>
         <source>Position</source>
-        <translation>Position</translation>
+        <translation type="vanished">Position</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="178"/>
         <source>Font Size</source>
-        <translation>Schriftgröße</translation>
+        <translation type="vanished">Schriftgröße</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="205"/>
         <source>Font</source>
-        <translation>Schriftart</translation>
+        <translation type="vanished">Schriftart</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="232"/>
         <source>Color</source>
-        <translation>Farbe</translation>
+        <translation type="vanished">Farbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="251"/>
-        <location filename="../othertools/othersetdialog.ui" line="424"/>
-        <location filename="../othertools/othersetdialog.ui" line="454"/>
-        <location filename="../othertools/othersetdialog.ui" line="740"/>
-        <location filename="../othertools/othersetdialog.ui" line="770"/>
-        <location filename="../othertools/othersetdialog.ui" line="800"/>
-        <location filename="../othertools/othersetdialog.ui" line="1035"/>
-        <location filename="../othertools/othersetdialog.ui" line="1065"/>
-        <location filename="../othertools/othersetdialog.ui" line="1095"/>
         <source>Select</source>
-        <translation>Auswählen</translation>
+        <translation type="vanished">Auswählen</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="274"/>
-        <location filename="../othertools/othersetdialog.ui" line="523"/>
-        <location filename="../othertools/othersetdialog.ui" line="823"/>
-        <location filename="../othertools/othersetdialog.ui" line="1118"/>
         <source>Transparency</source>
-        <translation>Transparenz</translation>
+        <translation type="vanished">Transparenz</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="311"/>
         <source>Network Tool</source>
-        <translation>Netzwerktool</translation>
+        <translation type="vanished">Netzwerktool</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="405"/>
         <source>Upstream Color</source>
-        <translation>Upstream-Farbe</translation>
+        <translation type="vanished">Upstream-Farbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="435"/>
         <source>Downstream Color</source>
-        <translation>Downstream-Farbe</translation>
+        <translation type="vanished">Downstream-Farbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="468"/>
-        <location filename="../othertools/othersetdialog.ui" line="678"/>
-        <location filename="../othertools/othersetdialog.ui" line="973"/>
         <source>Size</source>
-        <translation>Größe</translation>
+        <translation type="vanished">Größe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="581"/>
         <source>CPU Tool</source>
-        <translation>CPU-Tool</translation>
+        <translation type="vanished">CPU-Tool</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="721"/>
-        <location filename="../othertools/othersetdialog.ui" line="1016"/>
         <source>Graphic Color</source>
-        <translation>Grafikfarbe</translation>
+        <translation type="vanished">Grafikfarbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="751"/>
-        <location filename="../othertools/othersetdialog.ui" line="1046"/>
         <source>Font Color</source>
-        <translation>Schriftfarbe</translation>
+        <translation type="vanished">Schriftfarbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="781"/>
-        <location filename="../othertools/othersetdialog.ui" line="1076"/>
         <source>Background Color</source>
-        <translation>Hintergrundfarbe</translation>
+        <translation type="vanished">Hintergrundfarbe</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="876"/>
         <source>Memory Tool</source>
-        <translation>Speichertool</translation>
+        <translation type="vanished">Speichertool</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="1190"/>
         <source>Close</source>
-        <translation>Schließen</translation>
+        <translation type="vanished">Schließen</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="135"/>
         <source>Other Display Tools</source>
-        <translation>Andere Anzeigetools</translation>
+        <translation type="vanished">Andere Anzeigetools</translation>
     </message>
 </context>
 <context>
     <name>PlaylistSettingDialog</name>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation type="vanished">Dialog</translation>
     </message>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="22"/>
         <source>Timer(second)</source>
-        <translation>Timer (Sekunde)</translation>
+        <translation type="vanished">Timer (Sekunde)</translation>
     </message>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="31"/>
         <source>60</source>
-        <translation>60</translation>
+        <translation type="vanished">60</translation>
     </message>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="60"/>
-        <location filename="../listview/playlistsettingdialog.cpp" line="11"/>
-        <location filename="../listview/playlistsettingdialog.cpp" line="15"/>
-        <location filename="../listview/playlistsettingdialog.cpp" line="35"/>
-        <location filename="../listview/playlistsettingdialog.cpp" line="38"/>
         <source>other</source>
-        <translation>Andere</translation>
+        <translation type="vanished">Andere</translation>
     </message>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="84"/>
         <source>Ok</source>
-        <translation>OK</translation>
+        <translation type="vanished">OK</translation>
     </message>
     <message>
-        <location filename="../listview/playlistsettingdialog.ui" line="91"/>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="vanished">Abbrechen</translation>
     </message>
 </context>
 <context>
     <name>QMediaWid</name>
     <message>
-        <location filename="../media/qmediawid.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../main.cpp" line="161"/>
         <source>fantacy</source>
-        <translation>Fantasie</translation>
+        <translation type="vanished">Fantasie</translation>
     </message>
     <message>
-        <location filename="../download/downloadwidget.cpp" line="33"/>
         <source>Download</source>
-        <translation>Download</translation>
+        <translation type="vanished">Download</translation>
     </message>
 </context>
 <context>
     <name>TipDeepinDialog</name>
     <message>
-        <location filename="../help/tipdeepindialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation type="vanished">Dialog</translation>
     </message>
     <message>
-        <location filename="../help/tipdeepindialog.ui" line="36"/>
         <source>TextLabel</source>
-        <translation>TextLabel</translation>
+        <translation type="vanished">TextLabel</translation>
     </message>
 </context>
 <context>
     <name>Wallpaper</name>
     <message>
-        <location filename="../wallpaper.cpp" line="450"/>
         <source>Copy</source>
-        <translation>Kopieren</translation>
+        <translation type="vanished">Kopieren</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="455"/>
         <source>Extend</source>
-        <translation>Erweitern</translation>
+        <translation type="vanished">Erweitern</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="460"/>
         <source>Manual</source>
-        <translation>Manuell</translation>
+        <translation type="vanished">Manuell</translation>
     </message>
 </context>
 <context>
     <name>historyWidget</name>
     <message>
-        <location filename="../listview/historywidget.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="34"/>
         <source>History</source>
-        <translation>Historie</translation>
+        <translation type="vanished">Historie</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="65"/>
         <source>Set Wallpaper</source>
-        <translation>Wallpaper festlegen</translation>
+        <translation type="vanished">Wallpaper festlegen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="84"/>
         <source>Set Wallpaper 2</source>
-        <translation>Wallpaper 2 festlegen</translation>
+        <translation type="vanished">Wallpaper 2 festlegen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="97"/>
-        <location filename="../listview/historywidget.ui" line="182"/>
         <source>Delete</source>
-        <translation>Löschen</translation>
+        <translation type="vanished">Löschen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="110"/>
         <source>Import</source>
-        <translation>Importieren</translation>
+        <translation type="vanished">Importieren</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="144"/>
         <source>Playlist</source>
-        <translation>Playlist</translation>
+        <translation type="vanished">Playlist</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="169"/>
         <source>Add Playlist</source>
-        <translation>Playlist hinzufügen</translation>
+        <translation type="vanished">Playlist hinzufügen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="189"/>
         <source>Loop play</source>
-        <translation>In Loop abspielen</translation>
+        <translation type="vanished">In Loop abspielen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="196"/>
         <source>Loop playback settings</source>
-        <translation>Einstellungen für Loop-Wiedergabe</translation>
+        <translation type="vanished">Einstellungen für Loop-Wiedergabe</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="290"/>
         <source>Name:</source>
-        <translation>Name:</translation>
+        <translation type="vanished">Name:</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="332"/>
         <source>Path:</source>
-        <translation>Pfad:</translation>
+        <translation type="vanished">Pfad:</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="368"/>
         <source>Thumbnail Path:</source>
-        <translation>Thumbnail-Pfad:</translation>
+        <translation type="vanished">Thumbnail-Pfad:</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="429"/>
         <source>Reload images</source>
-        <translation>Bilder neu laden</translation>
+        <translation type="vanished">Bilder neu laden</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.ui" line="472"/>
         <source>Select image as thumbnail</source>
-        <translation>Bild als Thumbnail auswählen</translation>
+        <translation type="vanished">Bild als Thumbnail auswählen</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.cpp" line="19"/>
         <source>Wallpaper History</source>
-        <translation>Wallpaper-Historie</translation>
+        <translation type="vanished">Wallpaper-Historie</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.cpp" line="86"/>
-        <location filename="../listview/historywidget.cpp" line="148"/>
         <source>Delete!!</source>
-        <translation>Löschen!!</translation>
+        <translation type="vanished">Löschen!!</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.cpp" line="86"/>
         <source>Delete all history imports ?</source>
-        <translation>Alle Historie-Importe löschen?</translation>
+        <translation type="vanished">Alle Historie-Importe löschen?</translation>
     </message>
     <message>
-        <location filename="../listview/historywidget.cpp" line="148"/>
         <source>Delete all playback ?</source>
-        <translation>Gesamte Wiedergabe löschen?</translation>
+        <translation type="vanished">Gesamte Wiedergabe löschen?</translation>
     </message>
 </context>
 <context>
     <name>settingWindow</name>
     <message>
-        <location filename="../settingwindow.ui" line="14"/>
         <source>MainWindow</source>
-        <translation>Hauptfenster</translation>
+        <translation type="vanished">Hauptfenster</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="24"/>
-        <location filename="../settingwindow.ui" line="42"/>
         <source>File</source>
-        <translation>Datei</translation>
+        <translation type="vanished">Datei</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="145"/>
         <source>Screen 2 independent playback</source>
-        <translation>Bildschirm 2 unabhängige Wiedergabe</translation>
+        <translation type="vanished">Bildschirm 2 unabhängige Wiedergabe</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="154"/>
         <source>Transparency</source>
-        <translation>Transparenz</translation>
+        <translation type="vanished">Transparenz</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="181"/>
         <source>Volume</source>
-        <translation>Volume</translation>
+        <translation type="vanished">Volume</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="214"/>
-        <location filename="../settingwindow.cpp" line="104"/>
         <source>Play</source>
-        <translation>Abspielen</translation>
+        <translation type="vanished">Abspielen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="233"/>
-        <location filename="../settingwindow.cpp" line="116"/>
         <source>Pause</source>
-        <translation>Pausieren</translation>
+        <translation type="vanished">Pausieren</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="252"/>
         <source>Set New</source>
-        <translation>Neu festlegen</translation>
+        <translation type="vanished">Neu festlegen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="271"/>
         <source>Set New 2</source>
-        <translation>Neu 2 festlegen</translation>
+        <translation type="vanished">Neu 2 festlegen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="484"/>
         <source>Hide</source>
-        <translation>Ausblenden</translation>
+        <translation type="vanished">Ausblenden</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="503"/>
         <source>Close</source>
-        <translation>Schließen</translation>
+        <translation type="vanished">Schließen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="286"/>
         <source>Model</source>
-        <translation>Modell</translation>
+        <translation type="vanished">Modell</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="294"/>
         <source>Copy</source>
-        <translation>Kopieren</translation>
+        <translation type="vanished">Kopieren</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="299"/>
         <source>Extend</source>
-        <translation>Erweitern</translation>
+        <translation type="vanished">Erweitern</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="304"/>
-        <location filename="../settingwindow.cpp" line="705"/>
         <source>Manual</source>
-        <translation>Manuell</translation>
+        <translation type="vanished">Manuell</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="312"/>
         <source>Add to startup</source>
-        <translation>Zum Start hinzufügen</translation>
+        <translation type="vanished">Zum Start hinzufügen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="323"/>
         <source>Video aspect ratio</source>
-        <translation>Video-Seitenverhältnis</translation>
+        <translation type="vanished">Video-Seitenverhältnis</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="337"/>
-        <location filename="../settingwindow.cpp" line="873"/>
         <source>default</source>
-        <translation>Default</translation>
+        <translation type="vanished">Default</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="533"/>
         <source>Download Wallpaper</source>
-        <translation>Wallpaper herunterladen</translation>
+        <translation type="vanished">Wallpaper herunterladen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="608"/>
         <source>Version:</source>
-        <translation>Version:</translation>
+        <translation type="vanished">Version:</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="367"/>
-        <location filename="../settingwindow.cpp" line="885"/>
         <source>custom</source>
-        <translation>Benutzerdefiniert</translation>
+        <translation type="vanished">Benutzerdefiniert</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="384"/>
         <source>Apply scale</source>
-        <translation>Skalierung anwenden</translation>
+        <translation type="vanished">Skalierung anwenden</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="403"/>
         <source>X</source>
-        <translation>X</translation>
+        <translation type="vanished">X</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="417"/>
         <source>Y</source>
-        <translation>Y</translation>
+        <translation type="vanished">Y</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="431"/>
         <source>Width</source>
-        <translation>Breite</translation>
+        <translation type="vanished">Breite</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="445"/>
         <source>Height</source>
-        <translation>Höhe</translation>
+        <translation type="vanished">Höhe</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="459"/>
         <source>Apply Custom Dimensions</source>
-        <translation>Benutzerdef. Dimensionen anwenden</translation>
+        <translation type="vanished">Benutzerdef. Dimensionen anwenden</translation>
     </message>
     <message>
         <source>githubWeb</source>
-        <translation>githubWeb</translation>
+        <translation type="vanished">githubWeb</translation>
     </message>
     <message>
         <source>new(gitee)</source>
-        <translation>Neu (gitee)</translation>
+        <translation type="vanished">Neu (gitee)</translation>
     </message>
     <message>
         <source>new(github)</source>
-        <translation>Neu (github)</translation>
+        <translation type="vanished">Neu (github)</translation>
     </message>
     <message>
         <source>reprotBug</source>
-        <translation>ReprotBug</translation>
+        <translation type="vanished">ReprotBug</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="526"/>
         <source>Spark-Hub(Test)</source>
-        <translation>Spark-Hub (Test)</translation>
+        <translation type="vanished">Spark-Hub (Test)</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="540"/>
         <source>Other Display Tools</source>
-        <translation>Andere Anzeigetools</translation>
+        <translation type="vanished">Andere Anzeigetools</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="551"/>
         <source>Advanced Settings</source>
-        <translation>Erweiterte Einstellungen</translation>
+        <translation type="vanished">Erweiterte Einstellungen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="558"/>
         <source>Wallpaper Local</source>
-        <translation>Wallpaper lokal</translation>
+        <translation type="vanished">Wallpaper lokal</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="565"/>
-        <location filename="../settingwindow.cpp" line="123"/>
         <source>Wallpaper History</source>
-        <translation>Wallpaper-Historie</translation>
+        <translation type="vanished">Wallpaper-Historie</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="572"/>
         <source>Wallpaper Engine-plugin</source>
-        <translation>Wallpaper-Engine-Plugin</translation>
+        <translation type="vanished">Wallpaper-Engine-Plugin</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="95"/>
         <source>Exit</source>
-        <translation>Beenden</translation>
+        <translation type="vanished">Beenden</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="111"/>
         <source>Screenshot</source>
-        <translation>Screenshot</translation>
+        <translation type="vanished">Screenshot</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="127"/>
         <source>Main View</source>
-        <translation>Hauptansicht</translation>
+        <translation type="vanished">Hauptansicht</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="133"/>
         <source>Spark Hub</source>
-        <translation>Spark-Hub</translation>
+        <translation type="vanished">Spark-Hub</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="146"/>
-        <location filename="../settingwindow.cpp" line="154"/>
         <source>Help</source>
-        <translation>Hilfe</translation>
+        <translation type="vanished">Hilfe</translation>
     </message>
     <message>
         <source>github</source>
-        <translation>GitHub</translation>
+        <translation type="vanished">GitHub</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="172"/>
         <source>Double click to open the configuration interface</source>
-        <translation>Doppelklick, um die Konfigurationsoberfläche zu öffnen</translation>
+        <translation type="vanished">Doppelklick, um die Konfigurationsoberfläche zu öffnen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="211"/>
         <source>Latest version</source>
-        <translation>Neueste Version</translation>
+        <translation type="vanished">Neueste Version</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1466"/>
         <source>Tips</source>
-        <translation>Tipps</translation>
+        <translation type="vanished">Tipps</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1466"/>
         <source>File </source>
-        <translation>Datei</translation>
+        <translation type="vanished">Datei</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1466"/>
         <source> does not exist</source>
-        <translation>nicht vorhanden</translation>
+        <translation type="vanished">nicht vorhanden</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1505"/>
         <source>Close!!</source>
-        <translation>Schließen!!</translation>
+        <translation type="vanished">Schließen!!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1505"/>
         <source>Close the App ?</source>
-        <translation>Die App schließen?</translation>
+        <translation type="vanished">Die App schließen?</translation>
     </message>
 </context>
 <context>
     <name>view</name>
     <message>
-        <location filename="../listview/view.cpp" line="244"/>
-        <location filename="../listview/view.cpp" line="251"/>
         <source>Delete!!</source>
-        <translation>Löschen!!</translation>
+        <translation type="vanished">Löschen!!</translation>
     </message>
     <message>
-        <location filename="../listview/view.cpp" line="244"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation>Die Datei ist nicht vorhanden. Möchten Sie diese löschen?</translation>
+        <translation type="vanished">Die Datei ist nicht vorhanden. Möchten Sie diese löschen?</translation>
     </message>
     <message>
-        <location filename="../listview/view.cpp" line="251"/>
         <source>Delete all history imports ?</source>
-        <translation>Alle Historie-Importe löschen?</translation>
+        <translation type="vanished">Alle Historie-Importe löschen?</translation>
     </message>
 </context>
 <context>
     <name>wallpaperEnginePlugin</name>
     <message>
-        <location filename="../listview/wallpaperengineplugin.ui" line="14"/>
         <source>Form</source>
-        <translation>Eingabemaske</translation>
+        <translation type="vanished">Eingabemaske</translation>
     </message>
     <message>
-        <location filename="../listview/wallpaperengineplugin.ui" line="25"/>
         <source>Select Path</source>
-        <translation>Pfad auswählen</translation>
+        <translation type="vanished">Pfad auswählen</translation>
     </message>
     <message>
-        <location filename="../listview/wallpaperengineplugin.ui" line="35"/>
         <source>Apply</source>
-        <translation>Anwenden</translation>
+        <translation type="vanished">Anwenden</translation>
     </message>
     <message>
-        <location filename="../listview/wallpaperengineplugin.ui" line="56"/>
         <source>You have to provide the path of Wallpaper Engine from Steam. It doesn&apos;t work on Linux, but required functionality is present</source>
-        <translation>Sie müssen den Pfad der Wallpaper-Engine von Steam angeben. Es funktioniert nicht unter Linux, aber die erforderliche Funktionalität ist vorhanden</translation>
+        <translation type="vanished">Sie müssen den Pfad der Wallpaper-Engine von Steam angeben. Es funktioniert nicht unter Linux, aber die erforderliche Funktionalität ist vorhanden</translation>
     </message>
     <message>
-        <location filename="../listview/wallpaperengineplugin.cpp" line="165"/>
-        <location filename="../listview/wallpaperengineplugin.cpp" line="179"/>
         <source>Error</source>
-        <translation>Fehler</translation>
+        <translation type="vanished">Fehler</translation>
     </message>
     <message>
-        <location filename="../listview/wallpaperengineplugin.cpp" line="165"/>
-        <location filename="../listview/wallpaperengineplugin.cpp" line="179"/>
         <source>Not containing the word steam!</source>
-        <translation>Das Wort Steam kommt darin nicht vor!</translation>
+        <translation type="vanished">Das Wort Steam kommt darin nicht vor!</translation>
     </message>
 </context>
 </TS>

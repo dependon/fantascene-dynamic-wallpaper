@@ -1,3 +1,16 @@
+fantascene-dynamic-wallpaper (2.1.7-7) unstable; urgency=medium
+
+  * Redesign the built-in desktop (IconView): new icon delegate with
+    hover/selected/cut states (brand-blue plate, text shadow protection),
+    larger icons (100/140/180 grid, default medium)
+  * Rebuild desktop context menus: custom-painted rounded menus with
+    light/dark theme, grouped separators, per-item icons, checkable
+    view/sort submenus, danger-red delete, new Refresh (F5) and
+    Desktop Settings entries, file Properties dialog
+  * Update zh_CN/zh_TW translations
+
+-- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 09:30:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-6) unstable; urgency=medium
 
   * Fix autostart toggle never copying the desktop file: replace broken

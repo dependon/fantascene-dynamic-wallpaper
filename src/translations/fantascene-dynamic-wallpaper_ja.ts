@@ -1,1291 +1,1067 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="ja_JP">
-    <context>
-        <name>Application</name>
-        <message>
-            <location line="173" filename="../application.cpp"/>
-            <location line="174" filename="../application.cpp"/>
-            <source>fantascene-dynamic-wallpaper</source>
-            <translation>fantasceneダイナミック壁紙</translation>
-        </message>
-    </context>
-    <context>
-        <name>Desktop</name>
-        <message>
-            <location line="14" filename="../desktop.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-    </context>
-    <context>
-        <name>DownloadManager</name>
-        <message>
-            <location line="50" filename="../download/downloadmanager.cpp"/>
-            <source>Failed to start wget.</source>
-            <translation>wgetの起動に失敗しました。</translation>
-        </message>
-        <message>
-            <location line="55" filename="../download/downloadmanager.cpp"/>
-            <source>Download failed.</source>
-            <translation>ダウンロードに失敗しました。</translation>
-        </message>
-    </context>
-    <context>
-        <name>DownloadWidget</name>
-        <message>
-            <location line="14" filename="../download/downloadwidget.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="25" filename="../download/downloadwidget.ui"/>
-            <source>Load</source>
-            <translation>ふか</translation>
-        </message>
-        <message>
-            <location line="11" filename="../download/downloadwidget.cpp"/>
-            <source>The download address comes from the network and may not be usable</source>
-            <translation>ダウンロードアドレスはネットワークからのもので、使用できない場合があります</translation>
-        </message>
-    </context>
-    <context>
-        <name>HelpDialog</name>
-        <message>
-            <location line="14" filename="../help/helpdialog.ui"/>
-            <source>Dialog</source>
-            <translation>ダイアログボックス</translation>
-        </message>
-        <message>
-            <location line="53" filename="../help/helpdialog.ui"/>
-            <source>Close</source>
-            <translation>閉じる</translation>
-        </message>
-        <message>
-            <location line="9" filename="../help/helpdialog.cpp"/>
-            <source>Help</source>
-            <translation>ヘルプ</translation>
-        </message>
-    </context>
-    <context>
-        <name>IconView</name>
-        <message>
-            <location line="185" filename="../desktop/iconview.cpp"/>
-            <source>Open</source>
-            <translation>通常オープン</translation>
-        </message>
-        <message>
-            <location line="191" filename="../desktop/iconview.cpp"/>
-            <source>Open With</source>
-            <translation>開く方法</translation>
-        </message>
-        <message>
-            <location line="197" filename="../desktop/iconview.cpp"/>
-            <source>New Built</source>
-            <translation>新規作成</translation>
-        </message>
-        <message>
-            <location line="202" filename="../desktop/iconview.cpp"/>
-            <source>Select all</source>
-            <translation>すべて選択</translation>
-        </message>
-        <message>
-            <location line="207" filename="../desktop/iconview.cpp"/>
-            <source>Open Terminal</source>
-            <translation>オープンターミナル</translation>
-        </message>
-        <message>
-            <location line="213" filename="../desktop/iconview.cpp"/>
-            <location line="937" filename="../desktop/iconview.cpp"/>
-            <source>New Folder</source>
-            <translation>新規フォルダ</translation>
-        </message>
-        <message>
-            <location line="219" filename="../desktop/iconview.cpp"/>
-            <source>Sort Order</source>
-            <translation>ソート順</translation>
-        </message>
-        <message>
-            <location line="223" filename="../desktop/iconview.cpp"/>
-            <source>Refresh Sort</source>
-            <translation>ソートのリフレッシュ</translation>
-        </message>
-        <message>
-            <location line="227" filename="../desktop/iconview.cpp"/>
-            <source>Name</source>
-            <translation>名前</translation>
-        </message>
-        <message>
-            <location line="231" filename="../desktop/iconview.cpp"/>
-            <source>Change Date</source>
-            <translation>変更日</translation>
-        </message>
-        <message>
-            <location line="235" filename="../desktop/iconview.cpp"/>
-            <source>File Size</source>
-            <translation>ファイルサイズ</translation>
-        </message>
-        <message>
-            <location line="239" filename="../desktop/iconview.cpp"/>
-            <source>File Type</source>
-            <translation>ファイルの種類</translation>
-        </message>
-        <message>
-            <location line="244" filename="../desktop/iconview.cpp"/>
-            <source>Icon Size</source>
-            <translation>アイコンサイズ</translation>
-        </message>
-        <message>
-            <location line="248" filename="../desktop/iconview.cpp"/>
-            <source>Small</source>
-            <translation>小さい</translation>
-        </message>
-        <message>
-            <location line="252" filename="../desktop/iconview.cpp"/>
-            <source>Medium</source>
-            <translation>中程度</translation>
-        </message>
-        <message>
-            <location line="256" filename="../desktop/iconview.cpp"/>
-            <source>Big</source>
-            <translation>大きい</translation>
-        </message>
-        <message>
-            <location line="262" filename="../desktop/iconview.cpp"/>
-            <source>Copy</source>
-            <translation>レプリケーション</translation>
-        </message>
-        <message>
-            <location line="267" filename="../desktop/iconview.cpp"/>
-            <source>Cut</source>
-            <translation>せん断</translation>
-        </message>
-        <message>
-            <location line="272" filename="../desktop/iconview.cpp"/>
-            <source>Paste</source>
-            <translation>貼り付け</translation>
-        </message>
-        <message>
-            <location line="277" filename="../desktop/iconview.cpp"/>
-            <source>Rename</source>
-            <translation>名前を変更</translation>
-        </message>
-        <message>
-            <location line="282" filename="../desktop/iconview.cpp"/>
-            <source>Trash</source>
-            <translation>ごみ箱</translation>
-        </message>
-        <message>
-            <location line="287" filename="../desktop/iconview.cpp"/>
-            <source>Set Wallpaper</source>
-            <translation>壁紙の設定</translation>
-        </message>
-        <message>
-            <location line="300" filename="../desktop/iconview.cpp"/>
-            <source>New TXT</source>
-            <translation>新規TXT</translation>
-        </message>
-        <message>
-            <location line="369" filename="../desktop/iconview.cpp"/>
-            <source>Select Other Application</source>
-            <translation>他のアプリケーションの選択</translation>
-        </message>
-        <message>
-            <location line="493" filename="../desktop/iconview.cpp"/>
-            <source>Please Select App</source>
-            <translation>アプリケーションを選択してください</translation>
-        </message>
-        <message>
-            <location line="951" filename="../desktop/iconview.cpp"/>
-            <source>New Txt Files</source>
-            <translation>新規Txtファイル</translation>
-        </message>
-    </context>
-    <context>
-        <name>LocalWidget</name>
-        <message>
-            <location line="14" filename="../listview/localwidget.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="20" filename="../listview/localwidget.ui"/>
-            <source>Local</source>
-            <translation>ローカル＃ローカル＃</translation>
-        </message>
-        <message>
-            <location line="45" filename="../listview/localwidget.ui"/>
-            <source>Play</source>
-            <translation>再生</translation>
-        </message>
-        <message>
-            <location line="34" filename="../listview/localwidget.cpp"/>
-            <source>Wallpaper Local</source>
-            <translation>壁紙ローカル</translation>
-        </message>
-        <message>
-            <location line="43" filename="../listview/localwidget.cpp"/>
-            <source>Please place the local video on:</source>
-            <translation>ローカルビデオを次の場所に配置してください。</translation>
-        </message>
-    </context>
-    <context>
-        <name>MediaPluginWidget</name>
-        <message>
-            <location line="14" filename="../media/mediapluginwidget.ui"/>
-            <source>Form</source>
-            <translation type="unfinished">テーブル</translation>
-        </message>
-    </context>
-    <context>
-        <name>MoreSetting</name>
-        <message>
-            <location line="14" filename="../moresetting.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="22" filename="../moresetting.ui"/>
-            <source>When desktop is hidden</source>
-            <translation>デスクトップが非表示の場合</translation>
-        </message>
-        <message>
-            <location line="30" filename="../moresetting.ui"/>
-            <location line="78" filename="../moresetting.cpp"/>
-            <location line="169" filename="../moresetting.cpp"/>
-            <source>continue playing</source>
-            <translation>遊び続ける</translation>
-        </message>
-        <message>
-            <location line="35" filename="../moresetting.ui"/>
-            <location line="80" filename="../moresetting.cpp"/>
-            <source>pause</source>
-            <translation>一時停止</translation>
-        </message>
-        <message>
-            <location line="47" filename="../moresetting.ui"/>
-            <source>Video FPS</source>
-            <translation>ビデオFPS</translation>
-        </message>
-        <message>
-            <location line="85" filename="../moresetting.cpp"/>
-            <location line="177" filename="../moresetting.cpp"/>
-            <source>default</source>
-            <translation>約束を破る</translation>
-        </message>
-        <message>
-            <location line="234" filename="../moresetting.cpp"/>
-            <location line="240" filename="../moresetting.cpp"/>
-            <source>Tips</source>
-            <translation>ヒント</translation>
-        </message>
-        <message>
-            <location line="234" filename="../moresetting.cpp"/>
-            <source>The text color change will take effect after restarting this software!</source>
-            <translation>テキストの色の変更は、このソフトウェアを再起動した後に有効になります！</translation>
-        </message>
-        <message>
-            <location line="240" filename="../moresetting.cpp"/>
-            <source>The theme change will take effect after restarting this software!</source>
-            <translation>このソフトウェアを再起動すると、トピック変更が有効になります！</translation>
-        </message>
-        <message>
-            <location line="102" filename="../moresetting.ui"/>
-            <source>Decoder</source>
-            <translation>デコーダ</translation>
-        </message>
-        <message>
-            <source>other</source>
-            <translation type="vanished">その他</translation>
-        </message>
-        <message>
-            <location line="162" filename="../moresetting.ui"/>
-            <source>VO</source>
-            <translation>VO</translation>
-        </message>
-        <message>
-            <location line="247" filename="../moresetting.ui"/>
-            <source>Show desktop icon</source>
-            <translation>デスクトップアイコンを表示</translation>
-        </message>
-        <message>
-            <location line="255" filename="../moresetting.ui"/>
-            <location line="280" filename="../moresetting.ui"/>
-            <location line="395" filename="../moresetting.ui"/>
-            <location line="115" filename="../moresetting.cpp"/>
-            <location line="121" filename="../moresetting.cpp"/>
-            <location line="127" filename="../moresetting.cpp"/>
-            <location line="198" filename="../moresetting.cpp"/>
-            <location line="205" filename="../moresetting.cpp"/>
-            <location line="219" filename="../moresetting.cpp"/>
-            <source>true</source>
-            <translation>本当に</translation>
-        </message>
-        <message>
-            <location line="260" filename="../moresetting.ui"/>
-            <location line="285" filename="../moresetting.ui"/>
-            <location line="390" filename="../moresetting.ui"/>
-            <location line="117" filename="../moresetting.cpp"/>
-            <location line="123" filename="../moresetting.cpp"/>
-            <location line="131" filename="../moresetting.cpp"/>
-            <source>false</source>
-            <translation>あやまち</translation>
-        </message>
-        <message>
-            <location line="272" filename="../moresetting.ui"/>
-            <source>Place on top of the original desktop</source>
-            <translation>元のデスクトップの上に配置</translation>
-        </message>
-        <message>
-            <location line="297" filename="../moresetting.ui"/>
-            <source>Desktop transparency </source>
-            <translation>デスクトップの透明度</translation>
-        </message>
-        <message>
-            <location line="304" filename="../moresetting.ui"/>
-            <source>DESKTOP</source>
-            <translation>デスクトップPC</translation>
-        </message>
-        <message>
-            <source>xx</source>
-            <translation type="vanished">xx</translation>
-        </message>
-        <message>
-            <location line="340" filename="../moresetting.ui"/>
-            <source>Wallpaper transparency </source>
-            <translation>壁紙の透明度</translation>
-        </message>
-        <message>
-            <location line="376" filename="../moresetting.ui"/>
-            <source>Event penetration</source>
-            <translation>じしょうしんとう</translation>
-        </message>
-        <message>
-            <location line="407" filename="../moresetting.ui"/>
-            <source>Spark Desktop font color</source>
-            <translation>Sparkデスクトップフォント色</translation>
-        </message>
-        <message>
-            <location line="512" filename="../moresetting.ui"/>
-            <source>Language</source>
-            <translation>言語</translation>
-        </message>
-        <message>
-            <location line="541" filename="../moresetting.ui"/>
-            <source>Video Plugin</source>
-            <translation>ビデオプラグイン</translation>
-        </message>
-        <message>
-            <location line="566" filename="../moresetting.ui"/>
-            <source>Deepin/Uos desktop environment</source>
-            <translation>奥行き/Uosデスクトップ環境</translation>
-        </message>
-        <message>
-            <location line="579" filename="../moresetting.ui"/>
-            <source>Set deepin current work region to dynamic wallpaper</source>
-            <translation>deepinの現在の作業領域を動的壁紙に設定する</translation>
-        </message>
-        <message>
-            <location line="609" filename="../moresetting.ui"/>
-            <source>Set deepin current work region to normal wallpaper</source>
-            <translation>deepinの現在の作業領域を通常の壁紙に設定する</translation>
-        </message>
-        <message>
-            <location line="620" filename="../moresetting.ui"/>
-            <source>Theme</source>
-            <translation>テーマ</translation>
-        </message>
-        <message>
-            <location line="628" filename="../moresetting.ui"/>
-            <source>dark</source>
-            <translation>暗い</translation>
-        </message>
-        <message>
-            <location line="633" filename="../moresetting.ui"/>
-            <source>white</source>
-            <translation>ホワイト</translation>
-        </message>
-        <message>
-            <location line="645" filename="../moresetting.ui"/>
-            <source>DefaultUrl-screen0</source>
-            <translation>画面 1 のデフォルト壁紙パス</translation>
-        </message>
-        <message>
-            <location line="652" filename="../moresetting.ui"/>
-            <location line="670" filename="../moresetting.ui"/>
-            <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-            <translation> /usr/共有/ファンタスシーンダイナミック壁紙/正常/正常.mp4</translation>
-        </message>
-        <message>
-            <location line="663" filename="../moresetting.ui"/>
-            <source>DefaultUrl-screen1</source>
-            <translation>画面 2 のデフォルト壁紙パス</translation>
-        </message>
-        <message>
-            <location line="681" filename="../moresetting.ui"/>
-            <source>Confirm</source>
-            <translation>確認</translation>
-        </message>
-        <message>
-            <location line="688" filename="../moresetting.ui"/>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <location line="35" filename="../moresetting.cpp"/>
-            <source>Advanced Settings</source>
-            <translation>詳細設定</translation>
-        </message>
-    </context>
-    <context>
-        <name>OnlineClient</name>
-        <message>
-            <location line="14" filename="../listview/onlineclient.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="27" filename="../listview/onlineclient.ui"/>
-            <source>Recommend</source>
-            <translation>推奨</translation>
-        </message>
-        <message>
-            <location line="34" filename="../listview/onlineclient.ui"/>
-            <source>Status:</source>
-            <translation>状態：</translation>
-        </message>
-        <message>
-            <location line="48" filename="../listview/onlineclient.ui"/>
-            <source>Try Connected</source>
-            <translation>接続の試行</translation>
-        </message>
-        <message>
-            <location line="55" filename="../listview/onlineclient.ui"/>
-            <source>Download Tool</source>
-            <translation>ダウンロードツール</translation>
-        </message>
-        <message>
-            <location line="115" filename="../listview/onlineclient.ui"/>
-            <location line="576" filename="../listview/onlineclient.cpp"/>
-            <location line="584" filename="../listview/onlineclient.cpp"/>
-            <source>If unable to download, please check if 'wget' is installed on the command line.</source>
-            <translation>ダウンロードできない場合は、コマンドラインに「wget」がインストールされているかどうかを確認します。</translation>
-        </message>
-        <message>
-            <location line="127" filename="../listview/onlineclient.ui"/>
-            <source>Search</source>
-            <translation>検索けんさく</translation>
-        </message>
-        <message>
-            <location line="145" filename="../listview/onlineclient.ui"/>
-            <source>Page</source>
-            <translation>ページ</translation>
-        </message>
-        <message>
-            <location line="164" filename="../listview/onlineclient.ui"/>
-            <location line="202" filename="../listview/onlineclient.ui"/>
-            <source>0</source>
-            <translation type="unfinished">0</translation>
-        </message>
-        <message>
-            <location line="183" filename="../listview/onlineclient.ui"/>
-            <source>/</source>
-            <translation>/</translation>
-        </message>
-        <message>
-            <location line="215" filename="../listview/onlineclient.ui"/>
-            <source>&lt;</source>
-            <translation>&lt;</translation>
-        </message>
-        <message>
-            <location line="228" filename="../listview/onlineclient.ui"/>
-            <source>></source>
-            <translation>></translation>
-        </message>
-        <message>
-            <location line="245" filename="../listview/onlineclient.ui"/>
-            <source>To</source>
-            <translation>へ</translation>
-        </message>
-        <message>
-            <location line="279" filename="../listview/onlineclient.ui"/>
-            <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-            <translation>壁紙ファイルやその他のサポートに関するヘルプをアップロードするには、Eメールでliuminghang0821@gmail.comまたは523633637@qq.com.</translation>
-        </message>
-        <message>
-            <location line="298" filename="../listview/onlineclient.ui"/>
-            <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-            <translation>以上の内容はインターネットに由来しています。コンテンツが権利を侵害している場合は、Eメールでliuminghang0821@gmail.comまたは523633637@qq.com削除を要求します。ご不便をおかけして申し訳ありません。</translation>
-        </message>
-        <message>
-            <location line="331" filename="../listview/onlineclient.ui"/>
-            <source>Name</source>
-            <translation>名前</translation>
-        </message>
-        <message>
-            <location line="353" filename="../listview/onlineclient.ui"/>
-            <location line="398" filename="../listview/onlineclient.ui"/>
-            <location line="440" filename="../listview/onlineclient.ui"/>
-            <location line="482" filename="../listview/onlineclient.ui"/>
-            <location line="524" filename="../listview/onlineclient.ui"/>
-            <location line="566" filename="../listview/onlineclient.ui"/>
-            <location line="608" filename="../listview/onlineclient.ui"/>
-            <location line="650" filename="../listview/onlineclient.ui"/>
-            <location line="692" filename="../listview/onlineclient.ui"/>
-            <location line="734" filename="../listview/onlineclient.ui"/>
-            <source>Unknown</source>
-            <translation>不明</translation>
-        </message>
-        <message>
-            <location line="376" filename="../listview/onlineclient.ui"/>
-            <source>Description</source>
-            <translation>説明</translation>
-        </message>
-        <message>
-            <location line="421" filename="../listview/onlineclient.ui"/>
-            <source>Category</source>
-            <translation>カテゴリ</translation>
-        </message>
-        <message>
-            <location line="463" filename="../listview/onlineclient.ui"/>
-            <source>Author</source>
-            <translation>作者</translation>
-        </message>
-        <message>
-            <location line="505" filename="../listview/onlineclient.ui"/>
-            <source>Download Count</source>
-            <translation>ダウンロード数</translation>
-        </message>
-        <message>
-            <location line="547" filename="../listview/onlineclient.ui"/>
-            <source>File Name</source>
-            <translation>ファイル名</translation>
-        </message>
-        <message>
-            <location line="589" filename="../listview/onlineclient.ui"/>
-            <source>File Size</source>
-            <translation type="unfinished">ファイルサイズ</translation>
-        </message>
-        <message>
-            <location line="631" filename="../listview/onlineclient.ui"/>
-            <source>Width</source>
-            <translation type="unfinished">幅</translation>
-        </message>
-        <message>
-            <location line="673" filename="../listview/onlineclient.ui"/>
-            <source>Height</source>
-            <translation type="unfinished">身長</translation>
-        </message>
-        <message>
-            <location line="715" filename="../listview/onlineclient.ui"/>
-            <source>Wait Download Task</source>
-            <translation>ダウンロードタスクの待機</translation>
-        </message>
-        <message>
-            <location line="894" filename="../listview/onlineclient.ui"/>
-            <source>Download</source>
-            <translation>ダウンロード</translation>
-        </message>
-        <message>
-            <location line="41" filename="../listview/onlineclient.cpp"/>
-            <source>Spark-Hub</source>
-            <translation>Spark Hub</translation>
-        </message>
-        <message>
-            <location line="97" filename="../listview/onlineclient.cpp"/>
-            <source>Error</source>
-            <translation>エラー</translation>
-        </message>
-        <message>
-            <location line="97" filename="../listview/onlineclient.cpp"/>
-            <source>Downlaod Error!</source>
-            <translation>ダウンロードエラー！</translation>
-        </message>
-        <message>
-            <location line="263" filename="../listview/onlineclient.cpp"/>
-            <source>Download Ing.....</source>
-            <translation>Ingをダウンロード。。。。。。</translation>
-        </message>
-        <message>
-            <location line="486" filename="../listview/onlineclient.cpp"/>
-            <source>Online</source>
-            <translation>オンライン</translation>
-        </message>
-        <message>
-            <location line="580" filename="../listview/onlineclient.cpp"/>
-            <source>If unable to download, please check if 'aria2' is installed on the command line.But download html web wallpaper need 'wget' .</source>
-            <translation>ダウンロードできない場合は、コマンドラインに「aria 2」がインストールされているかどうかを確認します。しかし、html Web壁紙をダウンロードするには「wget」が必要です。</translation>
-        </message>
-        <message>
-            <location line="41" filename="../listview/onlineclient.ui"/>
-            <location line="496" filename="../listview/onlineclient.cpp"/>
-            <source>Not Online</source>
-            <translation>オンラインではありません</translation>
-        </message>
-    </context>
-    <context>
-        <name>OtherSetDialog</name>
-        <message>
-            <location line="14" filename="../othertools/othersetdialog.ui"/>
-            <source>Dialog</source>
-            <translation type="unfinished">ダイアログボックス</translation>
-        </message>
-        <message>
-            <location line="22" filename="../othertools/othersetdialog.ui"/>
-            <source>DateTime Tool</source>
-            <translation>日付時間ツール</translation>
-        </message>
-        <message>
-            <location line="30" filename="../othertools/othersetdialog.ui"/>
-            <location line="319" filename="../othertools/othersetdialog.ui"/>
-            <location line="589" filename="../othertools/othersetdialog.ui"/>
-            <location line="884" filename="../othertools/othersetdialog.ui"/>
-            <source>Visible</source>
-            <translation>表示</translation>
-        </message>
-        <message>
-            <location line="49" filename="../othertools/othersetdialog.ui"/>
-            <location line="53" filename="../othertools/othersetdialog.ui"/>
-            <location line="338" filename="../othertools/othersetdialog.ui"/>
-            <location line="342" filename="../othertools/othersetdialog.ui"/>
-            <location line="608" filename="../othertools/othersetdialog.ui"/>
-            <location line="612" filename="../othertools/othersetdialog.ui"/>
-            <location line="903" filename="../othertools/othersetdialog.ui"/>
-            <location line="907" filename="../othertools/othersetdialog.ui"/>
-            <location line="38" filename="../othertools/othersetdialog.cpp"/>
-            <location line="67" filename="../othertools/othersetdialog.cpp"/>
-            <location line="97" filename="../othertools/othersetdialog.cpp"/>
-            <location line="128" filename="../othertools/othersetdialog.cpp"/>
-            <location line="188" filename="../othertools/othersetdialog.cpp"/>
-            <location line="247" filename="../othertools/othersetdialog.cpp"/>
-            <location line="261" filename="../othertools/othersetdialog.cpp"/>
-            <location line="391" filename="../othertools/othersetdialog.cpp"/>
-            <source>True</source>
-            <translation>そうだ</translation>
-        </message>
-        <message>
-            <location line="58" filename="../othertools/othersetdialog.ui"/>
-            <location line="347" filename="../othertools/othersetdialog.ui"/>
-            <location line="617" filename="../othertools/othersetdialog.ui"/>
-            <location line="912" filename="../othertools/othersetdialog.ui"/>
-            <location line="42" filename="../othertools/othersetdialog.cpp"/>
-            <location line="71" filename="../othertools/othersetdialog.cpp"/>
-            <location line="101" filename="../othertools/othersetdialog.cpp"/>
-            <location line="132" filename="../othertools/othersetdialog.cpp"/>
-            <location line="193" filename="../othertools/othersetdialog.cpp"/>
-            <location line="252" filename="../othertools/othersetdialog.cpp"/>
-            <location line="266" filename="../othertools/othersetdialog.cpp"/>
-            <location line="396" filename="../othertools/othersetdialog.cpp"/>
-            <source>False</source>
-            <translation>あやまち</translation>
-        </message>
-        <message>
-            <location line="77" filename="../othertools/othersetdialog.ui"/>
-            <source>Format</source>
-            <translation>書式設定</translation>
-        </message>
-        <message>
-            <location line="132" filename="../othertools/othersetdialog.ui"/>
-            <location line="362" filename="../othertools/othersetdialog.ui"/>
-            <location line="632" filename="../othertools/othersetdialog.ui"/>
-            <location line="927" filename="../othertools/othersetdialog.ui"/>
-            <source>Position</source>
-            <translation>ポジション</translation>
-        </message>
-        <message>
-            <location line="178" filename="../othertools/othersetdialog.ui"/>
-            <source>Font Size</source>
-            <translation>フォントサイズ</translation>
-        </message>
-        <message>
-            <location line="205" filename="../othertools/othersetdialog.ui"/>
-            <source>Font</source>
-            <translation>フォント</translation>
-        </message>
-        <message>
-            <location line="232" filename="../othertools/othersetdialog.ui"/>
-            <source>Color</source>
-            <translation>カラー</translation>
-        </message>
-        <message>
-            <location line="251" filename="../othertools/othersetdialog.ui"/>
-            <location line="424" filename="../othertools/othersetdialog.ui"/>
-            <location line="454" filename="../othertools/othersetdialog.ui"/>
-            <location line="740" filename="../othertools/othersetdialog.ui"/>
-            <location line="770" filename="../othertools/othersetdialog.ui"/>
-            <location line="800" filename="../othertools/othersetdialog.ui"/>
-            <location line="1035" filename="../othertools/othersetdialog.ui"/>
-            <location line="1065" filename="../othertools/othersetdialog.ui"/>
-            <location line="1095" filename="../othertools/othersetdialog.ui"/>
-            <source>Select</source>
-            <translation>せんたく</translation>
-        </message>
-        <message>
-            <location line="274" filename="../othertools/othersetdialog.ui"/>
-            <location line="523" filename="../othertools/othersetdialog.ui"/>
-            <location line="823" filename="../othertools/othersetdialog.ui"/>
-            <location line="1118" filename="../othertools/othersetdialog.ui"/>
-            <source>Transparency</source>
-            <translation type="unfinished">とうめいど</translation>
-        </message>
-        <message>
-            <location line="311" filename="../othertools/othersetdialog.ui"/>
-            <source>Network Tool</source>
-            <translation>ネットワークツール</translation>
-        </message>
-        <message>
-            <location line="405" filename="../othertools/othersetdialog.ui"/>
-            <source>Upstream Color</source>
-            <translation>上流色</translation>
-        </message>
-        <message>
-            <location line="435" filename="../othertools/othersetdialog.ui"/>
-            <source>Downstream Color</source>
-            <translation>下流の色</translation>
-        </message>
-        <message>
-            <location line="468" filename="../othertools/othersetdialog.ui"/>
-            <location line="678" filename="../othertools/othersetdialog.ui"/>
-            <location line="973" filename="../othertools/othersetdialog.ui"/>
-            <source>Size</source>
-            <translation>サイズ</translation>
-        </message>
-        <message>
-            <location line="581" filename="../othertools/othersetdialog.ui"/>
-            <source>CPU Tool</source>
-            <translation>CPUツール</translation>
-        </message>
-        <message>
-            <location line="721" filename="../othertools/othersetdialog.ui"/>
-            <location line="1016" filename="../othertools/othersetdialog.ui"/>
-            <source>Graphic Color</source>
-            <translation>グラフィックカラー</translation>
-        </message>
-        <message>
-            <location line="751" filename="../othertools/othersetdialog.ui"/>
-            <location line="1046" filename="../othertools/othersetdialog.ui"/>
-            <source>Font Color</source>
-            <translation>フォント色</translation>
-        </message>
-        <message>
-            <location line="781" filename="../othertools/othersetdialog.ui"/>
-            <location line="1076" filename="../othertools/othersetdialog.ui"/>
-            <source>Background Color</source>
-            <translation>背景色</translation>
-        </message>
-        <message>
-            <location line="876" filename="../othertools/othersetdialog.ui"/>
-            <source>Memory Tool</source>
-            <translation>メモリツール</translation>
-        </message>
-        <message>
-            <location line="1190" filename="../othertools/othersetdialog.ui"/>
-            <source>Close</source>
-            <translation type="unfinished">閉じる</translation>
-        </message>
-        <message>
-            <location line="135" filename="../othertools/othersetdialog.cpp"/>
-            <source>Other Display Tools</source>
-            <translation>その他の表示ツール</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlaylistSettingDialog</name>
-        <message>
-            <location line="14" filename="../listview/playlistsettingdialog.ui"/>
-            <source>Dialog</source>
-            <translation>ダイアログボックス</translation>
-        </message>
-        <message>
-            <location line="22" filename="../listview/playlistsettingdialog.ui"/>
-            <source>Timer(second)</source>
-            <translation>タイマー（秒）</translation>
-        </message>
-        <message>
-            <location line="31" filename="../listview/playlistsettingdialog.ui"/>
-            <source>60</source>
-            <translation>60</translation>
-        </message>
-        <message>
-            <location line="60" filename="../listview/playlistsettingdialog.ui"/>
-            <location line="11" filename="../listview/playlistsettingdialog.cpp"/>
-            <location line="15" filename="../listview/playlistsettingdialog.cpp"/>
-            <location line="35" filename="../listview/playlistsettingdialog.cpp"/>
-            <location line="38" filename="../listview/playlistsettingdialog.cpp"/>
-            <source>other</source>
-            <translation>その他</translation>
-        </message>
-        <message>
-            <location line="84" filename="../listview/playlistsettingdialog.ui"/>
-            <source>Ok</source>
-            <translation>わかった</translation>
-        </message>
-        <message>
-            <location line="91" filename="../listview/playlistsettingdialog.ui"/>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-    </context>
-    <context>
-        <name>QMediaWid</name>
-        <message>
-            <location line="14" filename="../media/qmediawid.ui"/>
-            <source>Form</source>
-            <translation type="unfinished">テーブル</translation>
-        </message>
-    </context>
-    <context>
-        <name>QObject</name>
-        <message>
-            <location line="161" filename="../main.cpp"/>
-            <source>fantacy</source>
-            <translation>幻想</translation>
-        </message>
-        <message>
-            <location line="33" filename="../download/downloadwidget.cpp"/>
-            <source>Download</source>
-            <translation>ダウンロード</translation>
-        </message>
-    </context>
-    <context>
-        <name>TipDeepinDialog</name>
-        <message>
-            <location line="14" filename="../help/tipdeepindialog.ui"/>
-            <source>Dialog</source>
-            <translation type="unfinished">ダイアログボックス</translation>
-        </message>
-        <message>
-            <location line="36" filename="../help/tipdeepindialog.ui"/>
-            <source>TextLabel</source>
-            <translation>テキストラベル</translation>
-        </message>
-    </context>
-    <context>
-        <name>Wallpaper</name>
-        <message>
-            <location line="450" filename="../wallpaper.cpp"/>
-            <source>Copy</source>
-            <translation>レプリケーション</translation>
-        </message>
-        <message>
-            <location line="455" filename="../wallpaper.cpp"/>
-            <source>Extend</source>
-            <translation>拡張</translation>
-        </message>
-        <message>
-            <location line="460" filename="../wallpaper.cpp"/>
-            <source>Manual</source>
-            <translation>マニュアル</translation>
-        </message>
-    </context>
-    <context>
-        <name>historyWidget</name>
-        <message>
-            <location line="14" filename="../listview/historywidget.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="34" filename="../listview/historywidget.ui"/>
-            <source>History</source>
-            <translation>履歴</translation>
-        </message>
-        <message>
-            <location line="65" filename="../listview/historywidget.ui"/>
-            <source>Set Wallpaper</source>
-            <translation>壁紙の設定</translation>
-        </message>
-        <message>
-            <location line="84" filename="../listview/historywidget.ui"/>
-            <source>Set Wallpaper 2</source>
-            <translation>壁紙の設定2</translation>
-        </message>
-        <message>
-            <location line="97" filename="../listview/historywidget.ui"/>
-            <location line="182" filename="../listview/historywidget.ui"/>
-            <source>Delete</source>
-            <translation>削除＃サクジョ＃</translation>
-        </message>
-        <message>
-            <location line="110" filename="../listview/historywidget.ui"/>
-            <source>Import</source>
-            <translation>インレット</translation>
-        </message>
-        <message>
-            <location line="144" filename="../listview/historywidget.ui"/>
-            <source>Playlist</source>
-            <translation>プレイリスト</translation>
-        </message>
-        <message>
-            <location line="169" filename="../listview/historywidget.ui"/>
-            <source>Add Playlist</source>
-            <translation>プレイリストを追加</translation>
-        </message>
-        <message>
-            <location line="189" filename="../listview/historywidget.ui"/>
-            <source>Loop play</source>
-            <translation>ループ再生</translation>
-        </message>
-        <message>
-            <location line="196" filename="../listview/historywidget.ui"/>
-            <source>Loop playback settings</source>
-            <translation>ループ再生設定</translation>
-        </message>
-        <message>
-            <location line="290" filename="../listview/historywidget.ui"/>
-            <source>Name:</source>
-            <translation>名前：</translation>
-        </message>
-        <message>
-            <location line="332" filename="../listview/historywidget.ui"/>
-            <source>Path:</source>
-            <translation>パス:</translation>
-        </message>
-        <message>
-            <location line="368" filename="../listview/historywidget.ui"/>
-            <source>Thumbnail Path:</source>
-            <translation>サムネイルパス：</translation>
-        </message>
-        <message>
-            <location line="429" filename="../listview/historywidget.ui"/>
-            <source>Reload images</source>
-            <translation>画像を再ロード</translation>
-        </message>
-        <message>
-            <location line="472" filename="../listview/historywidget.ui"/>
-            <source>Select image as thumbnail</source>
-            <translation>サムネイルとして画像を選択</translation>
-        </message>
-        <message>
-            <location line="19" filename="../listview/historywidget.cpp"/>
-            <source>Wallpaper History</source>
-            <translation>壁紙の履歴</translation>
-        </message>
-        <message>
-            <location line="86" filename="../listview/historywidget.cpp"/>
-            <location line="148" filename="../listview/historywidget.cpp"/>
-            <source>Delete!!</source>
-            <translation>削除！！</translation>
-        </message>
-        <message>
-            <location line="86" filename="../listview/historywidget.cpp"/>
-            <source>Delete all history imports ?</source>
-            <translation>すべての履歴インポートを削除しますか？</translation>
-        </message>
-        <message>
-            <location line="148" filename="../listview/historywidget.cpp"/>
-            <source>Delete all playback ?</source>
-            <translation>すべての再生を削除しますか？</translation>
-        </message>
-    </context>
-    <context>
-        <name>settingWindow</name>
-        <message>
-            <location line="14" filename="../settingwindow.ui"/>
-            <source>MainWindow</source>
-            <translation>メインウィンドウ</translation>
-        </message>
-        <message>
-            <location line="24" filename="../settingwindow.ui"/>
-            <location line="42" filename="../settingwindow.ui"/>
-            <source>File</source>
-            <translation>ファイル</translation>
-        </message>
-        <message>
-            <location line="145" filename="../settingwindow.ui"/>
-            <source>Screen 2 independent playback</source>
-            <translation>スクリーン2で独立して再生</translation>
-        </message>
-        <message>
-            <location line="154" filename="../settingwindow.ui"/>
-            <source>Transparency</source>
-            <translation>とうめいど</translation>
-        </message>
-        <message>
-            <location line="181" filename="../settingwindow.ui"/>
-            <source>Volume</source>
-            <translation>音量</translation>
-        </message>
-        <message>
-            <location line="214" filename="../settingwindow.ui"/>
-            <location line="104" filename="../settingwindow.cpp"/>
-            <source>Play</source>
-            <translation>再生</translation>
-        </message>
-        <message>
-            <location line="233" filename="../settingwindow.ui"/>
-            <location line="116" filename="../settingwindow.cpp"/>
-            <source>Pause</source>
-            <translation>一時停止</translation>
-        </message>
-        <message>
-            <location line="252" filename="../settingwindow.ui"/>
-            <source>Set New</source>
-            <translation>新規の設定</translation>
-        </message>
-        <message>
-            <location line="271" filename="../settingwindow.ui"/>
-            <source>Set New 2</source>
-            <translation>新規2の設定</translation>
-        </message>
-        <message>
-            <location line="484" filename="../settingwindow.ui"/>
-            <source>Hide</source>
-            <translation>非表示</translation>
-        </message>
-        <message>
-            <location line="503" filename="../settingwindow.ui"/>
-            <source>Close</source>
-            <translation type="unfinished">閉じる</translation>
-        </message>
-        <message>
-            <location line="286" filename="../settingwindow.ui"/>
-            <source>Model</source>
-            <translation>モデルとなって着る</translation>
-        </message>
-        <message>
-            <location line="294" filename="../settingwindow.ui"/>
-            <source>Copy</source>
-            <translation>レプリケーション</translation>
-        </message>
-        <message>
-            <location line="299" filename="../settingwindow.ui"/>
-            <source>Extend</source>
-            <translation>拡張</translation>
-        </message>
-        <message>
-            <location line="304" filename="../settingwindow.ui"/>
-            <location line="705" filename="../settingwindow.cpp"/>
-            <source>Manual</source>
-            <translation>マニュアル</translation>
-        </message>
-        <message>
-            <location line="312" filename="../settingwindow.ui"/>
-            <source>Add to startup</source>
-            <translation>起動に追加</translation>
-        </message>
-        <message>
-            <location line="323" filename="../settingwindow.ui"/>
-            <source>Video aspect ratio</source>
-            <translation>ビデオアスペクト比</translation>
-        </message>
-        <message>
-            <location line="337" filename="../settingwindow.ui"/>
-            <location line="873" filename="../settingwindow.cpp"/>
-            <source>default</source>
-            <translation>約束を破る</translation>
-        </message>
-        <message>
-            <location line="533" filename="../settingwindow.ui"/>
-            <source>Download Wallpaper</source>
-            <translation>壁紙をダウンロード</translation>
-        </message>
-        <message>
-            <location line="608" filename="../settingwindow.ui"/>
-            <source>Version:</source>
-            <translation>バージョン：</translation>
-        </message>
-        <message>
-            <location line="367" filename="../settingwindow.ui"/>
-            <location line="885" filename="../settingwindow.cpp"/>
-            <source>custom</source>
-            <translation>慣習</translation>
-        </message>
-        <message>
-            <location line="384" filename="../settingwindow.ui"/>
-            <source>Apply scale</source>
-            <translation>応用規模</translation>
-        </message>
-        <message>
-            <location line="403" filename="../settingwindow.ui"/>
-            <source>X</source>
-            <translation>十、</translation>
-        </message>
-        <message>
-            <location line="417" filename="../settingwindow.ui"/>
-            <source>Y</source>
-            <translation>Y</translation>
-        </message>
-        <message>
-            <location line="431" filename="../settingwindow.ui"/>
-            <source>Width</source>
-            <translation>幅</translation>
-        </message>
-        <message>
-            <location line="445" filename="../settingwindow.ui"/>
-            <source>Height</source>
-            <translation>身長</translation>
-        </message>
-        <message>
-            <location line="459" filename="../settingwindow.ui"/>
-            <source>Apply Custom Dimensions</source>
-            <translation>カスタム寸法の適用</translation>
-        </message>
-        <message>
-            <source>githubWeb</source>
-            <translation type="vanished">githubウェブサイト</translation>
-        </message>
-        <message>
-            <source>new(gitee)</source>
-            <translation type="vanished">新規（gitee）</translation>
-        </message>
-        <message>
-            <source>new(github)</source>
-            <translation type="vanished">新規（github）</translation>
-        </message>
-        <message>
-            <source>reprotBug</source>
-            <translation type="vanished">reprotBug</translation>
-        </message>
-        <message>
-            <location line="526" filename="../settingwindow.ui"/>
-            <source>Spark-Hub(Test)</source>
-            <translation>スパークハブ</translation>
-        </message>
-        <message>
-            <location line="540" filename="../settingwindow.ui"/>
-            <source>Other Display Tools</source>
-            <translation>その他の表示ツール</translation>
-        </message>
-        <message>
-            <location line="551" filename="../settingwindow.ui"/>
-            <source>Advanced Settings</source>
-            <translation>詳細設定</translation>
-        </message>
-        <message>
-            <location line="558" filename="../settingwindow.ui"/>
-            <source>Wallpaper Local</source>
-            <translation>壁紙ローカル</translation>
-        </message>
-        <message>
-            <location line="565" filename="../settingwindow.ui"/>
-            <location line="123" filename="../settingwindow.cpp"/>
-            <source>Wallpaper History</source>
-            <translation>壁紙の履歴</translation>
-        </message>
-        <message>
-            <location line="572" filename="../settingwindow.ui"/>
-            <source>Wallpaper Engine-plugin</source>
-            <translation>壁紙エンジンプラグイン</translation>
-        </message>
-        <message>
-            <location line="95" filename="../settingwindow.cpp"/>
-            <source>Exit</source>
-            <translation>アウトレット</translation>
-        </message>
-        <message>
-            <location line="111" filename="../settingwindow.cpp"/>
-            <source>Screenshot</source>
-            <translation>スクリーンショット</translation>
-        </message>
-        <message>
-            <location line="127" filename="../settingwindow.cpp"/>
-            <source>Main View</source>
-            <translation>メインビュー</translation>
-        </message>
-        <message>
-            <location line="133" filename="../settingwindow.cpp"/>
-            <source>Spark Hub</source>
-            <translation>Spark Hub</translation>
-        </message>
-        <message>
-            <location line="146" filename="../settingwindow.cpp"/>
-            <location line="154" filename="../settingwindow.cpp"/>
-            <source>Help</source>
-            <translation>ヘルプ</translation>
-        </message>
-        <message>
-            <source>github</source>
-            <translation type="vanished">github</translation>
-        </message>
-        <message>
-            <location line="172" filename="../settingwindow.cpp"/>
-            <source>Double click to open the configuration interface</source>
-            <translation>ダブルクリックして構成インタフェースを開きます</translation>
-        </message>
-        <message>
-            <location line="211" filename="../settingwindow.cpp"/>
-            <source>Latest version</source>
-            <translation>最新バージョン</translation>
-        </message>
-        <message>
-            <location line="1466" filename="../settingwindow.cpp"/>
-            <source>Tips</source>
-            <translation>ヒント</translation>
-        </message>
-        <message>
-            <location line="1466" filename="../settingwindow.cpp"/>
-            <source>File </source>
-            <translation>ファイル</translation>
-        </message>
-        <message>
-            <location line="1466" filename="../settingwindow.cpp"/>
-            <source> does not exist</source>
-            <translation>存在しません</translation>
-        </message>
-        <message>
-            <location line="1505" filename="../settingwindow.cpp"/>
-            <source>Close!!</source>
-            <translation>シャットダウン！！</translation>
-        </message>
-        <message>
-            <location line="1505" filename="../settingwindow.cpp"/>
-            <source>Close the App ?</source>
-            <translation>アプリケーションを閉じる？</translation>
-        </message>
-    </context>
-    <context>
-        <name>view</name>
-        <message>
-            <location line="244" filename="../listview/view.cpp"/>
-            <location line="251" filename="../listview/view.cpp"/>
-            <source>Delete!!</source>
-            <translation>削除！！</translation>
-        </message>
-        <message>
-            <location line="244" filename="../listview/view.cpp"/>
-            <source>The file does not exist. Do you want to delete it</source>
-            <translation>ファイルは存在しません。削除しますか？</translation>
-        </message>
-        <message>
-            <location line="251" filename="../listview/view.cpp"/>
-            <source>Delete all history imports ?</source>
-            <translation>すべての履歴インポートを削除しますか？</translation>
-        </message>
-    </context>
-    <context>
-        <name>wallpaperEnginePlugin</name>
-        <message>
-            <location line="14" filename="../listview/wallpaperengineplugin.ui"/>
-            <source>Form</source>
-            <translation>テーブル</translation>
-        </message>
-        <message>
-            <location line="25" filename="../listview/wallpaperengineplugin.ui"/>
-            <source>Select Path</source>
-            <translation>パスの選択</translation>
-        </message>
-        <message>
-            <location line="35" filename="../listview/wallpaperengineplugin.ui"/>
-            <source>Apply</source>
-            <translation>申し込み</translation>
-        </message>
-        <message>
-            <location line="56" filename="../listview/wallpaperengineplugin.ui"/>
-            <source>You have to provide the path of Wallpaper Engine from Steam. It doesn't work on Linux, but required functionality is present</source>
-            <translation>壁紙エンジンへのパスをSteamから提供する必要があります。Linuxでは機能しませんが、必要な機能があります</translation>
-        </message>
-        <message>
-            <location line="165" filename="../listview/wallpaperengineplugin.cpp"/>
-            <location line="179" filename="../listview/wallpaperengineplugin.cpp"/>
-            <source>Error</source>
-            <translation>エラー</translation>
-        </message>
-        <message>
-            <location line="165" filename="../listview/wallpaperengineplugin.cpp"/>
-            <location line="179" filename="../listview/wallpaperengineplugin.cpp"/>
-            <source>Not containing the word steam!</source>
-            <translation>「スチーム」という言葉は含まれていません！</translation>
-        </message>
-    </context>
+<context>
+    <name>Application</name>
+    <message>
+        <source>fantascene-dynamic-wallpaper</source>
+        <translation type="vanished">fantasceneダイナミック壁紙</translation>
+    </message>
+</context>
+<context>
+    <name>Desktop</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+</context>
+<context>
+    <name>DownloadManager</name>
+    <message>
+        <source>Failed to start wget.</source>
+        <translation type="vanished">wgetの起動に失敗しました。</translation>
+    </message>
+    <message>
+        <source>Download failed.</source>
+        <translation type="vanished">ダウンロードに失敗しました。</translation>
+    </message>
+</context>
+<context>
+    <name>DownloadWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation type="vanished">ふか</translation>
+    </message>
+    <message>
+        <source>The download address comes from the network and may not be usable</source>
+        <translation type="vanished">ダウンロードアドレスはネットワークからのもので、使用できない場合があります</translation>
+    </message>
+</context>
+<context>
+    <name>HelpDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation type="vanished">ダイアログボックス</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="vanished">閉じる</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation type="vanished">ヘルプ</translation>
+    </message>
+</context>
+<context>
+    <name>IconView</name>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="211"/>
+        <source>Open</source>
+        <translation>通常オープン</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="216"/>
+        <source>Open With</source>
+        <translation>開く方法</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="244"/>
+        <source>Delete</source>
+        <translation type="unfinished">削除＃サクジョ＃</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="256"/>
+        <location filename="../desktop/iconview.cpp" line="553"/>
+        <source>Properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Desktop Settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="273"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="277"/>
+        <source>Large Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="281"/>
+        <source>Medium Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="285"/>
+        <source>Small Icons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="334"/>
+        <source>New Built</source>
+        <translation>新規作成</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="412"/>
+        <source>New Text Document</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation type="vanished">すべて選択</translation>
+    </message>
+    <message>
+        <source>Open Terminal</source>
+        <translation type="vanished">オープンターミナル</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="406"/>
+        <location filename="../desktop/iconview.cpp" line="1001"/>
+        <source>New Folder</source>
+        <translation>新規フォルダ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="298"/>
+        <source>Sort Order</source>
+        <translation>ソート順</translation>
+    </message>
+    <message>
+        <source>Refresh Sort</source>
+        <translation type="vanished">ソートのリフレッシュ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="302"/>
+        <location filename="../desktop/iconview.cpp" line="548"/>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="306"/>
+        <source>Change Date</source>
+        <translation>変更日</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="310"/>
+        <source>File Size</source>
+        <translation>ファイルサイズ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="314"/>
+        <source>File Type</source>
+        <translation>ファイルの種類</translation>
+    </message>
+    <message>
+        <source>Icon Size</source>
+        <translation type="vanished">アイコンサイズ</translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation type="vanished">小さい</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation type="vanished">中程度</translation>
+    </message>
+    <message>
+        <source>Big</source>
+        <translation type="vanished">大きい</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="220"/>
+        <source>Copy</source>
+        <translation>レプリケーション</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="226"/>
+        <source>Cut</source>
+        <translation>せん断</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="232"/>
+        <source>Paste</source>
+        <translation>貼り付け</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="238"/>
+        <source>Rename</source>
+        <translation>名前を変更</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation type="vanished">ごみ箱</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="250"/>
+        <source>Set Wallpaper</source>
+        <translation>壁紙の設定</translation>
+    </message>
+    <message>
+        <source>New TXT</source>
+        <translation type="vanished">新規TXT</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="488"/>
+        <source>Select Other Application</source>
+        <translation>他のアプリケーションの選択</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="535"/>
+        <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="537"/>
+        <source>%1 items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="549"/>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="550"/>
+        <source>Size</source>
+        <translation type="unfinished">サイズ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="551"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="552"/>
+        <source>Modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="580"/>
+        <source>Please Select App</source>
+        <translation>アプリケーションを選択してください</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1015"/>
+        <source>New Txt Files</source>
+        <translation>新規Txtファイル</translation>
+    </message>
+</context>
+<context>
+    <name>LocalWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation type="vanished">ローカル＃ローカル＃</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation type="vanished">再生</translation>
+    </message>
+    <message>
+        <source>Wallpaper Local</source>
+        <translation type="vanished">壁紙ローカル</translation>
+    </message>
+    <message>
+        <source>Please place the local video on:</source>
+        <translation type="vanished">ローカルビデオを次の場所に配置してください。</translation>
+    </message>
+</context>
+<context>
+    <name>MediaPluginWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="obsolete">テーブル</translation>
+    </message>
+</context>
+<context>
+    <name>MoreSetting</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>When desktop is hidden</source>
+        <translation type="vanished">デスクトップが非表示の場合</translation>
+    </message>
+    <message>
+        <source>continue playing</source>
+        <translation type="vanished">遊び続ける</translation>
+    </message>
+    <message>
+        <source>pause</source>
+        <translation type="vanished">一時停止</translation>
+    </message>
+    <message>
+        <source>Video FPS</source>
+        <translation type="vanished">ビデオFPS</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation type="vanished">約束を破る</translation>
+    </message>
+    <message>
+        <source>Tips</source>
+        <translation type="vanished">ヒント</translation>
+    </message>
+    <message>
+        <source>The text color change will take effect after restarting this software!</source>
+        <translation type="vanished">テキストの色の変更は、このソフトウェアを再起動した後に有効になります！</translation>
+    </message>
+    <message>
+        <source>The theme change will take effect after restarting this software!</source>
+        <translation type="vanished">このソフトウェアを再起動すると、トピック変更が有効になります！</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation type="vanished">デコーダ</translation>
+    </message>
+    <message>
+        <source>other</source>
+        <translation type="vanished">その他</translation>
+    </message>
+    <message>
+        <source>VO</source>
+        <translation type="vanished">VO</translation>
+    </message>
+    <message>
+        <source>Show desktop icon</source>
+        <translation type="vanished">デスクトップアイコンを表示</translation>
+    </message>
+    <message>
+        <source>true</source>
+        <translation type="vanished">本当に</translation>
+    </message>
+    <message>
+        <source>false</source>
+        <translation type="vanished">あやまち</translation>
+    </message>
+    <message>
+        <source>Place on top of the original desktop</source>
+        <translation type="vanished">元のデスクトップの上に配置</translation>
+    </message>
+    <message>
+        <source>Desktop transparency </source>
+        <translation type="vanished">デスクトップの透明度</translation>
+    </message>
+    <message>
+        <source>DESKTOP</source>
+        <translation type="vanished">デスクトップPC</translation>
+    </message>
+    <message>
+        <source>xx</source>
+        <translation type="vanished">xx</translation>
+    </message>
+    <message>
+        <source>Wallpaper transparency </source>
+        <translation type="vanished">壁紙の透明度</translation>
+    </message>
+    <message>
+        <source>Event penetration</source>
+        <translation type="vanished">じしょうしんとう</translation>
+    </message>
+    <message>
+        <source>Spark Desktop font color</source>
+        <translation type="vanished">Sparkデスクトップフォント色</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="vanished">言語</translation>
+    </message>
+    <message>
+        <source>Video Plugin</source>
+        <translation type="vanished">ビデオプラグイン</translation>
+    </message>
+    <message>
+        <source>Deepin/Uos desktop environment</source>
+        <translation type="vanished">奥行き/Uosデスクトップ環境</translation>
+    </message>
+    <message>
+        <source>Set deepin current work region to dynamic wallpaper</source>
+        <translation type="vanished">deepinの現在の作業領域を動的壁紙に設定する</translation>
+    </message>
+    <message>
+        <source>Set deepin current work region to normal wallpaper</source>
+        <translation type="vanished">deepinの現在の作業領域を通常の壁紙に設定する</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation type="vanished">テーマ</translation>
+    </message>
+    <message>
+        <source>dark</source>
+        <translation type="vanished">暗い</translation>
+    </message>
+    <message>
+        <source>white</source>
+        <translation type="vanished">ホワイト</translation>
+    </message>
+    <message>
+        <source>DefaultUrl-screen0</source>
+        <translation type="vanished">画面 1 のデフォルト壁紙パス</translation>
+    </message>
+    <message>
+        <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
+        <translation type="vanished"> /usr/共有/ファンタスシーンダイナミック壁紙/正常/正常.mp4</translation>
+    </message>
+    <message>
+        <source>DefaultUrl-screen1</source>
+        <translation type="vanished">画面 2 のデフォルト壁紙パス</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation type="vanished">確認</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="vanished">キャンセル</translation>
+    </message>
+    <message>
+        <source>Advanced Settings</source>
+        <translation type="vanished">詳細設定</translation>
+    </message>
+</context>
+<context>
+    <name>OnlineClient</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>Recommend</source>
+        <translation type="vanished">推奨</translation>
+    </message>
+    <message>
+        <source>Status:</source>
+        <translation type="vanished">状態：</translation>
+    </message>
+    <message>
+        <source>Try Connected</source>
+        <translation type="vanished">接続の試行</translation>
+    </message>
+    <message>
+        <source>Download Tool</source>
+        <translation type="vanished">ダウンロードツール</translation>
+    </message>
+    <message>
+        <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
+        <translation type="vanished">ダウンロードできない場合は、コマンドラインに「wget」がインストールされているかどうかを確認します。</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation type="vanished">検索けんさく</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation type="vanished">ページ</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation type="obsolete">0</translation>
+    </message>
+    <message>
+        <source>/</source>
+        <translation type="vanished">/</translation>
+    </message>
+    <message>
+        <source>&lt;</source>
+        <translation type="vanished">&lt;</translation>
+    </message>
+    <message>
+        <source>&gt;</source>
+        <translation type="vanished">&gt;</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation type="vanished">へ</translation>
+    </message>
+    <message>
+        <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
+        <translation type="vanished">壁紙ファイルやその他のサポートに関するヘルプをアップロードするには、Eメールでliuminghang0821@gmail.comまたは523633637@qq.com.</translation>
+    </message>
+    <message>
+        <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
+        <translation type="vanished">以上の内容はインターネットに由来しています。コンテンツが権利を侵害している場合は、Eメールでliuminghang0821@gmail.comまたは523633637@qq.com削除を要求します。ご不便をおかけして申し訳ありません。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="vanished">名前</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation type="vanished">不明</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation type="vanished">説明</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation type="vanished">カテゴリ</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation type="vanished">作者</translation>
+    </message>
+    <message>
+        <source>Download Count</source>
+        <translation type="vanished">ダウンロード数</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation type="vanished">ファイル名</translation>
+    </message>
+    <message>
+        <source>File Size</source>
+        <translation type="obsolete">ファイルサイズ</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation type="obsolete">幅</translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation type="obsolete">身長</translation>
+    </message>
+    <message>
+        <source>Wait Download Task</source>
+        <translation type="vanished">ダウンロードタスクの待機</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation type="vanished">ダウンロード</translation>
+    </message>
+    <message>
+        <source>Spark-Hub</source>
+        <translation type="vanished">Spark Hub</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation type="vanished">エラー</translation>
+    </message>
+    <message>
+        <source>Downlaod Error!</source>
+        <translation type="vanished">ダウンロードエラー！</translation>
+    </message>
+    <message>
+        <source>Download Ing.....</source>
+        <translation type="vanished">Ingをダウンロード。。。。。。</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation type="vanished">オンライン</translation>
+    </message>
+    <message>
+        <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
+        <translation type="vanished">ダウンロードできない場合は、コマンドラインに「aria 2」がインストールされているかどうかを確認します。しかし、html Web壁紙をダウンロードするには「wget」が必要です。</translation>
+    </message>
+    <message>
+        <source>Not Online</source>
+        <translation type="vanished">オンラインではありません</translation>
+    </message>
+</context>
+<context>
+    <name>OtherSetDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation type="obsolete">ダイアログボックス</translation>
+    </message>
+    <message>
+        <source>DateTime Tool</source>
+        <translation type="vanished">日付時間ツール</translation>
+    </message>
+    <message>
+        <source>Visible</source>
+        <translation type="vanished">表示</translation>
+    </message>
+    <message>
+        <source>True</source>
+        <translation type="vanished">そうだ</translation>
+    </message>
+    <message>
+        <source>False</source>
+        <translation type="vanished">あやまち</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation type="vanished">書式設定</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="vanished">ポジション</translation>
+    </message>
+    <message>
+        <source>Font Size</source>
+        <translation type="vanished">フォントサイズ</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation type="vanished">フォント</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="vanished">カラー</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation type="vanished">せんたく</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation type="obsolete">とうめいど</translation>
+    </message>
+    <message>
+        <source>Network Tool</source>
+        <translation type="vanished">ネットワークツール</translation>
+    </message>
+    <message>
+        <source>Upstream Color</source>
+        <translation type="vanished">上流色</translation>
+    </message>
+    <message>
+        <source>Downstream Color</source>
+        <translation type="vanished">下流の色</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation type="vanished">サイズ</translation>
+    </message>
+    <message>
+        <source>CPU Tool</source>
+        <translation type="vanished">CPUツール</translation>
+    </message>
+    <message>
+        <source>Graphic Color</source>
+        <translation type="vanished">グラフィックカラー</translation>
+    </message>
+    <message>
+        <source>Font Color</source>
+        <translation type="vanished">フォント色</translation>
+    </message>
+    <message>
+        <source>Background Color</source>
+        <translation type="vanished">背景色</translation>
+    </message>
+    <message>
+        <source>Memory Tool</source>
+        <translation type="vanished">メモリツール</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="obsolete">閉じる</translation>
+    </message>
+    <message>
+        <source>Other Display Tools</source>
+        <translation type="vanished">その他の表示ツール</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistSettingDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation type="vanished">ダイアログボックス</translation>
+    </message>
+    <message>
+        <source>Timer(second)</source>
+        <translation type="vanished">タイマー（秒）</translation>
+    </message>
+    <message>
+        <source>60</source>
+        <translation type="vanished">60</translation>
+    </message>
+    <message>
+        <source>other</source>
+        <translation type="vanished">その他</translation>
+    </message>
+    <message>
+        <source>Ok</source>
+        <translation type="vanished">わかった</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="vanished">キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>QMediaWid</name>
+    <message>
+        <source>Form</source>
+        <translation type="obsolete">テーブル</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>fantacy</source>
+        <translation type="vanished">幻想</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation type="vanished">ダウンロード</translation>
+    </message>
+</context>
+<context>
+    <name>TipDeepinDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation type="obsolete">ダイアログボックス</translation>
+    </message>
+    <message>
+        <source>TextLabel</source>
+        <translation type="vanished">テキストラベル</translation>
+    </message>
+</context>
+<context>
+    <name>Wallpaper</name>
+    <message>
+        <source>Copy</source>
+        <translation type="vanished">レプリケーション</translation>
+    </message>
+    <message>
+        <source>Extend</source>
+        <translation type="vanished">拡張</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation type="vanished">マニュアル</translation>
+    </message>
+</context>
+<context>
+    <name>historyWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation type="vanished">履歴</translation>
+    </message>
+    <message>
+        <source>Set Wallpaper</source>
+        <translation type="vanished">壁紙の設定</translation>
+    </message>
+    <message>
+        <source>Set Wallpaper 2</source>
+        <translation type="vanished">壁紙の設定2</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="vanished">削除＃サクジョ＃</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation type="vanished">インレット</translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation type="vanished">プレイリスト</translation>
+    </message>
+    <message>
+        <source>Add Playlist</source>
+        <translation type="vanished">プレイリストを追加</translation>
+    </message>
+    <message>
+        <source>Loop play</source>
+        <translation type="vanished">ループ再生</translation>
+    </message>
+    <message>
+        <source>Loop playback settings</source>
+        <translation type="vanished">ループ再生設定</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation type="vanished">名前：</translation>
+    </message>
+    <message>
+        <source>Path:</source>
+        <translation type="vanished">パス:</translation>
+    </message>
+    <message>
+        <source>Thumbnail Path:</source>
+        <translation type="vanished">サムネイルパス：</translation>
+    </message>
+    <message>
+        <source>Reload images</source>
+        <translation type="vanished">画像を再ロード</translation>
+    </message>
+    <message>
+        <source>Select image as thumbnail</source>
+        <translation type="vanished">サムネイルとして画像を選択</translation>
+    </message>
+    <message>
+        <source>Wallpaper History</source>
+        <translation type="vanished">壁紙の履歴</translation>
+    </message>
+    <message>
+        <source>Delete!!</source>
+        <translation type="vanished">削除！！</translation>
+    </message>
+    <message>
+        <source>Delete all history imports ?</source>
+        <translation type="vanished">すべての履歴インポートを削除しますか？</translation>
+    </message>
+    <message>
+        <source>Delete all playback ?</source>
+        <translation type="vanished">すべての再生を削除しますか？</translation>
+    </message>
+</context>
+<context>
+    <name>settingWindow</name>
+    <message>
+        <source>MainWindow</source>
+        <translation type="vanished">メインウィンドウ</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation type="vanished">ファイル</translation>
+    </message>
+    <message>
+        <source>Screen 2 independent playback</source>
+        <translation type="vanished">スクリーン2で独立して再生</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation type="vanished">とうめいど</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation type="vanished">音量</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation type="vanished">再生</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation type="vanished">一時停止</translation>
+    </message>
+    <message>
+        <source>Set New</source>
+        <translation type="vanished">新規の設定</translation>
+    </message>
+    <message>
+        <source>Set New 2</source>
+        <translation type="vanished">新規2の設定</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <translation type="vanished">非表示</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="obsolete">閉じる</translation>
+    </message>
+    <message>
+        <source>Model</source>
+        <translation type="vanished">モデルとなって着る</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="vanished">レプリケーション</translation>
+    </message>
+    <message>
+        <source>Extend</source>
+        <translation type="vanished">拡張</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation type="vanished">マニュアル</translation>
+    </message>
+    <message>
+        <source>Add to startup</source>
+        <translation type="vanished">起動に追加</translation>
+    </message>
+    <message>
+        <source>Video aspect ratio</source>
+        <translation type="vanished">ビデオアスペクト比</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation type="vanished">約束を破る</translation>
+    </message>
+    <message>
+        <source>Download Wallpaper</source>
+        <translation type="vanished">壁紙をダウンロード</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation type="vanished">バージョン：</translation>
+    </message>
+    <message>
+        <source>custom</source>
+        <translation type="vanished">慣習</translation>
+    </message>
+    <message>
+        <source>Apply scale</source>
+        <translation type="vanished">応用規模</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation type="vanished">十、</translation>
+    </message>
+    <message>
+        <source>Y</source>
+        <translation type="vanished">Y</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation type="vanished">幅</translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation type="vanished">身長</translation>
+    </message>
+    <message>
+        <source>Apply Custom Dimensions</source>
+        <translation type="vanished">カスタム寸法の適用</translation>
+    </message>
+    <message>
+        <source>githubWeb</source>
+        <translation type="vanished">githubウェブサイト</translation>
+    </message>
+    <message>
+        <source>new(gitee)</source>
+        <translation type="vanished">新規（gitee）</translation>
+    </message>
+    <message>
+        <source>new(github)</source>
+        <translation type="vanished">新規（github）</translation>
+    </message>
+    <message>
+        <source>reprotBug</source>
+        <translation type="vanished">reprotBug</translation>
+    </message>
+    <message>
+        <source>Spark-Hub(Test)</source>
+        <translation type="vanished">スパークハブ</translation>
+    </message>
+    <message>
+        <source>Other Display Tools</source>
+        <translation type="vanished">その他の表示ツール</translation>
+    </message>
+    <message>
+        <source>Advanced Settings</source>
+        <translation type="vanished">詳細設定</translation>
+    </message>
+    <message>
+        <source>Wallpaper Local</source>
+        <translation type="vanished">壁紙ローカル</translation>
+    </message>
+    <message>
+        <source>Wallpaper History</source>
+        <translation type="vanished">壁紙の履歴</translation>
+    </message>
+    <message>
+        <source>Wallpaper Engine-plugin</source>
+        <translation type="vanished">壁紙エンジンプラグイン</translation>
+    </message>
+    <message>
+        <source>Exit</source>
+        <translation type="vanished">アウトレット</translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation type="vanished">スクリーンショット</translation>
+    </message>
+    <message>
+        <source>Main View</source>
+        <translation type="vanished">メインビュー</translation>
+    </message>
+    <message>
+        <source>Spark Hub</source>
+        <translation type="vanished">Spark Hub</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation type="vanished">ヘルプ</translation>
+    </message>
+    <message>
+        <source>github</source>
+        <translation type="vanished">github</translation>
+    </message>
+    <message>
+        <source>Double click to open the configuration interface</source>
+        <translation type="vanished">ダブルクリックして構成インタフェースを開きます</translation>
+    </message>
+    <message>
+        <source>Latest version</source>
+        <translation type="vanished">最新バージョン</translation>
+    </message>
+    <message>
+        <source>Tips</source>
+        <translation type="vanished">ヒント</translation>
+    </message>
+    <message>
+        <source>File </source>
+        <translation type="vanished">ファイル</translation>
+    </message>
+    <message>
+        <source> does not exist</source>
+        <translation type="vanished">存在しません</translation>
+    </message>
+    <message>
+        <source>Close!!</source>
+        <translation type="vanished">シャットダウン！！</translation>
+    </message>
+    <message>
+        <source>Close the App ?</source>
+        <translation type="vanished">アプリケーションを閉じる？</translation>
+    </message>
+</context>
+<context>
+    <name>view</name>
+    <message>
+        <source>Delete!!</source>
+        <translation type="vanished">削除！！</translation>
+    </message>
+    <message>
+        <source>The file does not exist. Do you want to delete it</source>
+        <translation type="vanished">ファイルは存在しません。削除しますか？</translation>
+    </message>
+    <message>
+        <source>Delete all history imports ?</source>
+        <translation type="vanished">すべての履歴インポートを削除しますか？</translation>
+    </message>
+</context>
+<context>
+    <name>wallpaperEnginePlugin</name>
+    <message>
+        <source>Form</source>
+        <translation type="vanished">テーブル</translation>
+    </message>
+    <message>
+        <source>Select Path</source>
+        <translation type="vanished">パスの選択</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation type="vanished">申し込み</translation>
+    </message>
+    <message>
+        <source>You have to provide the path of Wallpaper Engine from Steam. It doesn&apos;t work on Linux, but required functionality is present</source>
+        <translation type="vanished">壁紙エンジンへのパスをSteamから提供する必要があります。Linuxでは機能しませんが、必要な機能があります</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation type="vanished">エラー</translation>
+    </message>
+    <message>
+        <source>Not containing the word steam!</source>
+        <translation type="vanished">「スチーム」という言葉は含まれていません！</translation>
+    </message>
+</context>
 </TS>

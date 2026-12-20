@@ -140,77 +140,76 @@ void DelegateIcon::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     painter->setRenderHints(QPainter::SmoothPixmapTransform |
                             QPainter::Antialiasing);
 
-    painter->save();
+    const bool selected = option.state & QStyle::State_Selected;
+    const bool hovered  = option.state & QStyle::State_MouseOver;
 
-    qDebug()<<option.state;
-    //选中
-    if(QStyle::State_Selected & option.state)
-    {
-        QRect backgroundRect = option.rect;
-        QPainterPath backgroundBp;
-        backgroundBp.addRoundedRect(backgroundRect, 12, 12);
-        painter->setClipPath(backgroundBp);
-        painter->fillRect(backgroundRect, option.palette.highlight());
-    }
-
-    //是否有剪切
-
-    bool isCut =false ;
-    QByteArray ba = QApplication::clipboard()->mimeData()->data("x-special/gnome-copied-files");
-    QString tStr(ba);
-    if (tStr.startsWith("cut")) {
-        QList<QUrl> urls = QApplication::clipboard()->mimeData()->urls();
-        QString text = index.data(Qt::DisplayRole).toString();
-        QString filePath = m_rootPath + "/" + text;
-        for (QUrl url :urls)
-        {
-            QString localPath = url.toLocalFile();
-            if(localPath == filePath)
-            {
-                isCut = true;
+    // 是否处于剪切
+    bool isCut = false;
+    const QMimeData *mime = QApplication::clipboard()->mimeData();
+    if (mime && mime->hasFormat("x-special/gnome-copied-files")) {
+        QString tStr = QString::fromUtf8(mime->data("x-special/gnome-copied-files"));
+        if (tStr.startsWith("cut")) {
+            const QString filePath = m_rootPath + "/" + index.data(Qt::DisplayRole).toString();
+            const QList<QUrl> urls = mime->urls();
+            for (const QUrl &url : urls) {
+                if (url.toLocalFile() == filePath) {
+                    isCut = true;
+                    break;
+                }
             }
         }
     }
 
-    //图标
+    painter->save();
+
+    // 交互底板：选中（品牌蓝 26% + 1.5px 描边）/ 悬停（白 12% + 1px 白描边）
+    if (selected || hovered) {
+        const QRect plate = option.rect.adjusted(2, 2, -2, -2);
+        QPainterPath platePath;
+        platePath.addRoundedRect(plate, 12, 12);
+        if (selected) {
+            painter->fillPath(platePath, QColor(79, 107, 255, 66));
+            painter->setPen(QPen(QColor(79, 107, 255, 217), 1.5));
+        } else {
+            painter->fillPath(platePath, QColor(255, 255, 255, 31));
+            painter->setPen(QPen(QColor(255, 255, 255, 115), 1.0));
+        }
+        painter->drawPath(platePath);
+    }
+
+    // 剪切态：图标与文字整体 45% 不透明
+    if (isCut) {
+        painter->setOpacity(0.45);
+    }
+
+    // 图标
     QIcon icon = index.data(Qt::DecorationRole).value<QIcon>();
     QRect iconRect = option.rect;
-    iconRect.setX(option.rect.width()/4+option.rect.x());
-    iconRect.setSize(QSize(option.rect.width()/2, option.rect.width()/2));
-    QIcon::State state;
-    if(option.state == QStyle::State_Open)
-    {
-        state = QIcon::On;
-    }
-    else
-    {
-        state = QIcon::Off;
-    }
-    {
-        icon.paint(painter, iconRect, Qt::AlignCenter | Qt::AlignVCenter, QIcon::Active,state);
-    }
-    //是剪切文件且未被选中
-    if(isCut && !(QStyle::State_Selected & option.state))
-    {
-        painter->fillRect(iconRect,QColor(0,0,0,125));
-    }
+    iconRect.setX(option.rect.x() + option.rect.width() / 4);
+    iconRect.setY(option.rect.y() + 10);
+    iconRect.setSize(QSize(option.rect.width() / 2, option.rect.width() / 2));
+    icon.paint(painter, iconRect, Qt::AlignCenter, QIcon::Normal);
 
+    // 文字：阴影保护（单行省略），保证亮色壁纸上可读
+    const QString text = displayText(index.data(Qt::DisplayRole), QLocale::system());
+    QFont labelFont = qApp->font();
+    labelFont.setPixelSize(13);
+    QFontMetrics fm(labelFont);
+    const QString elided = fm.elidedText(text, Qt::ElideRight, option.rect.width() - 12);
 
-    //text
-    QString text = displayText(index.data(Qt::DisplayRole),QLocale::system());
-    QFontMetrics fontMetrics(qApp->font());
-    int padding = 8;
-    QRect rect = fontMetrics.boundingRect(option.rect.left()+padding/2, option.rect.top()+iconRect.height(),
-                                             option.rect.width()-padding, option.rect.height()-padding,
-                                             Qt::AlignHCenter | Qt::AlignTop | Qt::TextWrapAnywhere,
-                                             text);
+    QRect textRect(option.rect.x() + 6, iconRect.bottom() + 6,
+                   option.rect.width() - 12, fm.height() + 2);
+    textRect = textRect.intersected(option.rect);
 
-    QColor color = qApp->palette().text().color();
+    painter->setFont(labelFont);
+    // 阴影层（柔和黑影）
+    painter->setPen(QColor(0, 0, 0, 150));
+    painter->drawText(textRect.translated(0, 1), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+    painter->setPen(QColor(0, 0, 0, 70));
+    painter->drawText(textRect.translated(0, 2), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+    // 主文字
+    painter->setPen(QColor(255, 255, 255, 245));
+    painter->drawText(textRect, Qt::AlignHCenter | Qt::AlignVCenter, elided);
 
-    QPen pen(color);
-    QString caiText = fontMetrics.elidedText(text,Qt::ElideRight,option.rect.width()*2-20);
-    painter->setPen(pen);
-    painter->setFont(qApp->font());
-    painter->drawText(rect, Qt::AlignHCenter | Qt::AlignTop | Qt::TextWrapAnywhere, caiText);
     painter->restore();
 }

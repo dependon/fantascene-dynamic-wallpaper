@@ -26,8 +26,11 @@
 #include "filemodel.h"
 #include <QListView>
 #include <QMutex>
+#include <QMenu>
+#include <QProxyStyle>
+#include <QStyleOptionMenuItem>
+#include <QSet>
 
-class QMenu;
 class CustomSortFilterProxyModel;
 class QFileSystemWatcher;
 class QSortFilterProxyModel;
@@ -35,6 +38,54 @@ enum CopyOrCut
 {
     CopyOrCut_COPY,
     CopyOrCut_CUT
+};
+
+// 统一菜单度量：项高 34px、最小宽 232px、无面板边距（与桌面菜单设计稿一致）
+class DesktopMenuStyle : public QProxyStyle
+{
+public:
+    using QProxyStyle::QProxyStyle;
+    int pixelMetric(PixelMetric metric, const QStyleOption *option = nullptr,
+                    const QWidget *widget = nullptr) const override
+    {
+        switch (metric) {
+        case QStyle::PM_MenuPanelWidth:
+        case QStyle::PM_MenuHMargin:
+        case QStyle::PM_MenuVMargin:
+            return 0;
+        default:
+            return QProxyStyle::pixelMetric(metric, option, widget);
+        }
+    }
+    QSize sizeFromContents(ContentsType type, const QStyleOption *option,
+                           const QSize &contentsSize, const QWidget *widget) const override
+    {
+        QSize size = QProxyStyle::sizeFromContents(type, option, contentsSize, widget);
+        if (type == QStyle::CT_MenuItem) {
+            const QStyleOptionMenuItem *menuItem = qstyleoption_cast<const QStyleOptionMenuItem *>(option);
+            if (menuItem) {
+                if (menuItem->menuItemType == QStyleOptionMenuItem::Separator) {
+                    size.setHeight(11);
+                } else {
+                    size.setHeight(34);
+                }
+                size.setWidth(qMax(size.width(), 232));
+            }
+        }
+        return size;
+    }
+};
+
+// 自绘菜单：圆角 12、悬停染品牌蓝、危险项警示红、勾选态、快捷键右对齐、浅/深双主题
+class DesktopMenu : public QMenu
+{
+public:
+    explicit DesktopMenu(QWidget *parent = nullptr);
+    void markDanger(QAction *action);
+protected:
+    void paintEvent(QPaintEvent *event) override;
+private:
+    QSet<QAction *> m_dangerActions;
 };
 
 class IconView : public QListView
@@ -89,6 +140,9 @@ public Q_SLOTS:
     void slotsIconSizeBig();
     void slotsWallpaperAction();
     void slotsSort();
+    void slotsDesktopSettings();
+    void showProperties();
+    void showContextMenu();
 
     void onActionTriggered();
     void onSetOhterActionTriggered();
@@ -112,8 +166,26 @@ protected:
 
 
 private :
-    QMenu *m_openSelect{nullptr};
-    QMenu *m_createNew{nullptr};
+    // 菜单与动作（只创建一次，弹出时按 空白/文件 两套结构组装）
+    DesktopMenu *m_menu{nullptr};
+    DesktopMenu *m_viewSizeMenu{nullptr};
+    DesktopMenu *m_sortMenu{nullptr};
+    DesktopMenu *m_openSelect{nullptr};
+    DesktopMenu *m_createNew{nullptr};
+    QAction *openAction{nullptr};
+    QAction *copyAction{nullptr};
+    QAction *cutAction{nullptr};
+    QAction *pasteAction{nullptr};
+    QAction *renameAction{nullptr};
+    QAction *trashAction{nullptr};
+    QAction *wallpaperAction{nullptr};
+    QAction *propertiesAction{nullptr};
+    QAction *desktopSettingsAction{nullptr};
+    QAction *refreshAction{nullptr};
+    QAction *sortName{nullptr};
+    QAction *sortTime{nullptr};
+    QAction *sortFileSize{nullptr};
+    QAction *sortFileType{nullptr};
     QFileSystemWatcher *fileSystemWatcher;
     bool m_isRefreash =false;
     QMutex m_mutex;
@@ -123,7 +195,6 @@ private :
     QAction *iconSmall;
     QAction *iconMedium;
     QAction *iconBig;
-    QAction *iconRefreash;
     int m_currentSize = 1;
 };
 

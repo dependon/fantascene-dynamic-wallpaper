@@ -31,6 +31,8 @@
 #include <QFileSystemModel>
 #include <QPaintEvent>
 #include <QPainter>
+#include <QPolygonF>
+#include <QPainterPath>
 #include <QScrollBar>
 #include <QDesktopServices>
 #include <QUrl>
@@ -65,9 +67,38 @@
 #include <QFileSystemWatcher>
 #include <QTimer>
 
-#define ICONSIZE_SMALL 90
+#define ICONSIZE_SMALL 100
 #define ICONSIZE_MEDIUM 140
 #define ICONSIZE_BIG 180
+
+// 主题图标兜底查找（freedesktop 命名）
+static QIcon themeIcon(const QStringList &names)
+{
+    for (const QString &name : names) {
+        QIcon icon = QIcon::fromTheme(name);
+        if (!icon.isNull()) {
+            return icon;
+        }
+    }
+    return QIcon();
+}
+
+// 删除项的警示红垃圾桶图标（设计稿 #E5484D）
+static QIcon dangerTrashIcon()
+{
+    QPixmap pm(64, 64);
+    pm.setDevicePixelRatio(2.0);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QPen(QColor(229, 72, 77), 2.2, Qt::SolidLine, Qt::RoundCap));
+    p.drawLine(7, 11, 25, 11);
+    p.drawRoundedRect(14, 5, 4, 5, 1, 1);
+    p.drawRoundedRect(9, 11, 14, 14, 2, 2);
+    p.drawLine(14, 15, 14, 21);
+    p.drawLine(18, 15, 18, 21);
+    return QIcon(pm);
+}
 
 QString IconView::readSettings(const QString &path, const QString &group, const QString &key)
 {
@@ -89,11 +120,8 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     this->viewport()->setStyleSheet("background-color:transparent");
 
     setStyleSheet("color: white;"
-                  "font-size:16px;"
-                  "background-color: transparent;"
-                  //"border: 1px black;"
-                  //"border-radius: 10px;"
-                  /*"padding: 2px 4px;"*/);
+                  "font-size:13px;"
+                  "background-color: transparent;");
 
     QScrollBar *scrollbar = new QScrollBar;
     scrollbar->setStyleSheet("QScrollBar"
@@ -163,298 +191,199 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     setMovement(QListView::Snap); //gird move
     setLayoutMode(QListView::Batched);
     setResizeMode(QListView::Adjust); //auto redo layout
-    setGridSize(QSize(ICONSIZE_SMALL, ICONSIZE_SMALL));
-    setIconSize(QSize(ICONSIZE_SMALL/2, ICONSIZE_SMALL/2));
-    m_currentSize = ICONSIZE_SMALL;
+    setGridSize(QSize(ICONSIZE_MEDIUM, ICONSIZE_MEDIUM));
+    setIconSize(QSize(ICONSIZE_MEDIUM/2, ICONSIZE_MEDIUM/2));
+    m_currentSize = ICONSIZE_MEDIUM;
     setUniformItemSizes(true); //same size for all items
     setSpacing(4);
     setViewMode(QListView::IconMode);
     selectionModel()->selectedIndexes();
     //setWordWrap(true);
 
+    // 悬停态需要鼠标跟踪（委托绘制使用 State_MouseOver）
+    setMouseTracking(true);
 
     setTextElideMode(Qt::ElideMiddle);
     setEditTriggers(QAbstractItemView::NoEditTriggers);
 
-    QMenu *viewMenu = new QMenu();
-    viewMenu->setWindowFlags(viewMenu->windowFlags() | Qt::FramelessWindowHint);
-    viewMenu->setAttribute(Qt::WA_TranslucentBackground);
-
-
-    QAction *openAction = new QAction(viewMenu);
-    openAction->setText(tr("Open"));
-    viewMenu->addAction(openAction);
-
-    m_openSelect = new QMenu(viewMenu);
-    //m_openSelect->setWindowFlags(m_openSelect->windowFlags() | Qt::FramelessWindowHint);
-    m_openSelect->setAttribute(Qt::WA_TranslucentBackground);
-    m_openSelect->setTitle(tr("Open With"));
-    viewMenu->addMenu(m_openSelect);
-
-    m_createNew = new QMenu(viewMenu);
-    //m_createNew->setWindowFlags(m_createNew->windowFlags() | Qt::FramelessWindowHint);
-    m_createNew->setAttribute(Qt::WA_TranslucentBackground);
-    m_createNew->setTitle(tr("New Built"));
-    viewMenu->addMenu(m_createNew);
-
-    //TODO: add open with...
-    QAction *selectAllAction = new QAction(viewMenu);
-    selectAllAction->setText(tr("Select all"));
-    selectAllAction->setShortcut(QKeySequence("Ctrl+A"));
-    viewMenu->addAction(selectAllAction);
-
-    QAction *terminalAction = new QAction(viewMenu);
-    terminalAction->setText(tr("Open Terminal"));
-    terminalAction->setShortcut(QKeySequence("Ctrl+Alt+T"));
-    viewMenu->addAction(terminalAction);
-
-
-    QAction *newFolderAction = new QAction(viewMenu);
-    newFolderAction->setText(tr("New Folder"));
-    newFolderAction->setShortcut(QKeySequence("Ctrl+Shift+A"));
-    viewMenu->addAction(newFolderAction);
-
-    QMenu *iconSortMenu = new QMenu(viewMenu);
-    iconSortMenu->setAttribute(Qt::WA_TranslucentBackground);
-    iconSortMenu->setTitle(tr("Sort Order"));
-    viewMenu->addMenu(iconSortMenu);
-
-    iconRefreash = new QAction(viewMenu);
-    iconRefreash->setText(tr("Refresh Sort"));
-    viewMenu->addAction(iconRefreash);
-
-    QAction *sortName = new QAction(iconSortMenu);
-    sortName->setText(tr("Name"));
-    iconSortMenu->addAction(sortName);
-
-    QAction *sortTime= new QAction(iconSortMenu);
-    sortTime->setText(tr("Change Date"));
-    iconSortMenu->addAction(sortTime);
-
-    QAction *sortFileSize= new QAction(iconSortMenu);
-    sortFileSize->setText(tr("File Size"));
-    iconSortMenu->addAction(sortFileSize);
-
-    QAction *sortFileType= new QAction(iconSortMenu);
-    sortFileType->setText(tr("File Type"));
-    iconSortMenu->addAction(sortFileType);
-
-    QMenu *iconSizeMenu = new QMenu(viewMenu);
-    iconSizeMenu->setAttribute(Qt::WA_TranslucentBackground);
-    iconSizeMenu->setTitle(tr("Icon Size"));
-    viewMenu->addMenu(iconSizeMenu);
-
-    iconSmall = new QAction(iconSizeMenu);
-    iconSmall->setText(tr("Small"));
-    iconSizeMenu->addAction(iconSmall);
-
-    iconMedium = new QAction(iconSizeMenu);
-    iconMedium->setText(tr("Medium"));
-    iconSizeMenu->addAction(iconMedium);
-
-    iconBig = new QAction(iconSizeMenu);
-    iconBig->setText(tr("Big"));
-    iconSizeMenu->addAction(iconBig);
-
-    viewMenu->addSeparator();
-
-    QAction *copyAction = new QAction(viewMenu);
-    copyAction->setText(tr("Copy"));
-    copyAction->setShortcut(QKeySequence("Ctrl+C"));
-    viewMenu->addAction(copyAction);
-
-    QAction *cutAction = new QAction(viewMenu);
-    cutAction->setText(tr("Cut"));
-    cutAction->setShortcut(QKeySequence("Ctrl+X"));
-    viewMenu->addAction(cutAction);
-
-    QAction *pasteAction = new QAction(viewMenu);
-    pasteAction->setText(tr("Paste"));
-    pasteAction->setShortcut(QKeySequence("Ctrl+V"));
-    viewMenu->addAction(pasteAction);
-
-    QAction *renameAction = new QAction(viewMenu);
-    renameAction->setText(tr("Rename"));
-    renameAction->setShortcut(QKeySequence("F2"));
-    viewMenu->addAction(renameAction);
-
-    QAction *trashAction = new QAction(viewMenu);
-    trashAction->setText(tr("Trash"));
-    trashAction->setShortcut(QKeySequence("Delete"));
-    viewMenu->addAction(trashAction);
-
-    QAction *wallpaperAction = new QAction(viewMenu);
-    wallpaperAction->setText(tr("Set Wallpaper"));
-    wallpaperAction->setShortcut(QKeySequence("F3"));
-    viewMenu->addAction(wallpaperAction);
-
-
-    //TODO: add show propertries action
-    setContextMenuPolicy(Qt::CustomContextMenu);
-
-    connect(this, &IconView::customContextMenuRequested, [ = ]() {
-        m_openSelect->clear();
-        m_createNew->clear();
-
-        QAction *newTXTction = new QAction(m_createNew);
-        newTXTction->setText(tr("New TXT"));
-        newTXTction->setShortcut(QKeySequence("Ctrl+Shift+B"));
-        m_createNew->addAction(newTXTction);
-        connect(newTXTction, &QAction::triggered, this, &IconView::slotsnewTxt);
-
-        if (!QApplication::clipboard()->mimeData()->hasUrls()) {
-            pasteAction->setEnabled(false);
-        } else {
-            pasteAction->setEnabled(true);
-        }
-        if (!indexAt(mLastPos).isValid()) {
-            clearSelection();
-            openAction->setEnabled(false);
-            trashAction->setEnabled(false);
-            m_openSelect->setEnabled(false);
-            copyAction->setEnabled(false);
-            cutAction->setEnabled(false);
-            renameAction->setEnabled(false);
-            m_createNew->setEnabled(true);
-            //新建
-            {
-                QString path = QDir::homePath()+"/.Templates";
-                QDir directory(path);
-                QStringList files = directory.entryList(QDir::Files);
-                for(QString file : files)
-                {
-                    QString usePath = path +"/"+file;
-
-                    QIcon icon = GioClass::getIcon(QFileInfo(usePath));
-                    QAction * action =new QAction(icon,file,nullptr);
-                    action->setData(usePath);
-                    m_createNew->addAction(action);
-                    connect(action, &QAction::triggered, this, &IconView::onNewActionTriggered);
-                }
-            }
-        } else {
-            openAction->setEnabled(true);
-            trashAction->setEnabled(true);
-            m_openSelect->setEnabled(true);
-            copyAction->setEnabled(true);
-            cutAction->setEnabled(true);
-            renameAction->setEnabled(false);
-            m_createNew->setEnabled(false);
-            if (selectedIndexes().count() == 1) {
-                QString fileName = selectedIndexes().first().data().toString();
-                if (!fileName.endsWith(".desktop")) {
-                    renameAction->setEnabled(true);
-                }
-
-                QModelIndexList indexes = selectedIndexes();
-                QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
-                for (int i = 0, imax = indexes.count(); i < imax; ++i) {
-                    if (model) {
-                        QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes[i]);
-                        QString fileName = model->filePath(sourceIndex);
-                        QString MIME = QMimeDatabase().mimeTypeForFile(fileName).name();
-
-                        QStringList canUse = GioClass::getCanUseApps(MIME);
-                        for(QString useFile : canUse)
-                        {
-                            QIcon icon = GioClass::getIcon(QFileInfo(useFile));
-                            QString name = GioClass::getDesktop2Name(useFile);
-                            QAction * action =new QAction(icon,name,nullptr);
-                            action->setData(useFile);
-                            m_openSelect->addAction(action);
-                            connect(action, &QAction::triggered, this, &IconView::onActionTriggered);
-                        }
-
-                        //other
-                        QAction * action =new QAction(tr("Select Other Application"),nullptr);
-                        m_openSelect->addAction(action);
-                        connect(action, &QAction::triggered, this, &IconView::onSetOhterActionTriggered);
-                    }
-                }
-            }
-        }
-        viewMenu->exec(QCursor::pos());
-    });
-
+    // ---------- 右键菜单（动作只创建一次，弹出时按 空白/文件 两套结构组装） ----------
+    openAction = new QAction(this);
+    openAction->setText(tr("Open") + "\tEnter");
+    openAction->setIcon(themeIcon(QStringList() << "document-open" << "document-open-recent"));
     connect(openAction, &QAction::triggered, this, &IconView::openFile);
-    connect(selectAllAction, &QAction::triggered,  this, &IconView::selectAll);
-    connect(copyAction, &QAction::triggered, this, &IconView::copyFile);
-    connect(cutAction, &QAction::triggered, this, &IconView::cutFile);
-    connect(pasteAction, &QAction::triggered, this, &IconView::pauseFile);
-    connect(renameAction, &QAction::triggered, this, &IconView::renameFile);
-    connect(trashAction, &QAction::triggered, this, &IconView::deleteFile);
-    connect(newFolderAction, &QAction::triggered, this, &IconView::slotsnewFolder);
 
-    connect(terminalAction, &QAction::triggered, this, &IconView::slotsopenTerminal);
+    m_openSelect = new DesktopMenu(this);
+    m_openSelect->setTitle(tr("Open With"));
+    m_openSelect->setIcon(themeIcon(QStringList() << "document-open-recent" << "application-x-executable"));
+
+    copyAction = new QAction(this);
+    copyAction->setText(tr("Copy") + "\tCtrl+C");
+    copyAction->setShortcut(QKeySequence("Ctrl+C"));
+    copyAction->setIcon(themeIcon(QStringList() << "edit-copy"));
+    connect(copyAction, &QAction::triggered, this, &IconView::copyFile);
+
+    cutAction = new QAction(this);
+    cutAction->setText(tr("Cut") + "\tCtrl+X");
+    cutAction->setShortcut(QKeySequence("Ctrl+X"));
+    cutAction->setIcon(themeIcon(QStringList() << "edit-cut"));
+    connect(cutAction, &QAction::triggered, this, &IconView::cutFile);
+
+    pasteAction = new QAction(this);
+    pasteAction->setText(tr("Paste") + "\tCtrl+V");
+    pasteAction->setShortcut(QKeySequence("Ctrl+V"));
+    pasteAction->setIcon(themeIcon(QStringList() << "edit-paste"));
+    connect(pasteAction, &QAction::triggered, this, &IconView::pauseFile);
+
+    renameAction = new QAction(this);
+    renameAction->setText(tr("Rename") + "\tF2");
+    renameAction->setShortcut(QKeySequence("F2"));
+    renameAction->setIcon(themeIcon(QStringList() << "edit-rename" << "document-edit-sign" << "accessories-text-editor"));
+    connect(renameAction, &QAction::triggered, this, &IconView::renameFile);
+
+    trashAction = new QAction(this);
+    trashAction->setText(tr("Delete") + "\tDel");
+    trashAction->setShortcut(QKeySequence("Delete"));
+    trashAction->setIcon(dangerTrashIcon());
+    connect(trashAction, &QAction::triggered, this, &IconView::deleteFile);
+
+    wallpaperAction = new QAction(this);
+    wallpaperAction->setText(tr("Set Wallpaper") + "\tF3");
+    wallpaperAction->setShortcut(QKeySequence("F3"));
+    wallpaperAction->setIcon(themeIcon(QStringList() << "preferences-desktop-wallpaper" << "video-display" << "wallpaper"));
+    connect(wallpaperAction, &QAction::triggered, this, &IconView::slotsWallpaperAction);
+
+    propertiesAction = new QAction(this);
+    propertiesAction->setText(tr("Properties"));
+    propertiesAction->setIcon(themeIcon(QStringList() << "document-properties" << "dialog-information"));
+    connect(propertiesAction, &QAction::triggered, this, &IconView::showProperties);
+
+    desktopSettingsAction = new QAction(this);
+    desktopSettingsAction->setText(tr("Desktop Settings..."));
+    desktopSettingsAction->setIcon(themeIcon(QStringList() << "preferences-desktop" << "preferences-system" << "applications-system"));
+    connect(desktopSettingsAction, &QAction::triggered, this, &IconView::slotsDesktopSettings);
+
+    refreshAction = new QAction(this);
+    refreshAction->setText(tr("Refresh") + "\tF5");
+    refreshAction->setShortcut(QKeySequence("F5"));
+    refreshAction->setIcon(themeIcon(QStringList() << "view-refresh" << "refresh"));
+    connect(refreshAction, &QAction::triggered, this, &IconView::onIconRefreash);
+
+    // 视图子菜单：大小三档（勾选态）
+    m_viewSizeMenu = new DesktopMenu(this);
+    m_viewSizeMenu->setTitle(tr("View"));
+    m_viewSizeMenu->setIcon(themeIcon(QStringList() << "view-list-icons" << "preferences-desktop-display" << "video-display"));
+
+    iconBig = new QAction(m_viewSizeMenu);
+    iconBig->setText(tr("Large Icons"));
+    m_viewSizeMenu->addAction(iconBig);
+
+    iconMedium = new QAction(m_viewSizeMenu);
+    iconMedium->setText(tr("Medium Icons"));
+    m_viewSizeMenu->addAction(iconMedium);
+
+    iconSmall = new QAction(m_viewSizeMenu);
+    iconSmall->setText(tr("Small Icons"));
+    m_viewSizeMenu->addAction(iconSmall);
+
+    iconSmall->setCheckable(true);
+    iconMedium->setCheckable(true);
+    iconBig->setCheckable(true);
+
     connect(iconSmall, &QAction::triggered, this, &IconView::slotsIconSizeSmall);
     connect(iconMedium, &QAction::triggered, this, &IconView::slotsIconSizeMedium);
     connect(iconBig, &QAction::triggered, this, &IconView::slotsIconSizeBig);
 
-    connect(wallpaperAction, &QAction::triggered, this, &IconView::slotsWallpaperAction);
-    connect(this, &IconView::doubleClicked, this, &IconView::openFile);
+    // 排序子菜单（勾选态）
+    m_sortMenu = new DesktopMenu(this);
+    m_sortMenu->setTitle(tr("Sort Order"));
+    m_sortMenu->setIcon(themeIcon(QStringList() << "view-sort-ascending" << "view-sort" << "view-list-sort"));
+
+    sortName = new QAction(m_sortMenu);
+    sortName->setText(tr("Name"));
+    m_sortMenu->addAction(sortName);
+
+    sortTime = new QAction(m_sortMenu);
+    sortTime->setText(tr("Change Date"));
+    m_sortMenu->addAction(sortTime);
+
+    sortFileSize = new QAction(m_sortMenu);
+    sortFileSize->setText(tr("File Size"));
+    m_sortMenu->addAction(sortFileSize);
+
+    sortFileType = new QAction(m_sortMenu);
+    sortFileType->setText(tr("File Type"));
+    m_sortMenu->addAction(sortFileType);
 
     sortName->setData(Qt::DisplayRole);
     sortTime->setData(Qt::UserRole + 1);
     sortFileSize->setData(Qt::UserRole + 2);
     sortFileType->setData(Qt::UserRole + 3);
 
+    sortName->setCheckable(true);
+    sortTime->setCheckable(true);
+    sortFileSize->setCheckable(true);
+    sortFileType->setCheckable(true);
+
     connect(sortName, &QAction::triggered, this, &IconView::slotsSort);
     connect(sortTime, &QAction::triggered, this, &IconView::slotsSort);
     connect(sortFileSize, &QAction::triggered, this, &IconView::slotsSort);
     connect(sortFileType, &QAction::triggered, this, &IconView::slotsSort);
-    connect(sortFileType, &QAction::triggered, this, &IconView::slotsSort);
 
+    // 新建子菜单（弹出时按模板动态填充）
+    m_createNew = new DesktopMenu(this);
+    m_createNew->setTitle(tr("New Built"));
+    m_createNew->setIcon(themeIcon(QStringList() << "folder-new" << "document-new"));
 
-    connect(iconRefreash, &QAction::triggered, this, &IconView::onIconRefreash);
+    m_menu = new DesktopMenu(this);
+    m_menu->markDanger(trashAction);
 
-    iconSmall->setCheckable(true);
-    iconMedium->setCheckable(true);
-    iconBig->setCheckable(true);
+    //TODO: add show propertries action
+    setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(this, &IconView::customContextMenuRequested, this, &IconView::showContextMenu);
+
+    connect(this, &IconView::doubleClicked, this, &IconView::openFile);
+    connect(this, &QListView::indexesMoved, this, &IconView::onindexesMoved);
 
     m_rootPath = rootPath;
 
-    if(IniManager::instance()->contains("WallPaper/IconSize"))
-    {
-        int iconSize = IniManager::instance()->value("WallPaper/IconSize").toInt();
-        if(iconSize>10)
-        {
-            if(iconSize == ICONSIZE_SMALL)
-            {
-                iconSmall->setChecked(true);
-                m_currentSize = ICONSIZE_SMALL;
-            }
-            else if(iconSize == ICONSIZE_MEDIUM)
-            {
-                iconMedium->setChecked(true);
-                m_currentSize = ICONSIZE_MEDIUM;
-            }
-            else if(iconSize == ICONSIZE_BIG)
-            {
-                iconBig->setChecked(true);
-                m_currentSize = ICONSIZE_BIG;
-            }
-            setGridSize(QSize(iconSize, iconSize));
-            setIconSize(QSize(iconSize/2, iconSize/2));
-            m_currentSize = iconSize;
+    // 图标三档：大 180 / 中 140 / 小 100，默认中档；兼容旧配置值
+    int iconSize = ICONSIZE_MEDIUM;
+    if (IniManager::instance()->contains("WallPaper/IconSize")) {
+        int storedSize = IniManager::instance()->value("WallPaper/IconSize").toInt();
+        if (storedSize > 10) {
+            iconSize = storedSize;
         }
     }
+    if (iconSize != ICONSIZE_SMALL && iconSize != ICONSIZE_MEDIUM && iconSize != ICONSIZE_BIG) {
+        iconSize = iconSize > 160 ? ICONSIZE_BIG : (iconSize > 110 ? ICONSIZE_MEDIUM : ICONSIZE_SMALL);
+        IniManager::instance()->setValue("WallPaper/IconSize", iconSize);
+    }
+    m_currentSize = iconSize;
+    setGridSize(QSize(iconSize, iconSize));
+    setIconSize(QSize(iconSize / 2, iconSize / 2));
+    iconSmall->setChecked(iconSize == ICONSIZE_SMALL);
+    iconMedium->setChecked(iconSize == ICONSIZE_MEDIUM);
+    iconBig->setChecked(iconSize == ICONSIZE_BIG);
 
-    if(IniManager::instance()->contains("WallPaper/SortFilter"))
-    {
-        int iSortFilter = IniManager::instance()->value("WallPaper/SortFilter").toInt();
-        if(iSortFilter>=0)
-        {
-            m_proxyModel->setSortRole(iSortFilter);
+    // 排序角色（默认按修改日期）
+    int iSortFilter = Qt::UserRole + 1;
+    if (IniManager::instance()->contains("WallPaper/SortFilter")) {
+        int storedFilter = IniManager::instance()->value("WallPaper/SortFilter").toInt();
+        if (storedFilter >= 0) {
+            m_proxyModel->setSortRole(storedFilter);
+            iSortFilter = storedFilter;
         }
     }
     else
     {
-        m_proxyModel->setSortRole(Qt::UserRole + 1);
+        m_proxyModel->setSortRole(iSortFilter);
     }
+    sortName->setChecked(iSortFilter == (int)Qt::DisplayRole);
+    sortTime->setChecked(iSortFilter == Qt::UserRole + 1);
+    sortFileSize->setChecked(iSortFilter == Qt::UserRole + 2);
+    sortFileType->setChecked(iSortFilter == Qt::UserRole + 3);
 
     startFileSystemWatcher();
-
-    connect(this,&QListView::indexesMoved,this,&IconView::onindexesMoved);
 
     loadDragPositions();
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -464,6 +393,166 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
 IconView::~IconView()
 {
 
+}
+
+// ================= 右键菜单组装：空白处 / 文件两套结构 =================
+void IconView::showContextMenu()
+{
+    m_createNew->clear();
+    m_openSelect->clear();
+
+    // 新建：文件夹 / 文本文档 / 模板
+    QAction *newFolderAction = new QAction(m_createNew);
+    newFolderAction->setText(tr("New Folder"));
+    newFolderAction->setIcon(themeIcon(QStringList() << "folder-new"));
+    connect(newFolderAction, &QAction::triggered, this, &IconView::slotsnewFolder);
+    m_createNew->addAction(newFolderAction);
+
+    QAction *newTXTction = new QAction(m_createNew);
+    newTXTction->setText(tr("New Text Document"));
+    newTXTction->setIcon(themeIcon(QStringList() << "text-x-generic" << "document-new"));
+    connect(newTXTction, &QAction::triggered, this, &IconView::slotsnewTxt);
+    m_createNew->addAction(newTXTction);
+
+    {
+        QString path = QDir::homePath()+"/.Templates";
+        QDir directory(path);
+        QStringList files = directory.entryList(QDir::Files);
+        if (!files.isEmpty()) {
+            m_createNew->addSeparator();
+            for(QString file : files)
+            {
+                QString usePath = path +"/"+file;
+
+                QIcon icon = GioClass::getIcon(QFileInfo(usePath));
+                QAction * action =new QAction(icon,file,nullptr);
+                action->setData(usePath);
+                m_createNew->addAction(action);
+                connect(action, &QAction::triggered, this, &IconView::onNewActionTriggered);
+            }
+        }
+    }
+
+    pasteAction->setEnabled(QApplication::clipboard()->mimeData()->hasUrls());
+    renameAction->setEnabled(false);
+    propertiesAction->setEnabled(false);
+    m_createNew->setEnabled(true);
+    m_openSelect->setEnabled(true);
+
+    if (!indexAt(mLastPos).isValid()) {
+        clearSelection();
+
+        // 空白处菜单：刷新 / 视图 / 排序方式 / 新建 / 粘贴 / 桌面设置
+        m_menu->clear();
+        m_menu->addAction(refreshAction);
+        m_menu->addSeparator();
+        m_menu->addAction(m_viewSizeMenu->menuAction());
+        m_menu->addAction(m_sortMenu->menuAction());
+        m_menu->addAction(m_createNew->menuAction());
+        m_menu->addSeparator();
+        m_menu->addAction(pasteAction);
+        m_menu->addSeparator();
+        m_menu->addAction(desktopSettingsAction);
+    } else {
+        openAction->setEnabled(true);
+        trashAction->setEnabled(true);
+        m_openSelect->setEnabled(true);
+        copyAction->setEnabled(true);
+        cutAction->setEnabled(true);
+        m_createNew->setEnabled(false);
+        if (selectedIndexes().count() == 1) {
+            QString fileName = selectedIndexes().first().data().toString();
+            if (!fileName.endsWith(".desktop")) {
+                renameAction->setEnabled(true);
+            }
+            propertiesAction->setEnabled(true);
+
+            QModelIndexList indexes = selectedIndexes();
+            QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+            for (int i = 0, imax = indexes.count(); i < imax; ++i) {
+                if (model) {
+                    QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes[i]);
+                    QString fileName2 = model->filePath(sourceIndex);
+                    QString MIME = QMimeDatabase().mimeTypeForFile(fileName2).name();
+
+                    QStringList canUse = GioClass::getCanUseApps(MIME);
+                    for(QString useFile : canUse)
+                    {
+                        QIcon icon = GioClass::getIcon(QFileInfo(useFile));
+                        QString name = GioClass::getDesktop2Name(useFile);
+                        QAction * action =new QAction(icon,name,nullptr);
+                        action->setData(useFile);
+                        m_openSelect->addAction(action);
+                        connect(action, &QAction::triggered, this, &IconView::onActionTriggered);
+                    }
+
+                    //other
+                    QAction * action =new QAction(tr("Select Other Application"),nullptr);
+                    m_openSelect->addAction(action);
+                    connect(action, &QAction::triggered, this, &IconView::onSetOhterActionTriggered);
+                }
+            }
+        }
+
+        // 文件菜单：打开 / 打开方式 / 剪切 / 复制 / 粘贴 / 重命名 / 删除 / 设为壁纸 / 属性
+        m_menu->clear();
+        m_menu->addAction(openAction);
+        m_menu->addAction(m_openSelect->menuAction());
+        m_menu->addSeparator();
+        m_menu->addAction(cutAction);
+        m_menu->addAction(copyAction);
+        m_menu->addAction(pasteAction);
+        m_menu->addSeparator();
+        m_menu->addAction(renameAction);
+        m_menu->addAction(trashAction);
+        m_menu->addSeparator();
+        m_menu->addAction(wallpaperAction);
+        m_menu->addAction(propertiesAction);
+    }
+    m_menu->exec(QCursor::pos());
+}
+
+void IconView::slotsDesktopSettings()
+{
+    // 直达主设置窗口
+    Q_EMIT dApp->sigActiveWindow();
+}
+
+void IconView::showProperties()
+{
+    QModelIndexList indexes = selectedIndexes();
+    if (indexes.isEmpty()) {
+        return;
+    }
+    QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+    if (!model) {
+        return;
+    }
+    QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes.first());
+    QFileInfo info(model->filePath(sourceIndex));
+
+    QString sizeStr;
+    QString typeStr;
+    if (info.isDir()) {
+        typeStr = tr("Folder");
+        int count = QDir(info.filePath()).entryList(QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot).count();
+        sizeStr = tr("%1 items").arg(QString::number(count));
+    } else {
+        typeStr = QMimeDatabase().mimeTypeForFile(info.filePath()).comment();
+        if (typeStr.isEmpty()) {
+            typeStr = info.suffix().toUpper();
+        }
+        double kb = info.size() / 1024.0;
+        sizeStr = kb >= 1024 ? QString::number(kb / 1024.0, 'f', 2) + " MB"
+                             : QString::number(kb, 'f', 1) + " KB";
+    }
+
+    QString body = tr("Name") + ": " + info.fileName() + "\n"
+                 + tr("Type") + ": " + typeStr + "\n"
+                 + tr("Size") + ": " + sizeStr + "\n"
+                 + tr("Location") + ": " + info.absolutePath() + "\n"
+                 + tr("Modified") + ": " + info.lastModified().toString("yyyy-MM-dd HH:mm");
+    QMessageBox::information(this, tr("Properties"), body);
 }
 
 void IconView::onActionTriggered()
@@ -782,29 +871,6 @@ void IconView::doItemsLayout()
 {
     qDebug()<< "refreash";
     QStringList filePaths = dragPositions.keys();
-//    for(int i =0 ; i< filePaths.count();i++)
-//    {
-//        QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
-//        QString filePath = filePaths.at(i);
-//        QModelIndex index = m_proxyModel->mapFromSource(model->index(filePath));
-//        int maxCount = model->rowCount(m_rootIndex);
-//        QModelIndex targetIndex = model->index(maxCount - 1 -i,0,m_rootIndex);
-//        if (targetIndex.isValid() && index.isValid())
-//        {
-//            // 获取当前位置和目标位置的行号和列号
-//            int currentRow = index.row();
-//            int targetRow = targetIndex.row();
-//            if(currentRow != targetRow)
-//            {
-////                // 移动索引
-////                model->beginMoveRows(QModelIndex(), currentRow, currentRow, QModelIndex(), targetRow);
-////                model->endMoveRows();
-////                model->changePersistentIndex(index.parent(),targetIndex.parent());
-////                model->moveRow(index.parent(),currentRow,targetIndex.parent(),targetRow);
-
-//            }
-//        }
-//    }
 
     QListView::doItemsLayout();
 
@@ -955,21 +1021,6 @@ void IconView::slotsnewTxt()
                 qDebug() << "打开失败";
             }
             a.close();
-
-//            // 在新文件夹中选中并显示新建文件夹
-//            QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
-//            if (model) {
-//                QModelIndex index = indexAt(QCursor::pos());
-
-//                model->mkdir(index, name);
-//                // 重新设置根目录路径以刷新数据
-//                QString rootPath = model->rootPath();
-//                model->setRootPath(rootPath);
-
-//                QModelIndex sourceIndex = m_proxyModel->mapToSource(model->index(name));
-//                setCurrentIndex(sourceIndex);
-//                scrollTo(sourceIndex);
-//            }
             i = 100;
             break;
         }
@@ -1094,6 +1145,10 @@ void IconView::slotsSort()
     if (action) {
         m_proxyModel->setSortRole(action->data().toInt());
         IniManager::instance()->setValue("WallPaper/SortFilter",action->data().toInt());
+        sortName->setChecked(action == sortName);
+        sortTime->setChecked(action == sortTime);
+        sortFileSize->setChecked(action == sortFileSize);
+        sortFileType->setChecked(action == sortFileType);
     }
 
 }
@@ -1218,10 +1273,143 @@ void IconView::keyPressEvent(QKeyEvent *event)
         slotsnewTxt();
     } else if ((event->modifiers() & Qt::ControlModifier) && event->key() == Qt::Key_A) {
         selectAll();
+    } else if ((event->modifiers() & Qt::ControlModifier) && (event->modifiers() & Qt::AltModifier) && event->key() == Qt::Key_T) {
+        slotsopenTerminal();
+    } else if (event->key() == Qt::Key_F5) {
+        onIconRefreash();
     } else if (event->key() == Qt::Key_Enter ||  event->key() == Qt::Key_Return ) {
         openFile();
     }
     else {
         return QListView::keyPressEvent(event);
+    }
+}
+
+// ================= 自绘右键菜单实现（与 Spark-Hub v2 设计语言对齐） =================
+DesktopMenu::DesktopMenu(QWidget *parent)
+    : QMenu(parent)
+{
+    setWindowFlags(windowFlags() | Qt::FramelessWindowHint);
+    setAttribute(Qt::WA_TranslucentBackground);
+    setStyle(new DesktopMenuStyle);
+}
+
+void DesktopMenu::markDanger(QAction *action)
+{
+    if (action) {
+        m_dangerActions.insert(action);
+    }
+}
+
+void DesktopMenu::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event)
+    QPainter p(this);
+    p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+
+    // 浅/深主题（跟随 qApp->sparkDark，由 MainQss-DarkTheme 联动）
+    const bool dark = qApp->property("sparkDark").toBool();
+    const QColor bgColor       = dark ? QColor(23, 29, 44, 247)    : QColor(255, 255, 255, 247);
+    const QColor borderColor   = dark ? QColor(255, 255, 255, 20)  : QColor(15, 23, 42, 18);
+    const QColor textColor     = dark ? QColor(230, 234, 242)      : QColor(15, 23, 42);
+    const QColor dimColor      = dark ? QColor(94, 106, 130)       : QColor(148, 163, 184);
+    const QColor shortcutColor = dark ? QColor(94, 106, 130)       : QColor(148, 163, 184);
+    const QColor sepColor      = dark ? QColor(255, 255, 255, 23)  : QColor(15, 23, 42, 20);
+    const QColor hoverBg       = QColor(79, 107, 255, 26);
+    const QColor hoverText     = QColor(79, 107, 255);
+    const QColor dangerColor   = QColor(229, 72, 77);
+
+    // 背景：圆角 12 + 细描边
+    QPainterPath bgPath;
+    bgPath.addRoundedRect(rect().adjusted(0, 0, -1, -1), 12, 12);
+    p.fillPath(bgPath, bgColor);
+    p.setPen(QPen(borderColor, 1));
+    p.drawPath(bgPath);
+
+    QFont itemFont = font();
+    itemFont.setPixelSize(13);
+    p.setFont(itemFont);
+
+    for (QAction *action : actions()) {
+        if (!action->isVisible()) {
+            continue;
+        }
+        const QRect r = actionGeometry(action);
+        if (r.height() <= 0) {
+            continue;
+        }
+        if (action->isSeparator()) {
+            p.fillRect(r.x() + 8, r.y() + r.height() / 2, r.width() - 16, 1, sepColor);
+            continue;
+        }
+
+        const bool active = (action == activeAction()) && action->isEnabled();
+        const bool danger = m_dangerActions.contains(action);
+        const bool disabled = !action->isEnabled();
+
+        const QColor color2 = disabled ? dimColor
+                            : danger   ? dangerColor
+                            : active   ? hoverText : textColor;
+        const QColor shortcutColor2 = disabled ? dimColor : shortcutColor;
+
+        // 悬停底板：品牌蓝 10%，危险项红 10%
+        if (active) {
+            QPainterPath pillPath;
+            pillPath.addRoundedRect(r.adjusted(4, 1, -4, -1), 8, 8);
+            p.fillPath(pillPath, danger ? QColor(229, 72, 77, 26) : hoverBg);
+        }
+
+        // 勾选态（视图 / 排序）
+        if (action->isCheckable()) {
+            p.save();
+            QFont checkFont = itemFont;
+            checkFont.setPixelSize(12);
+            checkFont.setBold(action->isChecked());
+            p.setFont(checkFont);
+            p.setPen(action->isChecked() ? hoverText : color2);
+            p.drawText(QRect(r.x() + 6, r.y(), 18, r.height()), Qt::AlignCenter,
+                       action->isChecked() ? QStringLiteral("✓") : QString());
+            p.restore();
+        }
+
+        // 图标
+        if (!action->icon().isNull()) {
+            QRect iconRect(r.x() + 8, r.y(), 16, r.height());
+            if (action->isCheckable()) {
+                iconRect.moveLeft(r.x() + 26);
+            }
+            action->icon().paint(&p, iconRect, Qt::AlignCenter, QIcon::Normal);
+        }
+
+        // 文字 / 快捷键
+        QString text = action->text();
+        QString shortcut;
+        const int tabPos = text.indexOf('\t');
+        if (tabPos >= 0) {
+            shortcut = text.mid(tabPos + 1);
+            text = text.left(tabPos);
+        }
+
+        const int textLeft = r.x() + 34;
+        p.setPen(color2);
+        p.setFont(itemFont);
+        p.drawText(QRect(textLeft, r.y(), r.width() - textLeft - (action->menu() ? 24 : 12), r.height()),
+                   Qt::AlignVCenter | Qt::AlignLeft, text);
+
+        if (!shortcut.isEmpty()) {
+            p.setPen(shortcutColor2);
+            p.drawText(r.adjusted(0, 0, -10, 0), Qt::AlignVCenter | Qt::AlignRight, shortcut);
+        }
+
+        // 子菜单箭头
+        if (action->menu()) {
+            const qreal cx = r.right() - 11;
+            const qreal cy = r.center().y();
+            QPolygonF arrow;
+            arrow << QPointF(cx - 2.5, cy - 4) << QPointF(cx + 2.5, cy) << QPointF(cx - 2.5, cy + 4);
+            p.setPen(Qt::NoPen);
+            p.setBrush(color2);
+            p.drawPolygon(arrow);
+        }
     }
 }
