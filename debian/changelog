@@ -1,3 +1,31 @@
+fantascene-dynamic-wallpaper (2.1.7-9) unstable; urgency=medium
+
+  * Desktop icons phase 1-3 feature completion and reliability fixes:
+    type-ahead search (plain typing selects matching icon, CJK aware),
+    icon position memory across restarts (display-name based restore,
+    robust against QFileSystemModel::index() path lookup failures),
+    change-wallpaper entry, paste clipboard image as Screenshot_*.png,
+    delete with confirmation dialog + Ctrl+Z undo via GIO trash,
+    multi-select aggregated properties, Ctrl+wheel icon zoom (80-240
+    clamped, persisted), icon text color 3-mode (auto by background
+    luminance / light / dark), desktop action registry
+    (~/.config/.../desktop-actions/*.desktop, blank/file scope),
+    create-new from ~/Templates
+  * Fix SIGSEGV in deleteFile(): QSet built from iterators of two
+    different temporary entryList() containers
+  * Fix .trashinfo parsing grabbing DeletionDate into restored file
+    name (line-based Path= extraction, percent-decoded)
+  * tst_iconviewkeys: fix glib signals macro clash via no_keywords,
+    link Application moc + dtor stub; full suite 64 tests passing
+  * Reflowed context menus: blank-desktop (refresh/view/sort/new/
+    paste/undo/custom actions/change wallpaper/settings) and file
+    (open/open-with/cut/copy/paste/rename/delete/wallpaper/custom/
+    properties)
+
+
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 14:00:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-8) unstable; urgency=medium
 
   * Retranslate all 29 translation files following zh_CN wording:

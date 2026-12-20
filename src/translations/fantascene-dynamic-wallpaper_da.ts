@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>Åbn</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>Åbn med</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>Slet</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>Fortryd sletning</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>Skift baggrund</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>Egenskaber</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>Skrivebordsindstillinger…</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>Opdater</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>Vis</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>Store ikoner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>Mellemstore ikoner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>Små ikoner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>Ikontekstfarve</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>Lys</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>Mørk</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>Ny</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>Nyt tekstdokument</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">Åbn terminal</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>Ny mappe</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>Sortering</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">Opdater sortering</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>Ændringsdato</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>Filstørrelse</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>Filtype</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">Stor</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>Kopiér</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>Klip</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>Sæt ind</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>Omdøb</translation>
     </message>
@@ -248,7 +281,7 @@
         <translation type="vanished">Papirkurv</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
         <translation>Anvend som baggrundsbillede</translation>
     </message>
@@ -257,47 +290,81 @@
         <translation type="vanished">Ny TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
         <translation>Vælg andet program</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>Mapper</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>Filer</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>Mappe</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>%1 elementer</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>Samlet størrelse</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>Størrelse</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>Placering</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>Ændret</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>Vælg program</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>Skærmbillede</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>Flyt %1 elementer til papirkurven?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>Flyt 1 element til papirkurven?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>Ny TXT</translation>
     </message>

@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>Otevřít</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>Otevřít pomocí</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>Smazat</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>Zpět odstranění</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>Změnit tapetu</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>Vlastnosti</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>Nastavení plochy…</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>Aktualizovat</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>Zobrazení</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>Velké ikony</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>Střední ikony</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>Malé ikony</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>Barva textu ikon</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>Automaticky</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>Světlá</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>Tmavá</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>Nový</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>Nový textový dokument</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">Otevřít terminál</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>Nová složka</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>Řadit podle</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">Obnovit řazení</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>Datum změny</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>Velikost souboru</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>Typ souboru</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">Velký</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>Kopírovat</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>Vyjmout</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>Vložit</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>Přejmenovat</translation>
     </message>
@@ -248,7 +281,7 @@
         <translation type="vanished">Koš</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
         <translation>Nastavit jako tapetu</translation>
     </message>
@@ -257,47 +290,81 @@
         <translation type="vanished">Nový TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
         <translation>Vybrat jinou aplikaci</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>Složky</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>Soubory</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>Složka</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>Položek: %1</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>Celková velikost</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>Velikost</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>Umístění</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>Změněno</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>Vyberte aplikaci</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>Snímek obrazovky</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>Přesunout %1 položek do koše?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>Přesunout 1 položku do koše?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>Nový TXT</translation>
     </message>

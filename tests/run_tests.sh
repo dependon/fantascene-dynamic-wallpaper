@@ -13,7 +13,7 @@ cd "$BUILD"
 make -j"$(nproc 2>/dev/null || echo 2)"
 
 failed=0
-for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient; do
+for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient tst_desktoputils tst_iconviewkeys; do
     bin="$BUILD/$t/$t"
     if [ ! -x "$bin" ]; then
         echo "FAIL: missing test binary $bin" >&2
@@ -22,7 +22,7 @@ for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadc
     fi
     tmpHome=$(mktemp -d)
     echo "================ $t ================"
-    if ! env -u XDG_CURRENT_DESKTOP HOME="$tmpHome" LC_ALL=C "$bin"; then
+    if ! env -u XDG_CURRENT_DESKTOP HOME="$tmpHome" LC_ALL=C QT_QPA_PLATFORM=offscreen "$bin"; then
         failed=1
     fi
     rm -rf "$tmpHome"

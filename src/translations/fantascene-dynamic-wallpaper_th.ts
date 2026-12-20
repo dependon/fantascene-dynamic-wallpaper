@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>เปิด</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>เปิดด้วยแอป</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>ลบ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>เลิกทำการลบ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>เปลี่ยนภาพพื้นหลัง</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>คุณสมบัติ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>ตั้งค่าเดสก์ท็อป…</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>รีเฟรช</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>มุมมอง</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>ไอคอนใหญ่</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>ไอคอนกลาง</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>ไอคอนเล็ก</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>สีตัวอักษรของไอคอน</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>สว่าง</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>มืด</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>สร้างใหม่</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>เอกสารข้อความใหม่</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">เปิดเทอร์มินัล</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>โฟลเดอร์ใหม่</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>จัดเรียงตาม</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">รีเฟรชเรียงลำดับ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>ชื่อ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>วันที่แก้ไข</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>ขนาดไฟล์</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>ประเภทไฟล์</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">ใหญ่</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>คัดลอก</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>ตัด</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>วาง</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>เปลี่ยนชื่อ</translation>
     </message>
@@ -248,7 +281,7 @@
         <translation type="vanished">ถังขยะ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
         <translation>ตั้งเป็นวอลเปเปอร์</translation>
     </message>
@@ -257,47 +290,81 @@
         <translation type="vanished">TXT ใหม่</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
         <translation>เลือกแอปอื่น</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>โฟลเดอร์</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>ไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>โฟลเดอร์</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>%1 รายการ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>ประเภท</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>ขนาดรวม</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>ขนาด</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>ตำแหน่งที่เก็บ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>แก้ไขล่าสุด</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>เลือกแอป</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>ภาพหน้าจอ</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>ย้าย %1 รายการไปถังขยะ?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>ย้าย 1 รายการไปถังขยะ?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>TXT ใหม่</translation>
     </message>

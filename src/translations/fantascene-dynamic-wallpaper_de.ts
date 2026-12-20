@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>Öffnen mit</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>Löschen rückgängig machen</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>Hintergrundbild wechseln</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>Eigenschaften</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>Desktopeinstellungen …</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>Aktualisieren</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>Ansicht</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>Große Symbole</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>Mittlere Symbole</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>Kleine Symbole</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>Symboltextfarbe</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>Hell</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>Dunkel</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>Neu</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>Neues Textdokument</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">Terminal öffnen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>Neuer Ordner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>Sortierung</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">Sortieren auffrischen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>Änderungsdatum</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>Dateigröße</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>Dateityp</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">Groß</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>Kopieren</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>Ausschneiden</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>Einfügen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>Umbenennen</translation>
     </message>
@@ -248,7 +281,7 @@
         <translation type="vanished">Papierkorb</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
         <translation>Als Hintergrundbild festlegen</translation>
     </message>
@@ -257,47 +290,81 @@
         <translation type="vanished">TXT neu</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
         <translation>Andere Anwendung wählen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>Ordner</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>Dateien</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>Ordner</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>%1 Elemente</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>Gesamtgröße</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>Größe</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>Speicherort</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>Geändert</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>Anwendung wählen</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>Screenshot</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>%1 Elemente in den Papierkorb verschieben?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>1 Element in den Papierkorb verschieben?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>Neue TXT</translation>
     </message>

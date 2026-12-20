@@ -87,7 +87,7 @@
     <message>
         <location filename="../help/helpdialog.cpp" line="77"/>
         <source>最新版下载</source>
-        <translation>Scarica l'ultima versione</translation>
+        <translation>Scarica l&apos;ultima versione</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="79"/>
@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>Apri</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>Apri con</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>Annulla eliminazione</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>Cambia sfondo</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>Proprietà</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>Impostazioni desktop…</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>Aggiorna</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>Vista</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>Icone grandi</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>Icone medie</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>Icone piccole</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>Colore testo icone</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>Automatico</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>Chiaro</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>Scuro</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>Nuovo</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>Nuovo documento di testo</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">Apri terminale</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>Nuova cartella</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>Ordina per</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">Aggiorna ordinamento</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>Data di modifica</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>Dimensione file</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>Tipo di file</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">Grande</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>Copia</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>Taglia</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>Incolla</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>Rinomina</translation>
     </message>
@@ -248,7 +281,7 @@
         <translation type="vanished">Cestino</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
         <translation>Imposta come sfondo</translation>
     </message>
@@ -257,47 +290,81 @@
         <translation type="vanished">Nuovo TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
-        <translation>Scegli un'altra applicazione</translation>
+        <translation>Scegli un&apos;altra applicazione</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>Cartelle</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>File</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>Cartella</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>%1 elementi</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>Dimensione totale</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>Dimensione</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>Percorso</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>Modificato</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>Scegli applicazione</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>Screenshot</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>Spostare %1 elementi nel cestino?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>Spostare 1 elemento nel cestino?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>Nuovo TXT</translation>
     </message>
@@ -651,7 +718,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation>I contenuti sopra indicati provengono da Internet. Se un contenuto viola i tuoi diritti, scrivi a liuminghang0821@gmail.com oppure a 523633637@qq.com per richiederne la rimozione. Ci scusiamo per l'inconveniente.</translation>
+        <translation>I contenuti sopra indicati provengono da Internet. Se un contenuto viola i tuoi diritti, scrivi a liuminghang0821@gmail.com oppure a 523633637@qq.com per richiederne la rimozione. Ci scusiamo per l&apos;inconveniente.</translation>
     </message>
     <message>
         <source>Name</source>
@@ -1008,7 +1075,7 @@
     <message>
         <location filename="../main.cpp" line="236"/>
         <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
-        <translation>Il compositor Wayland attuale non fornisce zwlr_layer_shell_v1. Le superfici degli sfondi dinamici sono state disabilitate per evitare la creazione di una normale finestra a schermo intero. GNOME Wayland richiede un'estensione di GNOME Shell o un altro backend compatibile.</translation>
+        <translation>Il compositor Wayland attuale non fornisce zwlr_layer_shell_v1. Le superfici degli sfondi dinamici sono state disabilitate per evitare la creazione di una normale finestra a schermo intero. GNOME Wayland richiede un&apos;estensione di GNOME Shell o un altro backend compatibile.</translation>
     </message>
     <message>
         <source>Download</source>
@@ -1112,7 +1179,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="49"/>
         <source>审核通过后上架星火仓库，可被所有用户下载</source>
-        <translation>Dopo l'approvazione sarà pubblicato nel repository Spark e scaricabile da tutti gli utenti</translation>
+        <translation>Dopo l&apos;approvazione sarà pubblicato nel repository Spark e scaricabile da tutti gli utenti</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="72"/>
@@ -1165,7 +1232,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="140"/>
         <source>简要描述内容、风格与适用场景</source>
-        <translation>Descrivi brevemente contenuto, stile e destinazione d'uso</translation>
+        <translation>Descrivi brevemente contenuto, stile e destinazione d&apos;uso</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="147"/>
@@ -1185,13 +1252,13 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="158"/>
         <source>作者名</source>
-        <translation>Nome dell'autore</translation>
+        <translation>Nome dell&apos;autore</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="171"/>
         <location filename="../download/uploaddialog.cpp" line="234"/>
         <source>提交后进入审核队列，审核通过后自动上架</source>
-        <translation>Dopo l'invio entra nella coda di revisione e verrà pubblicato automaticamente una volta approvato</translation>
+        <translation>Dopo l&apos;invio entra nella coda di revisione e verrà pubblicato automaticamente una volta approvato</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="174"/>
@@ -1259,7 +1326,7 @@ md5: %3
 Numero: %2
 md5: %3
 
-Il contenuto è in coda di revisione e verrà pubblicato solo dopo l'approvazione.</translation>
+Il contenuto è in coda di revisione e verrà pubblicato solo dopo l&apos;approvazione.</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="322"/>
@@ -1358,7 +1425,7 @@ Il contenuto è in coda di revisione e verrà pubblicato solo dopo l'approvazion
     <message>
         <location filename="../listview/historywidget.ui" line="431"/>
         <source>Select image as thumbnail</source>
-        <translation>Scegli un'altra immagine come anteprima</translation>
+        <translation>Scegli un&apos;altra immagine come anteprima</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="14"/>
@@ -1380,7 +1447,7 @@ Il contenuto è in coda di revisione e verrà pubblicato solo dopo l'approvazion
     <message>
         <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete all playback ?</source>
-        <translation>Eliminare l'intera playlist?</translation>
+        <translation>Eliminare l&apos;intera playlist?</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.cpp" line="243"/>
@@ -1752,7 +1819,7 @@ Il contenuto è in coda di revisione e verrà pubblicato solo dopo l'approvazion
     <message>
         <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation>Chiudere l'applicazione?</translation>
+        <translation>Chiudere l&apos;applicazione?</translation>
     </message>
 </context>
 <context>
@@ -1789,7 +1856,7 @@ Il contenuto è in coda di revisione e verrà pubblicato solo dopo l'approvazion
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
         <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
-        <translation>Devi installare Wallpaper Engine su Steam, altrimenti non è utilizzabile. Su Linux, dopo l'installazione non si può aprire, ma è possibile esplorarne i video.</translation>
+        <translation>Devi installare Wallpaper Engine su Steam, altrimenti non è utilizzabile. Su Linux, dopo l&apos;installazione non si può aprire, ma è possibile esplorarne i video.</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="185"/>

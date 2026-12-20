@@ -28,6 +28,8 @@
 #include <QThread>
 
 #include <QRect>
+#include <QScreen>
+#include <QWindow>
 #include <QMutex>
 #include <QVector>
 #include <QDir>

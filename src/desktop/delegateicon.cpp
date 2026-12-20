@@ -190,7 +190,8 @@ void DelegateIcon::paint(QPainter *painter, const QStyleOptionViewItem &option, 
     iconRect.setSize(QSize(option.rect.width() / 2, option.rect.width() / 2));
     icon.paint(painter, iconRect, Qt::AlignCenter, QIcon::Normal);
 
-    // 文字：阴影保护（单行省略），保证亮色壁纸上可读
+    // 文字：颜色模式（0=自动按壁纸亮度, 1=浅色文字, 2=深色文字）
+    // 浅色模式用黑色阴影保护；深色模式用白色光晕保护，保证任意壁纸上可读
     const QString text = displayText(index.data(Qt::DisplayRole), QLocale::system());
     QFont labelFont = qApp->font();
     labelFont.setPixelSize(13);
@@ -201,15 +202,28 @@ void DelegateIcon::paint(QPainter *painter, const QStyleOptionViewItem &option, 
                    option.rect.width() - 12, fm.height() + 2);
     textRect = textRect.intersected(option.rect);
 
+    const int textMode = mIconView ? mIconView->iconTextMode() : 0;
+    const double lum = mIconView ? mIconView->bgLuminance() : -1.0;
+    const bool darkText = (textMode == 2) || (textMode == 0 && lum >= 0.55);
+
     painter->setFont(labelFont);
-    // 阴影层（柔和黑影）
-    painter->setPen(QColor(0, 0, 0, 150));
-    painter->drawText(textRect.translated(0, 1), Qt::AlignHCenter | Qt::AlignVCenter, elided);
-    painter->setPen(QColor(0, 0, 0, 70));
-    painter->drawText(textRect.translated(0, 2), Qt::AlignHCenter | Qt::AlignVCenter, elided);
-    // 主文字
-    painter->setPen(QColor(255, 255, 255, 245));
-    painter->drawText(textRect, Qt::AlignHCenter | Qt::AlignVCenter, elided);
+    if (darkText) {
+        // 深色文字：白色光晕两层 + 深蓝灰主文字
+        painter->setPen(QColor(255, 255, 255, 190));
+        painter->drawText(textRect.translated(0, 1), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+        painter->setPen(QColor(255, 255, 255, 90));
+        painter->drawText(textRect.translated(0, -1), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+        painter->setPen(QColor(15, 23, 42, 235));
+        painter->drawText(textRect, Qt::AlignHCenter | Qt::AlignVCenter, elided);
+    } else {
+        // 浅色文字：柔和黑影两层 + 白色主文字
+        painter->setPen(QColor(0, 0, 0, 150));
+        painter->drawText(textRect.translated(0, 1), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+        painter->setPen(QColor(0, 0, 0, 70));
+        painter->drawText(textRect.translated(0, 2), Qt::AlignHCenter | Qt::AlignVCenter, elided);
+        painter->setPen(QColor(255, 255, 255, 245));
+        painter->drawText(textRect, Qt::AlignHCenter | Qt::AlignVCenter, elided);
+    }
 
     painter->restore();
 }

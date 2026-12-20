@@ -43,8 +43,6 @@
 #include <QMutexLocker>
 #include <QStandardPaths>
 
-//#include <gio/gdesktopappinfo.h>
-
 #include <QMenu>
 #include <QAction>
 
@@ -58,6 +56,7 @@
 #include <QDebug>
 #include <QLineEdit>
 #include <QKeyEvent>
+#include <QWheelEvent>
 #include <QProcess>
 #include "application.h"
 #include "inimanager.h"
@@ -66,10 +65,14 @@
 #include <QMessageBox>
 #include <QFileSystemWatcher>
 #include <QTimer>
+#include <QDateTime>
+#include <gio/gio.h>
 
 #define ICONSIZE_SMALL 100
 #define ICONSIZE_MEDIUM 140
 #define ICONSIZE_BIG 180
+#define ICONSIZE_MIN 80
+#define ICONSIZE_MAX 240
 
 // 主题图标兜底查找（freedesktop 命名）
 static QIcon themeIcon(const QStringList &names)
@@ -153,8 +156,6 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     setFlow(QListView::TopToBottom);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
-    //QIcon::setThemeName("ukui-icon-theme");
-
     mId = id;
 
     fileModel = new FileModel;
@@ -164,11 +165,6 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     m_proxyModel->setSourceModel(fileModel);
     m_proxyModel->sort(0,Qt::AscendingOrder);
 
-//    setModel(fileModel);
-//    setRootIndex(fileModel->index(rootPath));
-
-//    DelegateIcon *deleget = new DelegateIcon;
-//    deleget->setFileModel(fileModel);
     setModel(m_proxyModel);
     setRootIndex(m_proxyModel->mapFromSource(fileModel->index(rootPath)));
 
@@ -246,11 +242,25 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     trashAction->setIcon(dangerTrashIcon());
     connect(trashAction, &QAction::triggered, this, &IconView::deleteFile);
 
+    // 撤销删除（还原最近一次进回收站的整批文件）
+    undoDeleteAction = new QAction(this);
+    undoDeleteAction->setText(tr("Undo Delete") + "\tCtrl+Z");
+    undoDeleteAction->setShortcut(QKeySequence("Ctrl+Z"));
+    undoDeleteAction->setIcon(themeIcon(QStringList() << "edit-undo" << "undo"));
+    connect(undoDeleteAction, &QAction::triggered, this, &IconView::undoDelete);
+    undoDeleteAction->setEnabled(false);
+
     wallpaperAction = new QAction(this);
     wallpaperAction->setText(tr("Set Wallpaper") + "\tF3");
     wallpaperAction->setShortcut(QKeySequence("F3"));
     wallpaperAction->setIcon(themeIcon(QStringList() << "preferences-desktop-wallpaper" << "video-display" << "wallpaper"));
     connect(wallpaperAction, &QAction::triggered, this, &IconView::slotsWallpaperAction);
+
+    // 空白处「更改壁纸」快捷入口（直达主窗口壁纸页）
+    changeWallpaperAction = new QAction(this);
+    changeWallpaperAction->setText(tr("Change Wallpaper"));
+    changeWallpaperAction->setIcon(themeIcon(QStringList() << "preferences-desktop-wallpaper" << "wallpaper" << "video-display"));
+    connect(changeWallpaperAction, &QAction::triggered, this, &IconView::slotsChangeWallpaper);
 
     propertiesAction = new QAction(this);
     propertiesAction->setText(tr("Properties"));
@@ -268,7 +278,7 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     refreshAction->setIcon(themeIcon(QStringList() << "view-refresh" << "refresh"));
     connect(refreshAction, &QAction::triggered, this, &IconView::onIconRefreash);
 
-    // 视图子菜单：大小三档（勾选态）
+    // 视图子菜单：大小三档（勾选态）+ 图标文字颜色
     m_viewSizeMenu = new DesktopMenu(this);
     m_viewSizeMenu->setTitle(tr("View"));
     m_viewSizeMenu->setIcon(themeIcon(QStringList() << "view-list-icons" << "preferences-desktop-display" << "video-display"));
@@ -292,6 +302,27 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     connect(iconSmall, &QAction::triggered, this, &IconView::slotsIconSizeSmall);
     connect(iconMedium, &QAction::triggered, this, &IconView::slotsIconSizeMedium);
     connect(iconBig, &QAction::triggered, this, &IconView::slotsIconSizeBig);
+
+    // 图标文字颜色（自动按壁纸亮度 / 常亮浅色 / 常亮深色）
+    m_textColorMenu = new DesktopMenu(this);
+    m_textColorMenu->setTitle(tr("Icon Text Color"));
+    m_textColorMenu->setIcon(themeIcon(QStringList() << "font-select" << "preferences-desktop-font" << "applications-graphics"));
+
+    textAuto = new QAction(tr("Auto"), m_textColorMenu);
+    textLight = new QAction(tr("Light"), m_textColorMenu);
+    textDark = new QAction(tr("Dark"), m_textColorMenu);
+    textAuto->setCheckable(true);
+    textLight->setCheckable(true);
+    textDark->setCheckable(true);
+    m_textColorMenu->addAction(textAuto);
+    m_textColorMenu->addAction(textLight);
+    m_textColorMenu->addAction(textDark);
+    connect(textAuto, &QAction::triggered, this, &IconView::slotsTextColorChanged);
+    connect(textLight, &QAction::triggered, this, &IconView::slotsTextColorChanged);
+    connect(textDark, &QAction::triggered, this, &IconView::slotsTextColorChanged);
+
+    m_viewSizeMenu->addSeparator();
+    m_viewSizeMenu->addAction(m_textColorMenu->menuAction());
 
     // 排序子菜单（勾选态）
     m_sortMenu = new DesktopMenu(this);
@@ -337,7 +368,6 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
     m_menu = new DesktopMenu(this);
     m_menu->markDanger(trashAction);
 
-    //TODO: add show propertries action
     setContextMenuPolicy(Qt::CustomContextMenu);
     connect(this, &IconView::customContextMenuRequested, this, &IconView::showContextMenu);
 
@@ -346,24 +376,32 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
 
     m_rootPath = rootPath;
 
-    // 图标三档：大 180 / 中 140 / 小 100，默认中档；兼容旧配置值
+    // 图标档位：大 180 / 中 140 / 小 100，默认中档；支持 Ctrl+滚轮 [80,240] 任意值
     int iconSize = ICONSIZE_MEDIUM;
     if (IniManager::instance()->contains("WallPaper/IconSize")) {
         int storedSize = IniManager::instance()->value("WallPaper/IconSize").toInt();
-        if (storedSize > 10) {
+        if (storedSize >= ICONSIZE_MIN && storedSize <= ICONSIZE_MAX) {
             iconSize = storedSize;
         }
-    }
-    if (iconSize != ICONSIZE_SMALL && iconSize != ICONSIZE_MEDIUM && iconSize != ICONSIZE_BIG) {
-        iconSize = iconSize > 160 ? ICONSIZE_BIG : (iconSize > 110 ? ICONSIZE_MEDIUM : ICONSIZE_SMALL);
-        IniManager::instance()->setValue("WallPaper/IconSize", iconSize);
     }
     m_currentSize = iconSize;
     setGridSize(QSize(iconSize, iconSize));
     setIconSize(QSize(iconSize / 2, iconSize / 2));
-    iconSmall->setChecked(iconSize == ICONSIZE_SMALL);
-    iconMedium->setChecked(iconSize == ICONSIZE_MEDIUM);
-    iconBig->setChecked(iconSize == ICONSIZE_BIG);
+    iconSmall->setChecked(iconSize <= 110);
+    iconMedium->setChecked(iconSize > 110 && iconSize <= 160);
+    iconBig->setChecked(iconSize > 160);
+
+    // 图标文字颜色模式（0 自动 / 1 浅色 / 2 深色）
+    m_textMode = 0;
+    if (IniManager::instance()->contains("WallPaper/IconTextMode")) {
+        int mode = IniManager::instance()->value("WallPaper/IconTextMode").toInt();
+        if (mode >= 0 && mode <= 2) {
+            m_textMode = mode;
+        }
+    }
+    textAuto->setChecked(m_textMode == 0);
+    textLight->setChecked(m_textMode == 1);
+    textDark->setChecked(m_textMode == 2);
 
     // 排序角色（默认按修改日期）
     int iSortFilter = Qt::UserRole + 1;
@@ -385,7 +423,33 @@ IconView::IconView(int id, QString rootPath, QWidget *parent)
 
     startFileSystemWatcher();
 
+    // 键入即搜索：0.9s 无输入后清空缓冲
+    m_typeAheadTimer = new QTimer(this);
+    m_typeAheadTimer->setSingleShot(true);
+    connect(m_typeAheadTimer, &QTimer::timeout, this, [this] { m_typeAhead.clear(); });
+
+    // 自定义右键动作注册表
+    m_customActions = DesktopUtils::parseActionFiles(
+        QStandardPaths::writableLocation(QStandardPaths::HomeLocation)
+        + "/.config/fantascene-dynamic-wallpaper/desktop-actions");
+
+    // 壁纸变化时重估背景亮度（自动文字颜色用）
+    // 测试环境下 instance() 不是 Application（dApp 强转无效），跳过真实信号
+    m_bgLuminance = -1.0;
+    if (qobject_cast<Application*>(dApp)) {
+        connect(dApp, &Application::pathChanged, this, &IconView::refreshBgLuminance);
+        refreshBgLuminance(dApp->m_currentPath);
+    }
+
     loadDragPositions();
+
+
+    // QFileSystemModel 异步加载：根目录加载完成后重摆已保存的图标位置
+    connect(fileModel, &QFileSystemModel::directoryLoaded, this, [this](const QString &path) {
+        if (path == m_rootPath && !dragPositions.isEmpty()) {
+            applyPositionsToLayout();
+        }
+    });
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
 }
@@ -401,7 +465,7 @@ void IconView::showContextMenu()
     m_createNew->clear();
     m_openSelect->clear();
 
-    // 新建：文件夹 / 文本文档 / 模板
+    // 新建：文件夹 / 文本文档 / 模板（~/Templates 与 ~/.Templates 合并）
     QAction *newFolderAction = new QAction(m_createNew);
     newFolderAction->setText(tr("New Folder"));
     newFolderAction->setIcon(themeIcon(QStringList() << "folder-new"));
@@ -414,35 +478,30 @@ void IconView::showContextMenu()
     connect(newTXTction, &QAction::triggered, this, &IconView::slotsnewTxt);
     m_createNew->addAction(newTXTction);
 
-    {
-        QString path = QDir::homePath()+"/.Templates";
-        QDir directory(path);
-        QStringList files = directory.entryList(QDir::Files);
-        if (!files.isEmpty()) {
-            m_createNew->addSeparator();
-            for(QString file : files)
-            {
-                QString usePath = path +"/"+file;
-
-                QIcon icon = GioClass::getIcon(QFileInfo(usePath));
-                QAction * action =new QAction(icon,file,nullptr);
-                action->setData(usePath);
-                m_createNew->addAction(action);
-                connect(action, &QAction::triggered, this, &IconView::onNewActionTriggered);
-            }
+    const QStringList templates = DesktopUtils::templateFiles(QDir::homePath());
+    if (!templates.isEmpty()) {
+        m_createNew->addSeparator();
+        for (const QString &usePath : templates) {
+            QIcon icon = GioClass::getIcon(QFileInfo(usePath));
+            QAction *action = new QAction(icon, QFileInfo(usePath).fileName(), nullptr);
+            action->setData(usePath);
+            m_createNew->addAction(action);
+            connect(action, &QAction::triggered, this, &IconView::onNewActionTriggered);
         }
     }
 
-    pasteAction->setEnabled(QApplication::clipboard()->mimeData()->hasUrls());
+    const QMimeData *clipData = QApplication::clipboard()->mimeData();
+    pasteAction->setEnabled(clipData && (clipData->hasUrls() || clipData->hasImage()));
     renameAction->setEnabled(false);
     propertiesAction->setEnabled(false);
     m_createNew->setEnabled(true);
     m_openSelect->setEnabled(true);
+    undoDeleteAction->setEnabled(!m_undoTrash.isEmpty());
 
     if (!indexAt(mLastPos).isValid()) {
         clearSelection();
 
-        // 空白处菜单：刷新 / 视图 / 排序方式 / 新建 / 粘贴 / 桌面设置
+        // 空白处菜单：刷新 / 视图 / 排序方式 / 新建 / 粘贴 / 撤销删除 / 自定义动作 / 更改壁纸 / 桌面设置
         m_menu->clear();
         m_menu->addAction(refreshAction);
         m_menu->addSeparator();
@@ -451,7 +510,20 @@ void IconView::showContextMenu()
         m_menu->addAction(m_createNew->menuAction());
         m_menu->addSeparator();
         m_menu->addAction(pasteAction);
+        m_menu->addAction(undoDeleteAction);
         m_menu->addSeparator();
+        for (const DesktopUtils::DesktopAction &action : m_customActions) {
+            if (action.fileScope) {
+                continue;
+            }
+            QAction *menuAction = new QAction(action.name, m_menu);
+            menuAction->setIcon(themeIcon(QStringList() << action.icon));
+            menuAction->setData(action.exec);
+            connect(menuAction, &QAction::triggered, this, &IconView::slotsCustomActionTriggered);
+            m_menu->addAction(menuAction);
+        }
+        m_menu->addSeparator();
+        m_menu->addAction(changeWallpaperAction);
         m_menu->addAction(desktopSettingsAction);
     } else {
         openAction->setEnabled(true);
@@ -494,7 +566,7 @@ void IconView::showContextMenu()
             }
         }
 
-        // 文件菜单：打开 / 打开方式 / 剪切 / 复制 / 粘贴 / 重命名 / 删除 / 设为壁纸 / 属性
+        // 文件菜单：打开 / 打开方式 / 剪切 / 复制 / 粘贴 / 重命名 / 删除 / 设为壁纸 / 自定义动作 / 属性
         m_menu->clear();
         m_menu->addAction(openAction);
         m_menu->addAction(m_openSelect->menuAction());
@@ -507,8 +579,20 @@ void IconView::showContextMenu()
         m_menu->addAction(trashAction);
         m_menu->addSeparator();
         m_menu->addAction(wallpaperAction);
+        for (const DesktopUtils::DesktopAction &action : m_customActions) {
+            if (!action.fileScope) {
+                continue;
+            }
+            QAction *menuAction = new QAction(action.name, m_menu);
+            menuAction->setIcon(themeIcon(QStringList() << action.icon));
+            menuAction->setData(action.exec);
+            connect(menuAction, &QAction::triggered, this, &IconView::slotsCustomActionTriggered);
+            m_menu->addAction(menuAction);
+        }
+        m_menu->addSeparator();
         m_menu->addAction(propertiesAction);
     }
+    m_menu->exec(QCursor::pos());
     m_menu->exec(QCursor::pos());
 }
 
@@ -516,6 +600,64 @@ void IconView::slotsDesktopSettings()
 {
     // 直达主设置窗口
     Q_EMIT dApp->sigActiveWindow();
+}
+
+void IconView::slotsChangeWallpaper()
+{
+    // 空白处「更改壁纸」：复用 F3 的主窗口唤起通路
+    Q_EMIT dApp->sigWallpaperAction();
+}
+
+void IconView::slotsTextColorChanged()
+{
+    QAction *action = qobject_cast<QAction*>(sender());
+    if (!action) {
+        return;
+    }
+    m_textMode = (action == textAuto) ? 0 : (action == textLight) ? 1 : 2;
+    textAuto->setChecked(m_textMode == 0);
+    textLight->setChecked(m_textMode == 1);
+    textDark->setChecked(m_textMode == 2);
+    IniManager::instance()->setValue("WallPaper/IconTextMode", m_textMode);
+    viewport()->update();
+}
+
+void IconView::refreshBgLuminance(const QString &wallpaperPath)
+{
+    // 图片壁纸：估算平均亮度；视频/无效路径：交由委托回退到默认阴影方案
+    const QImage img(wallpaperPath);
+    m_bgLuminance = img.isNull() ? -1.0 : DesktopUtils::luminance(img);
+    viewport()->update();
+}
+
+void IconView::slotsCustomActionTriggered()
+{
+    QAction *action = qobject_cast<QAction*>(sender());
+    if (!action) {
+        return;
+    }
+    const QString exec = action->data().toString();
+    const QStringList tokens = QProcess::splitCommand(exec);
+    if (tokens.isEmpty()) {
+        return;
+    }
+    const QStringList args = tokens.mid(1);
+    if (exec.contains("%f")) {
+        // 文件动作：对每个选中文件各执行一次（%f 替换为文件路径）
+        QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+        const QModelIndexList indexes = selectedIndexes();
+        for (const QModelIndex &index : indexes) {
+            if (!model) {
+                break;
+            }
+            const QString filePath = model->filePath(m_proxyModel->mapToSource(index));
+            QStringList callArgs = args;
+            callArgs.replaceInStrings(QStringLiteral("%f"), filePath);
+            QProcess::startDetached(tokens.first(), callArgs, m_rootPath);
+        }
+    } else {
+        QProcess::startDetached(tokens.first(), args, m_rootPath);
+    }
 }
 
 void IconView::showProperties()
@@ -528,6 +670,35 @@ void IconView::showProperties()
     if (!model) {
         return;
     }
+
+    if (indexes.count() > 1) {
+        // 多选聚合属性：项目数 + 累计大小（文件夹计项数，不计内容大小）
+        qint64 totalBytes = 0;
+        int fileCount = 0;
+        int dirCount = 0;
+        for (const QModelIndex &index : indexes) {
+            QFileInfo info(model->filePath(m_proxyModel->mapToSource(index)));
+            if (info.isDir()) {
+                ++dirCount;
+            } else {
+                ++fileCount;
+                totalBytes += info.size();
+            }
+        }
+        double kb = totalBytes / 1024.0;
+        const QString sizeStr = totalBytes >= 1024 * 1024
+                                ? QString::number(kb / 1024.0, 'f', 2) + " MB"
+                                : QString::number(kb, 'f', 1) + " KB";
+        const QString typeStr = dirCount > 0 && fileCount > 0
+                                ? tr("Folders") + " " + QString::number(dirCount) + " + " + tr("Files") + " " + QString::number(fileCount)
+                                : (dirCount > 0 ? tr("Folder") : tr("Files"));
+        const QString body = tr("Name") + ": " + tr("%1 items").arg(QString::number(indexes.count())) + "\n"
+                           + tr("Type") + ": " + typeStr + "\n"
+                           + tr("Total Size") + ": " + sizeStr;
+        QMessageBox::information(this, tr("Properties"), body);
+        return;
+    }
+
     QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes.first());
     QFileInfo info(model->filePath(sourceIndex));
 
@@ -614,24 +785,12 @@ void IconView::onNewActionTriggered()
     QAction* action = qobject_cast<QAction*>(sender());
     if (action) {
         QString path = action->data().toString();
-        QString apath = action->text();
         QFileInfo fileInfo (path);
-        QString suffix = fileInfo.completeSuffix();
-        QString baseName = fileInfo.baseName();
+        const QString suffix = fileInfo.suffix();
+        const QString baseName = fileInfo.completeBaseName();
         QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-        QFile a;
-        int i = 1;
-        while (i < 99) {
-            QString copPath = desktopPath + "/" + baseName + QString::number(i) +"." +suffix;
-            if (!a.exists(copPath))
-            {
-                QFile::copy(path,copPath);
-                a.close();
-                i = 100;
-                break;
-            }
-            i++;
-        }
+        const QString copPath = DesktopUtils::uniqueFilePath(desktopPath, baseName, suffix);
+        QFile::copy(path, copPath);
     }
 }
 
@@ -644,49 +803,27 @@ void IconView::startFileSystemWatcher()
 
 void IconView::handleDirectoryChanged(const QString &path)
 {
-    return ;
-    QStringList filePaths = dragPositions.keys();
-    for (const QString &filePath : filePaths) {
-        if (filePath.startsWith(path)) {
-            QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
-            QModelIndex index = m_proxyModel->mapFromSource(model->index(filePath));
-            qDebug() << "515" <<rectForIndex(index) ;
-            if (index.isValid()) {
-                QByteArray dragPositionData = dragPositions.value(filePath);
-                QStringList dragPositionList = QString(dragPositionData).split(',');
-                if (dragPositionList.size() == 2) {
-                    int x = dragPositionList[0].toInt();
-                    int y = dragPositionList[1].toInt();
-//                    moveFileToPosition(this,m_proxyModel,m_rootPath,x,y);
-                        qDebug()<< "::"<<QPoint(x,y) << flipX(QPoint(x,y));;
-                        qDebug()<< this->gridSize();
-                        m_isRefreash = true;
-                        setPositionForIndex(QPoint(x,y),index);
-                }
-            }
-        }
-    }
+    // QFileSystemModel 自带目录监视会自动刷新条目；已保存的图标位置在
+    // doItemsLayout / directoryLoaded 时统一重摆，这里无需处理。
+    Q_UNUSED(path)
 }
 
 void IconView::onindexesMoved(const QModelIndexList &indexes)
 {
     QMutexLocker locker(&m_mutex);
-    qDebug()<<indexes.size();
     QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
     for(QModelIndex index : indexes)
     {
         QModelIndex sourceIndex = m_proxyModel->mapToSource(index);
         QString filePath = model->filePath(sourceIndex);
-        QRect rect= rectForIndex(index);
-        qDebug()<<"move:" << rect;
-        QByteArray dragPositionData = QByteArray::number(rect.x()) + "," + QByteArray::number(rect.y());
-        dragPositions.insert(filePath, dragPositionData);
+        dragPositions.insert(filePath, rectForIndex(index).topLeft());
     }
     saveDragPositions();
 }
 
 void IconView::onIconRefreash()
 {
+    // F5：清空手动位置，恢复自动排列
     dragPositions.clear();
     saveDragPositions();
     QListView::doItemsLayout();
@@ -794,35 +931,70 @@ void IconView::openExeFile(bool isExe)
     }
 }
 
+// ================= 图标位置持久化（desktop_positions.ini） =================
 void IconView::saveDragPositions()
 {
-    QSettings settings("MyApp", "FileExplorer");
-    settings.clear();
-    for (const QString &filePath : dragPositions.keys()) {
-        settings.setValue(filePath, dragPositions.value(filePath));
-    }
+    QMutexLocker locker(&m_mutex);
+    DesktopUtils::saveIconPositions(dragPositions);
 }
 
 void IconView::loadDragPositions()
 {
-    QSettings settings("MyApp", "FileExplorer");
-    QStringList filePaths = settings.allKeys();
-    for (QString &filePath : filePaths) {
-        QByteArray dragPositionData = settings.value(filePath).toByteArray();
-        if (!dragPositionData.isEmpty()) {
-            QStringList dragPositionList = QString(dragPositionData).split(',');
-            if (dragPositionList.size() == 2) {
-                int x = dragPositionList[0].toInt();
-                int y = dragPositionList[1].toInt();
-                if (!filePath.startsWith("/"))
-                {
-                    filePath ="/"+filePath;
-                }
-                dragPositions.insert(filePath, QByteArray::number(x) + "," + QByteArray::number(y));
-            }
+    QMutexLocker locker(&m_mutex);
+    dragPositions = DesktopUtils::loadIconPositions();
+    applyPositionsToLayout();
+}
+
+void IconView::applyPositionsToLayout()
+{
+    // 基类构造期间的 polish 事件会虚调用 doItemsLayout()，此时 setModel()
+    // 还未执行（model() 为空、成员指针未初始化），必须先守卫再解引用。
+    if (model() == nullptr) {
+        return;
+    }
+    QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+    if (!model) {
+        return;
+    }
+    // QFileSystemModel::index(path) 在部分场景（如回收站还原后的文件）会返回
+    // 无效索引，这里改用视图当前行数据按显示名匹配，保证已保存位置总能恢复。
+    const QModelIndex proxyRoot = m_proxyModel->mapFromSource(m_rootIndex);
+    const int rows = m_proxyModel->rowCount(proxyRoot);
+    QHash<QString, QModelIndex> byName;
+    byName.reserve(rows);
+    for (int r = 0; r < rows; ++r) {
+        const QModelIndex pi = m_proxyModel->index(r, 0, proxyRoot);
+        byName.insert(pi.data(Qt::DisplayRole).toString(), pi);
+    }
+    for (auto it = dragPositions.constBegin(); it != dragPositions.constEnd(); ++it) {
+        if (!it.key().startsWith(m_rootPath)) {
+            continue;
+        }
+        const QModelIndex index = byName.value(QFileInfo(it.key()).fileName());
+        if (index.isValid()) {
+            m_isRefreash = true;
+            setPositionForIndex(it.value(), index);
         }
     }
-    doItemsLayout();
+}
+
+void IconView::scaleDragPositions(double factor)
+{
+    if (qFuzzyCompare(factor, 1.0)) {
+        return;
+    }
+    const QStringList keys = dragPositions.keys();
+    for (const QString &filePath : keys) {
+        const QPoint pos = dragPositions.value(filePath);
+        const int nx = qRound(pos.x() * factor);
+        const int ny = qRound(pos.y() * factor);
+        if (nx > viewport()->width() - m_currentSize || ny > viewport()->height() - m_currentSize) {
+            dragPositions.remove(filePath);
+        } else {
+            dragPositions.insert(filePath, QPoint(nx, ny));
+        }
+    }
+    saveDragPositions();
 }
 
 void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *proxyModel, const QString &filePath, int x, int y)
@@ -842,7 +1014,6 @@ void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *pr
         {
             return;
         }
-        qDebug() <<  rectForIndex(sourceFileIndex) ;
         setPositionForIndex(QPoint(x,y),sourceFileIndex);
 
         // 将文件移动到新位置
@@ -854,7 +1025,6 @@ void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *pr
         // 将源模型索引转换为代理模型索引
         QModelIndex proxySourceFileIndex = proxyModel->mapFromSource(sourceFileIndex);
 
-        qDebug() <<  rectForIndex(proxySourceFileIndex) ;
         setPositionForIndex(QPoint(x,y),proxySourceFileIndex);
 
         // 将文件移动到目标索引位置
@@ -869,41 +1039,13 @@ void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *pr
 
 void IconView::doItemsLayout()
 {
-    qDebug()<< "refreash";
-    QStringList filePaths = dragPositions.keys();
-
-    QListView::doItemsLayout();
-
-
-    for (const QString &filePath : filePaths) {
-        if (filePath.startsWith(m_rootPath))
-        {
-            QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
-            QModelIndex index = m_proxyModel->mapFromSource(model->index(filePath));
-            qDebug() << "515" <<rectForIndex(index) ;
-            if (index.isValid()) {
-                QByteArray dragPositionData = dragPositions.value(filePath);
-                QStringList dragPositionList = QString(dragPositionData).split(',');
-                if (dragPositionList.size() == 2) {
-                    int x = dragPositionList[0].toInt();
-                    int y = dragPositionList[1].toInt();
-                        m_isRefreash = true;
-                        int maxCount = model->rowCount(m_rootIndex);
-                        // 将文件移动到新位置
-                        QModelIndex targetIndex = this->indexAt(QPoint(x, y));
-                        if (targetIndex.isValid())
-                        {
-                            QRect rect = visualRect(index);
-                            setPositionForIndex(QPoint(rect.x(),rect.y()),targetIndex);
-                        }
-                        qDebug()<<"753:"<< model->rowCount(m_rootIndex);
-
-                        setPositionForIndex(QPoint(x,y),index);
-                }
-            }
-        }
+    if (model() == nullptr) {
+        // 构造早期（虚调用到达时模型未设置）
+        QListView::doItemsLayout();
+        return;
     }
-    return ;
+    QListView::doItemsLayout();
+    applyPositionsToLayout();
 }
 
 int IconView::flipX(int x) const
@@ -925,8 +1067,6 @@ void IconView::copyFile()
         QString addPath = m_rootPath + "/" + path;
         addlist << addPath;
     }
-//    QMimeData *selectionMimeData = fileModel->mimeData(list);
-//    QApplication::clipboard()->setMimeData(selectionMimeData);
     copyImageToClipboard(addlist,CopyOrCut_COPY);
 }
 
@@ -939,14 +1079,26 @@ void IconView::cutFile()
         QString addPath = m_rootPath + "/" + path;
         addlist << addPath;
     }
-//    QMimeData *selectionMimeData = fileModel->mimeData(list);
-//    QApplication::clipboard()->setMimeData(selectionMimeData);
     copyImageToClipboard(addlist,CopyOrCut_CUT);
 }
 
 void IconView::pauseFile()
 {
-    QList<QUrl> urls = QApplication::clipboard()->mimeData()->urls();
+    const QMimeData *mime = QApplication::clipboard()->mimeData();
+    QList<QUrl> urls = mime ? mime->urls() : QList<QUrl>();
+
+    // 剪贴板是图片（无文件 URL）时：落盘为 PNG 文件（Windows 11 式「粘贴成文件」）
+    if (urls.isEmpty() && mime && mime->hasImage()) {
+        const QImage img = qApp->clipboard()->image();
+        if (!img.isNull()) {
+            const QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+            const QString baseName = tr("Screenshot") + "_"
+                                     + QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss");
+            const QString path = DesktopUtils::uniqueFilePath(desktopPath, baseName, "png");
+            img.save(path, "PNG");
+        }
+        return;
+    }
 
     FileOperationJob *fileOpJob = new FileOperationJob;
     QByteArray ba = QApplication::clipboard()->mimeData()->data("x-special/gnome-copied-files");
@@ -974,19 +1126,115 @@ void IconView::openFile()
     openExeFile(true);
 }
 
+
+namespace {
+// .trashinfo 逐行解析 Path= 值（防止误吞后续 DeletionDate 等字段）
+QString parseTrashInfoPath(const QString &content)
+{
+    const QStringList lines = content.split(QLatin1Char('\n'));
+    for (const QString &line : lines) {
+        const QString t = line.trimmed();
+        if (t.startsWith(QLatin1String("Path="))) {
+            return QUrl::fromPercentEncoding(t.mid(5).toUtf8());
+        }
+    }
+    return QString();
+}
+}
+
 void IconView::deleteFile()
 {
     QModelIndexList list = this->selectedIndexes();
-    FileOperationJob *fileOpJob = new FileOperationJob;
-    fileOpJob->setOperationFlag(FILE_OPERATION_TRASH);
-    fileOpJob->setOrigList(m_proxyModel->mimeData(list)->urls());
+    if (list.isEmpty()) {
+        return;
+    }
+    QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+    if (!model) {
+        return;
+    }
+    QStringList paths;
+    for (const QModelIndex &index : list) {
+        paths << model->filePath(m_proxyModel->mapToSource(index));
+    }
 
-    QThread *fileOpThread = new QThread;
-    fileOpJob->moveToThread(fileOpThread);
-    connect(fileOpThread, &QThread::started, fileOpJob, &FileOperationJob::jobStart);
-    connect(fileOpThread, &QThread::finished, fileOpJob, &FileOperationJob::deleteLater);
-    connect(fileOpThread, &QThread::finished, fileOpThread, &QThread::deleteLater);
-    fileOpThread->start();
+    // 删除二次确认（Windows / GNOME / KDE 通行做法）
+    const int n = paths.count();
+    const QString question = n > 1 ? tr("Move %1 items to Trash?").arg(n)
+                                   : tr("Move 1 item to Trash?");
+    if (QMessageBox::question(this, tr("Delete"), question) != QMessageBox::Yes) {
+        return;
+    }
+
+    // gio trash（同步，桌面文件量小）；记录新出现的回收站条目用于撤销
+    const QString home = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
+    const QString trashFilesDir = home + "/.local/share/Trash/files";
+    QDir().mkpath(trashFilesDir);
+    QDir trashDir(trashFilesDir);
+    const QStringList beforeEntries =
+        trashDir.entryList(QDir::Dirs | QDir::Files | QDir::NoDotAndDotDot);
+    const QSet<QString> before(beforeEntries.cbegin(), beforeEntries.cend());
+
+    for (const QString &path : paths) {
+        GFile *gfile = g_file_new_for_path(path.toUtf8().constData());
+        g_file_trash(gfile, nullptr, nullptr);
+        g_object_unref(gfile);
+    }
+
+    // diff 出本次进回收站的名字，并从 .trashinfo 解析原路径（撤销用）
+    QVector<QPair<QString, QString>> mapping;
+    const QStringList after = trashDir.entryList(QDir::Dirs | QDir::Files | QDir::NoDotAndDotDot, QDir::Name);
+    for (const QString &name : after) {
+        if (before.contains(name)) {
+            continue;
+        }
+        QFile infoFile(home + "/.local/share/Trash/info/" + name + ".trashinfo");
+        QString origPath;
+        if (infoFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            origPath = parseTrashInfoPath(QString::fromUtf8(infoFile.readAll()));
+        }
+        mapping << qMakePair(name, origPath);
+    }
+    if (!mapping.isEmpty()) {
+        m_undoTrash = mapping;
+        undoDeleteAction->setEnabled(true);
+    }
+}
+
+void IconView::undoDelete()
+{
+    if (m_undoTrash.isEmpty()) {
+        return;
+    }
+    const QString home = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
+    int restored = 0;
+    for (const auto &pair : m_undoTrash) {
+        const QString filesPath = home + "/.local/share/Trash/files/" + pair.first;
+        const QString infoPath = home + "/.local/share/Trash/info/" + pair.first + ".trashinfo";
+        QString origPath = pair.second;
+        if (origPath.isEmpty()) {
+            QFile infoFile(infoPath);
+            if (infoFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                origPath = parseTrashInfoPath(QString::fromUtf8(infoFile.readAll()));
+            }
+        }
+        if (origPath.isEmpty() || !QFileInfo::exists(filesPath)) {
+            continue;
+        }
+        if (QFileInfo::exists(origPath)) {
+            continue; // 原位置已被占用，跳过该项
+        }
+        QDir parentDir = QFileInfo(origPath).dir();
+        if (!parentDir.exists()) {
+            parentDir.mkpath(".");
+        }
+        if (QFile::rename(filesPath, origPath)) {
+            QFile::remove(infoPath);
+            ++restored;
+        }
+    }
+    m_undoTrash.clear();
+    undoDeleteAction->setEnabled(false);
+    Q_UNUSED(restored)
 }
 
 void IconView::renameFile()
@@ -1037,97 +1285,34 @@ void IconView::slotsopenTerminal()
 
 void IconView::slotsIconSizeSmall()
 {
-    double b = double(ICONSIZE_SMALL)/double(m_currentSize);
+    scaleDragPositions(double(ICONSIZE_SMALL) / double(m_currentSize));
     m_currentSize = ICONSIZE_SMALL;
-    QStringList filePaths = dragPositions.keys();
-    for (const QString &filePath : filePaths)
-    {
-        QByteArray dragPositionData = dragPositions.value(filePath);
-        QStringList dragPositionList = QString(dragPositionData).split(',');
-        if (dragPositionList.size() == 2) {
-            int x = dragPositionList[0].toInt();
-            int y = dragPositionList[1].toInt();
-            int nX = (double)x * b;
-            int nY = (double)y * b;
-            if(nX>(width()-m_currentSize) || nY>(height()-m_currentSize) )
-            {
-                dragPositions.remove(filePath);
-            }
-            else {
-                dragPositions.insert(filePath, QByteArray::number(nX) + "," + QByteArray::number(nY));
-            }
-
-        }
-    }
-    saveDragPositions();
-
+    setIconTextSize(ICONSIZE_SMALL);
     iconSmall->setChecked(true);
     iconMedium->setChecked(false);
     iconBig->setChecked(false);
-    setIconTextSize(ICONSIZE_SMALL);
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_SMALL);
 }
 
 void IconView::slotsIconSizeMedium()
 {
-    double b = double(ICONSIZE_MEDIUM)/double(m_currentSize);
+    scaleDragPositions(double(ICONSIZE_MEDIUM) / double(m_currentSize));
     m_currentSize = ICONSIZE_MEDIUM;
-    QStringList filePaths = dragPositions.keys();
-    for (const QString &filePath : filePaths)
-    {
-        QByteArray dragPositionData = dragPositions.value(filePath);
-        QStringList dragPositionList = QString(dragPositionData).split(',');
-        if (dragPositionList.size() == 2) {
-            int x = dragPositionList[0].toInt();
-            int y = dragPositionList[1].toInt();
-            int nX = (double)x * b;
-            int nY = (double)y * b;
-            if(nX>(width()-m_currentSize) || nY>(height()-m_currentSize) )
-            {
-                dragPositions.remove(filePath);
-            }
-            else {
-                dragPositions.insert(filePath, QByteArray::number(nX) + "," + QByteArray::number(nY));
-            }
-        }
-    }
-    saveDragPositions();
+    setIconTextSize(ICONSIZE_MEDIUM);
     iconSmall->setChecked(false);
     iconMedium->setChecked(true);
     iconBig->setChecked(false);
-    setIconTextSize(ICONSIZE_MEDIUM);
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_MEDIUM);
 }
 
 void IconView::slotsIconSizeBig()
 {
-    double b = double(ICONSIZE_BIG)/double(m_currentSize);
+    scaleDragPositions(double(ICONSIZE_BIG) / double(m_currentSize));
     m_currentSize = ICONSIZE_BIG;
-    QStringList filePaths = dragPositions.keys();
-    for (const QString &filePath : filePaths)
-    {
-        QByteArray dragPositionData = dragPositions.value(filePath);
-        QStringList dragPositionList = QString(dragPositionData).split(',');
-        if (dragPositionList.size() == 2) {
-            int x = dragPositionList[0].toInt();
-            int y = dragPositionList[1].toInt();
-            int nX = (double)x * b;
-            int nY = (double)y * b;
-            if(nX>(width()-m_currentSize) || nY>(height()-m_currentSize) )
-            {
-                dragPositions.remove(filePath);
-            }
-            else {
-                dragPositions.insert(filePath, QByteArray::number(nX) + "," + QByteArray::number(nY));
-            }
-        }
-    }
-    saveDragPositions();
-
+    setIconTextSize(ICONSIZE_BIG);
     iconSmall->setChecked(false);
     iconMedium->setChecked(false);
     iconBig->setChecked(true);
-    setIconTextSize(ICONSIZE_BIG);
     IniManager::instance()->setValue("WallPaper/IconSize",ICONSIZE_BIG);
 }
 
@@ -1186,6 +1371,27 @@ void IconView::closeEvent(QCloseEvent *e)
     return QListView::closeEvent(e);
 }
 
+// Ctrl+滚轮：[80,240] 连续缩放（Windows 桌面行为），按网格吸附并持久化
+void IconView::wheelEvent(QWheelEvent *e)
+{
+    if (e->modifiers() & Qt::ControlModifier) {
+        const int step = e->angleDelta().y() > 0 ? 10 : -10;
+        const int newSize = DesktopUtils::clampIconSize(m_currentSize + step);
+        if (newSize != m_currentSize) {
+            scaleDragPositions(double(newSize) / double(m_currentSize));
+            m_currentSize = newSize;
+            setIconTextSize(newSize);
+            iconSmall->setChecked(newSize <= 110);
+            iconMedium->setChecked(newSize > 110 && newSize <= 160);
+            iconBig->setChecked(newSize > 160);
+            IniManager::instance()->setValue("WallPaper/IconSize", newSize);
+        }
+        e->accept();
+        return;
+    }
+    return QListView::wheelEvent(e);
+}
+
 void IconView::dragEnterEvent(QDragEnterEvent *e)
 {
     if (e->mimeData()->hasUrls()) {
@@ -1233,24 +1439,8 @@ void IconView::dropEvent(QDropEvent *e)
                 fileOpThread->start();
             }
         }
-    } else {
-//        e->ignore();
-        const QMimeData *mimeData = e->mimeData();
-        if (mimeData->hasUrls()) {
-            QPoint dragPosition = e->pos();
-            QByteArray dragPositionData = QByteArray::number(dragPosition.x()) + "," + QByteArray::number(dragPosition.y());
-            QList<QUrl> urlList = mimeData->urls();
-            for (const QUrl &url : urlList) {
-                QString filePath = url.toLocalFile();
-                qDebug() << "Dropped file: " << filePath << " at position: " << dragPosition;
-//                dragPositions.insert(filePath, dragPositionData);
-            }
-        }
-        e->acceptProposedAction();
-
-        QListView::dropEvent(e);
     }
-    //return QListView::dropEvent(e);
+    QListView::dropEvent(e);
 }
 
 void IconView::keyPressEvent(QKeyEvent *event)
@@ -1267,6 +1457,8 @@ void IconView::keyPressEvent(QKeyEvent *event)
         cutFile();
     } else if ((event->modifiers() & Qt::ControlModifier) && event->key() == Qt::Key_V) {
         pauseFile();
+    } else if ((event->modifiers() & Qt::ControlModifier) && event->key() == Qt::Key_Z) {
+        undoDelete();
     } else if ((event->modifiers() & Qt::ControlModifier) && (event->modifiers() & Qt::ShiftModifier) && event->key() == Qt::Key_A) {
         slotsnewFolder();
     } else if ((event->modifiers() & Qt::ControlModifier) && (event->modifiers() & Qt::ShiftModifier) && event->key() == Qt::Key_B) {
@@ -1279,8 +1471,41 @@ void IconView::keyPressEvent(QKeyEvent *event)
         onIconRefreash();
     } else if (event->key() == Qt::Key_Enter ||  event->key() == Qt::Key_Return ) {
         openFile();
-    }
-    else {
+    } else if (event->key() == Qt::Key_Escape) {
+        m_typeAhead.clear();
+        QListView::keyPressEvent(event);
+    } else {
+        // 键入即搜索：无修饰符的可打印字符 → 按显示名前缀匹配并选中定位
+        const bool plainTyping =
+            (event->modifiers() == Qt::NoModifier || event->modifiers() == Qt::ShiftModifier)
+            && !event->text().trimmed().isEmpty()
+            && event->key() != Qt::Key_Backspace
+            && event->key() != Qt::Key_Tab
+            && event->key() < Qt::Key_F1;
+        if (plainTyping) {
+            m_typeAhead += event->text();
+            m_typeAheadTimer->start(900);
+            // m_rootIndex 是源模型索引，代理模型需用映射后的根索引取行
+            const QModelIndex proxyRoot = m_proxyModel->mapFromSource(m_rootIndex);
+            QStringList names;
+            const int count = m_proxyModel->rowCount(proxyRoot);
+            for (int i = 0; i < count; ++i) {
+                names << m_proxyModel->index(i, 0, proxyRoot).data(Qt::DisplayRole).toString();
+            }
+            const QString hit = DesktopUtils::findTypeAheadMatch(names, m_typeAhead);
+            if (!hit.isEmpty()) {
+                for (int i = 0; i < count; ++i) {
+                    const QModelIndex index = m_proxyModel->index(i, 0, proxyRoot);
+                    if (index.data(Qt::DisplayRole).toString() == hit) {
+                        setCurrentIndex(index);
+                        scrollTo(index, QAbstractItemView::EnsureVisible);
+                        break;
+                    }
+                }
+            }
+            event->accept();
+            return;
+        }
         return QListView::keyPressEvent(event);
     }
 }

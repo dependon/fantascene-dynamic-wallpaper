@@ -5,4 +5,6 @@ SUBDIRS += \
     tst_inimanager \
     tst_dbmanager \
     tst_httpclient \
-    tst_uploadclient
+    tst_uploadclient \
+    tst_desktoputils \
+    tst_iconviewkeys

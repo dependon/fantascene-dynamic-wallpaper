@@ -24,16 +24,20 @@
 #define ICONVIEW_H
 
 #include "filemodel.h"
+#include "utils/desktoputils.h"
 #include <QListView>
 #include <QMutex>
 #include <QMenu>
 #include <QProxyStyle>
 #include <QStyleOptionMenuItem>
 #include <QSet>
+#include <QVector>
+#include <QPair>
 
 class CustomSortFilterProxyModel;
 class QFileSystemWatcher;
 class QSortFilterProxyModel;
+class QTimer;
 enum CopyOrCut
 {
     CopyOrCut_COPY,
@@ -110,6 +114,10 @@ public:
     void moveFileToPosition(QListView *listView, QSortFilterProxyModel *proxyModel, const QString &filePath, int x, int y);
     void doItemsLayout();
 
+    // 图标文字颜色模式（0=自动按壁纸亮度, 1=浅色文字, 2=深色文字）与壁纸亮度缓存
+    int iconTextMode() const { return m_textMode; }
+    double bgLuminance() const { return m_bgLuminance; }
+
     inline int flipX(int x) const;
     inline QPoint flipX(const QPoint &p) const;
 private:
@@ -131,6 +139,7 @@ public Q_SLOTS:
     void pauseFile();
     void openFile();
     void deleteFile();
+    void undoDelete();
     void renameFile();
     void slotsnewFolder();
     void slotsnewTxt();
@@ -141,8 +150,12 @@ public Q_SLOTS:
     void slotsWallpaperAction();
     void slotsSort();
     void slotsDesktopSettings();
+    void slotsChangeWallpaper();
     void showProperties();
     void showContextMenu();
+    void slotsCustomActionTriggered();
+    void slotsTextColorChanged();
+    void refreshBgLuminance(const QString &wallpaperPath);
 
     void onActionTriggered();
     void onSetOhterActionTriggered();
@@ -159,6 +172,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent *e) override;
     void focusOutEvent(QFocusEvent *e) override;
     void closeEvent(QCloseEvent *e) override;
+    void wheelEvent(QWheelEvent *e) override;
     void dragEnterEvent(QDragEnterEvent *e) override;
     void dragMoveEvent(QDragMoveEvent *e) override;
     void dropEvent(QDropEvent *e) override;
@@ -172,6 +186,7 @@ private :
     DesktopMenu *m_sortMenu{nullptr};
     DesktopMenu *m_openSelect{nullptr};
     DesktopMenu *m_createNew{nullptr};
+    DesktopMenu *m_textColorMenu{nullptr};
     QAction *openAction{nullptr};
     QAction *copyAction{nullptr};
     QAction *cutAction{nullptr};
@@ -182,20 +197,41 @@ private :
     QAction *propertiesAction{nullptr};
     QAction *desktopSettingsAction{nullptr};
     QAction *refreshAction{nullptr};
+    QAction *changeWallpaperAction{nullptr};
+    QAction *undoDeleteAction{nullptr};
     QAction *sortName{nullptr};
     QAction *sortTime{nullptr};
     QAction *sortFileSize{nullptr};
     QAction *sortFileType{nullptr};
+    QAction *textAuto{nullptr};
+    QAction *textLight{nullptr};
+    QAction *textDark{nullptr};
     QFileSystemWatcher *fileSystemWatcher;
     bool m_isRefreash =false;
     QMutex m_mutex;
     QTimer* m_sinTimer{nullptr};
-    QMap<QString, QByteArray> dragPositions;
+    QMap<QString, QPoint> dragPositions;
     QModelIndex m_rootIndex;
     QAction *iconSmall;
     QAction *iconMedium;
     QAction *iconBig;
     int m_currentSize = 1;
+
+    // 撤销删除：最近一次进回收站的 {回收站内文件名 → 原路径} 映射
+    QVector<QPair<QString, QString>> m_undoTrash;
+
+    // 键入即搜索
+    QString m_typeAhead;
+    QTimer *m_typeAheadTimer{nullptr};
+
+    // 图标文字颜色模式与壁纸亮度
+    int m_textMode = 0;
+    double m_bgLuminance = -1.0;
+
+    // 自定义右键动作（desktop-actions 注册表）
+    QVector<DesktopUtils::DesktopAction> m_customActions;
+    void applyPositionsToLayout();
+    void scaleDragPositions(double factor);
 };
 
 #endif // ICONVIEW_H

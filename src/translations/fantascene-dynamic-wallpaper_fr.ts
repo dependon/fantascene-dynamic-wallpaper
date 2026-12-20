@@ -103,63 +103,95 @@
 <context>
     <name>IconView</name>
     <message>
-        <location filename="../desktop/iconview.cpp" line="211"/>
+        <location filename="../desktop/iconview.cpp" line="207"/>
         <source>Open</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="216"/>
+        <location filename="../desktop/iconview.cpp" line="212"/>
         <source>Open With</source>
         <translation>Ouvrir avec</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="244"/>
+        <location filename="../desktop/iconview.cpp" line="240"/>
+        <location filename="../desktop/iconview.cpp" line="1127"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="555"/>
+        <location filename="../desktop/iconview.cpp" line="247"/>
+        <source>Undo Delete</source>
+        <translation>Annuler la suppression</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="261"/>
+        <source>Change Wallpaper</source>
+        <translation>Changer le fond d'écran</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="693"/>
+        <location filename="../desktop/iconview.cpp" line="721"/>
         <source>Properties</source>
         <translation>Propriétés</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="261"/>
+        <location filename="../desktop/iconview.cpp" line="271"/>
         <source>Desktop Settings...</source>
         <translation>Paramètres du bureau…</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="266"/>
+        <location filename="../desktop/iconview.cpp" line="276"/>
         <source>Refresh</source>
         <translation>Actualiser</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="273"/>
+        <location filename="../desktop/iconview.cpp" line="283"/>
         <source>View</source>
         <translation>Affichage</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="277"/>
+        <location filename="../desktop/iconview.cpp" line="287"/>
         <source>Large Icons</source>
         <translation>Grandes icônes</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="281"/>
+        <location filename="../desktop/iconview.cpp" line="291"/>
         <source>Medium Icons</source>
         <translation>Icônes moyennes</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="285"/>
+        <location filename="../desktop/iconview.cpp" line="295"/>
         <source>Small Icons</source>
         <translation>Petites icônes</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="334"/>
+        <location filename="../desktop/iconview.cpp" line="308"/>
+        <source>Icon Text Color</source>
+        <translation>Couleur du texte des icônes</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="311"/>
+        <source>Auto</source>
+        <translation>Automatique</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="312"/>
+        <source>Light</source>
+        <translation>Clair</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="313"/>
+        <source>Dark</source>
+        <translation>Sombre</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="365"/>
         <source>New Built</source>
         <translation>Nouveau</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="412"/>
+        <location filename="../desktop/iconview.cpp" line="472"/>
         <source>New Text Document</source>
         <translation>Nouveau document texte</translation>
     </message>
@@ -172,13 +204,13 @@
         <translation type="vanished">Terminal ouvert</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1003"/>
+        <location filename="../desktop/iconview.cpp" line="466"/>
+        <location filename="../desktop/iconview.cpp" line="1224"/>
         <source>New Folder</source>
         <translation>Nouveau dossier</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="298"/>
+        <location filename="../desktop/iconview.cpp" line="329"/>
         <source>Sort Order</source>
         <translation>Trier par</translation>
     </message>
@@ -187,23 +219,24 @@
         <translation type="vanished">Actualiser le tri</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="333"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="716"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="306"/>
+        <location filename="../desktop/iconview.cpp" line="337"/>
         <source>Change Date</source>
         <translation>Date de modification</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="310"/>
+        <location filename="../desktop/iconview.cpp" line="341"/>
         <source>File Size</source>
         <translation>Taille du fichier</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="314"/>
+        <location filename="../desktop/iconview.cpp" line="345"/>
         <source>File Type</source>
         <translation>Type de fichier</translation>
     </message>
@@ -224,22 +257,22 @@
         <translation type="vanished">Grand</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="220"/>
+        <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="226"/>
+        <location filename="../desktop/iconview.cpp" line="222"/>
         <source>Cut</source>
         <translation>Couper</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="232"/>
+        <location filename="../desktop/iconview.cpp" line="228"/>
         <source>Paste</source>
         <translation>Coller</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="238"/>
+        <location filename="../desktop/iconview.cpp" line="234"/>
         <source>Rename</source>
         <translation>Renommer</translation>
     </message>
@@ -248,56 +281,90 @@
         <translation type="vanished">Boîte à déchets</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="250"/>
+        <location filename="../desktop/iconview.cpp" line="254"/>
         <source>Set Wallpaper</source>
-        <translation>Définir comme fond d'écran</translation>
+        <translation>Définir comme fond d&apos;écran</translation>
     </message>
     <message>
         <source>New TXT</source>
         <translation type="vanished">Nouveau txt</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="490"/>
+        <location filename="../desktop/iconview.cpp" line="558"/>
         <source>Select Other Application</source>
         <translation>Choisir une autre application</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <source>Folders</source>
+        <translation>Dossiers</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="688"/>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <source>Files</source>
+        <translation>Fichiers</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="689"/>
+        <location filename="../desktop/iconview.cpp" line="703"/>
         <source>Folder</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="539"/>
+        <location filename="../desktop/iconview.cpp" line="690"/>
+        <location filename="../desktop/iconview.cpp" line="705"/>
         <source>%1 items</source>
         <translation>%1 éléments</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="691"/>
+        <location filename="../desktop/iconview.cpp" line="717"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="692"/>
+        <source>Total Size</source>
+        <translation>Taille totale</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="718"/>
         <source>Size</source>
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="719"/>
         <source>Location</source>
         <translation>Emplacement</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="554"/>
+        <location filename="../desktop/iconview.cpp" line="720"/>
         <source>Modified</source>
         <translation>Modifié le</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="582"/>
+        <location filename="../desktop/iconview.cpp" line="748"/>
         <source>Please Select App</source>
         <translation>Choisir une application</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1017"/>
+        <location filename="../desktop/iconview.cpp" line="1074"/>
+        <source>Screenshot</source>
+        <translation>Capture d'écran</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1125"/>
+        <source>Move %1 items to Trash?</source>
+        <translation>Déplacer %1 éléments vers la corbeille ?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1126"/>
+        <source>Move 1 item to Trash?</source>
+        <translation>Déplacer 1 élément vers la corbeille ?</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="1238"/>
         <source>New Txt Files</source>
         <translation>Nouveau TXT</translation>
     </message>
@@ -348,7 +415,7 @@
         <location filename="../listview/localwidget.ui" line="14"/>
         <location filename="../listview/localwidget.cpp" line="32"/>
         <source>Wallpaper Local</source>
-        <translation>Fonds d'écran locaux</translation>
+        <translation>Fonds d&apos;écran locaux</translation>
     </message>
     <message>
         <location filename="../listview/localwidget.cpp" line="56"/>
@@ -412,13 +479,13 @@
     <message>
         <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
-        <translation>Fréquence d'images</translation>
+        <translation>Fréquence d&apos;images</translation>
     </message>
     <message>
         <location filename="../moresetting.cpp" line="73"/>
         <location filename="../moresetting.cpp" line="79"/>
         <source>默认壁纸路径</source>
-        <translation>Chemin du fond d'écran par défaut</translation>
+        <translation>Chemin du fond d&apos;écran par défaut</translation>
     </message>
     <message>
         <location filename="../moresetting.cpp" line="74"/>
@@ -478,7 +545,7 @@
     <message>
         <location filename="../moresetting.ui" line="790"/>
         <source>Place on top of the original desktop</source>
-        <translation>Afficher par-dessus le bureau d'origine (redémarrage requis)</translation>
+        <translation>Afficher par-dessus le bureau d&apos;origine (redémarrage requis)</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="994"/>
@@ -497,7 +564,7 @@
     <message>
         <location filename="../moresetting.ui" line="1052"/>
         <source>Wallpaper transparency </source>
-        <translation>Transparence du fond d'écran </translation>
+        <translation>Transparence du fond d&apos;écran </translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="824"/>
@@ -550,7 +617,7 @@
     <message>
         <location filename="../moresetting.ui" line="1249"/>
         <source>DefaultUrl-screen0</source>
-        <translation>Fond d'écran par défaut de l'écran 1</translation>
+        <translation>Fond d&apos;écran par défaut de l&apos;écran 1</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1265"/>
@@ -561,7 +628,7 @@
     <message>
         <location filename="../moresetting.ui" line="1298"/>
         <source>DefaultUrl-screen1</source>
-        <translation>Fond d'écran par défaut de l'écran 2</translation>
+        <translation>Fond d&apos;écran par défaut de l&apos;écran 2</translation>
     </message>
     <message>
         <location filename="../moresetting.ui" line="1393"/>
@@ -646,12 +713,12 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="298"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation>Pour toute aide concernant le téléversement de fonds d'écran ou tout autre support, veuillez envoyer un e-mail à liuminghang0821@gmail.com ou à 523633637@qq.com.</translation>
+        <translation>Pour toute aide concernant le téléversement de fonds d&apos;écran ou tout autre support, veuillez envoyer un e-mail à liuminghang0821@gmail.com ou à 523633637@qq.com.</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation>Les contenus ci-dessus proviennent d'Internet. Si un contenu porte atteinte à vos droits, envoyez un e-mail à liuminghang0821@gmail.com ou à 523633637@qq.com pour demander sa suppression. Nous vous prions de nous excuser pour la gêne occasionnée.</translation>
+        <translation>Les contenus ci-dessus proviennent d&apos;Internet. Si un contenu porte atteinte à vos droits, envoyez un e-mail à liuminghang0821@gmail.com ou à 523633637@qq.com pour demander sa suppression. Nous vous prions de nous excuser pour la gêne occasionnée.</translation>
     </message>
     <message>
         <source>Name</source>
@@ -705,7 +772,7 @@
     <message>
         <location filename="../listview/onlineclient.ui" line="755"/>
         <source>下载壁纸</source>
-        <translation>Télécharger un fond d'écran</translation>
+        <translation>Télécharger un fond d&apos;écran</translation>
     </message>
     <message>
         <source>Width</source>
@@ -743,7 +810,7 @@
     <message>
         <location filename="../listview/onlineclient.cpp" line="157"/>
         <source>上传壁纸</source>
-        <translation>Téléverser un fond d'écran</translation>
+        <translation>Téléverser un fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.cpp" line="163"/>
@@ -763,7 +830,7 @@
     <message>
         <location filename="../listview/onlineclient.cpp" line="685"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation>Si le téléchargement échoue, vérifiez que « aria2 » est installé sur la ligne de commande. Le téléchargement des fonds d'écran web nécessite en plus « wget ».</translation>
+        <translation>Si le téléchargement échoue, vérifiez que « aria2 » est installé sur la ligne de commande. Le téléchargement des fonds d&apos;écran web nécessite en plus « wget ».</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.ui" line="69"/>
@@ -781,7 +848,7 @@
     <message>
         <location filename="../othertools/othersetdialog.ui" line="150"/>
         <source>DateTime Tool</source>
-        <translation>Widget d'horloge</translation>
+        <translation>Widget d&apos;horloge</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="173"/>
@@ -891,7 +958,7 @@
         <location filename="../othertools/othersetdialog.ui" line="956"/>
         <location filename="../othertools/othersetdialog.ui" line="1960"/>
         <source>Background Color</source>
-        <translation>Couleur d'arrière-plan</translation>
+        <translation>Couleur d&apos;arrière-plan</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1601"/>
@@ -1003,12 +1070,12 @@
     <message>
         <location filename="../main.cpp" line="235"/>
         <source>Wayland compositor is not supported</source>
-        <translation>Le compositeur Wayland n'est pas pris en charge</translation>
+        <translation>Le compositeur Wayland n&apos;est pas pris en charge</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="236"/>
         <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
-        <translation>Le compositeur Wayland actuel ne fournit pas zwlr_layer_shell_v1. Les surfaces de fond d'écran dynamique ont été désactivées pour éviter la création d'une simple fenêtre plein écran. GNOME Wayland nécessite une extension GNOME Shell ou un autre backend compatible.</translation>
+        <translation>Le compositeur Wayland actuel ne fournit pas zwlr_layer_shell_v1. Les surfaces de fond d&apos;écran dynamique ont été désactivées pour éviter la création d&apos;une simple fenêtre plein écran. GNOME Wayland nécessite une extension GNOME Shell ou un autre backend compatible.</translation>
     </message>
     <message>
         <source>Download</source>
@@ -1053,7 +1120,7 @@
         <location filename="../download/uploadclient.cpp" line="56"/>
         <location filename="../download/uploadclient.cpp" line="147"/>
         <source>无法打开文件: %1</source>
-        <translation>Impossible d'ouvrir le fichier : %1</translation>
+        <translation>Impossible d&apos;ouvrir le fichier : %1</translation>
     </message>
     <message>
         <location filename="../download/uploadclient.cpp" line="43"/>
@@ -1083,7 +1150,7 @@
     <message>
         <location filename="../download/uploadclient.cpp" line="221"/>
         <source>响应解析失败</source>
-        <translation>Échec de l'analyse de la réponse</translation>
+        <translation>Échec de l&apos;analyse de la réponse</translation>
     </message>
     <message>
         <location filename="../download/uploadclient.cpp" line="227"/>
@@ -1093,7 +1160,7 @@
     <message>
         <location filename="../download/uploadclient.cpp" line="235"/>
         <source>服务端未返回分片信息</source>
-        <translation>Le serveur n'a pas renvoyé d'informations sur les segments</translation>
+        <translation>Le serveur n&apos;a pas renvoyé d&apos;informations sur les segments</translation>
     </message>
     <message>
         <location filename="../download/uploadclient.cpp" line="254"/>
@@ -1107,7 +1174,7 @@
         <location filename="../download/uploaddialog.cpp" line="26"/>
         <location filename="../download/uploaddialog.cpp" line="47"/>
         <source>上传壁纸</source>
-        <translation>Téléverser un fond d'écran</translation>
+        <translation>Téléverser un fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="49"/>
@@ -1145,7 +1212,7 @@
         <location filename="../download/uploaddialog.cpp" line="121"/>
         <location filename="../download/uploaddialog.cpp" line="228"/>
         <source>填写视频直链 URL</source>
-        <translation>Saisir l'URL directe de la vidéo</translation>
+        <translation>Saisir l&apos;URL directe de la vidéo</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="127"/>
@@ -1155,7 +1222,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="132"/>
         <source>请填写壁纸标题</source>
-        <translation>Veuillez saisir un titre pour le fond d'écran</translation>
+        <translation>Veuillez saisir un titre pour le fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="135"/>
@@ -1165,7 +1232,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="140"/>
         <source>简要描述内容、风格与适用场景</source>
-        <translation>Décrivez brièvement le contenu, le style et l'usage prévu</translation>
+        <translation>Décrivez brièvement le contenu, le style et l&apos;usage prévu</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="147"/>
@@ -1185,13 +1252,13 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="158"/>
         <source>作者名</source>
-        <translation>Nom de l'auteur</translation>
+        <translation>Nom de l&apos;auteur</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="171"/>
         <location filename="../download/uploaddialog.cpp" line="234"/>
         <source>提交后进入审核队列，审核通过后自动上架</source>
-        <translation>Après l'envoi, il entre dans la file de vérification et sera publié automatiquement une fois approuvé</translation>
+        <translation>Après l&apos;envoi, il entre dans la file de vérification et sera publié automatiquement une fois approuvé</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="174"/>
@@ -1231,7 +1298,7 @@
     <message>
         <location filename="../download/uploaddialog.cpp" line="289"/>
         <source>请先选择有效的视频文件</source>
-        <translation>Veuillez d'abord choisir un fichier vidéo valide</translation>
+        <translation>Veuillez d&apos;abord choisir un fichier vidéo valide</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="296"/>
@@ -1259,12 +1326,12 @@ md5: %3
 Numéro : %2
 md5 : %3
 
-Le contenu est dans la file de vérification et ne sera publié qu'après approbation.</translation>
+Le contenu est dans la file de vérification et ne sera publié qu&apos;après approbation.</translation>
     </message>
     <message>
         <location filename="../download/uploaddialog.cpp" line="322"/>
         <source>提交失败</source>
-        <translation>Échec de l'envoi</translation>
+        <translation>Échec de l&apos;envoi</translation>
     </message>
 </context>
 <context>
@@ -1298,12 +1365,12 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../listview/historywidget.ui" line="157"/>
         <source>Set Wallpaper</source>
-        <translation>Définir comme fond d'écran</translation>
+        <translation>Définir comme fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="170"/>
         <source>Set Wallpaper 2</source>
-        <translation>Définir comme fond d'écran 2</translation>
+        <translation>Définir comme fond d&apos;écran 2</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.ui" line="183"/>
@@ -1364,7 +1431,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
         <location filename="../listview/historywidget.ui" line="14"/>
         <location filename="../listview/historywidget.cpp" line="51"/>
         <source>Wallpaper History</source>
-        <translation>Historique des fonds d'écran</translation>
+        <translation>Historique des fonds d&apos;écran</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.cpp" line="123"/>
@@ -1375,7 +1442,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../listview/historywidget.cpp" line="123"/>
         <source>Delete all history imports ?</source>
-        <translation>Supprimer tous les imports de l'historique ?</translation>
+        <translation>Supprimer tous les imports de l&apos;historique ?</translation>
     </message>
     <message>
         <location filename="../listview/historywidget.cpp" line="189"/>
@@ -1440,12 +1507,12 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation>Définir comme fond d'écran</translation>
+        <translation>Définir comme fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation>Définir comme fond d'écran 2</translation>
+        <translation>Définir comme fond d&apos;écran 2</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="382"/>
@@ -1577,7 +1644,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.ui" line="1077"/>
         <source>Video aspect ratio</source>
-        <translation>Format d'image</translation>
+        <translation>Format d&apos;image</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1094"/>
@@ -1594,7 +1661,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.ui" line="1160"/>
         <source>Apply scale</source>
-        <translation>Appliquer l'échelle</translation>
+        <translation>Appliquer l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1284"/>
@@ -1650,7 +1717,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.ui" line="167"/>
         <source>Download Wallpaper</source>
-        <translation>Télécharger un fond d'écran</translation>
+        <translation>Télécharger un fond d&apos;écran</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="184"/>
@@ -1665,13 +1732,13 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.ui" line="143"/>
         <source>Wallpaper Local</source>
-        <translation>Fonds d'écran locaux</translation>
+        <translation>Fonds d&apos;écran locaux</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
         <location filename="../settingwindow.cpp" line="163"/>
         <source>Wallpaper History</source>
-        <translation>Historique des fonds d'écran</translation>
+        <translation>Historique des fonds d&apos;écran</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="191"/>
@@ -1686,7 +1753,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.cpp" line="151"/>
         <source>Screenshot</source>
-        <translation>Capture d'écran</translation>
+        <translation>Capture d&apos;écran</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="167"/>
@@ -1727,7 +1794,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.cpp" line="279"/>
         <source>未选择壁纸</source>
-        <translation>Aucun fond d'écran sélectionné</translation>
+        <translation>Aucun fond d&apos;écran sélectionné</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="1563"/>
@@ -1742,7 +1809,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.cpp" line="1563"/>
         <source> does not exist</source>
-        <translation> n'existe pas</translation>
+        <translation> n&apos;existe pas</translation>
     </message>
     <message>
         <location filename="../settingwindow.cpp" line="1602"/>
@@ -1752,7 +1819,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation>Quitter l'application ?</translation>
+        <translation>Quitter l&apos;application ?</translation>
     </message>
 </context>
 <context>
@@ -1766,12 +1833,12 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../listview/view.cpp" line="254"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation>Le fichier n'existe pas. Voulez-vous le supprimer ?</translation>
+        <translation>Le fichier n&apos;existe pas. Voulez-vous le supprimer ?</translation>
     </message>
     <message>
         <location filename="../listview/view.cpp" line="261"/>
         <source>Delete all history imports ?</source>
-        <translation>Supprimer tous les imports de l'historique ?</translation>
+        <translation>Supprimer tous les imports de l&apos;historique ?</translation>
     </message>
 </context>
 <context>
@@ -1789,7 +1856,7 @@ Le contenu est dans la file de vérification et ne sera publié qu'après approb
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
         <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
-        <translation>Vous devez installer Wallpaper Engine via Steam, sinon il ne peut pas être utilisé. Sous Linux, il ne peut pas être lancé après installation, mais les vidéos qu'il contient peuvent être parcourues.</translation>
+        <translation>Vous devez installer Wallpaper Engine via Steam, sinon il ne peut pas être utilisé. Sous Linux, il ne peut pas être lancé après installation, mais les vidéos qu&apos;il contient peuvent être parcourues.</translation>
     </message>
     <message>
         <location filename="../listview/wallpaperengineplugin.ui" line="185"/>
