@@ -4,68 +4,84 @@
 <context>
     <name>Application</name>
     <message>
+        <location filename="../application.cpp" line="255"/>
+        <location filename="../application.cpp" line="256"/>
         <source>fantascene-dynamic-wallpaper</source>
-        <translation type="vanished">星火动态壁纸</translation>
+        <translation>星火动态壁纸</translation>
     </message>
 </context>
 <context>
     <name>Desktop</name>
     <message>
+        <location filename="../desktop.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">窗口</translation>
+        <translation>窗口</translation>
     </message>
 </context>
 <context>
     <name>DownloadManager</name>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="50"/>
         <source>Failed to start wget.</source>
-        <translation type="vanished">无法开始wget.</translation>
+        <translation>无法启动 wget。</translation>
     </message>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="55"/>
         <source>Download failed.</source>
-        <translation type="vanished">下载错误.</translation>
+        <translation>下载失败。</translation>
     </message>
 </context>
 <context>
     <name>DownloadWidget</name>
     <message>
+        <location filename="../download/downloadwidget.ui" line="14"/>
+        <location filename="../download/downloadwidget.cpp" line="46"/>
         <source>Download</source>
-        <translation type="vanished">下载</translation>
+        <translation>下载</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="206"/>
         <source>选择下载渠道</source>
-        <translation type="vanished">选择下载渠道</translation>
+        <translation>选择下载渠道</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="243"/>
         <source>Load</source>
-        <translation type="vanished">加载</translation>
+        <translation>加载</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="308"/>
         <source>Close</source>
-        <translation type="vanished">关闭</translation>
+        <translation>关闭</translation>
     </message>
 </context>
 <context>
     <name>HelpDialog</name>
     <message>
+        <location filename="../help/helpdialog.ui" line="14"/>
+        <location filename="../help/helpdialog.cpp" line="63"/>
         <source>Help</source>
-        <translation type="vanished">帮助</translation>
+        <translation>帮助</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.cpp" line="75"/>
         <source>官网</source>
-        <translation type="vanished">官网</translation>
+        <translation>官网</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.cpp" line="77"/>
         <source>最新版下载</source>
-        <translation type="vanished">最新版下载</translation>
+        <translation>最新版下载</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.cpp" line="79"/>
         <source>Gitee 项目</source>
-        <translation type="vanished">Gitee 项目</translation>
+        <translation>Gitee 项目</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.cpp" line="81"/>
         <source>GitHub 项目</source>
-        <translation type="vanished">GitHub 项目</translation>
+        <translation>GitHub 项目</translation>
     </message>
 </context>
 <context>
@@ -87,7 +103,7 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="555"/>
         <source>Properties</source>
         <translation>属性</translation>
     </message>
@@ -137,7 +153,7 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1001"/>
+        <location filename="../desktop/iconview.cpp" line="1003"/>
         <source>New Folder</source>
         <translation>新建文件夹</translation>
     </message>
@@ -157,7 +173,7 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="548"/>
+        <location filename="../desktop/iconview.cpp" line="550"/>
         <source>Name</source>
         <translatorcomment>名称</translatorcomment>
         <translation>名称</translation>
@@ -231,47 +247,47 @@
         <translation>新建文本文档</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="488"/>
+        <location filename="../desktop/iconview.cpp" line="490"/>
         <source>Select Other Application</source>
         <translation>选择其他应用</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="535"/>
+        <location filename="../desktop/iconview.cpp" line="537"/>
         <source>Folder</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="537"/>
+        <location filename="../desktop/iconview.cpp" line="539"/>
         <source>%1 items</source>
         <translation>%1 项</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="549"/>
+        <location filename="../desktop/iconview.cpp" line="551"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="550"/>
+        <location filename="../desktop/iconview.cpp" line="552"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="551"/>
+        <location filename="../desktop/iconview.cpp" line="553"/>
         <source>Location</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="552"/>
+        <location filename="../desktop/iconview.cpp" line="554"/>
         <source>Modified</source>
         <translation>修改日期</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="580"/>
+        <location filename="../desktop/iconview.cpp" line="582"/>
         <source>Please Select App</source>
         <translation>选择应用</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1015"/>
+        <location filename="../desktop/iconview.cpp" line="1017"/>
         <source>New Txt Files</source>
         <translation>新建TXT</translation>
     </message>
@@ -279,119 +295,156 @@
 <context>
     <name>LocalWidget</name>
     <message>
+        <location filename="../listview/localwidget.ui" line="64"/>
         <source>bigIcon</source>
-        <translation type="vanished">bigIcon</translation>
+        <translation>bigIcon</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="79"/>
         <source>pageTitle</source>
-        <translation type="vanished">pageTitle</translation>
+        <translation>pageTitle</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="89"/>
         <source>pageSub</source>
-        <translation type="vanished">pageSub</translation>
+        <translation>pageSub</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="135"/>
         <source>banner</source>
-        <translation type="vanished">banner</translation>
+        <translation>banner</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="181"/>
         <source>Local</source>
-        <translation type="vanished">本地</translation>
+        <translation>本地</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="184"/>
+        <location filename="../listview/localwidget.ui" line="207"/>
+        <location filename="../listview/localwidget.ui" line="271"/>
         <source>hint</source>
-        <translation type="vanished">hint</translation>
+        <translation>hint</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation type="vanished">取消</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="14"/>
+        <location filename="../listview/localwidget.cpp" line="32"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">本地壁纸</translation>
+        <translation>本地壁纸</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="56"/>
+        <location filename="../listview/localwidget.cpp" line="106"/>
         <source>共 %1 个视频</source>
-        <translation type="vanished">共 %1 个视频</translation>
+        <translation>共 %1 个视频</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="72"/>
         <source>已应用：</source>
-        <translation type="vanished">已应用：</translation>
+        <translation>已应用：</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="78"/>
         <source>已选：</source>
-        <translation type="vanished">已选：</translation>
+        <translation>已选：</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="81"/>
         <source>Please place the local video on:</source>
-        <translation type="vanished">请将本地壁纸放置在该地址:</translation>
+        <translation>请将本地壁纸放置在该地址:</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="98"/>
         <source>已选：未选择</source>
-        <translation type="vanished">已选：未选择</translation>
+        <translation>已选：未选择</translation>
     </message>
 </context>
 <context>
     <name>MediaPluginWidget</name>
     <message>
+        <location filename="../media/mediapluginwidget.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">窗口</translation>
+        <translation>窗口</translation>
     </message>
 </context>
 <context>
     <name>MoreSetting</name>
     <message>
+        <location filename="../moresetting.ui" line="193"/>
         <source>When desktop is hidden</source>
-        <translation type="vanished">当桌面被隐藏</translation>
+        <translation>当桌面被隐藏</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="210"/>
+        <location filename="../moresetting.cpp" line="126"/>
+        <location filename="../moresetting.cpp" line="203"/>
         <source>continue playing</source>
-        <translation type="vanished">继续播放</translation>
+        <translation>继续播放</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="215"/>
+        <location filename="../moresetting.cpp" line="128"/>
         <source>pause</source>
-        <translation type="vanished">暂停</translation>
+        <translation>暂停</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
-        <translation type="vanished">帧率</translation>
+        <translation>帧率</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="73"/>
+        <location filename="../moresetting.cpp" line="79"/>
         <source>默认壁纸路径</source>
-        <translation type="vanished">默认壁纸路径</translation>
+        <translation>默认壁纸路径</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="74"/>
+        <location filename="../moresetting.cpp" line="80"/>
         <source>视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</source>
-        <translation type="vanished">视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</translation>
+        <translation>视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="133"/>
+        <location filename="../moresetting.cpp" line="211"/>
         <source>default</source>
         <translatorcomment>默认</translatorcomment>
-        <translation type="vanished">默认</translation>
+        <translation>默认</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>Tips</source>
-        <translation type="vanished">尖端</translation>
+        <translation>提示</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
         <source>The text color change will take effect after restarting this software!</source>
-        <translation type="vanished">重新启动此软件后，文本颜色更改将生效！</translation>
+        <translation>重新启动此软件后，文本颜色更改将生效！</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>The theme change will take effect after restarting this software!</source>
-        <translation type="vanished">重新启动此软件后，主题更改将生效！</translation>
+        <translation>重新启动此软件后，主题更改将生效！</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="346"/>
         <source>Decoder</source>
-        <translation type="vanished">解码</translation>
+        <translation>解码</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="427"/>
         <source>VO</source>
-        <translation type="vanished">VO</translation>
+        <translation>VO</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="756"/>
         <source>Show desktop icon</source>
-        <translation type="vanished">是否显示桌面图标</translation>
+        <translation>是否显示桌面图标</translation>
     </message>
     <message>
         <source>true</source>
@@ -402,194 +455,256 @@
         <translation type="vanished">否</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="790"/>
         <source>Place on top of the original desktop</source>
-        <translation type="vanished">是否置于原始桌面之上(可能需要重启)</translation>
+        <translation>是否置于原始桌面之上(可能需要重启)</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="994"/>
         <source>Desktop transparency </source>
-        <translation type="vanished">桌面透明度 </translation>
+        <translation>桌面透明度 </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1171"/>
         <source>DESKTOP</source>
-        <translation type="vanished">桌面</translation>
+        <translation>桌面</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1052"/>
         <source>Wallpaper transparency </source>
-        <translation type="vanished">壁纸透明度 </translation>
+        <translation>壁纸透明度 </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="824"/>
         <source>Event penetration</source>
-        <translation type="vanished">事件穿透</translation>
+        <translation>事件穿透</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="858"/>
         <source>Spark Desktop font color</source>
-        <translation type="vanished">星火桌面图标字体颜色</translation>
+        <translation>星火桌面图标字体颜色</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="601"/>
         <source>Language</source>
-        <translation type="vanished">语言</translation>
+        <translation>语言</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="303"/>
         <source>Video Plugin</source>
-        <translation type="vanished">视频插件</translation>
+        <translation>视频插件</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="623"/>
         <source>Deepin/Uos desktop environment</source>
-        <translation type="vanished">Deepin/uos系统环境</translation>
+        <translation>Deepin/uos系统环境</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1101"/>
         <source>Theme</source>
-        <translation type="vanished">主题</translation>
+        <translation>主题</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1131"/>
         <source>dark</source>
-        <translation type="vanished">黑暗的</translation>
+        <translation>深色</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1136"/>
         <source>white</source>
-        <translation type="vanished">白色</translation>
+        <translation>浅色</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1249"/>
         <source>DefaultUrl-screen0</source>
-        <translation type="vanished">显示器1默认壁纸路径</translation>
+        <translation>显示器1默认壁纸路径</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1265"/>
+        <location filename="../moresetting.ui" line="1314"/>
         <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-        <translation type="vanished">/usr/share/fantascene动态壁纸/normal/normal.mp4</translation>
+        <translation>/usr/share/fantascene动态壁纸/normal/normal.mp4</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1298"/>
         <source>DefaultUrl-screen1</source>
-        <translation type="vanished">显示器2默认壁纸路径</translation>
+        <translation>显示器2默认壁纸路径</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1393"/>
         <source>Confirm</source>
-        <translation type="vanished">确定</translation>
+        <translation>确定</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1380"/>
         <source>Cancel</source>
-        <translation type="vanished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="14"/>
+        <location filename="../moresetting.cpp" line="39"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">更多设置界面</translation>
+        <translation>高级设置</translation>
     </message>
 </context>
 <context>
     <name>OnlineClient</name>
     <message>
+        <location filename="../listview/onlineclient.ui" line="807"/>
         <source>Recommend</source>
-        <translation type="vanished">推荐</translation>
+        <translation>推荐</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="820"/>
         <source>Try Connected</source>
-        <translation type="vanished">尝试连接</translation>
+        <translation>尝试连接</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="681"/>
+        <location filename="../listview/onlineclient.cpp" line="689"/>
         <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
-        <translation type="vanished">如果无法下载，请检查命令行中是否安装了 “wget”.</translation>
+        <translation>如果无法下载，请检查命令行中是否安装了 “wget”.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="140"/>
         <source>Search</source>
-        <translation type="vanished">搜索</translation>
+        <translation>搜索</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="215"/>
+        <location filename="../listview/onlineclient.ui" line="232"/>
         <source>0</source>
-        <translation type="vanished">0</translation>
+        <translation>0</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="225"/>
         <source>/</source>
-        <translation type="vanished">/</translation>
+        <translation>/</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="271"/>
         <source>To</source>
-        <translation type="vanished">跳转</translation>
+        <translation>跳转</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="298"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation type="vanished">如需上传壁纸文件或任何其他支持方面的帮助，请发送电子邮件至liuminghang0821@gmail.com或523633637@qq.com.</translation>
+        <translation>如需上传壁纸文件或任何其他支持方面的帮助，请发送电子邮件至liuminghang0821@gmail.com或523633637@qq.com.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation type="vanished">以上内容来源于互联网。如果任何内容侵犯了您的权利，请发送电子邮件至liuminghang0821@gmail.com或523633637@qq.com请求删除。对于给您带来的不便，我们深表歉意。</translation>
+        <translation>以上内容来源于互联网。如果任何内容侵犯了您的权利，请发送电子邮件至liuminghang0821@gmail.com或523633637@qq.com请求删除。对于给您带来的不便，我们深表歉意。</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="415"/>
         <source>Category</source>
-        <translation type="vanished">分类</translation>
+        <translation>分类</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="438"/>
+        <location filename="../listview/onlineclient.ui" line="478"/>
+        <location filename="../listview/onlineclient.ui" line="518"/>
+        <location filename="../listview/onlineclient.ui" line="564"/>
+        <location filename="../listview/onlineclient.ui" line="604"/>
+        <location filename="../listview/onlineclient.ui" line="644"/>
+        <location filename="../listview/onlineclient.ui" line="664"/>
+        <location filename="../listview/onlineclient.ui" line="701"/>
         <source>—</source>
-        <translation type="vanished">—</translation>
+        <translation>—</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="455"/>
         <source>Author</source>
-        <translation type="vanished">作者</translation>
+        <translation>作者</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="495"/>
         <source>Download Count</source>
-        <translation type="vanished">下载次数</translation>
+        <translation>下载次数</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="535"/>
         <source>File Name</source>
-        <translation type="vanished">文件名称</translation>
+        <translation>文件名称</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="581"/>
         <source>File Size</source>
-        <translation type="vanished">文件大小</translation>
+        <translation>文件大小</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="755"/>
         <source>下载壁纸</source>
-        <translation type="vanished">下载壁纸</translation>
+        <translation>下载壁纸</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="678"/>
         <source>Wait Download Task</source>
-        <translation type="vanished">等待下载个数</translation>
+        <translation>等待下载个数</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="14"/>
+        <location filename="../listview/onlineclient.cpp" line="55"/>
         <source>Spark-Hub</source>
-        <translation type="vanished">星火仓库</translation>
+        <translation>星火仓库</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Error</source>
-        <translation type="vanished">错误</translation>
+        <translation>错误</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Downlaod Error!</source>
-        <translation type="vanished">下载错误!</translation>
+        <translation>下载错误!</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="157"/>
         <source>上传壁纸</source>
-        <translation type="vanished">上传壁纸</translation>
+        <translation>上传壁纸</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="163"/>
         <source>上传视频到审核队列</source>
-        <translation type="vanished">上传视频到审核队列</translation>
+        <translation>上传视频到审核队列</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="362"/>
         <source>Download Ing.....</source>
-        <translation type="vanished">下载中...</translation>
+        <translation>下载中...</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="588"/>
         <source>Online</source>
-        <translation type="vanished">在线</translation>
+        <translation>在线</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="685"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation type="vanished">如果无法下载需要检查命令行中aria2是否安装，在下载web壁纸的时候仍然使用wget.</translation>
+        <translation>如果无法下载需要检查命令行中aria2是否安装，在下载web壁纸的时候仍然使用wget.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="69"/>
+        <location filename="../listview/onlineclient.cpp" line="601"/>
         <source>Not Online</source>
-        <translation type="vanished">不在线</translation>
+        <translation>不在线</translation>
     </message>
 </context>
 <context>
     <name>OtherSetDialog</name>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="150"/>
         <source>DateTime Tool</source>
-        <translation type="vanished">时间控件</translation>
+        <translation>时间控件</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="173"/>
+        <location filename="../othertools/othersetdialog.ui" line="620"/>
+        <location filename="../othertools/othersetdialog.ui" line="1165"/>
+        <location filename="../othertools/othersetdialog.ui" line="1624"/>
         <source>Visible</source>
-        <translation type="vanished">显示与否</translation>
+        <translation>显示与否</translation>
     </message>
     <message>
         <source>True</source>
@@ -600,728 +715,963 @@
         <translation type="vanished">否</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="203"/>
         <source>Format</source>
-        <translation type="vanished">格式</translation>
+        <translation>格式</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="261"/>
+        <location filename="../othertools/othersetdialog.ui" line="650"/>
+        <location filename="../othertools/othersetdialog.ui" line="1195"/>
+        <location filename="../othertools/othersetdialog.ui" line="1654"/>
         <source>Position</source>
-        <translation type="vanished">位置</translation>
+        <translation>位置</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="379"/>
         <source>Font Size</source>
-        <translation type="vanished">字体大小</translation>
+        <translation>字体大小</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="359"/>
         <source>Font</source>
-        <translation type="vanished">字体</translation>
+        <translation>字体</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="418"/>
         <source>Color</source>
-        <translation type="vanished">颜色</translation>
+        <translation>颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="478"/>
+        <location filename="../othertools/othersetdialog.ui" line="850"/>
+        <location filename="../othertools/othersetdialog.ui" line="933"/>
+        <location filename="../othertools/othersetdialog.ui" line="1016"/>
+        <location filename="../othertools/othersetdialog.ui" line="1389"/>
+        <location filename="../othertools/othersetdialog.ui" line="1472"/>
+        <location filename="../othertools/othersetdialog.ui" line="1854"/>
+        <location filename="../othertools/othersetdialog.ui" line="1937"/>
+        <location filename="../othertools/othersetdialog.ui" line="2020"/>
         <source>Select</source>
-        <translation type="vanished">选择</translation>
+        <translation>选择</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="514"/>
+        <location filename="../othertools/othersetdialog.ui" line="1052"/>
+        <location filename="../othertools/othersetdialog.ui" line="1495"/>
+        <location filename="../othertools/othersetdialog.ui" line="2056"/>
         <source>Transparency</source>
-        <translation type="vanished">透明度</translation>
+        <translation>透明度</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1142"/>
         <source>Network Tool</source>
-        <translation type="vanished">网速插件</translation>
+        <translation>网速插件</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1329"/>
         <source>Upstream Color</source>
-        <translation type="vanished">上行颜色</translation>
+        <translation>上行颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1412"/>
         <source>Downstream Color</source>
-        <translation type="vanished">下行颜色</translation>
+        <translation>下行颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="712"/>
+        <location filename="../othertools/othersetdialog.ui" line="1257"/>
+        <location filename="../othertools/othersetdialog.ui" line="1716"/>
         <source>Size</source>
-        <translation type="vanished">大小</translation>
+        <translation>大小</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="597"/>
         <source>CPU Tool</source>
-        <translation type="vanished">CPU工具</translation>
+        <translation>CPU工具</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="790"/>
+        <location filename="../othertools/othersetdialog.ui" line="1794"/>
         <source>Graphic Color</source>
-        <translation type="vanished">图形颜色</translation>
+        <translation>图形颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="873"/>
+        <location filename="../othertools/othersetdialog.ui" line="1877"/>
         <source>Font Color</source>
-        <translation type="vanished">字体颜色</translation>
+        <translation>字体颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="956"/>
+        <location filename="../othertools/othersetdialog.ui" line="1960"/>
         <source>Background Color</source>
-        <translation type="vanished">背景颜色</translation>
+        <translation>背景颜色</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1601"/>
         <source>Memory Tool</source>
-        <translation type="vanished">内存工具</translation>
+        <translation>内存工具</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="2141"/>
         <source>Close</source>
-        <translation type="vanished">关闭</translation>
+        <translation>关闭</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="14"/>
+        <location filename="../othertools/othersetdialog.cpp" line="133"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">其他显示控件</translation>
+        <translation>其他显示控件</translation>
     </message>
 </context>
 <context>
     <name>PlaylistSettingDialog</name>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="14"/>
+        <location filename="../listview/playlistsettingdialog.cpp" line="15"/>
         <source>Playlist Settings</source>
-        <translation type="vanished">循环播放设置</translation>
+        <translation>循环播放设置</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="139"/>
         <source>时间（秒）</source>
-        <translation type="vanished">时间（秒）</translation>
+        <translation>时间（秒）</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="168"/>
         <source>秒</source>
-        <translation type="vanished">秒</translation>
+        <translation>秒</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="344"/>
         <source>Ok</source>
-        <translation type="vanished">确定</translation>
+        <translation>确定</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="328"/>
         <source>Cancel</source>
-        <translation type="vanished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.cpp" line="54"/>
         <source>当前：%1</source>
-        <translation type="vanished">当前：%1</translation>
+        <translation>当前：%1</translation>
     </message>
     <message>
+        <location filename="../utils/clientutils.cpp" line="65"/>
         <source>未设置</source>
-        <translation type="vanished">未设置</translation>
+        <translation>未设置</translation>
     </message>
     <message>
+        <location filename="../utils/clientutils.cpp" line="66"/>
         <source>每 %1 小时切换</source>
-        <translation type="vanished">每 %1 小时切换</translation>
+        <translation>每 %1 小时切换</translation>
     </message>
     <message>
+        <location filename="../utils/clientutils.cpp" line="67"/>
         <source>每 %1 分钟切换</source>
-        <translation type="vanished">每 %1 分钟切换</translation>
+        <translation>每 %1 分钟切换</translation>
     </message>
     <message>
+        <location filename="../utils/clientutils.cpp" line="68"/>
         <source>每 %1 分 %2 秒切换</source>
-        <translation type="vanished">每 %1 分 %2 秒切换</translation>
+        <translation>每 %1 分 %2 秒切换</translation>
     </message>
     <message>
+        <location filename="../utils/clientutils.cpp" line="69"/>
         <source>每 %1 秒切换</source>
-        <translation type="vanished">每 %1 秒切换</translation>
+        <translation>每 %1 秒切换</translation>
     </message>
 </context>
 <context>
     <name>QMediaWid</name>
     <message>
+        <location filename="../media/qmediawid.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">窗口</translation>
+        <translation>窗口</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
+        <location filename="../main.cpp" line="226"/>
         <source>fantacy</source>
-        <translation type="vanished">幻想</translation>
+        <translation>幻想</translation>
     </message>
     <message>
+        <location filename="../main.cpp" line="235"/>
         <source>Wayland compositor is not supported</source>
-        <translation type="vanished">不支持当前 Wayland 合成器</translation>
+        <translation>不支持当前 Wayland 合成器</translation>
     </message>
     <message>
+        <location filename="../main.cpp" line="236"/>
         <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
-        <translation type="vanished">当前 Wayland 合成器未提供 zwlr_layer_shell_v1。已禁用动态壁纸表面，以避免创建普通全屏窗口。GNOME Wayland 需要 GNOME Shell 扩展或其他兼容后端。</translation>
+        <translation>当前 Wayland 合成器未提供 zwlr_layer_shell_v1。已禁用动态壁纸表面，以避免创建普通全屏窗口。GNOME Wayland 需要 GNOME Shell 扩展或其他兼容后端。</translation>
     </message>
 </context>
 <context>
     <name>TipDeepinDialog</name>
     <message>
+        <location filename="../help/tipdeepindialog.ui" line="14"/>
         <source>Tip</source>
-        <translation type="vanished">提示</translation>
+        <translation>提示</translation>
     </message>
     <message>
+        <location filename="../help/tipdeepindialog.ui" line="40"/>
         <source>提示</source>
-        <translation type="vanished">提示</translation>
+        <translation>提示</translation>
     </message>
     <message>
+        <location filename="../help/tipdeepindialog.ui" line="122"/>
         <source>Deepin / UOS 桌面环境</source>
-        <translation type="vanished">Deepin / UOS 桌面环境</translation>
+        <translation>Deepin / UOS 桌面环境</translation>
     </message>
     <message>
+        <location filename="../help/tipdeepindialog.ui" line="183"/>
         <source>知道了</source>
-        <translation type="vanished">知道了</translation>
+        <translation>知道了</translation>
     </message>
 </context>
 <context>
     <name>UploadClient</name>
     <message>
+        <location filename="../download/uploadclient.cpp" line="39"/>
+        <location filename="../download/uploadclient.cpp" line="56"/>
+        <location filename="../download/uploadclient.cpp" line="147"/>
         <source>无法打开文件: %1</source>
-        <translation type="vanished">无法打开文件: %1</translation>
+        <translation>无法打开文件: %1</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="43"/>
         <source>文件超过 300MB 上限，请压缩后再上传</source>
-        <translation type="vanished">文件超过 300MB 上限，请压缩后再上传</translation>
+        <translation>文件超过 300MB 上限，请压缩后再上传</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="156"/>
         <source>读取文件失败（定位分片）</source>
-        <translation type="vanished">读取文件失败（定位分片）</translation>
+        <translation>读取文件失败（定位分片）</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="162"/>
         <source>读取文件失败（分片 %1）</source>
-        <translation type="vanished">读取文件失败（分片 %1）</translation>
+        <translation>读取文件失败（分片 %1）</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="212"/>
         <source>网络错误: %1</source>
-        <translation type="vanished">网络错误: %1</translation>
+        <translation>网络错误: %1</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="215"/>
         <source>分片 %1/%2 上传失败: %3</source>
-        <translation type="vanished">分片 %1/%2 上传失败: %3</translation>
+        <translation>分片 %1/%2 上传失败: %3</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="221"/>
         <source>响应解析失败</source>
-        <translation type="vanished">响应解析失败</translation>
+        <translation>响应解析失败</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="227"/>
         <source>上传失败</source>
-        <translation type="vanished">上传失败</translation>
+        <translation>上传失败</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="235"/>
         <source>服务端未返回分片信息</source>
-        <translation type="vanished">服务端未返回分片信息</translation>
+        <translation>服务端未返回分片信息</translation>
     </message>
     <message>
+        <location filename="../download/uploadclient.cpp" line="254"/>
         <source>提交成功，等待审核</source>
-        <translation type="vanished">提交成功，等待审核</translation>
+        <translation>提交成功，等待审核</translation>
     </message>
 </context>
 <context>
     <name>UploadDialog</name>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="26"/>
+        <location filename="../download/uploaddialog.cpp" line="47"/>
         <source>上传壁纸</source>
-        <translation type="vanished">上传壁纸</translation>
+        <translation>上传壁纸</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="49"/>
         <source>审核通过后上架星火仓库，可被所有用户下载</source>
-        <translation type="vanished">审核通过后上架星火仓库，可被所有用户下载</translation>
+        <translation>审核通过后上架星火仓库，可被所有用户下载</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="72"/>
         <source>上传视频文件</source>
-        <translation type="vanished">上传视频文件</translation>
+        <translation>上传视频文件</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="73"/>
         <source>提交视频链接</source>
-        <translation type="vanished">提交视频链接</translation>
+        <translation>提交视频链接</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="106"/>
+        <location filename="../download/uploaddialog.cpp" line="231"/>
         <source>点击选择本地视频文件，或拖拽到此处</source>
-        <translation type="vanished">点击选择本地视频文件，或拖拽到此处</translation>
+        <translation>点击选择本地视频文件，或拖拽到此处</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="108"/>
+        <location filename="../download/uploaddialog.cpp" line="232"/>
         <source>MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</source>
-        <translation type="vanished">MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</translation>
+        <translation>MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="113"/>
         <source>选择文件</source>
-        <translation type="vanished">选择文件</translation>
+        <translation>选择文件</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="121"/>
+        <location filename="../download/uploaddialog.cpp" line="228"/>
         <source>填写视频直链 URL</source>
-        <translation type="vanished">填写视频直链 URL</translation>
+        <translation>填写视频直链 URL</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="127"/>
         <source>标题</source>
-        <translation type="vanished">标题</translation>
+        <translation>标题</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="132"/>
         <source>请填写壁纸标题</source>
-        <translation type="vanished">请填写壁纸标题</translation>
+        <translation>请填写壁纸标题</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="135"/>
         <source>描述</source>
-        <translation type="vanished">描述</translation>
+        <translation>描述</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="140"/>
         <source>简要描述内容、风格与适用场景</source>
-        <translation type="vanished">简要描述内容、风格与适用场景</translation>
+        <translation>简要描述内容、风格与适用场景</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="147"/>
         <source>分类</source>
-        <translation type="vanished">分类</translation>
+        <translation>分类</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="150"/>
         <source>如：风景 / 城市 / 自然</source>
-        <translation type="vanished">如：风景 / 城市 / 自然</translation>
+        <translation>如：风景 / 城市 / 自然</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="155"/>
         <source>作者</source>
-        <translation type="vanished">作者</translation>
+        <translation>作者</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="158"/>
         <source>作者名</source>
-        <translation type="vanished">作者名</translation>
+        <translation>作者名</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="171"/>
+        <location filename="../download/uploaddialog.cpp" line="234"/>
         <source>提交后进入审核队列，审核通过后自动上架</source>
-        <translation type="vanished">提交后进入审核队列，审核通过后自动上架</translation>
+        <translation>提交后进入审核队列，审核通过后自动上架</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="174"/>
         <source>取消</source>
-        <translation type="vanished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="179"/>
         <source>提交审核</source>
-        <translation type="vanished">提交审核</translation>
+        <translation>提交审核</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="227"/>
         <source>选择本地视频文件</source>
-        <translation type="vanished">选择本地视频文件</translation>
+        <translation>选择本地视频文件</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="266"/>
         <source>选择视频文件</source>
-        <translation type="vanished">选择视频文件</translation>
+        <translation>选择视频文件</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="267"/>
         <source>视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</source>
-        <translation type="vanished">视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</translation>
+        <translation>视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="281"/>
         <source>请填写标题</source>
-        <translation type="vanished">请填写标题</translation>
+        <translation>请填写标题</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="285"/>
         <source>正在提交...</source>
-        <translation type="vanished">正在提交...</translation>
+        <translation>正在提交...</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="289"/>
         <source>请先选择有效的视频文件</source>
-        <translation type="vanished">请先选择有效的视频文件</translation>
+        <translation>请先选择有效的视频文件</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="296"/>
         <source>文件超过 300MB 上限，请压缩后再上传。</source>
-        <translation type="vanished">文件超过 300MB 上限，请压缩后再上传。</translation>
+        <translation>文件超过 300MB 上限，请压缩后再上传。</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="304"/>
         <source>请填写视频链接</source>
-        <translation type="vanished">请填写视频链接</translation>
+        <translation>请填写视频链接</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="317"/>
         <source>提交成功</source>
-        <translation type="vanished">提交成功</translation>
+        <translation>提交成功</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="318"/>
         <source>%1
 编号: %2
 md5: %3
 
 内容已进入审核队列，审核通过后才会上架。</source>
-        <translation type="vanished">%1
+        <translation>%1
 编号: %2
 md5: %3
 
 内容已进入审核队列，审核通过后才会上架。</translation>
     </message>
     <message>
+        <location filename="../download/uploaddialog.cpp" line="322"/>
         <source>提交失败</source>
-        <translation type="vanished">提交失败</translation>
+        <translation>提交失败</translation>
     </message>
 </context>
 <context>
     <name>Wallpaper</name>
     <message>
+        <location filename="../wallpaper.cpp" line="638"/>
         <source>Copy</source>
-        <translation type="vanished">复制</translation>
+        <translation>复制</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="643"/>
         <source>Extend</source>
-        <translation type="vanished">扩展</translation>
+        <translation>扩展</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="648"/>
         <source>Manual</source>
         <translatorcomment>手动</translatorcomment>
-        <translation type="vanished">手动</translation>
+        <translation>手动</translation>
     </message>
 </context>
 <context>
     <name>historyWidget</name>
     <message>
+        <location filename="../listview/historywidget.ui" line="157"/>
         <source>Set Wallpaper</source>
-        <translation type="vanished">设置壁纸</translation>
+        <translation>设置壁纸</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="170"/>
         <source>Set Wallpaper 2</source>
-        <translation type="vanished">设置壁纸2</translation>
+        <translation>设置壁纸2</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="183"/>
+        <location filename="../listview/historywidget.ui" line="596"/>
         <source>Delete</source>
-        <translation type="vanished">删除</translation>
+        <translation>删除</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="108"/>
         <source>Import</source>
         <translatorcomment>导入</translatorcomment>
-        <translation type="vanished">导入</translation>
+        <translation>导入</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="583"/>
         <source>Add Playlist</source>
-        <translation type="vanished">加入循环播放列表</translation>
+        <translation>加入循环播放列表</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="530"/>
         <source>Loop play</source>
-        <translation type="vanished">是否循环播放</translation>
+        <translation>是否循环播放</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="556"/>
         <source>Loop playback settings</source>
-        <translation type="vanished">循环播放设置</translation>
+        <translation>循环播放设置</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="281"/>
         <source>Name:</source>
-        <translation type="vanished">名称:</translation>
+        <translation>名称:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="326"/>
         <source>Path:</source>
-        <translation type="vanished">地址:</translation>
+        <translation>地址:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="371"/>
         <source>Thumbnail Path:</source>
-        <translation type="vanished">缩略图地址:</translation>
+        <translation>缩略图地址:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="418"/>
         <source>Reload images</source>
-        <translation type="vanished">重新加载缩略图</translation>
+        <translation>重新加载缩略图</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="431"/>
         <source>Select image as thumbnail</source>
-        <translation type="vanished">选择其他图片作为缩略图</translation>
+        <translation>选择其他图片作为缩略图</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="14"/>
+        <location filename="../listview/historywidget.cpp" line="51"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">历史壁纸</translation>
+        <translation>历史壁纸</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete!!</source>
-        <translation type="vanished">删除!!</translation>
+        <translation>删除!!</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">是否删除所有?</translation>
+        <translation>是否删除所有?</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete all playback ?</source>
-        <translation type="vanished">删除所有循环播放列表?</translation>
+        <translation>删除所有循环播放列表?</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="243"/>
         <source>共 %1 个 · 已选 %2 个</source>
-        <translation type="vanished">共 %1 个 · 已选 %2 个</translation>
+        <translation>共 %1 个 · 已选 %2 个</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="245"/>
         <source>共 %1 个</source>
-        <translation type="vanished">共 %1 个</translation>
+        <translation>共 %1 个</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="248"/>
         <source>%1 个</source>
-        <translation type="vanished">%1 个</translation>
+        <translation>%1 个</translation>
     </message>
 </context>
 <context>
     <name>settingWindow</name>
     <message>
+        <location filename="../settingwindow.ui" line="14"/>
         <source>MainWindow</source>
         <translatorcomment>主窗体</translatorcomment>
-        <translation type="vanished">主窗体</translation>
+        <translation>主窗体</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="562"/>
+        <location filename="../settingwindow.ui" line="732"/>
         <source>File</source>
-        <translation type="vanished">选择文件</translation>
+        <translation>选择文件</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1069"/>
+        <location filename="../settingwindow.cpp" line="789"/>
         <source>Manual</source>
-        <translation type="vanished">手动</translation>
+        <translation>手动</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="968"/>
         <source>Volume</source>
-        <translation type="vanished">音量</translation>
+        <translation>音量</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="898"/>
         <source>Transparency</source>
-        <translation type="vanished">透明度</translation>
+        <translation>透明度</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="865"/>
+        <location filename="../settingwindow.cpp" line="144"/>
         <source>Play</source>
-        <translation type="vanished">播放</translation>
+        <translation>播放</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="878"/>
+        <location filename="../settingwindow.cpp" line="156"/>
         <source>Pause</source>
-        <translation type="vanished">暂停</translation>
+        <translation>暂停</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation type="vanished">设为壁纸</translation>
+        <translation>设为壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation type="vanished">设为壁纸</translation>
+        <translation>设为壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="382"/>
         <source>Hide</source>
-        <translation type="vanished">隐藏窗口</translation>
+        <translation>隐藏窗口</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="395"/>
         <source>Close</source>
-        <translation type="vanished">退出</translation>
+        <translation>退出</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1042"/>
         <source>Model</source>
-        <translation type="vanished">模式</translation>
+        <translation>模式</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1059"/>
         <source>Copy</source>
-        <translation type="vanished">复制</translation>
+        <translation>复制</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1064"/>
         <source>Extend</source>
-        <translation type="vanished">扩展</translation>
+        <translation>扩展</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1077"/>
         <source>Video aspect ratio</source>
-        <translation type="vanished">视频比例</translation>
+        <translation>视频比例</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1094"/>
+        <location filename="../settingwindow.cpp" line="964"/>
         <source>default</source>
-        <translation type="vanished">默认</translation>
+        <translation>默认</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1124"/>
+        <location filename="../settingwindow.cpp" line="976"/>
         <source>custom</source>
         <translatorcomment>自定义</translatorcomment>
-        <translation type="vanished">自定义</translation>
+        <translation>自定义</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="160"/>
         <source>Spark-Hub(Test)</source>
-        <translation type="vanished">星火壁纸仓库(Test)</translation>
+        <translation>星火壁纸仓库(Test)</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="167"/>
         <source>Download Wallpaper</source>
-        <translation type="vanished">其他下载壁纸渠道</translation>
+        <translation>其他下载壁纸渠道</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="184"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">其他显示控件</translation>
+        <translation>其他显示控件</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="208"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">更多设置界面</translation>
+        <translation>高级设置</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="143"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">本地壁纸</translation>
+        <translation>本地壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="50"/>
         <source>sidebar</source>
-        <translation type="vanished">sidebar</translation>
+        <translation>sidebar</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="112"/>
         <source>brandName</source>
-        <translation type="vanished">brandName</translation>
+        <translation>brandName</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="122"/>
         <source>brandSub</source>
-        <translation type="vanished">brandSub</translation>
+        <translation>brandSub</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="136"/>
+        <location filename="../settingwindow.ui" line="177"/>
+        <location filename="../settingwindow.ui" line="201"/>
         <source>navSection</source>
-        <translation type="vanished">navSection</translation>
+        <translation>navSection</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="153"/>
+        <location filename="../settingwindow.cpp" line="163"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">历史壁纸</translation>
+        <translation>历史壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="191"/>
         <source>Wallpaper Engine-plugin</source>
-        <translation type="vanished">壁纸引擎插件</translation>
+        <translation>壁纸引擎插件</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="238"/>
+        <location filename="../settingwindow.ui" line="601"/>
+        <location filename="../settingwindow.ui" line="1012"/>
         <source>divider</source>
-        <translation type="vanished">divider</translation>
+        <translation>divider</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="268"/>
         <source>runState</source>
-        <translation type="vanished">runState</translation>
+        <translation>runState</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="288"/>
         <source>Version:</source>
-        <translation type="vanished">版本:</translation>
+        <translation>版本:</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="291"/>
+        <location filename="../settingwindow.ui" line="301"/>
+        <location filename="../settingwindow.ui" line="1183"/>
+        <location filename="../settingwindow.ui" line="1434"/>
         <source>hint</source>
-        <translation type="vanished">hint</translation>
+        <translation>hint</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="344"/>
         <source>pageTitle</source>
-        <translation type="vanished">pageTitle</translation>
+        <translation>pageTitle</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="354"/>
         <source>pageSub</source>
-        <translation type="vanished">pageSub</translation>
+        <translation>pageSub</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="407"/>
+        <location filename="../settingwindow.ui" line="775"/>
+        <location filename="../settingwindow.ui" line="1363"/>
         <source>true</source>
-        <translation type="vanished">是</translation>
+        <translation>是</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="461"/>
+        <location filename="../settingwindow.ui" line="829"/>
         <source>cardTitle</source>
-        <translation type="vanished">cardTitle</translation>
+        <translation>cardTitle</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="516"/>
+        <location filename="../settingwindow.ui" line="679"/>
         <source>chip</source>
-        <translation type="vanished">chip</translation>
+        <translation>chip</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="536"/>
+        <location filename="../settingwindow.ui" line="699"/>
         <source>sub</source>
-        <translation type="vanished">sub</translation>
+        <translation>sub</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="852"/>
+        <location filename="../settingwindow.ui" line="901"/>
+        <location filename="../settingwindow.ui" line="971"/>
+        <location filename="../settingwindow.ui" line="1000"/>
+        <location filename="../settingwindow.ui" line="1045"/>
+        <location filename="../settingwindow.ui" line="1080"/>
+        <location filename="../settingwindow.ui" line="1206"/>
+        <location filename="../settingwindow.ui" line="1216"/>
+        <location filename="../settingwindow.ui" line="1245"/>
+        <location filename="../settingwindow.ui" line="1287"/>
+        <location filename="../settingwindow.ui" line="1316"/>
         <source>fieldLabel</source>
-        <translation type="vanished">fieldLabel</translation>
+        <translation>fieldLabel</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1284"/>
         <source>X</source>
         <translatorcomment>横向偏移</translatorcomment>
-        <translation type="vanished">横向偏移</translation>
+        <translation>横向偏移</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1313"/>
         <source>Y</source>
         <translatorcomment>纵向偏移</translatorcomment>
-        <translation type="vanished">纵向偏移</translation>
+        <translation>纵向偏移</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1160"/>
         <source>Apply scale</source>
-        <translation type="vanished">执行比例</translation>
+        <translation>执行比例</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1213"/>
         <source>Width</source>
-        <translation type="vanished">宽度</translation>
+        <translation>宽度</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1242"/>
         <source>Height</source>
-        <translation type="vanished">高度</translation>
+        <translation>高度</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1348"/>
         <source>Apply Custom Dimensions</source>
-        <translation type="vanished">执行自定义尺寸</translation>
+        <translation>执行自定义尺寸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="167"/>
         <source>Main View</source>
-        <translation type="vanished">主窗体</translation>
+        <translation>主窗体</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="135"/>
         <source>Exit</source>
-        <translation type="vanished">退出</translation>
+        <translation>退出</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="74"/>
         <source>星火壁纸</source>
-        <translation type="vanished">星火壁纸</translation>
+        <translation>星火壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="151"/>
         <source>Screenshot</source>
-        <translation type="vanished">截图</translation>
+        <translation>截图</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="173"/>
         <source>Spark Hub</source>
-        <translation type="vanished">星火仓库</translation>
+        <translation>星火仓库</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="215"/>
+        <location filename="../settingwindow.cpp" line="186"/>
+        <location filename="../settingwindow.cpp" line="194"/>
         <source>Help</source>
-        <translation type="vanished">帮助</translation>
+        <translation>帮助</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="212"/>
         <source>Double click to open the configuration interface</source>
-        <translation type="vanished">双击打开界面</translation>
+        <translation>双击打开界面</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Latest version</source>
         <translatorcomment>最新版本</translatorcomment>
-        <translation type="vanished">最新版本</translation>
+        <translation>最新版本</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="279"/>
         <source>未选择壁纸</source>
-        <translation type="vanished">未选择壁纸</translation>
+        <translation>未选择壁纸</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>Tips</source>
-        <translation type="vanished">尖端</translation>
+        <translation>提示</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>File </source>
-        <translation type="vanished">文件</translation>
+        <translation>文件</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source> does not exist</source>
-        <translation type="vanished">不存在</translation>
+        <translation>不存在</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close!!</source>
-        <translation type="vanished">关闭!!</translation>
+        <translation>关闭!!</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation type="vanished">关闭这个软件？</translation>
+        <translation>关闭这个软件？</translation>
     </message>
 </context>
 <context>
     <name>view</name>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete!!</source>
-        <translation type="vanished">删除!!</translation>
+        <translation>删除!!</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation type="vanished">该文件不存在，是否删除它</translation>
+        <translation>该文件不存在，是否删除它</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">是否删除所有?</translation>
+        <translation>是否删除所有?</translation>
     </message>
 </context>
 <context>
     <name>wallpaperEnginePlugin</name>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="14"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="25"/>
         <source>Wallpaper Engine Plugin</source>
-        <translation type="vanished">壁纸引擎插件</translation>
+        <translation>壁纸引擎插件</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
         <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
-        <translation type="vanished">你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</translation>
+        <translation>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="185"/>
         <source>Wallpaper Engine 路径</source>
-        <translation type="vanished">Wallpaper Engine 路径</translation>
+        <translation>Wallpaper Engine 路径</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="216"/>
         <source>Select Path</source>
-        <translation type="vanished">选择路径</translation>
+        <translation>选择路径</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="293"/>
         <source>Cancel</source>
-        <translation type="vanished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="309"/>
         <source>Apply</source>
-        <translation type="vanished">执行</translation>
+        <translation>执行</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Error</source>
-        <translation type="vanished">错误</translation>
+        <translation>错误</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Not containing the word steam!</source>
-        <translation type="vanished">不包含“steam”这个词！</translation>
+        <translation>不包含“steam”这个词！</translation>
     </message>
 </context>
 </TS>

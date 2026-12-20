@@ -4,37 +4,59 @@
 <context>
     <name>Application</name>
     <message>
+        <location filename="../application.cpp" line="255"/>
+        <location filename="../application.cpp" line="256"/>
         <source>fantascene-dynamic-wallpaper</source>
-        <translation type="vanished">fantascen-dynamic-wallpaper</translation>
+        <translation>fantascen-dynamic-wallpaper</translation>
     </message>
 </context>
 <context>
     <name>Desktop</name>
     <message>
+        <location filename="../desktop.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">Formulär</translation>
+        <translation>Fönster</translation>
     </message>
 </context>
 <context>
     <name>DownloadManager</name>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="50"/>
         <source>Failed to start wget.</source>
-        <translation type="vanished">Misslyckades starta wget.</translation>
+        <translation>wget kunde inte startas.</translation>
     </message>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="55"/>
         <source>Download failed.</source>
-        <translation type="vanished">Nedladdning misslyckades.</translation>
+        <translation>Hämtningen misslyckades.</translation>
     </message>
 </context>
 <context>
     <name>DownloadWidget</name>
     <message>
         <source>Form</source>
-        <translation type="obsolete">Formulär</translation>
+        <translation type="vanished">Fönster</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="14"/>
+        <location filename="../download/downloadwidget.cpp" line="46"/>
+        <source>Download</source>
+        <translation>Hämta</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="206"/>
+        <source>选择下载渠道</source>
+        <translation>Välj hämtningskanal</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="243"/>
         <source>Load</source>
-        <translation type="vanished">Belastning</translation>
+        <translation>Läs in</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="308"/>
+        <source>Close</source>
+        <translation>Stäng</translation>
     </message>
     <message>
         <source>The download address comes from the network and may not be usable</source>
@@ -52,8 +74,30 @@
         <translation type="vanished">Stäng</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.ui" line="14"/>
+        <location filename="../help/helpdialog.cpp" line="63"/>
         <source>Help</source>
-        <translation type="vanished">Hjälp</translation>
+        <translation>Hjälp</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="75"/>
+        <source>官网</source>
+        <translation>Officiell webbplats</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="77"/>
+        <source>最新版下载</source>
+        <translation>Hämta senaste versionen</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="79"/>
+        <source>Gitee 项目</source>
+        <translation>Gitee-projekt</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="81"/>
+        <source>GitHub 项目</source>
+        <translation>GitHub-projekt</translation>
     </message>
 </context>
 <context>
@@ -71,53 +115,53 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="244"/>
         <source>Delete</source>
-        <translation type="unfinished">Ta bort</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="555"/>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Egenskaper</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="261"/>
         <source>Desktop Settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivbordsinställningar…</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="266"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppdatera</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="273"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Visa</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="277"/>
         <source>Large Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Stora ikoner</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="281"/>
         <source>Medium Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Medelstora ikoner</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="285"/>
         <source>Small Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Små ikoner</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="334"/>
         <source>New Built</source>
-        <translation>Nybyggd</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="412"/>
         <source>New Text Document</source>
-        <translation type="unfinished"></translation>
+        <translation>Nytt textdokument</translation>
     </message>
     <message>
         <source>Select all</source>
@@ -129,14 +173,14 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1001"/>
+        <location filename="../desktop/iconview.cpp" line="1003"/>
         <source>New Folder</source>
-        <translation>Ny katalog</translation>
+        <translation>Ny mapp</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="298"/>
         <source>Sort Order</source>
-        <translation>Sorteringsordning</translation>
+        <translation>Sortering</translation>
     </message>
     <message>
         <source>Refresh Sort</source>
@@ -144,14 +188,14 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="548"/>
+        <location filename="../desktop/iconview.cpp" line="550"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="306"/>
         <source>Change Date</source>
-        <translation>Ändra datum</translation>
+        <translation>Ändringsdatum</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="310"/>
@@ -187,7 +231,7 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="226"/>
         <source>Cut</source>
-        <translation>Klipp</translation>
+        <translation>Klipp ut</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="232"/>
@@ -197,7 +241,7 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="238"/>
         <source>Rename</source>
-        <translation>Byt namn på</translation>
+        <translation>Byt namn</translation>
     </message>
     <message>
         <source>Trash</source>
@@ -206,56 +250,56 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="250"/>
         <source>Set Wallpaper</source>
-        <translation>Ange bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
         <source>New TXT</source>
         <translation type="vanished">Ny TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="488"/>
+        <location filename="../desktop/iconview.cpp" line="490"/>
         <source>Select Other Application</source>
         <translation>Välj annat program</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="535"/>
-        <source>Folder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../desktop/iconview.cpp" line="537"/>
+        <source>Folder</source>
+        <translation>Mapp</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="539"/>
         <source>%1 items</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="549"/>
-        <source>Type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="550"/>
-        <source>Size</source>
-        <translation type="unfinished">Storlek</translation>
+        <translation>%1 objekt</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="551"/>
-        <source>Location</source>
-        <translation type="unfinished"></translation>
+        <source>Type</source>
+        <translation>Typ</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="552"/>
+        <source>Size</source>
+        <translation>Storlek</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="553"/>
+        <source>Location</source>
+        <translation>Plats</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="554"/>
         <source>Modified</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändrad</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="580"/>
+        <location filename="../desktop/iconview.cpp" line="582"/>
         <source>Please Select App</source>
-        <translation>Välj app</translation>
+        <translation>Välj program</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1015"/>
+        <location filename="../desktop/iconview.cpp" line="1017"/>
         <source>New Txt Files</source>
-        <translation>Nya Txt- filer</translation>
+        <translation>Ny TXT</translation>
     </message>
 </context>
 <context>
@@ -265,27 +309,80 @@
         <translation type="vanished">Formulär</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="64"/>
+        <source>bigIcon</source>
+        <translation>bigIcon</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="79"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="89"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="135"/>
+        <source>banner</source>
+        <translation>banner</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="181"/>
         <source>Local</source>
-        <translation type="vanished">Lokal</translation>
+        <translation>Lokala</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="184"/>
+        <location filename="../listview/localwidget.ui" line="207"/>
+        <location filename="../listview/localwidget.ui" line="271"/>
+        <source>hint</source>
+        <translation>hint</translation>
     </message>
     <message>
         <source>Play</source>
         <translation type="vanished">Spela</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="14"/>
+        <location filename="../listview/localwidget.cpp" line="32"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Bakgrundsbild lokalt</translation>
+        <translation>Lokala bakgrundsbilder</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="56"/>
+        <location filename="../listview/localwidget.cpp" line="106"/>
+        <source>共 %1 个视频</source>
+        <translation>Totalt %1 videor</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="72"/>
+        <source>已应用：</source>
+        <translation>Använd: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="78"/>
+        <source>已选：</source>
+        <translation>Valda: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="81"/>
         <source>Please place the local video on:</source>
-        <translation type="vanished">Placera den lokala videon på:</translation>
+        <translation>Lägg den lokala videon i följande mapp:</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="98"/>
+        <source>已选：未选择</source>
+        <translation>Valda: inget</translation>
     </message>
 </context>
 <context>
     <name>MediaPluginWidget</name>
     <message>
+        <location filename="../media/mediapluginwidget.ui" line="14"/>
         <source>Form</source>
-        <translation type="obsolete">Formulär</translation>
+        <translation>Fönster</translation>
     </message>
 </context>
 <context>
@@ -295,52 +392,80 @@
         <translation type="vanished">Formulär</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="193"/>
         <source>When desktop is hidden</source>
-        <translation type="vanished">När skrivbordet är dolt</translation>
+        <translation>När skrivbordet är dolt</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="210"/>
+        <location filename="../moresetting.cpp" line="126"/>
+        <location filename="../moresetting.cpp" line="203"/>
         <source>continue playing</source>
-        <translation type="vanished">fortsätt spela</translation>
+        <translation>Fortsätt spela</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="215"/>
+        <location filename="../moresetting.cpp" line="128"/>
         <source>pause</source>
-        <translation type="vanished">paus</translation>
+        <translation>Pausa</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
-        <translation type="vanished">Video FPS</translation>
+        <translation>Bildfrekvens</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="73"/>
+        <location filename="../moresetting.cpp" line="79"/>
+        <source>默认壁纸路径</source>
+        <translation>Standardsökväg för bakgrundsbilder</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="74"/>
+        <location filename="../moresetting.cpp" line="80"/>
+        <source>视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</source>
+        <translation>Videor (*.mp4 *.mkv *.webm);;Alla filer (*)</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="133"/>
+        <location filename="../moresetting.cpp" line="211"/>
         <source>default</source>
-        <translation type="vanished">standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>Tips</source>
-        <translation type="vanished">Tips</translation>
+        <translation>Tips</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
         <source>The text color change will take effect after restarting this software!</source>
-        <translation type="vanished">Textfärgändringen träder i kraft efter att programvaran startats om!</translation>
+        <translation>Ändringen av textfärgen börjar gälla efter omstart av programmet.</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>The theme change will take effect after restarting this software!</source>
-        <translation type="vanished">Temaändringen träder i kraft efter att du har startat om denna programvara!</translation>
+        <translation>Temaändringen börjar gälla efter omstart av programmet.</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="346"/>
         <source>Decoder</source>
-        <translation type="vanished">Dekodare</translation>
+        <translation>Avkodare</translation>
     </message>
     <message>
         <source>other</source>
         <translation type="vanished">Annat</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="427"/>
         <source>VO</source>
-        <translation type="vanished">VO</translation>
+        <translation>VO</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="756"/>
         <source>Show desktop icon</source>
-        <translation type="vanished">Visa skrivbordsikon</translation>
+        <translation>Visa skrivbordsikoner</translation>
     </message>
     <message>
         <source>true</source>
@@ -351,44 +476,53 @@
         <translation type="vanished">falsk</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="790"/>
         <source>Place on top of the original desktop</source>
-        <translation type="vanished">Placera ovanpå det ursprungliga skrivbordet</translation>
+        <translation>Visa ovanpå det ursprungliga skrivbordet (kräver omstart)</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="994"/>
         <source>Desktop transparency </source>
-        <translation type="vanished">Skrivbordstransparens</translation>
+        <translation>Skrivbordstransparens </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1171"/>
         <source>DESKTOP</source>
-        <translation type="vanished">DESKTOP</translation>
+        <translation>Skrivbord</translation>
     </message>
     <message>
         <source>xx</source>
         <translation type="vanished">xx</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1052"/>
         <source>Wallpaper transparency </source>
-        <translation type="vanished">Bakgrundstransparens</translation>
+        <translation>Bakgrundsbildstransparens </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="824"/>
         <source>Event penetration</source>
-        <translation type="vanished">Händelsens penetration</translation>
+        <translation>Släpp igenom klick</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="858"/>
         <source>Spark Desktop font color</source>
-        <translation type="vanished">Sparka skrivbordsteckensnittsfärg</translation>
+        <translation>Textfärg för Spark-skrivbordsikoner</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="601"/>
         <source>Language</source>
-        <translation type="vanished">Språk</translation>
+        <translation>Språk</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="303"/>
         <source>Video Plugin</source>
-        <translation type="vanished">Videoinsticksprogram</translation>
+        <translation>Videoplugin</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="623"/>
         <source>Deepin/Uos desktop environment</source>
-        <translation type="vanished">Skrivbordsmiljö Deepin/Uos</translation>
+        <translation>Deepin/UOS-skrivbordsmiljö</translation>
     </message>
     <message>
         <source>Set deepin current work region to dynamic wallpaper</source>
@@ -399,83 +533,102 @@
         <translation type="vanished">Ställ in djupgående nuvarande arbetsområde till normal bakgrundsbild</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1101"/>
         <source>Theme</source>
-        <translation type="vanished">Tema</translation>
+        <translation>Tema</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1131"/>
         <source>dark</source>
-        <translation type="vanished">mörk</translation>
+        <translation>Mörkt</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1136"/>
         <source>white</source>
-        <translation type="vanished">vit</translation>
+        <translation>Ljust</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1249"/>
         <source>DefaultUrl-screen0</source>
-        <translation type="vanished">Standardväg till bakgrundsbild för skärm 1</translation>
+        <translation>Standardbakgrund för skärm 1</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1265"/>
+        <location filename="../moresetting.ui" line="1314"/>
         <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-        <translation type="vanished"> / usr / dela / fantascene-dynamisk-tapet / normal / normal.mp4</translation>
+        <translation> / usr / dela / fantascene-dynamisk-tapet / normal / normal.mp4</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1298"/>
         <source>DefaultUrl-screen1</source>
-        <translation type="vanished">Standardväg till bakgrundsbild för skärm 2</translation>
+        <translation>Standardbakgrund för skärm 2</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1393"/>
         <source>Confirm</source>
-        <translation type="vanished">Bekräfta</translation>
+        <translation>Bekräfta</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1380"/>
         <source>Cancel</source>
-        <translation type="vanished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="14"/>
+        <location filename="../moresetting.cpp" line="39"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Avancerade inställningar</translation>
+        <translation>Avancerade inställningar</translation>
     </message>
 </context>
 <context>
     <name>OnlineClient</name>
     <message>
         <source>Form</source>
-        <translation type="obsolete">Formulär</translation>
+        <translation type="vanished">Fönster</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="807"/>
         <source>Recommend</source>
-        <translation type="vanished">Rekommendera</translation>
+        <translation>Rekommenderade</translation>
     </message>
     <message>
         <source>Status:</source>
         <translation type="vanished">Status:</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="820"/>
         <source>Try Connected</source>
-        <translation type="vanished">Prova ansluten</translation>
+        <translation>Testa anslutning</translation>
     </message>
     <message>
         <source>Download Tool</source>
         <translation type="vanished">Nedladdningsverktyg</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="681"/>
+        <location filename="../listview/onlineclient.cpp" line="689"/>
         <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
-        <translation type="vanished">Om det inte går att ladda ner, kontrollera om &apos;wget&apos; är installerat på kommandoraden.</translation>
+        <translation>Om hämtningen inte fungerar, kontrollera att wget är installerat i systemet.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="140"/>
         <source>Search</source>
-        <translation type="vanished">Sök</translation>
+        <translation>Sök</translation>
     </message>
     <message>
         <source>Page</source>
         <translation type="vanished">Sida</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="215"/>
+        <location filename="../listview/onlineclient.ui" line="232"/>
         <source>0</source>
-        <translation type="vanished">0</translation>
+        <translation>0</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="225"/>
         <source>/</source>
-        <translation type="vanished">/</translation>
+        <translation>/</translation>
     </message>
     <message>
         <source>&lt;</source>
@@ -486,20 +639,23 @@
         <translation type="vanished">&gt;</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="271"/>
         <source>To</source>
-        <translation type="vanished">Till</translation>
+        <translation>Gå</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="298"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation type="vanished">För hjälp med att ladda upp bakgrundsfiler eller annat stöd, skicka ett e-postmeddelande till antingen liuminghang0821@gmail.com eller 523633637@qq.com.</translation>
+        <translation>För hjälp med att ladda upp bakgrundsbilder eller annan support, skicka e-post till liuminghang0821@gmail.com eller 523633637@qq.com.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation type="vanished">Innehållet ovan kommer från internet. Om något innehåll bryter mot dina rättigheter, vänligen skicka ett e-postmeddelande till antingen liuminghang0821@gmail.com eller 523633637@qq.com för att begära avlägsnande. Vi ber om ursäkt för besväret.</translation>
+        <translation>Innehållet ovan kommer från internet. Om något innehåll kränker dina rättigheter, skicka e-post till liuminghang0821@gmail.com eller 523633637@qq.com för att begära borttagning. Vi ber om ursäkt för eventuella besvär.</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="obsolete">Namn</translation>
+        <translation type="vanished">Namn</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -510,68 +666,110 @@
         <translation type="vanished">Beskrivning</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="415"/>
         <source>Category</source>
-        <translation type="vanished">Kategori</translation>
+        <translation>Kategori</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="438"/>
+        <location filename="../listview/onlineclient.ui" line="478"/>
+        <location filename="../listview/onlineclient.ui" line="518"/>
+        <location filename="../listview/onlineclient.ui" line="564"/>
+        <location filename="../listview/onlineclient.ui" line="604"/>
+        <location filename="../listview/onlineclient.ui" line="644"/>
+        <location filename="../listview/onlineclient.ui" line="664"/>
+        <location filename="../listview/onlineclient.ui" line="701"/>
+        <source>—</source>
+        <translation>—</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="455"/>
         <source>Author</source>
-        <translation type="vanished">Författare</translation>
+        <translation>Skapare</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="495"/>
         <source>Download Count</source>
-        <translation type="vanished">Nedladdningsantal</translation>
+        <translation>Antal hämtningar</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="535"/>
         <source>File Name</source>
-        <translation type="vanished">Filnamn</translation>
+        <translation>Filnamn</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="581"/>
         <source>File Size</source>
-        <translation type="obsolete">Filstorlek</translation>
+        <translation>Filstorlek</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="755"/>
+        <source>下载壁纸</source>
+        <translation>Hämta bakgrundsbild</translation>
     </message>
     <message>
         <source>Width</source>
-        <translation type="obsolete">Bredd</translation>
+        <translation type="vanished">Bredd</translation>
     </message>
     <message>
         <source>Height</source>
-        <translation type="obsolete">Höjd</translation>
+        <translation type="vanished">Höjd</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="678"/>
         <source>Wait Download Task</source>
-        <translation type="vanished">Vänta nerladdningsaktivitet</translation>
+        <translation>Hämtningar i kö</translation>
     </message>
     <message>
         <source>Download</source>
         <translation type="vanished">Ladda ner</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="14"/>
+        <location filename="../listview/onlineclient.cpp" line="55"/>
         <source>Spark-Hub</source>
-        <translation type="vanished">Spark- Hub</translation>
+        <translation>Spark- Hub</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Error</source>
-        <translation type="vanished">Fel</translation>
+        <translation>Fel</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Downlaod Error!</source>
-        <translation type="vanished">Nedladdningsfel!</translation>
+        <translation>Hämtningsfel!</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="157"/>
+        <source>上传壁纸</source>
+        <translation>Ladda upp bakgrundsbild</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="163"/>
+        <source>上传视频到审核队列</source>
+        <translation>Ladda upp video för granskning</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="362"/>
         <source>Download Ing.....</source>
-        <translation type="vanished">Ladda ner Ing.....</translation>
+        <translation>Hämtar…</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="588"/>
         <source>Online</source>
-        <translation type="vanished">Online</translation>
+        <translation>Ansluten</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="685"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation type="vanished">Om det inte går att ladda ner, kontrollera om &quot;aria2&quot; är installerat på kommandoraden. Men ladda ner html web tapet behöver &apos;wget&apos;.</translation>
+        <translation>Om hämtningen inte fungerar, kontrollera att aria2 är installerat i systemet. För att hämta webbbakgrunder krävs dessutom wget.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="69"/>
+        <location filename="../listview/onlineclient.cpp" line="601"/>
         <source>Not Online</source>
-        <translation type="vanished">Inte online</translation>
+        <translation>Ej ansluten</translation>
     </message>
 </context>
 <context>
@@ -581,12 +779,17 @@
         <translation type="obsolete">Dialogruta</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="150"/>
         <source>DateTime Tool</source>
-        <translation type="vanished">Datumtidsverktyg</translation>
+        <translation>Klockwidget</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="173"/>
+        <location filename="../othertools/othersetdialog.ui" line="620"/>
+        <location filename="../othertools/othersetdialog.ui" line="1165"/>
+        <location filename="../othertools/othersetdialog.ui" line="1624"/>
         <source>Visible</source>
-        <translation type="vanished">Synlig</translation>
+        <translation>Synlig</translation>
     </message>
     <message>
         <source>True</source>
@@ -597,76 +800,114 @@
         <translation type="vanished">Falskt</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="203"/>
         <source>Format</source>
-        <translation type="vanished">Format</translation>
+        <translation>Format</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="261"/>
+        <location filename="../othertools/othersetdialog.ui" line="650"/>
+        <location filename="../othertools/othersetdialog.ui" line="1195"/>
+        <location filename="../othertools/othersetdialog.ui" line="1654"/>
         <source>Position</source>
-        <translation type="vanished">Position</translation>
+        <translation>Position</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="379"/>
         <source>Font Size</source>
-        <translation type="vanished">Teckenstorlek</translation>
+        <translation>Teckenstorlek</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="359"/>
         <source>Font</source>
-        <translation type="vanished">Teckensnitt</translation>
+        <translation>Teckensnitt</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="418"/>
         <source>Color</source>
-        <translation type="vanished">Färg</translation>
+        <translation>Färg</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="478"/>
+        <location filename="../othertools/othersetdialog.ui" line="850"/>
+        <location filename="../othertools/othersetdialog.ui" line="933"/>
+        <location filename="../othertools/othersetdialog.ui" line="1016"/>
+        <location filename="../othertools/othersetdialog.ui" line="1389"/>
+        <location filename="../othertools/othersetdialog.ui" line="1472"/>
+        <location filename="../othertools/othersetdialog.ui" line="1854"/>
+        <location filename="../othertools/othersetdialog.ui" line="1937"/>
+        <location filename="../othertools/othersetdialog.ui" line="2020"/>
         <source>Select</source>
-        <translation type="vanished">Välj</translation>
+        <translation>Välj</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="514"/>
+        <location filename="../othertools/othersetdialog.ui" line="1052"/>
+        <location filename="../othertools/othersetdialog.ui" line="1495"/>
+        <location filename="../othertools/othersetdialog.ui" line="2056"/>
         <source>Transparency</source>
-        <translation type="obsolete">Öppenhet</translation>
+        <translation>Transparens</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1142"/>
         <source>Network Tool</source>
-        <translation type="vanished">Nätverksverktyg</translation>
+        <translation>Nätverkswidget</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1329"/>
         <source>Upstream Color</source>
-        <translation type="vanished">Uppströmsfärg</translation>
+        <translation>Färg för utgående</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1412"/>
         <source>Downstream Color</source>
-        <translation type="vanished">Nedströmsfärg</translation>
+        <translation>Färg för inkommande</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="712"/>
+        <location filename="../othertools/othersetdialog.ui" line="1257"/>
+        <location filename="../othertools/othersetdialog.ui" line="1716"/>
         <source>Size</source>
-        <translation type="vanished">Storlek</translation>
+        <translation>Storlek</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="597"/>
         <source>CPU Tool</source>
-        <translation type="vanished">CPU- verktyg</translation>
+        <translation>CPU-widget</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="790"/>
+        <location filename="../othertools/othersetdialog.ui" line="1794"/>
         <source>Graphic Color</source>
-        <translation type="vanished">Grafisk färg</translation>
+        <translation>Diagramfärg</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="873"/>
+        <location filename="../othertools/othersetdialog.ui" line="1877"/>
         <source>Font Color</source>
-        <translation type="vanished">Teckensnittsfärg</translation>
+        <translation>Textfärg</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="956"/>
+        <location filename="../othertools/othersetdialog.ui" line="1960"/>
         <source>Background Color</source>
-        <translation type="vanished">Bakgrundsfärg</translation>
+        <translation>Bakgrundsfärg</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1601"/>
         <source>Memory Tool</source>
-        <translation type="vanished">Minnesverktyg</translation>
+        <translation>Minneswidget</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="2141"/>
         <source>Close</source>
-        <translation type="obsolete">Stäng</translation>
+        <translation>Stäng</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="14"/>
+        <location filename="../othertools/othersetdialog.cpp" line="133"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Andra visningsverktyg</translation>
+        <translation>Fler widgetar</translation>
     </message>
 </context>
 <context>
@@ -688,26 +929,86 @@
         <translation type="vanished">Annat</translation>
     </message>
     <message>
-        <source>Ok</source>
-        <translation type="vanished">Ok</translation>
+        <location filename="../listview/playlistsettingdialog.ui" line="14"/>
+        <location filename="../listview/playlistsettingdialog.cpp" line="15"/>
+        <source>Playlist Settings</source>
+        <translation>Spellisteinställningar</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="139"/>
+        <source>时间（秒）</source>
+        <translation>Tid (sekunder)</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="168"/>
+        <source>秒</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="344"/>
+        <source>Ok</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="328"/>
         <source>Cancel</source>
-        <translation type="vanished">Avbryt</translation>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.cpp" line="54"/>
+        <source>当前：%1</source>
+        <translation>Aktuell: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="65"/>
+        <source>未设置</source>
+        <translation>Inte angivet</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="66"/>
+        <source>每 %1 小时切换</source>
+        <translation>Byt var %1:e timme</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="67"/>
+        <source>每 %1 分钟切换</source>
+        <translation>Byt var %1:e minut</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="68"/>
+        <source>每 %1 分 %2 秒切换</source>
+        <translation>Byt var %1 min %2 s</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="69"/>
+        <source>每 %1 秒切换</source>
+        <translation>Byt var %1:e sekund</translation>
     </message>
 </context>
 <context>
     <name>QMediaWid</name>
     <message>
+        <location filename="../media/qmediawid.ui" line="14"/>
         <source>Form</source>
-        <translation type="obsolete">Formulär</translation>
+        <translation>Fönster</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
+        <location filename="../main.cpp" line="226"/>
         <source>fantacy</source>
-        <translation type="vanished">fantasier</translation>
+        <translation>fantasier</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="235"/>
+        <source>Wayland compositor is not supported</source>
+        <translation>Wayland-kompositorn stöds inte</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="236"/>
+        <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
+        <translation>Den aktuella Wayland-kompositorn tillhandahåller inte zwlr_layer_shell_v1. Dynamiska bakgrundsbildsytor har inaktiverats för att förhindra att ett vanligt helskärmsfönster skapas. GNOME Wayland kräver ett GNOME Shell-tillägg eller en annan kompatibel bakänd.</translation>
     </message>
     <message>
         <source>Download</source>
@@ -724,20 +1025,264 @@
         <source>TextLabel</source>
         <translation type="vanished">TextLabel</translation>
     </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="14"/>
+        <source>Tip</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="40"/>
+        <source>提示</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="122"/>
+        <source>Deepin / UOS 桌面环境</source>
+        <translation>Deepin / UOS-skrivbordsmiljö</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="183"/>
+        <source>知道了</source>
+        <translation>Uppfattat</translation>
+    </message>
+</context>
+<context>
+    <name>UploadClient</name>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="39"/>
+        <location filename="../download/uploadclient.cpp" line="56"/>
+        <location filename="../download/uploadclient.cpp" line="147"/>
+        <source>无法打开文件: %1</source>
+        <translation>Kan inte öppna filen: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="43"/>
+        <source>文件超过 300MB 上限，请压缩后再上传</source>
+        <translation>Filen överskrider gränsen på 300 MB; komprimera den innan uppladdning</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="156"/>
+        <source>读取文件失败（定位分片）</source>
+        <translation>Kunde inte läsa filen (positionering av delar)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="162"/>
+        <source>读取文件失败（分片 %1）</source>
+        <translation>Kunde inte läsa filen (del %1)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="212"/>
+        <source>网络错误: %1</source>
+        <translation>Nätverksfel: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="215"/>
+        <source>分片 %1/%2 上传失败: %3</source>
+        <translation>Uppladdning av del %1/%2 misslyckades: %3</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="221"/>
+        <source>响应解析失败</source>
+        <translation>Kunde inte tolka svaret</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="227"/>
+        <source>上传失败</source>
+        <translation>Uppladdningen misslyckades</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="235"/>
+        <source>服务端未返回分片信息</source>
+        <translation>Servern returnerade ingen delinformation</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="254"/>
+        <source>提交成功，等待审核</source>
+        <translation>Skickat, väntar på granskning</translation>
+    </message>
+</context>
+<context>
+    <name>UploadDialog</name>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="26"/>
+        <location filename="../download/uploaddialog.cpp" line="47"/>
+        <source>上传壁纸</source>
+        <translation>Ladda upp bakgrundsbild</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="49"/>
+        <source>审核通过后上架星火仓库，可被所有用户下载</source>
+        <translation>Efter godkännande publiceras det i Spark-arkivet och kan hämtas av alla användare</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="72"/>
+        <source>上传视频文件</source>
+        <translation>Ladda upp videofil</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="73"/>
+        <source>提交视频链接</source>
+        <translation>Skicka videolänk</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="106"/>
+        <location filename="../download/uploaddialog.cpp" line="231"/>
+        <source>点击选择本地视频文件，或拖拽到此处</source>
+        <translation>Klicka för att välja en lokal videofil, eller dra hit den</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="108"/>
+        <location filename="../download/uploaddialog.cpp" line="232"/>
+        <source>MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</source>
+        <translation>MP4 / MKV / MOV · max 300 MB · automatisk delning över 32 MB</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="113"/>
+        <source>选择文件</source>
+        <translation>Välj fil</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="121"/>
+        <location filename="../download/uploaddialog.cpp" line="228"/>
+        <source>填写视频直链 URL</source>
+        <translation>Ange direktlänk (URL) till videon</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="127"/>
+        <source>标题</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="132"/>
+        <source>请填写壁纸标题</source>
+        <translation>Ange en titel för bakgrundsbilden</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="135"/>
+        <source>描述</source>
+        <translation>Beskrivning</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="140"/>
+        <source>简要描述内容、风格与适用场景</source>
+        <translation>Beskriv kort innehåll, stil och avsedd användning</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="147"/>
+        <source>分类</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="150"/>
+        <source>如：风景 / 城市 / 自然</source>
+        <translation>t.ex. Landskap / Stad / Natur</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="155"/>
+        <source>作者</source>
+        <translation>Skapare</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="158"/>
+        <source>作者名</source>
+        <translation>Skaparens namn</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="171"/>
+        <location filename="../download/uploaddialog.cpp" line="234"/>
+        <source>提交后进入审核队列，审核通过后自动上架</source>
+        <translation>Efter inskickning hamnar den i granskningskön och publiceras automatiskt efter godkännande</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="174"/>
+        <source>取消</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="179"/>
+        <source>提交审核</source>
+        <translation>Skicka till granskning</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="227"/>
+        <source>选择本地视频文件</source>
+        <translation>Välj lokal videofil</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="266"/>
+        <source>选择视频文件</source>
+        <translation>Välj videofil</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="267"/>
+        <source>视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</source>
+        <translation>Videor (*.mp4 *.mkv *.avi *.mov *.webm);;Alla filer (*)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="281"/>
+        <source>请填写标题</source>
+        <translation>Ange en titel</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="285"/>
+        <source>正在提交...</source>
+        <translation>Skickar…</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="289"/>
+        <source>请先选择有效的视频文件</source>
+        <translation>Välj först en giltig videofil</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="296"/>
+        <source>文件超过 300MB 上限，请压缩后再上传。</source>
+        <translation>Filen överskrider gränsen på 300 MB; komprimera den innan uppladdning.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="304"/>
+        <source>请填写视频链接</source>
+        <translation>Ange videolänken</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="317"/>
+        <source>提交成功</source>
+        <translation>Skickat</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="318"/>
+        <source>%1
+编号: %2
+md5: %3
+
+内容已进入审核队列，审核通过后才会上架。</source>
+        <translation>%1
+Nummer: %2
+md5: %3
+
+Innehållet är i granskningskön och publiceras först efter godkännande.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="322"/>
+        <source>提交失败</source>
+        <translation>Kunde inte skicka</translation>
+    </message>
 </context>
 <context>
     <name>Wallpaper</name>
     <message>
+        <location filename="../wallpaper.cpp" line="638"/>
         <source>Copy</source>
-        <translation type="vanished">Kopiera</translation>
+        <translation>Kopiera</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="643"/>
         <source>Extend</source>
-        <translation type="vanished">Utvidga</translation>
+        <translation>Utökad</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="648"/>
         <source>Manual</source>
-        <translation type="vanished">Manuell</translation>
+        <translation>Manuell</translation>
     </message>
 </context>
 <context>
@@ -751,183 +1296,340 @@
         <translation type="vanished">Historik</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="157"/>
         <source>Set Wallpaper</source>
-        <translation type="vanished">Ange bakgrundsbild</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="170"/>
         <source>Set Wallpaper 2</source>
-        <translation type="vanished">Ange bakgrundsbild 2</translation>
+        <translation>Använd som bakgrundsbild 2</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="183"/>
+        <location filename="../listview/historywidget.ui" line="596"/>
         <source>Delete</source>
-        <translation type="vanished">Ta bort</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="108"/>
         <source>Import</source>
-        <translation type="vanished">Importera</translation>
+        <translation>Importera</translation>
     </message>
     <message>
         <source>Playlist</source>
         <translation type="vanished">Spellista</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="583"/>
         <source>Add Playlist</source>
-        <translation type="vanished">Lägg till spellista</translation>
+        <translation>Lägg till i spellista</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="530"/>
         <source>Loop play</source>
-        <translation type="vanished">Loop play</translation>
+        <translation>Upprepning</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="556"/>
         <source>Loop playback settings</source>
-        <translation type="vanished">Inställningar för loopuppspelning</translation>
+        <translation>Inställningar för upprepning</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="281"/>
         <source>Name:</source>
-        <translation type="vanished">Namn:</translation>
+        <translation>Namn:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="326"/>
         <source>Path:</source>
-        <translation type="vanished">Sökväg:</translation>
+        <translation>Sökväg:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="371"/>
         <source>Thumbnail Path:</source>
-        <translation type="vanished">Miniatyrbildsväg:</translation>
+        <translation>Sökväg till miniatyrbild:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="418"/>
         <source>Reload images</source>
-        <translation type="vanished">Ladda om bilder</translation>
+        <translation>Läs in miniatyrbilder igen</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="431"/>
         <source>Select image as thumbnail</source>
-        <translation type="vanished">Välj bild som miniatyrbild</translation>
+        <translation>Välj annan bild som miniatyrbild</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="14"/>
+        <location filename="../listview/historywidget.cpp" line="51"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Bakgrundshistorik</translation>
+        <translation>Bakgrundshistorik</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete!!</source>
-        <translation type="vanished">Ta bort!!</translation>
+        <translation>Ta bort!</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Ta bort all historikimport?</translation>
+        <translation>Ta bort alla importeringar i historiken?</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete all playback ?</source>
-        <translation type="vanished">Ta bort all uppspelning?</translation>
+        <translation>Ta bort hela spellistan?</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="243"/>
+        <source>共 %1 个 · 已选 %2 个</source>
+        <translation>Totalt %1 · markerade %2</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="245"/>
+        <source>共 %1 个</source>
+        <translation>Totalt %1</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="248"/>
+        <source>%1 个</source>
+        <translation>%1</translation>
     </message>
 </context>
 <context>
     <name>settingWindow</name>
     <message>
+        <location filename="../settingwindow.ui" line="14"/>
         <source>MainWindow</source>
-        <translation type="vanished">Huvudfönster</translation>
+        <translation>Huvudfönster</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="562"/>
+        <location filename="../settingwindow.ui" line="732"/>
         <source>File</source>
-        <translation type="vanished">Arkiv</translation>
+        <translation>Välj fil</translation>
     </message>
     <message>
         <source>Screen 2 independent playback</source>
         <translation type="vanished">Oberoende uppspelning av skärm 2</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="898"/>
         <source>Transparency</source>
-        <translation type="vanished">Öppenhet</translation>
+        <translation>Transparens</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="968"/>
         <source>Volume</source>
-        <translation type="vanished">Volym</translation>
+        <translation>Volym</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="865"/>
+        <location filename="../settingwindow.cpp" line="144"/>
         <source>Play</source>
-        <translation type="vanished">Spela</translation>
+        <translation>Spela</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="878"/>
+        <location filename="../settingwindow.cpp" line="156"/>
         <source>Pause</source>
-        <translation type="vanished">Pausa</translation>
+        <translation>Pausa</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation type="vanished">Ange ny</translation>
+        <translation>Använd som bakgrundsbild</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation type="vanished">Ange ny 2</translation>
+        <translation>Använd som bakgrundsbild 2</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="382"/>
         <source>Hide</source>
-        <translation type="vanished">Dölj</translation>
+        <translation>Dölj</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="50"/>
+        <source>sidebar</source>
+        <translation>sidebar</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="112"/>
+        <source>brandName</source>
+        <translation>brandName</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="122"/>
+        <source>brandSub</source>
+        <translation>brandSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="136"/>
+        <location filename="../settingwindow.ui" line="177"/>
+        <location filename="../settingwindow.ui" line="201"/>
+        <source>navSection</source>
+        <translation>navSection</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="238"/>
+        <location filename="../settingwindow.ui" line="601"/>
+        <location filename="../settingwindow.ui" line="1012"/>
+        <source>divider</source>
+        <translation>divider</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="268"/>
+        <source>runState</source>
+        <translation>runState</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="291"/>
+        <location filename="../settingwindow.ui" line="301"/>
+        <location filename="../settingwindow.ui" line="1183"/>
+        <location filename="../settingwindow.ui" line="1434"/>
+        <source>hint</source>
+        <translation>hint</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="344"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="354"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="395"/>
         <source>Close</source>
-        <translation type="obsolete">Stäng</translation>
+        <translation>Stäng</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="407"/>
+        <location filename="../settingwindow.ui" line="775"/>
+        <location filename="../settingwindow.ui" line="1363"/>
+        <source>true</source>
+        <translation>true</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="461"/>
+        <location filename="../settingwindow.ui" line="829"/>
+        <source>cardTitle</source>
+        <translation>cardTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="516"/>
+        <location filename="../settingwindow.ui" line="679"/>
+        <source>chip</source>
+        <translation>chip</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="536"/>
+        <location filename="../settingwindow.ui" line="699"/>
+        <source>sub</source>
+        <translation>sub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="852"/>
+        <location filename="../settingwindow.ui" line="901"/>
+        <location filename="../settingwindow.ui" line="971"/>
+        <location filename="../settingwindow.ui" line="1000"/>
+        <location filename="../settingwindow.ui" line="1045"/>
+        <location filename="../settingwindow.ui" line="1080"/>
+        <location filename="../settingwindow.ui" line="1206"/>
+        <location filename="../settingwindow.ui" line="1216"/>
+        <location filename="../settingwindow.ui" line="1245"/>
+        <location filename="../settingwindow.ui" line="1287"/>
+        <location filename="../settingwindow.ui" line="1316"/>
+        <source>fieldLabel</source>
+        <translation>fieldLabel</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="1042"/>
         <source>Model</source>
-        <translation type="vanished">Modell</translation>
+        <translation>Läge</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1059"/>
         <source>Copy</source>
-        <translation type="vanished">Kopiera</translation>
+        <translation>Kopiera</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1064"/>
         <source>Extend</source>
-        <translation type="vanished">Utvidga</translation>
+        <translation>Utökad</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1069"/>
+        <location filename="../settingwindow.cpp" line="789"/>
         <source>Manual</source>
-        <translation type="vanished">Manuell</translation>
+        <translation>Manuell</translation>
     </message>
     <message>
         <source>Add to startup</source>
         <translation type="vanished">Lägg till vid start</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1077"/>
         <source>Video aspect ratio</source>
-        <translation type="vanished">Videobildförhållande</translation>
+        <translation>Bildförhållande</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1094"/>
+        <location filename="../settingwindow.cpp" line="964"/>
         <source>default</source>
-        <translation type="vanished">standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="167"/>
         <source>Download Wallpaper</source>
-        <translation type="vanished">Ladda ner bakgrundsbild</translation>
+        <translation>Hämta bakgrundsbild</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="288"/>
         <source>Version:</source>
-        <translation type="vanished">Version:</translation>
+        <translation>Version:</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1124"/>
+        <location filename="../settingwindow.cpp" line="976"/>
         <source>custom</source>
-        <translation type="vanished">anpassad</translation>
+        <translation>Anpassad</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1160"/>
         <source>Apply scale</source>
-        <translation type="vanished">Använd skala</translation>
+        <translation>Använd skalning</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1284"/>
         <source>X</source>
-        <translation type="vanished">X</translation>
+        <translation>X-förskjutning</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1313"/>
         <source>Y</source>
-        <translation type="vanished">Y</translation>
+        <translation>Y-förskjutning</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1213"/>
         <source>Width</source>
-        <translation type="vanished">Bredd</translation>
+        <translation>Bredd</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1242"/>
         <source>Height</source>
-        <translation type="vanished">Höjd</translation>
+        <translation>Höjd</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1348"/>
         <source>Apply Custom Dimensions</source>
-        <translation type="vanished">Använd anpassade mått</translation>
+        <translation>Använd anpassad storlek</translation>
     </message>
     <message>
         <source>githubWeb</source>
@@ -946,95 +1648,130 @@
         <translation type="vanished">reprotBug</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="160"/>
         <source>Spark-Hub(Test)</source>
-        <translation type="vanished">Spark- nav( test)</translation>
+        <translation>Spark-Hub (Test)</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="184"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Andra visningsverktyg</translation>
+        <translation>Fler widgetar</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="208"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Avancerade inställningar</translation>
+        <translation>Avancerade inställningar</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="143"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Bakgrundsbild lokalt</translation>
+        <translation>Lokala bakgrundsbilder</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="153"/>
+        <location filename="../settingwindow.cpp" line="163"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Bakgrundshistorik</translation>
+        <translation>Bakgrundshistorik</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="191"/>
         <source>Wallpaper Engine-plugin</source>
-        <translation type="vanished">Insticksprogram för bakgrundsmotor</translation>
+        <translation>Wallpaper Engine-plugin</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="135"/>
         <source>Exit</source>
-        <translation type="vanished">Avsluta</translation>
+        <translation>Avsluta</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="151"/>
         <source>Screenshot</source>
-        <translation type="vanished">Skärmbild</translation>
+        <translation>Skärmbild</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="167"/>
         <source>Main View</source>
-        <translation type="vanished">Huvudvy</translation>
+        <translation>Huvudvy</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="173"/>
         <source>Spark Hub</source>
-        <translation type="vanished">Sparknav</translation>
+        <translation>Sparknav</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="215"/>
+        <location filename="../settingwindow.cpp" line="186"/>
+        <location filename="../settingwindow.cpp" line="194"/>
         <source>Help</source>
-        <translation type="vanished">Hjälp</translation>
+        <translation>Hjälp</translation>
     </message>
     <message>
         <source>github</source>
         <translation type="vanished">github</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="74"/>
+        <source>星火壁纸</source>
+        <translation>Spark Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="212"/>
         <source>Double click to open the configuration interface</source>
-        <translation type="vanished">Dubbelklicka för att öppna inställningsgränssnittet</translation>
+        <translation>Dubbelklick öppnar inställningarna</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Latest version</source>
-        <translation type="vanished">Senaste versionen</translation>
+        <translation>Senaste versionen</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="279"/>
+        <source>未选择壁纸</source>
+        <translation>Ingen bakgrundsbild vald</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>Tips</source>
-        <translation type="vanished">Tips</translation>
+        <translation>Tips</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>File </source>
-        <translation type="vanished">Fil</translation>
+        <translation>Filen </translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source> does not exist</source>
-        <translation type="vanished">finns inte</translation>
+        <translation> finns inte</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close!!</source>
-        <translation type="vanished">Nära!!</translation>
+        <translation>Stäng!</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation type="vanished">Stäng appen?</translation>
+        <translation>Stänga programmet?</translation>
     </message>
 </context>
 <context>
     <name>view</name>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete!!</source>
-        <translation type="vanished">Ta bort!!</translation>
+        <translation>Ta bort!</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation type="vanished">Filen finns inte. Vill du ta bort den</translation>
+        <translation>Filen finns inte. Vill du ta bort den?</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Ta bort all historikimport?</translation>
+        <translation>Ta bort alla importeringar i historiken?</translation>
     </message>
 </context>
 <context>
@@ -1044,24 +1781,51 @@
         <translation type="vanished">Formulär</translation>
     </message>
     <message>
-        <source>Select Path</source>
-        <translation type="vanished">Välj sökväg</translation>
+        <location filename="../listview/wallpaperengineplugin.ui" line="14"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="25"/>
+        <source>Wallpaper Engine Plugin</source>
+        <translation>Wallpaper Engine-plugin</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
+        <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
+        <translation>Du måste installera Wallpaper Engine i Steam, annars kan det inte användas. I Linux kan det inte öppnas efter installation, men videorna i det kan bläddras.</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="185"/>
+        <source>Wallpaper Engine 路径</source>
+        <translation>Wallpaper Engine-sökväg</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="216"/>
+        <source>Select Path</source>
+        <translation>Välj sökväg</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="293"/>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="309"/>
         <source>Apply</source>
-        <translation type="vanished">Använd</translation>
+        <translation>Använd</translation>
     </message>
     <message>
         <source>You have to provide the path of Wallpaper Engine from Steam. It doesn&apos;t work on Linux, but required functionality is present</source>
         <translation type="vanished">Du måste tillhandahålla vägen till Wallpaper Engine från Steam. Det fungerar inte på Linux, men erforderlig funktionalitet är närvarande</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Error</source>
-        <translation type="vanished">Fel</translation>
+        <translation>Fel</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Not containing the word steam!</source>
-        <translation type="vanished">Inte innehållande ordet ånga!</translation>
+        <translation>Innehåller inte ordet „steam”!</translation>
     </message>
 </context>
 </TS>

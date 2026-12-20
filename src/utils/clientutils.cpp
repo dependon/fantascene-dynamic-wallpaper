@@ -62,19 +62,24 @@ QString formatPlaylistInterval(int seconds)
     const auto translate = [](const char *text) {
         return QCoreApplication::translate("PlaylistSettingDialog", text);
     };
+    static const char *kNotSet = QT_TRANSLATE_NOOP("PlaylistSettingDialog", "未设置");
+    static const char *kPerHours = QT_TRANSLATE_NOOP("PlaylistSettingDialog", "每 %1 小时切换");
+    static const char *kPerMinutes = QT_TRANSLATE_NOOP("PlaylistSettingDialog", "每 %1 分钟切换");
+    static const char *kPerMinSec = QT_TRANSLATE_NOOP("PlaylistSettingDialog", "每 %1 分 %2 秒切换");
+    static const char *kPerSeconds = QT_TRANSLATE_NOOP("PlaylistSettingDialog", "每 %1 秒切换");
     if (seconds <= 0) {
-        return translate("未设置");
+        return translate(kNotSet);
     }
     if (seconds % 3600 == 0) {
-        return translate("每 %1 小时切换").arg(seconds / 3600);
+        return translate(kPerHours).arg(seconds / 3600);
     }
     if (seconds % 60 == 0) {
-        return translate("每 %1 分钟切换").arg(seconds / 60);
+        return translate(kPerMinutes).arg(seconds / 60);
     }
     if (seconds > 60) {
-        return translate("每 %1 分 %2 秒切换").arg(seconds / 60).arg(seconds % 60);
+        return translate(kPerMinSec).arg(seconds / 60).arg(seconds % 60);
     }
-    return translate("每 %1 秒切换").arg(seconds);
+    return translate(kPerSeconds).arg(seconds);
 }
 
 } // namespace ClientUtils

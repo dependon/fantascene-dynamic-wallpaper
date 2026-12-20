@@ -4,26 +4,31 @@
 <context>
     <name>Application</name>
     <message>
+        <location filename="../application.cpp" line="255"/>
+        <location filename="../application.cpp" line="256"/>
         <source>fantascene-dynamic-wallpaper</source>
-        <translation type="vanished">fantascene-dynamic-tapety</translation>
+        <translation>fantascene-dynamic-tapety</translation>
     </message>
 </context>
 <context>
     <name>Desktop</name>
     <message>
+        <location filename="../desktop.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">Formulář</translation>
+        <translation>Okno</translation>
     </message>
 </context>
 <context>
     <name>DownloadManager</name>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="50"/>
         <source>Failed to start wget.</source>
-        <translation type="vanished">Nepodařilo se spustit wget.</translation>
+        <translation>Nepodařilo se spustit wget.</translation>
     </message>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="55"/>
         <source>Download failed.</source>
-        <translation type="vanished">Stahování selhalo.</translation>
+        <translation>Stažení se nezdařilo.</translation>
     </message>
 </context>
 <context>
@@ -33,8 +38,25 @@
         <translation type="vanished">Formulář</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="14"/>
+        <location filename="../download/downloadwidget.cpp" line="46"/>
+        <source>Download</source>
+        <translation>Stáhnout</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="206"/>
+        <source>选择下载渠道</source>
+        <translation>Zvolit kanál stahování</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="243"/>
         <source>Load</source>
-        <translation type="vanished">Zatížení</translation>
+        <translation>Načíst</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="308"/>
+        <source>Close</source>
+        <translation>Zavřít</translation>
     </message>
     <message>
         <source>The download address comes from the network and may not be usable</source>
@@ -52,8 +74,30 @@
         <translation type="vanished">Zavřít</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.ui" line="14"/>
+        <location filename="../help/helpdialog.cpp" line="63"/>
         <source>Help</source>
-        <translation type="vanished">Pomoc</translation>
+        <translation>Nápověda</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="75"/>
+        <source>官网</source>
+        <translation>Oficiální web</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="77"/>
+        <source>最新版下载</source>
+        <translation>Stáhnout nejnovější verzi</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="79"/>
+        <source>Gitee 项目</source>
+        <translation>Projekt Gitee</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="81"/>
+        <source>GitHub 项目</source>
+        <translation>Projekt GitHub</translation>
     </message>
 </context>
 <context>
@@ -66,58 +110,58 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="216"/>
         <source>Open With</source>
-        <translation>Otevřít s</translation>
+        <translation>Otevřít pomocí</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="244"/>
         <source>Delete</source>
-        <translation type="unfinished">Smazat</translation>
+        <translation>Smazat</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="555"/>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Vlastnosti</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="261"/>
         <source>Desktop Settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení plochy…</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="266"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizovat</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="273"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazení</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="277"/>
         <source>Large Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Velké ikony</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="281"/>
         <source>Medium Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Střední ikony</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="285"/>
         <source>Small Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Malé ikony</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="334"/>
         <source>New Built</source>
-        <translation>Nově postavený</translation>
+        <translation>Nový</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="412"/>
         <source>New Text Document</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový textový dokument</translation>
     </message>
     <message>
         <source>Select all</source>
@@ -129,14 +173,14 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1001"/>
+        <location filename="../desktop/iconview.cpp" line="1003"/>
         <source>New Folder</source>
         <translation>Nová složka</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="298"/>
         <source>Sort Order</source>
-        <translation>Pořadí třídění</translation>
+        <translation>Řadit podle</translation>
     </message>
     <message>
         <source>Refresh Sort</source>
@@ -144,9 +188,9 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="548"/>
+        <location filename="../desktop/iconview.cpp" line="550"/>
         <source>Name</source>
-        <translation>Jméno</translation>
+        <translation>Název</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="306"/>
@@ -187,7 +231,7 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="226"/>
         <source>Cut</source>
-        <translation>Střih</translation>
+        <translation>Vyjmout</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="232"/>
@@ -206,56 +250,56 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="250"/>
         <source>Set Wallpaper</source>
-        <translation>Nastavit tapetu</translation>
+        <translation>Nastavit jako tapetu</translation>
     </message>
     <message>
         <source>New TXT</source>
         <translation type="vanished">Nový TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="488"/>
+        <location filename="../desktop/iconview.cpp" line="490"/>
         <source>Select Other Application</source>
         <translation>Vybrat jinou aplikaci</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="535"/>
-        <source>Folder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../desktop/iconview.cpp" line="537"/>
+        <source>Folder</source>
+        <translation>Složka</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="539"/>
         <source>%1 items</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="549"/>
-        <source>Type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="550"/>
-        <source>Size</source>
-        <translation type="unfinished">Velikost</translation>
+        <translation>Položek: %1</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="551"/>
-        <source>Location</source>
-        <translation type="unfinished"></translation>
+        <source>Type</source>
+        <translation>Typ</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="552"/>
+        <source>Size</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="553"/>
+        <source>Location</source>
+        <translation>Umístění</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="554"/>
         <source>Modified</source>
-        <translation type="unfinished"></translation>
+        <translation>Změněno</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="580"/>
+        <location filename="../desktop/iconview.cpp" line="582"/>
         <source>Please Select App</source>
-        <translation>Prosím vyberte aplikaci</translation>
+        <translation>Vyberte aplikaci</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1015"/>
+        <location filename="../desktop/iconview.cpp" line="1017"/>
         <source>New Txt Files</source>
-        <translation>Nové soubory TXT</translation>
+        <translation>Nový TXT</translation>
     </message>
 </context>
 <context>
@@ -265,27 +309,80 @@
         <translation type="vanished">Formulář</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="64"/>
+        <source>bigIcon</source>
+        <translation>bigIcon</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="79"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="89"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="135"/>
+        <source>banner</source>
+        <translation>banner</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="181"/>
         <source>Local</source>
-        <translation type="vanished">Místní</translation>
+        <translation>Místní</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="184"/>
+        <location filename="../listview/localwidget.ui" line="207"/>
+        <location filename="../listview/localwidget.ui" line="271"/>
+        <source>hint</source>
+        <translation>hint</translation>
     </message>
     <message>
         <source>Play</source>
         <translation type="vanished">Hrát</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="14"/>
+        <location filename="../listview/localwidget.cpp" line="32"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Tapeta místní</translation>
+        <translation>Místní tapety</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="56"/>
+        <location filename="../listview/localwidget.cpp" line="106"/>
+        <source>共 %1 个视频</source>
+        <translation>Celkem %1 videí</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="72"/>
+        <source>已应用：</source>
+        <translation>Použito: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="78"/>
+        <source>已选：</source>
+        <translation>Vybráno: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="81"/>
         <source>Please place the local video on:</source>
-        <translation type="vanished">Umístěte prosím místní video na:</translation>
+        <translation>Umístěte místní video do následující složky:</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="98"/>
+        <source>已选：未选择</source>
+        <translation>Vybráno: nic</translation>
     </message>
 </context>
 <context>
     <name>MediaPluginWidget</name>
     <message>
+        <location filename="../media/mediapluginwidget.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">Formulář</translation>
+        <translation>Okno</translation>
     </message>
 </context>
 <context>
@@ -295,32 +392,42 @@
         <translation type="vanished">Formulář</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="193"/>
         <source>When desktop is hidden</source>
-        <translation type="vanished">Když je plocha skrytá</translation>
+        <translation>Když je plocha skrytá</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="210"/>
+        <location filename="../moresetting.cpp" line="126"/>
+        <location filename="../moresetting.cpp" line="203"/>
         <source>continue playing</source>
-        <translation type="vanished">pokračovat v hraní</translation>
+        <translation>Pokračovat v přehrávání</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="215"/>
+        <location filename="../moresetting.cpp" line="128"/>
         <source>pause</source>
-        <translation type="vanished">pauza</translation>
+        <translation>Pozastavit</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
-        <translation type="vanished">Video FPS</translation>
+        <translation>Snímkování</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="346"/>
         <source>Decoder</source>
-        <translation type="vanished">Dekodédér</translation>
+        <translation>Dekodér</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="427"/>
         <source>VO</source>
-        <translation type="vanished">VO</translation>
+        <translation>VO</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="756"/>
         <source>Show desktop icon</source>
-        <translation type="vanished">Zobrazit ikonu plochy</translation>
+        <translation>Zobrazit ikony na ploše</translation>
     </message>
     <message>
         <source>true</source>
@@ -331,44 +438,53 @@
         <translation type="vanished">falešné</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="790"/>
         <source>Place on top of the original desktop</source>
-        <translation type="vanished">Umístění na vrchol původní plochy</translation>
+        <translation>Zobrazit nad původní plochou (vyžaduje restart)</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="994"/>
         <source>Desktop transparency </source>
-        <translation type="vanished">Průhlednost plochy</translation>
+        <translation>Průhlednost plochy </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1171"/>
         <source>DESKTOP</source>
-        <translation type="vanished">DESKTOP</translation>
+        <translation>Plocha</translation>
     </message>
     <message>
         <source>xx</source>
         <translation type="vanished">xx</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1052"/>
         <source>Wallpaper transparency </source>
-        <translation type="vanished">Průhlednost tapety</translation>
+        <translation>Průhlednost tapety </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="824"/>
         <source>Event penetration</source>
-        <translation type="vanished">Penetrace událostí</translation>
+        <translation>Propouštět kliknutí</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="858"/>
         <source>Spark Desktop font color</source>
-        <translation type="vanished">Barva písma Spark Desktop</translation>
+        <translation>Barva textu ikon Spark</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="601"/>
         <source>Language</source>
-        <translation type="vanished">Jazyk</translation>
+        <translation>Jazyk</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="303"/>
         <source>Video Plugin</source>
-        <translation type="vanished">Video modul</translation>
+        <translation>Video plugin</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="623"/>
         <source>Deepin/Uos desktop environment</source>
-        <translation type="vanished">Desktopové prostředí Deepin/Uos</translation>
+        <translation>Prostředí plochy Deepin/UOS</translation>
     </message>
     <message>
         <source>Set deepin current work region to dynamic wallpaper</source>
@@ -379,56 +495,85 @@
         <translation type="vanished">Nastavit hlubokou aktuální pracovní oblast na normální tapetu</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1101"/>
         <source>Theme</source>
-        <translation type="vanished">Téma</translation>
+        <translation>Motiv</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1131"/>
         <source>dark</source>
-        <translation type="vanished">tmavá</translation>
+        <translation>Tmavý</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1136"/>
         <source>white</source>
-        <translation type="vanished">bílá</translation>
+        <translation>Světlý</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1249"/>
         <source>DefaultUrl-screen0</source>
-        <translation type="vanished">Výchozí cesta k tapetě pro obrazovku 1</translation>
+        <translation>Výchozí tapeta obrazovky 1</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1265"/>
+        <location filename="../moresetting.ui" line="1314"/>
         <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-        <translation type="vanished"> / usr / sdílet / fantascene-dynamické tapety / normální / normální.mp4</translation>
+        <translation> / usr / sdílet / fantascene-dynamické tapety / normální / normální.mp4</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1298"/>
         <source>DefaultUrl-screen1</source>
-        <translation type="vanished">Výchozí cesta k tapetě pro obrazovku 2</translation>
+        <translation>Výchozí tapeta obrazovky 2</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1393"/>
         <source>Confirm</source>
-        <translation type="vanished">Potvrdit</translation>
+        <translation>Potvrdit</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1380"/>
         <source>Cancel</source>
-        <translation type="vanished">Zrušit</translation>
+        <translation>Zrušit</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="14"/>
+        <location filename="../moresetting.cpp" line="39"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Pokročilá nastavení</translation>
+        <translation>Rozšířená nastavení</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="73"/>
+        <location filename="../moresetting.cpp" line="79"/>
+        <source>默认壁纸路径</source>
+        <translation>Výchozí cesta tapety</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="74"/>
+        <location filename="../moresetting.cpp" line="80"/>
+        <source>视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</source>
+        <translation>Videa (*.mp4 *.mkv *.webm);;Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="133"/>
+        <location filename="../moresetting.cpp" line="211"/>
         <source>default</source>
-        <translation type="vanished">výchozí</translation>
+        <translation>Výchozí</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>Tips</source>
-        <translation type="vanished">Tipy</translation>
+        <translation>Tipy</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
         <source>The text color change will take effect after restarting this software!</source>
-        <translation type="vanished">Změna barvy textu nabude účinnosti po restartování tohoto softwaru!</translation>
+        <translation>Změna barvy textu se projeví po restartování programu.</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>The theme change will take effect after restarting this software!</source>
-        <translation type="vanished">Změna tématu bude účinná po restartování tohoto softwaru!</translation>
+        <translation>Změna motivu se projeví po restartování programu.</translation>
     </message>
     <message>
         <source>other</source>
@@ -442,44 +587,59 @@
         <translation type="vanished">Formulář</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="807"/>
         <source>Recommend</source>
-        <translation type="vanished">Doporučit</translation>
+        <translation>Doporučené</translation>
     </message>
     <message>
         <source>Status:</source>
         <translation type="vanished">Stav:</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="69"/>
+        <location filename="../listview/onlineclient.cpp" line="601"/>
         <source>Not Online</source>
-        <translation type="vanished">Není online</translation>
+        <translation>Offline</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="755"/>
+        <source>下载壁纸</source>
+        <translation>Stáhnout tapetu</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="820"/>
         <source>Try Connected</source>
-        <translation type="vanished">Zkusit připojení</translation>
+        <translation>Otestovat spojení</translation>
     </message>
     <message>
         <source>Download Tool</source>
         <translation type="vanished">Nástroj pro stažení</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="681"/>
+        <location filename="../listview/onlineclient.cpp" line="689"/>
         <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
-        <translation type="vanished">Pokud není možné stáhnout, zkontrolujte, zda je na příkazovém řádku nainstalováno &apos;wget&apos;.</translation>
+        <translation>Pokud stahování nefunguje, zkontrolujte, zda je v systému nainstalován wget.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="140"/>
         <source>Search</source>
-        <translation type="vanished">Hledat</translation>
+        <translation>Hledat</translation>
     </message>
     <message>
         <source>Page</source>
         <translation type="vanished">Stránka</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="215"/>
+        <location filename="../listview/onlineclient.ui" line="232"/>
         <source>0</source>
-        <translation type="vanished">0</translation>
+        <translation>0</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="225"/>
         <source>/</source>
-        <translation type="vanished">/</translation>
+        <translation>/</translation>
     </message>
     <message>
         <source>&lt;</source>
@@ -490,16 +650,19 @@
         <translation type="vanished">&gt;</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="271"/>
         <source>To</source>
-        <translation type="vanished">Na</translation>
+        <translation>Přejít</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="298"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation type="vanished">Pro pomoc s nahráváním souborů tapet nebo jakoukoli jinou podporu, pošlete prosím e-mail na buď liuminghang0821@gmail.com nebo 523633637@qq.com.</translation>
+        <translation>S nahráváním tapet nebo s čímkoli dalším vám pomůže e-mail na liuminghang0821@gmail.com nebo 523633637@qq.com.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation type="vanished">Výše uvedený obsah pochází z internetu. Pokud jakýkoli obsah porušuje vaše práva, zašlete prosím e-mail na buď liuminghang0821@gmail.com nebo 523633637@qq.com požádat o odstranění. Omlouváme se za případné nepříjemnosti.</translation>
+        <translation>Výše uvedený obsah pochází z internetu. Pokud některý obsah porušuje vaše práva, pošlete e-mail na liuminghang0821@gmail.com nebo 523633637@qq.com s žádostí o odstranění. Za vzniklé potíže se omlouváme.</translation>
     </message>
     <message>
         <source>Name</source>
@@ -514,24 +677,41 @@
         <translation type="vanished">Popis</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="415"/>
         <source>Category</source>
-        <translation type="vanished">Kategorie</translation>
+        <translation>Kategorie</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="438"/>
+        <location filename="../listview/onlineclient.ui" line="478"/>
+        <location filename="../listview/onlineclient.ui" line="518"/>
+        <location filename="../listview/onlineclient.ui" line="564"/>
+        <location filename="../listview/onlineclient.ui" line="604"/>
+        <location filename="../listview/onlineclient.ui" line="644"/>
+        <location filename="../listview/onlineclient.ui" line="664"/>
+        <location filename="../listview/onlineclient.ui" line="701"/>
+        <source>—</source>
+        <translation>—</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="455"/>
         <source>Author</source>
-        <translation type="vanished">Autor</translation>
+        <translation>Autor</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="495"/>
         <source>Download Count</source>
-        <translation type="vanished">Počet stahování</translation>
+        <translation>Počet stažení</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="535"/>
         <source>File Name</source>
-        <translation type="vanished">Název souboru</translation>
+        <translation>Název souboru</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="581"/>
         <source>File Size</source>
-        <translation type="vanished">Velikost souboru</translation>
+        <translation>Velikost souboru</translation>
     </message>
     <message>
         <source>Width</source>
@@ -542,36 +722,54 @@
         <translation type="vanished">Výška</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="678"/>
         <source>Wait Download Task</source>
-        <translation type="vanished">Počkat, stahovat úlohu</translation>
+        <translation>Stahování ve frontě</translation>
     </message>
     <message>
         <source>Download</source>
         <translation type="vanished">Stáhnout</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="14"/>
+        <location filename="../listview/onlineclient.cpp" line="55"/>
         <source>Spark-Hub</source>
-        <translation type="vanished">Spark- Hub</translation>
+        <translation>Spark- Hub</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Error</source>
-        <translation type="vanished">Chyba</translation>
+        <translation>Chyba</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Downlaod Error!</source>
-        <translation type="vanished">Chyba stahování!</translation>
+        <translation>Chyba stahování!</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="157"/>
+        <source>上传壁纸</source>
+        <translation>Nahrát tapetu</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="163"/>
+        <source>上传视频到审核队列</source>
+        <translation>Nahrát video ke schválení</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="362"/>
         <source>Download Ing.....</source>
-        <translation type="vanished">Stáhnout Ing.....</translation>
+        <translation>Stahuje se…</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="588"/>
         <source>Online</source>
-        <translation type="vanished">Online</translation>
+        <translation>Online</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="685"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation type="vanished">Pokud není možné stáhnout, zkontrolujte, zda je na příkazovém řádku nainstalována &apos;aria2&apos;. Ale stáhnout html web tapety potřebují &apos;wget&apos;.</translation>
+        <translation>Pokud stahování nefunguje, zkontrolujte, zda je v systému nainstalován aria2. Pro stahování webových tapet je navíc potřeba wget.</translation>
     </message>
 </context>
 <context>
@@ -581,12 +779,17 @@
         <translation type="vanished">Dialog</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="150"/>
         <source>DateTime Tool</source>
-        <translation type="vanished">Nástroj DateTime</translation>
+        <translation>Widget hodin</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="173"/>
+        <location filename="../othertools/othersetdialog.ui" line="620"/>
+        <location filename="../othertools/othersetdialog.ui" line="1165"/>
+        <location filename="../othertools/othersetdialog.ui" line="1624"/>
         <source>Visible</source>
-        <translation type="vanished">Viditelné</translation>
+        <translation>Viditelný</translation>
     </message>
     <message>
         <source>True</source>
@@ -597,76 +800,114 @@
         <translation type="vanished">Falešné</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="203"/>
         <source>Format</source>
-        <translation type="vanished">Formát</translation>
+        <translation>Formát</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="261"/>
+        <location filename="../othertools/othersetdialog.ui" line="650"/>
+        <location filename="../othertools/othersetdialog.ui" line="1195"/>
+        <location filename="../othertools/othersetdialog.ui" line="1654"/>
         <source>Position</source>
-        <translation type="vanished">Poloha</translation>
+        <translation>Pozice</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="379"/>
         <source>Font Size</source>
-        <translation type="vanished">Velikost písma</translation>
+        <translation>Velikost písma</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="359"/>
         <source>Font</source>
-        <translation type="vanished">Písmo</translation>
+        <translation>Písmo</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="418"/>
         <source>Color</source>
-        <translation type="vanished">Barva</translation>
+        <translation>Barva</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="478"/>
+        <location filename="../othertools/othersetdialog.ui" line="850"/>
+        <location filename="../othertools/othersetdialog.ui" line="933"/>
+        <location filename="../othertools/othersetdialog.ui" line="1016"/>
+        <location filename="../othertools/othersetdialog.ui" line="1389"/>
+        <location filename="../othertools/othersetdialog.ui" line="1472"/>
+        <location filename="../othertools/othersetdialog.ui" line="1854"/>
+        <location filename="../othertools/othersetdialog.ui" line="1937"/>
+        <location filename="../othertools/othersetdialog.ui" line="2020"/>
         <source>Select</source>
-        <translation type="vanished">Vybrat</translation>
+        <translation>Vybrat</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="514"/>
+        <location filename="../othertools/othersetdialog.ui" line="1052"/>
+        <location filename="../othertools/othersetdialog.ui" line="1495"/>
+        <location filename="../othertools/othersetdialog.ui" line="2056"/>
         <source>Transparency</source>
-        <translation type="vanished">Transparentnost</translation>
+        <translation>Průhlednost</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1142"/>
         <source>Network Tool</source>
-        <translation type="vanished">Síťový nástroj</translation>
+        <translation>Síťový widget</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1329"/>
         <source>Upstream Color</source>
-        <translation type="vanished">Upstream Barva</translation>
+        <translation>Barva odesílání</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1412"/>
         <source>Downstream Color</source>
-        <translation type="vanished">Barva následující</translation>
+        <translation>Barva stahování</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="712"/>
+        <location filename="../othertools/othersetdialog.ui" line="1257"/>
+        <location filename="../othertools/othersetdialog.ui" line="1716"/>
         <source>Size</source>
-        <translation type="vanished">Velikost</translation>
+        <translation>Velikost</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="597"/>
         <source>CPU Tool</source>
-        <translation type="vanished">Nástroj CPU</translation>
+        <translation>Widget CPU</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="790"/>
+        <location filename="../othertools/othersetdialog.ui" line="1794"/>
         <source>Graphic Color</source>
-        <translation type="vanished">Grafická barva</translation>
+        <translation>Barva grafu</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="873"/>
+        <location filename="../othertools/othersetdialog.ui" line="1877"/>
         <source>Font Color</source>
-        <translation type="vanished">Barva písma</translation>
+        <translation>Barva písma</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="956"/>
+        <location filename="../othertools/othersetdialog.ui" line="1960"/>
         <source>Background Color</source>
-        <translation type="vanished">Barva pozadí</translation>
+        <translation>Barva pozadí</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1601"/>
         <source>Memory Tool</source>
-        <translation type="vanished">Paměťový nástroj</translation>
+        <translation>Widget paměti</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="2141"/>
         <source>Close</source>
-        <translation type="vanished">Zavřít</translation>
+        <translation>Zavřít</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="14"/>
+        <location filename="../othertools/othersetdialog.cpp" line="133"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Ostatní nástroje pro zobrazení</translation>
+        <translation>Další widgety</translation>
     </message>
 </context>
 <context>
@@ -688,19 +929,68 @@
         <translation type="vanished">ostatní</translation>
     </message>
     <message>
-        <source>Ok</source>
-        <translation type="vanished">Ok</translation>
+        <location filename="../listview/playlistsettingdialog.ui" line="14"/>
+        <location filename="../listview/playlistsettingdialog.cpp" line="15"/>
+        <source>Playlist Settings</source>
+        <translation>Nastavení seznamu stop</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="139"/>
+        <source>时间（秒）</source>
+        <translation>Čas (sekundy)</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="168"/>
+        <source>秒</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="344"/>
+        <source>Ok</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="328"/>
         <source>Cancel</source>
-        <translation type="vanished">Zrušit</translation>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.cpp" line="54"/>
+        <source>当前：%1</source>
+        <translation>Aktuální: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="65"/>
+        <source>未设置</source>
+        <translation>Nenastaveno</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="66"/>
+        <source>每 %1 小时切换</source>
+        <translation>Změna každých %1 h</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="67"/>
+        <source>每 %1 分钟切换</source>
+        <translation>Změna každých %1 min</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="68"/>
+        <source>每 %1 分 %2 秒切换</source>
+        <translation>Změna každých %1 min %2 s</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="69"/>
+        <source>每 %1 秒切换</source>
+        <translation>Změna každých %1 s</translation>
     </message>
 </context>
 <context>
     <name>QMediaWid</name>
     <message>
+        <location filename="../media/qmediawid.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">Formulář</translation>
+        <translation>Okno</translation>
     </message>
 </context>
 <context>
@@ -710,8 +1000,19 @@
         <translation type="vanished">Stáhnout</translation>
     </message>
     <message>
+        <location filename="../main.cpp" line="226"/>
         <source>fantacy</source>
-        <translation type="vanished">fantazie</translation>
+        <translation>fantazie</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="235"/>
+        <source>Wayland compositor is not supported</source>
+        <translation>Kompozitor Wayland není podporován</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="236"/>
+        <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
+        <translation>Aktuální kompozitor Wayland neposkytuje zwlr_layer_shell_v1. Povrchy dynamických tapet byly vypnuty, aby nevzniklo běžné celoobrazovkové okno. GNOME Wayland vyžaduje rozšíření GNOME Shell nebo jiný kompatibilní backend.</translation>
     </message>
 </context>
 <context>
@@ -724,20 +1025,264 @@
         <source>TextLabel</source>
         <translation type="vanished">TextLabel</translation>
     </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="14"/>
+        <source>Tip</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="40"/>
+        <source>提示</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="122"/>
+        <source>Deepin / UOS 桌面环境</source>
+        <translation>Prostředí plochy Deepin / UOS</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="183"/>
+        <source>知道了</source>
+        <translation>Rozumím</translation>
+    </message>
+</context>
+<context>
+    <name>UploadClient</name>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="39"/>
+        <location filename="../download/uploadclient.cpp" line="56"/>
+        <location filename="../download/uploadclient.cpp" line="147"/>
+        <source>无法打开文件: %1</source>
+        <translation>Soubor nelze otevřít: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="43"/>
+        <source>文件超过 300MB 上限，请压缩后再上传</source>
+        <translation>Soubor překračuje limit 300 MB; před nahráním jej zkomprimujte</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="156"/>
+        <source>读取文件失败（定位分片）</source>
+        <translation>Čtení souboru se nezdařilo (určování pozic segmentů)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="162"/>
+        <source>读取文件失败（分片 %1）</source>
+        <translation>Čtení souboru se nezdařilo (segment %1)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="212"/>
+        <source>网络错误: %1</source>
+        <translation>Chyba sítě: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="215"/>
+        <source>分片 %1/%2 上传失败: %3</source>
+        <translation>Nahrávání segmentu %1/%2 se nezdařilo: %3</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="221"/>
+        <source>响应解析失败</source>
+        <translation>Odpověď se nepodařilo zpracovat</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="227"/>
+        <source>上传失败</source>
+        <translation>Nahrávání se nezdařilo</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="235"/>
+        <source>服务端未返回分片信息</source>
+        <translation>Server nevrátil informace o segmentech</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="254"/>
+        <source>提交成功，等待审核</source>
+        <translation>Úspěšně odesláno, čeká na schválení</translation>
+    </message>
+</context>
+<context>
+    <name>UploadDialog</name>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="26"/>
+        <location filename="../download/uploaddialog.cpp" line="47"/>
+        <source>上传壁纸</source>
+        <translation>Nahrát tapetu</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="49"/>
+        <source>审核通过后上架星火仓库，可被所有用户下载</source>
+        <translation>Po schválení bude zveřejněno v repozitáři Spark a bude si jej moci stáhnout každý uživatel</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="72"/>
+        <source>上传视频文件</source>
+        <translation>Nahrát video</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="73"/>
+        <source>提交视频链接</source>
+        <translation>Odeslat odkaz na video</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="106"/>
+        <location filename="../download/uploaddialog.cpp" line="231"/>
+        <source>点击选择本地视频文件，或拖拽到此处</source>
+        <translation>Klikněte a vyberte místní video, nebo jej přetáhněte sem</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="108"/>
+        <location filename="../download/uploaddialog.cpp" line="232"/>
+        <source>MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</source>
+        <translation>MP4 / MKV / MOV · max. 300 MB · nad 32 MB automatické dělení</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="113"/>
+        <source>选择文件</source>
+        <translation>Vybrat soubor</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="121"/>
+        <location filename="../download/uploaddialog.cpp" line="228"/>
+        <source>填写视频直链 URL</source>
+        <translation>Zadejte přímou adresu URL videa</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="127"/>
+        <source>标题</source>
+        <translation>Nadpis</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="132"/>
+        <source>请填写壁纸标题</source>
+        <translation>Zadejte název tapety</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="135"/>
+        <source>描述</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="140"/>
+        <source>简要描述内容、风格与适用场景</source>
+        <translation>Stručně popište obsah, styl a zamýšlené použití</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="147"/>
+        <source>分类</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="150"/>
+        <source>如：风景 / 城市 / 自然</source>
+        <translation>např. Krajina / Město / Příroda</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="155"/>
+        <source>作者</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="158"/>
+        <source>作者名</source>
+        <translation>Jméno autora</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="171"/>
+        <location filename="../download/uploaddialog.cpp" line="234"/>
+        <source>提交后进入审核队列，审核通过后自动上架</source>
+        <translation>Po odeslání vstoupí do fronty schvalování a po schválení bude automaticky zveřejněno</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="174"/>
+        <source>取消</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="179"/>
+        <source>提交审核</source>
+        <translation>Odeslat ke schválení</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="227"/>
+        <source>选择本地视频文件</source>
+        <translation>Vybrat místní videosoubor</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="266"/>
+        <source>选择视频文件</source>
+        <translation>Vybrat videosoubor</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="267"/>
+        <source>视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</source>
+        <translation>Videa (*.mp4 *.mkv *.avi *.mov *.webm);;Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="281"/>
+        <source>请填写标题</source>
+        <translation>Zadejte nadpis</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="285"/>
+        <source>正在提交...</source>
+        <translation>Odesílání…</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="289"/>
+        <source>请先选择有效的视频文件</source>
+        <translation>Nejprve vyberte platný videosoubor</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="296"/>
+        <source>文件超过 300MB 上限，请压缩后再上传。</source>
+        <translation>Soubor překračuje limit 300 MB; před nahráním jej zkomprimujte.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="304"/>
+        <source>请填写视频链接</source>
+        <translation>Zadejte odkaz na video</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="317"/>
+        <source>提交成功</source>
+        <translation>Úspěšně odesláno</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="318"/>
+        <source>%1
+编号: %2
+md5: %3
+
+内容已进入审核队列，审核通过后才会上架。</source>
+        <translation>%1
+Číslo: %2
+md5: %3
+
+Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="322"/>
+        <source>提交失败</source>
+        <translation>Odeslání se nezdařilo</translation>
+    </message>
 </context>
 <context>
     <name>Wallpaper</name>
     <message>
+        <location filename="../wallpaper.cpp" line="638"/>
         <source>Copy</source>
-        <translation type="vanished">Kopírovat</translation>
+        <translation>Kopírovat</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="643"/>
         <source>Extend</source>
-        <translation type="vanished">Rozšířit</translation>
+        <translation>Rozšířený</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="648"/>
         <source>Manual</source>
-        <translation type="vanished">Manuál</translation>
+        <translation>Ručně</translation>
     </message>
 </context>
 <context>
@@ -751,179 +1296,335 @@
         <translation type="vanished">Historie</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="157"/>
         <source>Set Wallpaper</source>
-        <translation type="vanished">Nastavit tapetu</translation>
+        <translation>Nastavit jako tapetu</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="170"/>
         <source>Set Wallpaper 2</source>
-        <translation type="vanished">Nastavit tapetu 2</translation>
+        <translation>Nastavit jako tapetu 2</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="183"/>
+        <location filename="../listview/historywidget.ui" line="596"/>
         <source>Delete</source>
-        <translation type="vanished">Smazat</translation>
+        <translation>Smazat</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="108"/>
         <source>Import</source>
-        <translation type="vanished">Dovoz</translation>
+        <translation>Importovat</translation>
     </message>
     <message>
         <source>Playlist</source>
         <translation type="vanished">Seznam skladeb</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="583"/>
         <source>Add Playlist</source>
-        <translation type="vanished">Přidat seznam skladeb</translation>
+        <translation>Přidat do seznamu stop</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="530"/>
         <source>Loop play</source>
-        <translation type="vanished">Přehrávání smyčky</translation>
+        <translation>Opakování</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="556"/>
         <source>Loop playback settings</source>
-        <translation type="vanished">Nastavení přehrávání smyčky</translation>
+        <translation>Nastavení opakování</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="281"/>
         <source>Name:</source>
-        <translation type="vanished">Jméno:</translation>
+        <translation>Název:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="326"/>
         <source>Path:</source>
-        <translation type="vanished">Cesta:</translation>
+        <translation>Cesta:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="371"/>
         <source>Thumbnail Path:</source>
-        <translation type="vanished">Cesta k miniaturám:</translation>
+        <translation>Cesta miniatury:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="418"/>
         <source>Reload images</source>
-        <translation type="vanished">Obnovit obrázky</translation>
+        <translation>Znovu načíst miniatury</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="431"/>
         <source>Select image as thumbnail</source>
-        <translation type="vanished">Vybrat obrázek jako miniaturu</translation>
+        <translation>Vybrat jiný obrázek jako miniaturu</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="14"/>
+        <location filename="../listview/historywidget.cpp" line="51"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Historie tapet</translation>
+        <translation>Historie tapet</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete!!</source>
-        <translation type="vanished">Smazat!!</translation>
+        <translation>Smazat!</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Smazat všechny importy historie?</translation>
+        <translation>Smazat všechny importy z historie?</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete all playback ?</source>
-        <translation type="vanished">Smazat všechny přehrávání?</translation>
+        <translation>Smazat celý seznam stop?</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="243"/>
+        <source>共 %1 个 · 已选 %2 个</source>
+        <translation>Celkem %1 · vybráno %2</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="245"/>
+        <source>共 %1 个</source>
+        <translation>Celkem %1</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="248"/>
+        <source>%1 个</source>
+        <translation>%1</translation>
     </message>
 </context>
 <context>
     <name>settingWindow</name>
     <message>
+        <location filename="../settingwindow.ui" line="14"/>
         <source>MainWindow</source>
-        <translation type="vanished">Hlavní okno</translation>
+        <translation>Hlavní okno</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="562"/>
+        <location filename="../settingwindow.ui" line="732"/>
         <source>File</source>
-        <translation type="vanished">Soubor</translation>
+        <translation>Vybrat soubor</translation>
     </message>
     <message>
         <source>Screen 2 independent playback</source>
         <translation type="vanished">Obrazovka 2 nezávislé přehrávání</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="898"/>
         <source>Transparency</source>
-        <translation type="vanished">Transparentnost</translation>
+        <translation>Průhlednost</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="968"/>
         <source>Volume</source>
-        <translation type="vanished">Objem</translation>
+        <translation>Hlasitost</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="865"/>
+        <location filename="../settingwindow.cpp" line="144"/>
         <source>Play</source>
-        <translation type="vanished">Hrát</translation>
+        <translation>Přehrát</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="878"/>
+        <location filename="../settingwindow.cpp" line="156"/>
         <source>Pause</source>
-        <translation type="vanished">Pozastavit</translation>
+        <translation>Pozastavit</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation type="vanished">Nastavit nové</translation>
+        <translation>Nastavit jako tapetu</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation type="vanished">Nastavit nové 2</translation>
+        <translation>Nastavit jako tapetu 2</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="382"/>
         <source>Hide</source>
-        <translation type="vanished">Skrýt</translation>
+        <translation>Skrýt</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="50"/>
+        <source>sidebar</source>
+        <translation>sidebar</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="112"/>
+        <source>brandName</source>
+        <translation>brandName</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="122"/>
+        <source>brandSub</source>
+        <translation>brandSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="136"/>
+        <location filename="../settingwindow.ui" line="177"/>
+        <location filename="../settingwindow.ui" line="201"/>
+        <source>navSection</source>
+        <translation>navSection</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="238"/>
+        <location filename="../settingwindow.ui" line="601"/>
+        <location filename="../settingwindow.ui" line="1012"/>
+        <source>divider</source>
+        <translation>divider</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="268"/>
+        <source>runState</source>
+        <translation>runState</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="291"/>
+        <location filename="../settingwindow.ui" line="301"/>
+        <location filename="../settingwindow.ui" line="1183"/>
+        <location filename="../settingwindow.ui" line="1434"/>
+        <source>hint</source>
+        <translation>hint</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="344"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="354"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="395"/>
         <source>Close</source>
-        <translation type="vanished">Zavřít</translation>
+        <translation>Zavřít</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="407"/>
+        <location filename="../settingwindow.ui" line="775"/>
+        <location filename="../settingwindow.ui" line="1363"/>
+        <source>true</source>
+        <translation>true</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="461"/>
+        <location filename="../settingwindow.ui" line="829"/>
+        <source>cardTitle</source>
+        <translation>cardTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="516"/>
+        <location filename="../settingwindow.ui" line="679"/>
+        <source>chip</source>
+        <translation>chip</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="536"/>
+        <location filename="../settingwindow.ui" line="699"/>
+        <source>sub</source>
+        <translation>sub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="852"/>
+        <location filename="../settingwindow.ui" line="901"/>
+        <location filename="../settingwindow.ui" line="971"/>
+        <location filename="../settingwindow.ui" line="1000"/>
+        <location filename="../settingwindow.ui" line="1045"/>
+        <location filename="../settingwindow.ui" line="1080"/>
+        <location filename="../settingwindow.ui" line="1206"/>
+        <location filename="../settingwindow.ui" line="1216"/>
+        <location filename="../settingwindow.ui" line="1245"/>
+        <location filename="../settingwindow.ui" line="1287"/>
+        <location filename="../settingwindow.ui" line="1316"/>
+        <source>fieldLabel</source>
+        <translation>fieldLabel</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="1042"/>
         <source>Model</source>
-        <translation type="vanished">Vzor</translation>
+        <translation>Režim</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1059"/>
         <source>Copy</source>
-        <translation type="vanished">Kopírovat</translation>
+        <translation>Kopírovat</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1064"/>
         <source>Extend</source>
-        <translation type="vanished">Rozšířit</translation>
+        <translation>Rozšířený</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1069"/>
+        <location filename="../settingwindow.cpp" line="789"/>
         <source>Manual</source>
-        <translation type="vanished">Manuál</translation>
+        <translation>Ručně</translation>
     </message>
     <message>
         <source>Add to startup</source>
         <translation type="vanished">Přidat ke spuštění</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1077"/>
         <source>Video aspect ratio</source>
-        <translation type="vanished">Poměr stran videa</translation>
+        <translation>Poměr stran videa</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1094"/>
+        <location filename="../settingwindow.cpp" line="964"/>
         <source>default</source>
-        <translation type="vanished">výchozí</translation>
+        <translation>Výchozí</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1124"/>
+        <location filename="../settingwindow.cpp" line="976"/>
         <source>custom</source>
-        <translation type="vanished">vlastní</translation>
+        <translation>Vlastní</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1160"/>
         <source>Apply scale</source>
-        <translation type="vanished">Použít stupnici</translation>
+        <translation>Použít měřítko</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1284"/>
         <source>X</source>
-        <translation type="vanished">X</translation>
+        <translation>Posun X</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1313"/>
         <source>Y</source>
-        <translation type="vanished">Y</translation>
+        <translation>Posun Y</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1213"/>
         <source>Width</source>
-        <translation type="vanished">Šířka</translation>
+        <translation>Šířka</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1242"/>
         <source>Height</source>
-        <translation type="vanished">Výška</translation>
+        <translation>Výška</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1348"/>
         <source>Apply Custom Dimensions</source>
-        <translation type="vanished">Použít vlastní dimenze</translation>
+        <translation>Použít vlastní rozměry</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="288"/>
         <source>Version:</source>
-        <translation type="vanished">Verze:</translation>
+        <translation>Verze:</translation>
     </message>
     <message>
         <source>githubWeb</source>
@@ -942,99 +1643,135 @@
         <translation type="vanished">reprotBug</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="160"/>
         <source>Spark-Hub(Test)</source>
-        <translation type="vanished">Spark- Hub(Test)</translation>
+        <translation>Spark-Hub (Test)</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="167"/>
         <source>Download Wallpaper</source>
-        <translation type="vanished">Stáhnout tapetu</translation>
+        <translation>Stáhnout tapetu</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="184"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Ostatní nástroje pro zobrazení</translation>
+        <translation>Další widgety</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="208"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Pokročilá nastavení</translation>
+        <translation>Rozšířená nastavení</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="143"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Tapeta místní</translation>
+        <translation>Místní tapety</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="153"/>
+        <location filename="../settingwindow.cpp" line="163"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Historie tapet</translation>
+        <translation>Historie tapet</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="191"/>
         <source>Wallpaper Engine-plugin</source>
-        <translation type="vanished">Modul tapety</translation>
+        <translation>Plugin Wallpaper Engine</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="135"/>
         <source>Exit</source>
-        <translation type="vanished">Výstup</translation>
+        <translation>Ukončit</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="151"/>
         <source>Screenshot</source>
-        <translation type="vanished">Snímek obrazovky</translation>
+        <translation>Snímek obrazovky</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="167"/>
         <source>Main View</source>
-        <translation type="vanished">Hlavní pohled</translation>
+        <translation>Hlavní zobrazení</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="173"/>
         <source>Spark Hub</source>
-        <translation type="vanished">Spark Hub</translation>
+        <translation>Spark Hub</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="215"/>
+        <location filename="../settingwindow.cpp" line="186"/>
+        <location filename="../settingwindow.cpp" line="194"/>
         <source>Help</source>
-        <translation type="vanished">Pomoc</translation>
+        <translation>Nápověda</translation>
     </message>
     <message>
         <source>github</source>
         <translation type="vanished">github</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="74"/>
+        <source>星火壁纸</source>
+        <translation>Spark Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="212"/>
         <source>Double click to open the configuration interface</source>
-        <translation type="vanished">Dvojitým kliknutím otevřete konfigurační rozhraní</translation>
+        <translation>Dvojitým kliknutím otevřete nastavení</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Latest version</source>
-        <translation type="vanished">Nejnovější verze</translation>
+        <translation>Nejnovější verze</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="279"/>
+        <source>未选择壁纸</source>
+        <translation>Není vybrána tapeta</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>Tips</source>
-        <translation type="vanished">Tipy</translation>
+        <translation>Tipy</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>File </source>
-        <translation type="vanished">Soubor</translation>
+        <translation>Soubor </translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source> does not exist</source>
-        <translation type="vanished">neexistuje</translation>
+        <translation> neexistuje</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close!!</source>
-        <translation type="vanished">Zavřít!!</translation>
+        <translation>Zavřít!</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation type="vanished">Zavřít aplikaci?</translation>
+        <translation>Zavřít aplikaci?</translation>
     </message>
 </context>
 <context>
     <name>view</name>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete!!</source>
-        <translation type="vanished">Smazat!!</translation>
+        <translation>Smazat!</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation type="vanished">Soubor neexistuje. Chceš ho smazat?</translation>
+        <translation>Soubor neexistuje. Chcete jej smazat?</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Smazat všechny importy historie?</translation>
+        <translation>Smazat všechny importy z historie?</translation>
     </message>
 </context>
 <context>
@@ -1044,24 +1781,51 @@
         <translation type="vanished">Formulář</translation>
     </message>
     <message>
-        <source>Select Path</source>
-        <translation type="vanished">Vybrat cestu</translation>
+        <location filename="../listview/wallpaperengineplugin.ui" line="14"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="25"/>
+        <source>Wallpaper Engine Plugin</source>
+        <translation>Plugin Wallpaper Engine</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
+        <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
+        <translation>Musíte mít nainstalovaný Wallpaper Engine ve Steamu, jinak jej nelze použít. V Linuxu jej po instalaci nelze otevřít, ale jeho videa lze procházet.</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="185"/>
+        <source>Wallpaper Engine 路径</source>
+        <translation>Cesta k Wallpaper Engine</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="216"/>
+        <source>Select Path</source>
+        <translation>Vybrat cestu</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="293"/>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="309"/>
         <source>Apply</source>
-        <translation type="vanished">Použít</translation>
+        <translation>Použít</translation>
     </message>
     <message>
         <source>You have to provide the path of Wallpaper Engine from Steam. It doesn&apos;t work on Linux, but required functionality is present</source>
         <translation type="vanished">Musíte zadat cestu Wallpaper Engine ze služby Steam. Nefunguje na Linuxu, ale požadovaná funkce je přítomna</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Error</source>
-        <translation type="vanished">Chyba</translation>
+        <translation>Chyba</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Not containing the word steam!</source>
-        <translation type="vanished">Neobsahuje slovo pára!</translation>
+        <translation>Neobsahuje slovo „steam“!</translation>
     </message>
 </context>
 </TS>

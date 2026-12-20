@@ -4,26 +4,31 @@
 <context>
     <name>Application</name>
     <message>
+        <location filename="../application.cpp" line="255"/>
+        <location filename="../application.cpp" line="256"/>
         <source>fantascene-dynamic-wallpaper</source>
-        <translation type="vanished">fantascene-dynamic- tapete</translation>
+        <translation>fantascene-dynamic- tapete</translation>
     </message>
 </context>
 <context>
     <name>Desktop</name>
     <message>
+        <location filename="../desktop.ui" line="14"/>
         <source>Form</source>
-        <translation type="vanished">Έντυπο</translation>
+        <translation>Παράθυρο</translation>
     </message>
 </context>
 <context>
     <name>DownloadManager</name>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="50"/>
         <source>Failed to start wget.</source>
-        <translation type="vanished">Αποτυχία εκκίνησης wget.</translation>
+        <translation>Αδυναμία εκκίνησης του wget.</translation>
     </message>
     <message>
+        <location filename="../download/downloadmanager.cpp" line="55"/>
         <source>Download failed.</source>
-        <translation type="vanished">Αποτυχία λήψης.</translation>
+        <translation>Η λήψη απέτυχε.</translation>
     </message>
 </context>
 <context>
@@ -33,8 +38,25 @@
         <translation type="vanished">Έντυπο</translation>
     </message>
     <message>
+        <location filename="../download/downloadwidget.ui" line="14"/>
+        <location filename="../download/downloadwidget.cpp" line="46"/>
+        <source>Download</source>
+        <translation>Λήψη</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="206"/>
+        <source>选择下载渠道</source>
+        <translation>Επιλογή καναλιού λήψης</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="243"/>
         <source>Load</source>
-        <translation type="vanished">Φόρτωση</translation>
+        <translation>Φόρτωση</translation>
+    </message>
+    <message>
+        <location filename="../download/downloadwidget.ui" line="308"/>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
     </message>
     <message>
         <source>The download address comes from the network and may not be usable</source>
@@ -52,8 +74,30 @@
         <translation type="vanished">Κλείσιμο</translation>
     </message>
     <message>
+        <location filename="../help/helpdialog.ui" line="14"/>
+        <location filename="../help/helpdialog.cpp" line="63"/>
         <source>Help</source>
-        <translation type="vanished">Βοήθεια</translation>
+        <translation>Βοήθεια</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="75"/>
+        <source>官网</source>
+        <translation>Επίσημος ιστότοπος</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="77"/>
+        <source>最新版下载</source>
+        <translation>Λήψη τελευταίας έκδοσης</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="79"/>
+        <source>Gitee 项目</source>
+        <translation>Έργο Gitee</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="81"/>
+        <source>GitHub 项目</source>
+        <translation>Έργο GitHub</translation>
     </message>
 </context>
 <context>
@@ -71,53 +115,53 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="244"/>
         <source>Delete</source>
-        <translation type="unfinished">Διαγραφή</translation>
+        <translation>Διαγραφή</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="256"/>
-        <location filename="../desktop/iconview.cpp" line="553"/>
+        <location filename="../desktop/iconview.cpp" line="555"/>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Ιδιότητες</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="261"/>
         <source>Desktop Settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ρυθμίσεις επιφάνειας εργασίας…</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="266"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Ανανέωση</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="273"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Προβολή</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="277"/>
         <source>Large Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Μεγάλα εικονίδια</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="281"/>
         <source>Medium Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Μεσαία εικονίδια</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="285"/>
         <source>Small Icons</source>
-        <translation type="unfinished"></translation>
+        <translation>Μικρά εικονίδια</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="334"/>
         <source>New Built</source>
-        <translation>Νέα οικοδομή</translation>
+        <translation>Νέο</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="412"/>
         <source>New Text Document</source>
-        <translation type="unfinished"></translation>
+        <translation>Νέο έγγραφο κειμένου</translation>
     </message>
     <message>
         <source>Select all</source>
@@ -129,14 +173,14 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="406"/>
-        <location filename="../desktop/iconview.cpp" line="1001"/>
+        <location filename="../desktop/iconview.cpp" line="1003"/>
         <source>New Folder</source>
         <translation>Νέος φάκελος</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="298"/>
         <source>Sort Order</source>
-        <translation>Σειρά ταξινόμησης</translation>
+        <translation>Ταξινόμηση</translation>
     </message>
     <message>
         <source>Refresh Sort</source>
@@ -144,14 +188,14 @@
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="302"/>
-        <location filename="../desktop/iconview.cpp" line="548"/>
+        <location filename="../desktop/iconview.cpp" line="550"/>
         <source>Name</source>
         <translation>Όνομα</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="306"/>
         <source>Change Date</source>
-        <translation>Ημερομηνία αλλαγής</translation>
+        <translation>Ημερομηνία τροποποίησης</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="310"/>
@@ -187,7 +231,7 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="226"/>
         <source>Cut</source>
-        <translation>Κόψιμο</translation>
+        <translation>Αποκοπή</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="232"/>
@@ -206,56 +250,56 @@
     <message>
         <location filename="../desktop/iconview.cpp" line="250"/>
         <source>Set Wallpaper</source>
-        <translation>Ορισμός ταπετσαρίας</translation>
+        <translation>Ορισμός ως ταπετσαρία</translation>
     </message>
     <message>
         <source>New TXT</source>
         <translation type="vanished">Νέο TXT</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="488"/>
+        <location filename="../desktop/iconview.cpp" line="490"/>
         <source>Select Other Application</source>
         <translation>Επιλογή άλλης εφαρμογής</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="535"/>
-        <source>Folder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../desktop/iconview.cpp" line="537"/>
+        <source>Folder</source>
+        <translation>Φάκελος</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="539"/>
         <source>%1 items</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="549"/>
-        <source>Type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../desktop/iconview.cpp" line="550"/>
-        <source>Size</source>
-        <translation type="unfinished">Μέγεθος</translation>
+        <translation>%1 στοιχεία</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="551"/>
-        <source>Location</source>
-        <translation type="unfinished"></translation>
+        <source>Type</source>
+        <translation>Τύπος</translation>
     </message>
     <message>
         <location filename="../desktop/iconview.cpp" line="552"/>
+        <source>Size</source>
+        <translation>Μέγεθος</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="553"/>
+        <source>Location</source>
+        <translation>Τοποθεσία</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="554"/>
         <source>Modified</source>
-        <translation type="unfinished"></translation>
+        <translation>Τροποποιήθηκε</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="580"/>
+        <location filename="../desktop/iconview.cpp" line="582"/>
         <source>Please Select App</source>
-        <translation>Παρακαλώ επιλέξτε εφαρμογή</translation>
+        <translation>Επιλογή εφαρμογής</translation>
     </message>
     <message>
-        <location filename="../desktop/iconview.cpp" line="1015"/>
+        <location filename="../desktop/iconview.cpp" line="1017"/>
         <source>New Txt Files</source>
-        <translation>Νέα αρχεία TXT</translation>
+        <translation>Νέο TXT</translation>
     </message>
 </context>
 <context>
@@ -265,27 +309,80 @@
         <translation type="vanished">Έντυπο</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="64"/>
+        <source>bigIcon</source>
+        <translation>bigIcon</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="79"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="89"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="135"/>
+        <source>banner</source>
+        <translation>banner</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="181"/>
         <source>Local</source>
-        <translation type="vanished">Τοπικός</translation>
+        <translation>Τοπικά</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.ui" line="184"/>
+        <location filename="../listview/localwidget.ui" line="207"/>
+        <location filename="../listview/localwidget.ui" line="271"/>
+        <source>hint</source>
+        <translation>hint</translation>
     </message>
     <message>
         <source>Play</source>
         <translation type="vanished">Αναπαραγωγή</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.ui" line="14"/>
+        <location filename="../listview/localwidget.cpp" line="32"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Τοπική ταπετσαρία</translation>
+        <translation>Τοπικές ταπετσαρίες</translation>
     </message>
     <message>
+        <location filename="../listview/localwidget.cpp" line="56"/>
+        <location filename="../listview/localwidget.cpp" line="106"/>
+        <source>共 %1 个视频</source>
+        <translation>Σύνολο %1 βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="72"/>
+        <source>已应用：</source>
+        <translation>Εφαρμόστηκε: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="78"/>
+        <source>已选：</source>
+        <translation>Επιλέχθηκε: </translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="81"/>
         <source>Please place the local video on:</source>
-        <translation type="vanished">Παρακαλώ τοποθετήστε το τοπικό βίντεο στο:</translation>
+        <translation>Τοποθετήστε το τοπικό βίντεο στον παρακάτω φάκελο:</translation>
+    </message>
+    <message>
+        <location filename="../listview/localwidget.cpp" line="98"/>
+        <source>已选：未选择</source>
+        <translation>Επιλέχθηκε: τίποτα</translation>
     </message>
 </context>
 <context>
     <name>MediaPluginWidget</name>
     <message>
+        <location filename="../media/mediapluginwidget.ui" line="14"/>
         <source>Form</source>
-        <translation type="obsolete">Έντυπο</translation>
+        <translation>Παράθυρο</translation>
     </message>
 </context>
 <context>
@@ -295,32 +392,42 @@
         <translation type="vanished">Έντυπο</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="193"/>
         <source>When desktop is hidden</source>
-        <translation type="vanished">Όταν η επιφάνεια εργασίας είναι κρυφή</translation>
+        <translation>Όταν η επιφάνεια εργασίας είναι κρυφή</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="210"/>
+        <location filename="../moresetting.cpp" line="126"/>
+        <location filename="../moresetting.cpp" line="203"/>
         <source>continue playing</source>
-        <translation type="vanished">Συνέχισε να παίζεις</translation>
+        <translation>Συνέχιση αναπαραγωγής</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="215"/>
+        <location filename="../moresetting.cpp" line="128"/>
         <source>pause</source>
-        <translation type="vanished">παύση</translation>
+        <translation>Παύση</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
-        <translation type="vanished">Βίντεο FPS</translation>
+        <translation>Καρέ ανά δευτερόλεπτο</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="346"/>
         <source>Decoder</source>
-        <translation type="vanished">Αποκωδικοποιητής</translation>
+        <translation>Αποκωδικοποιητής</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="427"/>
         <source>VO</source>
-        <translation type="vanished">VO</translation>
+        <translation>VO</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="756"/>
         <source>Show desktop icon</source>
-        <translation type="vanished">Εμφάνιση εικονιδίου επιφάνειας εργασίας</translation>
+        <translation>Εμφάνιση εικονιδίων επιφάνειας εργασίας</translation>
     </message>
     <message>
         <source>true</source>
@@ -331,44 +438,53 @@
         <translation type="vanished">ψευδές</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="790"/>
         <source>Place on top of the original desktop</source>
-        <translation type="vanished">Τοποθετήστε στην κορυφή της αρχικής επιφάνειας εργασίας</translation>
+        <translation>Εμφάνιση πάνω από την αρχική επιφάνεια εργασίας (απαιτείται επανεκκίνηση)</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="994"/>
         <source>Desktop transparency </source>
-        <translation type="vanished">Διαφάνεια επιφάνειας εργασίας</translation>
+        <translation>Διαφάνεια επιφάνειας εργασίας </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1171"/>
         <source>DESKTOP</source>
-        <translation type="vanished">DESKTOP</translation>
+        <translation>Επιφάνεια εργασίας</translation>
     </message>
     <message>
         <source>xx</source>
         <translation type="vanished">xx</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1052"/>
         <source>Wallpaper transparency </source>
-        <translation type="vanished">Διαφάνεια ταπετσαρίας</translation>
+        <translation>Διαφάνεια ταπετσαρίας </translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="824"/>
         <source>Event penetration</source>
-        <translation type="vanished">Διείσδυση συμβάντων</translation>
+        <translation>Πέρασμα κλικ</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="858"/>
         <source>Spark Desktop font color</source>
-        <translation type="vanished">Χρώμα γραμματοσειράς επιφάνειας εργασίας Spark</translation>
+        <translation>Χρώμα κειμένου εικονιδίων Spark</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="601"/>
         <source>Language</source>
-        <translation type="vanished">Γλώσσα</translation>
+        <translation>Γλώσσα</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="303"/>
         <source>Video Plugin</source>
-        <translation type="vanished">Πρόσθετο βίντεο</translation>
+        <translation>Πρόσθετο βίντεο</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="623"/>
         <source>Deepin/Uos desktop environment</source>
-        <translation type="vanished">Περιβάλλον επιφάνειας εργασίας Deepin/Uos</translation>
+        <translation>Περιβάλλον Deepin/UOS</translation>
     </message>
     <message>
         <source>Set deepin current work region to dynamic wallpaper</source>
@@ -379,56 +495,85 @@
         <translation type="vanished">Ορισμός της τρέχουσας περιοχής εργασίας σε κανονική ταπετσαρία</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1101"/>
         <source>Theme</source>
-        <translation type="vanished">Θέμα</translation>
+        <translation>Θέμα</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1131"/>
         <source>dark</source>
-        <translation type="vanished">σκούρο</translation>
+        <translation>Σκούρο</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1136"/>
         <source>white</source>
-        <translation type="vanished">λευκό</translation>
+        <translation>Φωτεινό</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1249"/>
         <source>DefaultUrl-screen0</source>
-        <translation type="vanished">Προεπιλεγμένη διαδρομή ταπετσαρίας οθόνης 1</translation>
+        <translation>Προεπιλεγμένη ταπετσαρία οθόνης 1</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1265"/>
+        <location filename="../moresetting.ui" line="1314"/>
         <source>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</source>
-        <translation type="vanished">/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</translation>
+        <translation>/usr/share/fantascene-dynamic-wallpaper/normal/normal.mp4</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1298"/>
         <source>DefaultUrl-screen1</source>
-        <translation type="vanished">Προεπιλεγμένη διαδρομή ταπετσαρίας οθόνης 2</translation>
+        <translation>Προεπιλεγμένη ταπετσαρία οθόνης 2</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1393"/>
         <source>Confirm</source>
-        <translation type="vanished">Επιβεβαίωση</translation>
+        <translation>Επιβεβαίωση</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="1380"/>
         <source>Cancel</source>
-        <translation type="vanished">Ακύρωση</translation>
+        <translation>Ακύρωση</translation>
     </message>
     <message>
+        <location filename="../moresetting.ui" line="14"/>
+        <location filename="../moresetting.cpp" line="39"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Προηγμένες ρυθμίσεις</translation>
+        <translation>Σύνθετες ρυθμίσεις</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="73"/>
+        <location filename="../moresetting.cpp" line="79"/>
+        <source>默认壁纸路径</source>
+        <translation>Προεπιλεγμένη διαδρομή ταπετσαρίας</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="74"/>
+        <location filename="../moresetting.cpp" line="80"/>
+        <source>视频 (*.mp4 *.mkv *.webm);;所有文件 (*)</source>
+        <translation>Βίντεο (*.mp4 *.mkv *.webm);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <location filename="../moresetting.cpp" line="133"/>
+        <location filename="../moresetting.cpp" line="211"/>
         <source>default</source>
-        <translation type="vanished">προεπιλογή</translation>
+        <translation>Προεπιλογή</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>Tips</source>
-        <translation type="vanished">Συμβουλές</translation>
+        <translation>Συμβουλές</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="261"/>
         <source>The text color change will take effect after restarting this software!</source>
-        <translation type="vanished">Η αλλαγή χρώματος κειμένου θα τεθεί σε ισχύ μετά την επανεκκίνηση αυτού του λογισμικού!</translation>
+        <translation>Η αλλαγή χρώματος κειμένου θα εφαρμοστεί μετά την επανεκκίνηση του προγράμματος.</translation>
     </message>
     <message>
+        <location filename="../moresetting.cpp" line="269"/>
         <source>The theme change will take effect after restarting this software!</source>
-        <translation type="vanished">Η αλλαγή θέματος θα τεθεί σε ισχύ μετά την επανεκκίνηση αυτού του λογισμικού!</translation>
+        <translation>Η αλλαγή θέματος θα εφαρμοστεί μετά την επανεκκίνηση του προγράμματος.</translation>
     </message>
     <message>
         <source>other</source>
@@ -442,44 +587,59 @@
         <translation type="vanished">Έντυπο</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="807"/>
         <source>Recommend</source>
-        <translation type="vanished">Συνιστώ</translation>
+        <translation>Προτεινόμενα</translation>
     </message>
     <message>
         <source>Status:</source>
         <translation type="vanished">Κατάσταση:</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="69"/>
+        <location filename="../listview/onlineclient.cpp" line="601"/>
         <source>Not Online</source>
-        <translation type="vanished">Χωρίς σύνδεση</translation>
+        <translation>Εκτός σύνδεσης</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="755"/>
+        <source>下载壁纸</source>
+        <translation>Λήψη ταπετσαρίας</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="820"/>
         <source>Try Connected</source>
-        <translation type="vanished">Δοκιμάστε σύνδεση</translation>
+        <translation>Δοκιμή σύνδεσης</translation>
     </message>
     <message>
         <source>Download Tool</source>
         <translation type="vanished">Εργαλείο λήψης</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="681"/>
+        <location filename="../listview/onlineclient.cpp" line="689"/>
         <source>If unable to download, please check if &apos;wget&apos; is installed on the command line.</source>
-        <translation type="vanished">Εάν δεν είναι δυνατή η λήψη, ελέγξτε αν είναι εγκατεστημένο στη γραμμή εντολών.</translation>
+        <translation>Αν η λήψη αποτύχει, ελέγξτε αν το wget είναι εγκατεστημένο στο σύστημα.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="140"/>
         <source>Search</source>
-        <translation type="vanished">Αναζήτηση</translation>
+        <translation>Αναζήτηση</translation>
     </message>
     <message>
         <source>Page</source>
         <translation type="vanished">Σελίδα</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="215"/>
+        <location filename="../listview/onlineclient.ui" line="232"/>
         <source>0</source>
-        <translation type="vanished">0</translation>
+        <translation>0</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="225"/>
         <source>/</source>
-        <translation type="vanished">/</translation>
+        <translation>/</translation>
     </message>
     <message>
         <source>&lt;</source>
@@ -490,16 +650,19 @@
         <translation type="vanished">&gt;</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="271"/>
         <source>To</source>
-        <translation type="vanished">Για</translation>
+        <translation>Μετάβαση</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="298"/>
         <source>For assistance with uploading wallpaper files or any other support, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com.</source>
-        <translation type="vanished">Για βοήθεια με την αποστολή αρχείων ταπετσαρίας ή οποιαδήποτε άλλη υποστήριξη, παρακαλούμε στείλτε ένα μήνυμα ηλεκτρονικού ταχυδρομείου σε είτε liuminghang0821@gmail.com ή 523633637@qq.com.</translation>
+        <translation>Για βοήθεια με την αποστολή ταπετσαριών ή οποιαδήποτε άλλη υποστήριξη, στείλτε e-mail στο liuminghang0821@gmail.com ή 523633637@qq.com.</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="305"/>
         <source>The content above is sourced from the internet. If any content infringes upon your rights, please send an email to either liuminghang0821@gmail.com or 523633637@qq.com to request removal. We apologize for any inconvenience.</source>
-        <translation type="vanished">Το παραπάνω περιεχόμενο προέρχεται από το διαδίκτυο. Εάν οποιοδήποτε περιεχόμενο παραβιάζει τα δικαιώματά σας, παρακαλούμε στείλτε ένα μήνυμα ηλεκτρονικού ταχυδρομείου σε: liuminghang0821@gmail.com ή 523633637@qq.com να ζητήσει την απομάκρυνση. Ζητούμε συγγνώμη για τυχόν ταλαιπωρία.</translation>
+        <translation>Το παραπάνω περιεχόμενο προέρχεται από το διαδίκτυο. Αν κάποιο περιεχόμενο παραβιάζει τα δικαιώματά σας, στείλτε e-mail στο liuminghang0821@gmail.com ή 523633637@qq.com για να ζητήσετε την αφαίρεσή του. Ζητούμε συγγνώμη για τυχόν ταλαιπωρία.</translation>
     </message>
     <message>
         <source>Name</source>
@@ -514,24 +677,41 @@
         <translation type="vanished">Περιγραφή</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="415"/>
         <source>Category</source>
-        <translation type="vanished">Κατηγορία</translation>
+        <translation>Κατηγορία</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="438"/>
+        <location filename="../listview/onlineclient.ui" line="478"/>
+        <location filename="../listview/onlineclient.ui" line="518"/>
+        <location filename="../listview/onlineclient.ui" line="564"/>
+        <location filename="../listview/onlineclient.ui" line="604"/>
+        <location filename="../listview/onlineclient.ui" line="644"/>
+        <location filename="../listview/onlineclient.ui" line="664"/>
+        <location filename="../listview/onlineclient.ui" line="701"/>
+        <source>—</source>
+        <translation>—</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.ui" line="455"/>
         <source>Author</source>
-        <translation type="vanished">Συγγραφέας</translation>
+        <translation>Δημιουργός</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="495"/>
         <source>Download Count</source>
-        <translation type="vanished">Αριθμός λήψης</translation>
+        <translation>Πλήθος λήψεων</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="535"/>
         <source>File Name</source>
-        <translation type="vanished">Όνομα αρχείου</translation>
+        <translation>Όνομα αρχείου</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="581"/>
         <source>File Size</source>
-        <translation type="vanished">Μέγεθος αρχείου</translation>
+        <translation>Μέγεθος αρχείου</translation>
     </message>
     <message>
         <source>Width</source>
@@ -542,36 +722,54 @@
         <translation type="vanished">Ύψος</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="678"/>
         <source>Wait Download Task</source>
-        <translation type="vanished">Περίμενε λήψη εργασίας</translation>
+        <translation>Λήψεις σε αναμονή</translation>
     </message>
     <message>
         <source>Download</source>
         <translation type="vanished">Λήψη</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.ui" line="14"/>
+        <location filename="../listview/onlineclient.cpp" line="55"/>
         <source>Spark-Hub</source>
-        <translation type="vanished">Spark- Hub</translation>
+        <translation>Spark- Hub</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Error</source>
-        <translation type="vanished">Σφάλμα</translation>
+        <translation>Σφάλμα</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="145"/>
         <source>Downlaod Error!</source>
-        <translation type="vanished">Σφάλμα λήψης!</translation>
+        <translation>Σφάλμα λήψης!</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="157"/>
+        <source>上传壁纸</source>
+        <translation>Αποστολή ταπετσαρίας</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="163"/>
+        <source>上传视频到审核队列</source>
+        <translation>Αποστολή βίντεο προς έλεγχο</translation>
+    </message>
+    <message>
+        <location filename="../listview/onlineclient.cpp" line="362"/>
         <source>Download Ing.....</source>
-        <translation type="vanished">Κατεβάστε Ing.....</translation>
+        <translation>Λήψη σε εξέλιξη…</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="588"/>
         <source>Online</source>
-        <translation type="vanished">Σε απευθείας σύνδεση</translation>
+        <translation>Σε σύνδεση</translation>
     </message>
     <message>
+        <location filename="../listview/onlineclient.cpp" line="685"/>
         <source>If unable to download, please check if &apos;aria2&apos; is installed on the command line.But download html web wallpaper need &apos;wget&apos; .</source>
-        <translation type="vanished">Εάν δεν είναι δυνατή η λήψη, ελέγξτε αν έχει εγκατασταθεί το &apos;aria2&apos; στη γραμμή εντολών. Αλλά κατεβάστε την ταπετσαρία ιστού html χρειάζεται &quot;wget&quot;.</translation>
+        <translation>Αν η λήψη αποτύχει, ελέγξτε αν το aria2 είναι εγκατεστημένο στο σύστημα. Για λήψη ταπετσαριών ιστού απαιτείται επιπλέον το wget.</translation>
     </message>
 </context>
 <context>
@@ -581,12 +779,17 @@
         <translation type="obsolete">Διάλογος</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="150"/>
         <source>DateTime Tool</source>
-        <translation type="vanished">Εργαλείο ημερομηνίας</translation>
+        <translation>Γραφικό στοιχείο ρολογιού</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="173"/>
+        <location filename="../othertools/othersetdialog.ui" line="620"/>
+        <location filename="../othertools/othersetdialog.ui" line="1165"/>
+        <location filename="../othertools/othersetdialog.ui" line="1624"/>
         <source>Visible</source>
-        <translation type="vanished">ορατό</translation>
+        <translation>Ορατό</translation>
     </message>
     <message>
         <source>True</source>
@@ -597,76 +800,114 @@
         <translation type="vanished">Λάθος</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="203"/>
         <source>Format</source>
-        <translation type="vanished">Μορφοποίηση</translation>
+        <translation>Μορφή</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="261"/>
+        <location filename="../othertools/othersetdialog.ui" line="650"/>
+        <location filename="../othertools/othersetdialog.ui" line="1195"/>
+        <location filename="../othertools/othersetdialog.ui" line="1654"/>
         <source>Position</source>
-        <translation type="vanished">Θέση</translation>
+        <translation>Θέση</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="379"/>
         <source>Font Size</source>
-        <translation type="vanished">Μέγεθος γραμματοσειράς</translation>
+        <translation>Μέγεθος γραμματοσειράς</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="359"/>
         <source>Font</source>
-        <translation type="vanished">Γραμματοσειρά</translation>
+        <translation>Γραμματοσειρά</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="418"/>
         <source>Color</source>
-        <translation type="vanished">Χρώμα</translation>
+        <translation>Χρώμα</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="478"/>
+        <location filename="../othertools/othersetdialog.ui" line="850"/>
+        <location filename="../othertools/othersetdialog.ui" line="933"/>
+        <location filename="../othertools/othersetdialog.ui" line="1016"/>
+        <location filename="../othertools/othersetdialog.ui" line="1389"/>
+        <location filename="../othertools/othersetdialog.ui" line="1472"/>
+        <location filename="../othertools/othersetdialog.ui" line="1854"/>
+        <location filename="../othertools/othersetdialog.ui" line="1937"/>
+        <location filename="../othertools/othersetdialog.ui" line="2020"/>
         <source>Select</source>
-        <translation type="vanished">Επιλογή</translation>
+        <translation>Επιλογή</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="514"/>
+        <location filename="../othertools/othersetdialog.ui" line="1052"/>
+        <location filename="../othertools/othersetdialog.ui" line="1495"/>
+        <location filename="../othertools/othersetdialog.ui" line="2056"/>
         <source>Transparency</source>
-        <translation type="obsolete">Διαφάνεια</translation>
+        <translation>Διαφάνεια</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1142"/>
         <source>Network Tool</source>
-        <translation type="vanished">Εργαλείο δικτύου</translation>
+        <translation>Γραφικό στοιχείο δικτύου</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1329"/>
         <source>Upstream Color</source>
-        <translation type="vanished">Χρώμα ανάντης ροής</translation>
+        <translation>Χρώμα ανόδου</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1412"/>
         <source>Downstream Color</source>
-        <translation type="vanished">Χρώμα μεταγενέστερης ροής</translation>
+        <translation>Χρώμα καθόδου</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="712"/>
+        <location filename="../othertools/othersetdialog.ui" line="1257"/>
+        <location filename="../othertools/othersetdialog.ui" line="1716"/>
         <source>Size</source>
-        <translation type="vanished">Μέγεθος</translation>
+        <translation>Μέγεθος</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="597"/>
         <source>CPU Tool</source>
-        <translation type="vanished">Εργαλείο CPU</translation>
+        <translation>Γραφικό στοιχείο CPU</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="790"/>
+        <location filename="../othertools/othersetdialog.ui" line="1794"/>
         <source>Graphic Color</source>
-        <translation type="vanished">Χρώμα γραφικού</translation>
+        <translation>Χρώμα γραφήματος</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="873"/>
+        <location filename="../othertools/othersetdialog.ui" line="1877"/>
         <source>Font Color</source>
-        <translation type="vanished">Χρώμα γραμματοσειράς</translation>
+        <translation>Χρώμα γραμματοσειράς</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="956"/>
+        <location filename="../othertools/othersetdialog.ui" line="1960"/>
         <source>Background Color</source>
-        <translation type="vanished">Χρώμα φόντου</translation>
+        <translation>Χρώμα φόντου</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="1601"/>
         <source>Memory Tool</source>
-        <translation type="vanished">Εργαλείο μνήμης</translation>
+        <translation>Γραφικό στοιχείο μνήμης</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="2141"/>
         <source>Close</source>
-        <translation type="obsolete">Κλείσιμο</translation>
+        <translation>Κλείσιμο</translation>
     </message>
     <message>
+        <location filename="../othertools/othersetdialog.ui" line="14"/>
+        <location filename="../othertools/othersetdialog.cpp" line="133"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Άλλα εργαλεία προβολής</translation>
+        <translation>Άλλα γραφικά στοιχεία</translation>
     </message>
 </context>
 <context>
@@ -688,19 +929,68 @@
         <translation type="vanished">άλλα</translation>
     </message>
     <message>
-        <source>Ok</source>
-        <translation type="vanished">Εντάξει.</translation>
+        <location filename="../listview/playlistsettingdialog.ui" line="14"/>
+        <location filename="../listview/playlistsettingdialog.cpp" line="15"/>
+        <source>Playlist Settings</source>
+        <translation>Ρυθμίσεις λίστας αναπαραγωγής</translation>
     </message>
     <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="139"/>
+        <source>时间（秒）</source>
+        <translation>Χρόνος (δευτ.)</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="168"/>
+        <source>秒</source>
+        <translation>δ</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="344"/>
+        <source>Ok</source>
+        <translation>ΟΚ</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.ui" line="328"/>
         <source>Cancel</source>
-        <translation type="vanished">Ακύρωση</translation>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <location filename="../listview/playlistsettingdialog.cpp" line="54"/>
+        <source>当前：%1</source>
+        <translation>Τρέχων: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="65"/>
+        <source>未设置</source>
+        <translation>Δεν ορίστηκε</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="66"/>
+        <source>每 %1 小时切换</source>
+        <translation>Αλλαγή κάθε %1 ώρες</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="67"/>
+        <source>每 %1 分钟切换</source>
+        <translation>Αλλαγή κάθε %1 λεπτά</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="68"/>
+        <source>每 %1 分 %2 秒切换</source>
+        <translation>Αλλαγή κάθε %1 λεπ %2 δευτ</translation>
+    </message>
+    <message>
+        <location filename="../utils/clientutils.cpp" line="69"/>
+        <source>每 %1 秒切换</source>
+        <translation>Αλλαγή κάθε %1 δευτερόλεπτα</translation>
     </message>
 </context>
 <context>
     <name>QMediaWid</name>
     <message>
+        <location filename="../media/qmediawid.ui" line="14"/>
         <source>Form</source>
-        <translation type="obsolete">Έντυπο</translation>
+        <translation>Παράθυρο</translation>
     </message>
 </context>
 <context>
@@ -710,8 +1000,19 @@
         <translation type="vanished">Λήψη</translation>
     </message>
     <message>
+        <location filename="../main.cpp" line="226"/>
         <source>fantacy</source>
-        <translation type="vanished">φαντασιώσεις</translation>
+        <translation>φαντασιώσεις</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="235"/>
+        <source>Wayland compositor is not supported</source>
+        <translation>Ο composer Wayland δεν υποστηρίζεται</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="236"/>
+        <source>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</source>
+        <translation>Ο τρέχων composer Wayland δεν παρέχει zwlr_layer_shell_v1. Οι επιφάνειες δυναμικών ταπετσαριών απενεργοποιήθηκαν ώστε να μην δημιουργηθεί συνηθισμένο παράθυρο πλήρους οθόνης. Το GNOME Wayland απαιτεί επέκταση GNOME Shell ή άλλο συμβατό backend.</translation>
     </message>
 </context>
 <context>
@@ -724,20 +1025,264 @@
         <source>TextLabel</source>
         <translation type="vanished">ΚείμενοLabel</translation>
     </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="14"/>
+        <source>Tip</source>
+        <translation>Υπόδειξη</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="40"/>
+        <source>提示</source>
+        <translation>Υπόδειξη</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="122"/>
+        <source>Deepin / UOS 桌面环境</source>
+        <translation>Περιβάλλον Deepin / UOS</translation>
+    </message>
+    <message>
+        <location filename="../help/tipdeepindialog.ui" line="183"/>
+        <source>知道了</source>
+        <translation>Κατανοητό</translation>
+    </message>
+</context>
+<context>
+    <name>UploadClient</name>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="39"/>
+        <location filename="../download/uploadclient.cpp" line="56"/>
+        <location filename="../download/uploadclient.cpp" line="147"/>
+        <source>无法打开文件: %1</source>
+        <translation>Αδυναμία ανοίγματος αρχείου: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="43"/>
+        <source>文件超过 300MB 上限，请压缩后再上传</source>
+        <translation>Το αρχείο υπερβαίνει το όριο των 300 MB· συμπιέστε το πριν την αποστολή</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="156"/>
+        <source>读取文件失败（定位分片）</source>
+        <translation>Αποτυχία ανάγνωσης αρχείου (τοποθέτηση τμημάτων)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="162"/>
+        <source>读取文件失败（分片 %1）</source>
+        <translation>Αποτυχία ανάγνωσης αρχείου (τμήμα %1)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="212"/>
+        <source>网络错误: %1</source>
+        <translation>Σφάλμα δικτύου: %1</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="215"/>
+        <source>分片 %1/%2 上传失败: %3</source>
+        <translation>Αποτυχία αποστολής τμήματος %1/%2: %3</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="221"/>
+        <source>响应解析失败</source>
+        <translation>Αποτυχία ανάλυσης απάντησης</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="227"/>
+        <source>上传失败</source>
+        <translation>Αποτυχία αποστολής</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="235"/>
+        <source>服务端未返回分片信息</source>
+        <translation>Ο διακομιστής δεν επέστρεψε πληροφορίες τμημάτων</translation>
+    </message>
+    <message>
+        <location filename="../download/uploadclient.cpp" line="254"/>
+        <source>提交成功，等待审核</source>
+        <translation>Επιτυχής υποβολή, αναμονή ελέγχου</translation>
+    </message>
+</context>
+<context>
+    <name>UploadDialog</name>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="26"/>
+        <location filename="../download/uploaddialog.cpp" line="47"/>
+        <source>上传壁纸</source>
+        <translation>Αποστολή ταπετσαρίας</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="49"/>
+        <source>审核通过后上架星火仓库，可被所有用户下载</source>
+        <translation>Μετά την έγκριση θα δημοσιευτεί στο αποθετήριο Spark και θα μπορεί να ληφθεί από όλους τους χρήστες</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="72"/>
+        <source>上传视频文件</source>
+        <translation>Αποστολή αρχείου βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="73"/>
+        <source>提交视频链接</source>
+        <translation>Υποβολή συνδέσμου βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="106"/>
+        <location filename="../download/uploaddialog.cpp" line="231"/>
+        <source>点击选择本地视频文件，或拖拽到此处</source>
+        <translation>Κάντε κλικ για να επιλέξετε τοπικό αρχείο βίντεο ή σύρετέ το εδώ</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="108"/>
+        <location filename="../download/uploaddialog.cpp" line="232"/>
+        <source>MP4 / MKV / MOV · 最大 300MB · 超 32MB 自动分片</source>
+        <translation>MP4 / MKV / MOV · μέγ. 300 MB · αυτόματο τεμαχισμό πάνω από 32 MB</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="113"/>
+        <source>选择文件</source>
+        <translation>Επιλογή αρχείου</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="121"/>
+        <location filename="../download/uploaddialog.cpp" line="228"/>
+        <source>填写视频直链 URL</source>
+        <translation>Συμπληρώστε τον απευθείας σύνδεσμο URL του βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="127"/>
+        <source>标题</source>
+        <translation>Τίτλος</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="132"/>
+        <source>请填写壁纸标题</source>
+        <translation>Συμπληρώστε τίτλο ταπετσαρίας</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="135"/>
+        <source>描述</source>
+        <translation>Περιγραφή</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="140"/>
+        <source>简要描述内容、风格与适用场景</source>
+        <translation>Περιγράψτε σύντομα το περιεχόμενο, το στυλ και τη χρήση</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="147"/>
+        <source>分类</source>
+        <translation>Κατηγορία</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="150"/>
+        <source>如：风景 / 城市 / 自然</source>
+        <translation>π.χ. Τοπίο / Πόλη / Φύση</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="155"/>
+        <source>作者</source>
+        <translation>Δημιουργός</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="158"/>
+        <source>作者名</source>
+        <translation>Όνομα δημιουργού</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="171"/>
+        <location filename="../download/uploaddialog.cpp" line="234"/>
+        <source>提交后进入审核队列，审核通过后自动上架</source>
+        <translation>Μετά την υποβολή μπαίνει στην ουρά ελέγχου και δημοσιεύεται αυτόματα μετά την έγκριση</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="174"/>
+        <source>取消</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="179"/>
+        <source>提交审核</source>
+        <translation>Υποβολή για έλεγχο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="227"/>
+        <source>选择本地视频文件</source>
+        <translation>Επιλογή τοπικού αρχείου βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="266"/>
+        <source>选择视频文件</source>
+        <translation>Επιλογή αρχείου βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="267"/>
+        <source>视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)</source>
+        <translation>Βίντεο (*.mp4 *.mkv *.avi *.mov *.webm);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="281"/>
+        <source>请填写标题</source>
+        <translation>Συμπληρώστε τίτλο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="285"/>
+        <source>正在提交...</source>
+        <translation>Υποβολή σε εξέλιξη…</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="289"/>
+        <source>请先选择有效的视频文件</source>
+        <translation>Επιλέξτε πρώτα έγκυρο αρχείο βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="296"/>
+        <source>文件超过 300MB 上限，请压缩后再上传。</source>
+        <translation>Το αρχείο υπερβαίνει το όριο των 300 MB· συμπιέστε το πριν την αποστολή.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="304"/>
+        <source>请填写视频链接</source>
+        <translation>Συμπληρώστε τον σύνδεσμο του βίντεο</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="317"/>
+        <source>提交成功</source>
+        <translation>Επιτυχής υποβολή</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="318"/>
+        <source>%1
+编号: %2
+md5: %3
+
+内容已进入审核队列，审核通过后才会上架。</source>
+        <translation>%1
+Αριθμός: %2
+md5: %3
+
+Το περιεχόμενο βρίσκεται στην ουρά ελέγχου και θα δημοσιευτεί μόνο μετά την έγκριση.</translation>
+    </message>
+    <message>
+        <location filename="../download/uploaddialog.cpp" line="322"/>
+        <source>提交失败</source>
+        <translation>Αποτυχία υποβολής</translation>
+    </message>
 </context>
 <context>
     <name>Wallpaper</name>
     <message>
+        <location filename="../wallpaper.cpp" line="638"/>
         <source>Copy</source>
-        <translation type="vanished">Αντιγραφή</translation>
+        <translation>Αντιγραφή</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="643"/>
         <source>Extend</source>
-        <translation type="vanished">Επέκταση</translation>
+        <translation>Εκτεταμένο</translation>
     </message>
     <message>
+        <location filename="../wallpaper.cpp" line="648"/>
         <source>Manual</source>
-        <translation type="vanished">Εγχειρίδιο</translation>
+        <translation>Χειροκίνητο</translation>
     </message>
 </context>
 <context>
@@ -751,179 +1296,335 @@
         <translation type="vanished">Ιστορία</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="157"/>
         <source>Set Wallpaper</source>
-        <translation type="vanished">Ορισμός ταπετσαρίας</translation>
+        <translation>Ορισμός ως ταπετσαρία</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="170"/>
         <source>Set Wallpaper 2</source>
-        <translation type="vanished">Ορισμός ταπετσαρίας 2</translation>
+        <translation>Ορισμός ως ταπετσαρία 2</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="183"/>
+        <location filename="../listview/historywidget.ui" line="596"/>
         <source>Delete</source>
-        <translation type="vanished">Διαγραφή</translation>
+        <translation>Διαγραφή</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="108"/>
         <source>Import</source>
-        <translation type="vanished">Εισαγωγή</translation>
+        <translation>Εισαγωγή</translation>
     </message>
     <message>
         <source>Playlist</source>
         <translation type="vanished">Λίστα αναπαραγωγής</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="583"/>
         <source>Add Playlist</source>
-        <translation type="vanished">Προσθήκη λίστας αναπαραγωγής</translation>
+        <translation>Προσθήκη στη λίστα αναπαραγωγής</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="530"/>
         <source>Loop play</source>
-        <translation type="vanished">Αναπαραγωγή βρόχου</translation>
+        <translation>Επανάληψη</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="556"/>
         <source>Loop playback settings</source>
-        <translation type="vanished">Ρυθμίσεις αναπαραγωγής βρόχου</translation>
+        <translation>Ρυθμίσεις επανάληψης</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="281"/>
         <source>Name:</source>
-        <translation type="vanished">Όνομα:</translation>
+        <translation>Όνομα:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="326"/>
         <source>Path:</source>
-        <translation type="vanished">Διαδρομή:</translation>
+        <translation>Διαδρομή:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="371"/>
         <source>Thumbnail Path:</source>
-        <translation type="vanished">Διαδρομή μικρογραφιών:</translation>
+        <translation>Διαδρομή μικρογραφίας:</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="418"/>
         <source>Reload images</source>
-        <translation type="vanished">Επαναφόρτωση εικόνων</translation>
+        <translation>Επαναφόρτωση μικρογραφιών</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="431"/>
         <source>Select image as thumbnail</source>
-        <translation type="vanished">Επιλογή εικόνας ως μικρογραφία</translation>
+        <translation>Επιλογή άλλης εικόνας ως μικρογραφίας</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.ui" line="14"/>
+        <location filename="../listview/historywidget.cpp" line="51"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Ιστορικό ταπετσαριών</translation>
+        <translation>Ιστορικό ταπετσαριών</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete!!</source>
-        <translation type="vanished">Διαγραφή!!</translation>
+        <translation>Διαγραφή!</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="123"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Διαγραφή όλων των εισαγωγών ιστορικού;</translation>
+        <translation>Διαγραφή όλων των εισαγωγών από το ιστορικό;</translation>
     </message>
     <message>
+        <location filename="../listview/historywidget.cpp" line="189"/>
         <source>Delete all playback ?</source>
-        <translation type="vanished">Διαγραφή όλης της αναπαραγωγής;</translation>
+        <translation>Διαγραφή ολόκληρης της λίστας αναπαραγωγής;</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="243"/>
+        <source>共 %1 个 · 已选 %2 个</source>
+        <translation>Σύνολο %1 · επιλεγμένα %2</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="245"/>
+        <source>共 %1 个</source>
+        <translation>Σύνολο %1</translation>
+    </message>
+    <message>
+        <location filename="../listview/historywidget.cpp" line="248"/>
+        <source>%1 个</source>
+        <translation>%1</translation>
     </message>
 </context>
 <context>
     <name>settingWindow</name>
     <message>
+        <location filename="../settingwindow.ui" line="14"/>
         <source>MainWindow</source>
-        <translation type="vanished">Κύριο παράθυρο</translation>
+        <translation>Κύριο παράθυρο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="562"/>
+        <location filename="../settingwindow.ui" line="732"/>
         <source>File</source>
-        <translation type="vanished">Αρχείο</translation>
+        <translation>Επιλογή αρχείου</translation>
     </message>
     <message>
         <source>Screen 2 independent playback</source>
         <translation type="vanished">Οθόνη 2 ανεξάρτητη αναπαραγωγή</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="898"/>
         <source>Transparency</source>
-        <translation type="vanished">Διαφάνεια</translation>
+        <translation>Διαφάνεια</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="968"/>
         <source>Volume</source>
-        <translation type="vanished">Όγκος</translation>
+        <translation>Ένταση</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="865"/>
+        <location filename="../settingwindow.cpp" line="144"/>
         <source>Play</source>
-        <translation type="vanished">Αναπαραγωγή</translation>
+        <translation>Αναπαραγωγή</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="878"/>
+        <location filename="../settingwindow.cpp" line="156"/>
         <source>Pause</source>
-        <translation type="vanished">Παύση</translation>
+        <translation>Παύση</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="575"/>
         <source>Set New</source>
-        <translation type="vanished">Ορισμός νέου</translation>
+        <translation>Ορισμός ως ταπετσαρία</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="745"/>
         <source>Set New 2</source>
-        <translation type="vanished">Ορισμός νέου 2</translation>
+        <translation>Ορισμός ως ταπετσαρία 2</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="382"/>
         <source>Hide</source>
-        <translation type="vanished">Απόκρυψη</translation>
+        <translation>Απόκρυψη</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="50"/>
+        <source>sidebar</source>
+        <translation>sidebar</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="112"/>
+        <source>brandName</source>
+        <translation>brandName</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="122"/>
+        <source>brandSub</source>
+        <translation>brandSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="136"/>
+        <location filename="../settingwindow.ui" line="177"/>
+        <location filename="../settingwindow.ui" line="201"/>
+        <source>navSection</source>
+        <translation>navSection</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="238"/>
+        <location filename="../settingwindow.ui" line="601"/>
+        <location filename="../settingwindow.ui" line="1012"/>
+        <source>divider</source>
+        <translation>divider</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="268"/>
+        <source>runState</source>
+        <translation>runState</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="291"/>
+        <location filename="../settingwindow.ui" line="301"/>
+        <location filename="../settingwindow.ui" line="1183"/>
+        <location filename="../settingwindow.ui" line="1434"/>
+        <source>hint</source>
+        <translation>hint</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="344"/>
+        <source>pageTitle</source>
+        <translation>pageTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="354"/>
+        <source>pageSub</source>
+        <translation>pageSub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="395"/>
         <source>Close</source>
-        <translation type="obsolete">Κλείσιμο</translation>
+        <translation>Κλείσιμο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="407"/>
+        <location filename="../settingwindow.ui" line="775"/>
+        <location filename="../settingwindow.ui" line="1363"/>
+        <source>true</source>
+        <translation>true</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="461"/>
+        <location filename="../settingwindow.ui" line="829"/>
+        <source>cardTitle</source>
+        <translation>cardTitle</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="516"/>
+        <location filename="../settingwindow.ui" line="679"/>
+        <source>chip</source>
+        <translation>chip</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="536"/>
+        <location filename="../settingwindow.ui" line="699"/>
+        <source>sub</source>
+        <translation>sub</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="852"/>
+        <location filename="../settingwindow.ui" line="901"/>
+        <location filename="../settingwindow.ui" line="971"/>
+        <location filename="../settingwindow.ui" line="1000"/>
+        <location filename="../settingwindow.ui" line="1045"/>
+        <location filename="../settingwindow.ui" line="1080"/>
+        <location filename="../settingwindow.ui" line="1206"/>
+        <location filename="../settingwindow.ui" line="1216"/>
+        <location filename="../settingwindow.ui" line="1245"/>
+        <location filename="../settingwindow.ui" line="1287"/>
+        <location filename="../settingwindow.ui" line="1316"/>
+        <source>fieldLabel</source>
+        <translation>fieldLabel</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="1042"/>
         <source>Model</source>
-        <translation type="vanished">Υπόδειγμα</translation>
+        <translation>Λειτουργία</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1059"/>
         <source>Copy</source>
-        <translation type="vanished">Αντιγραφή</translation>
+        <translation>Αντιγραφή</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1064"/>
         <source>Extend</source>
-        <translation type="vanished">Επέκταση</translation>
+        <translation>Εκτεταμένο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1069"/>
+        <location filename="../settingwindow.cpp" line="789"/>
         <source>Manual</source>
-        <translation type="vanished">Εγχειρίδιο</translation>
+        <translation>Χειροκίνητο</translation>
     </message>
     <message>
         <source>Add to startup</source>
         <translation type="vanished">Προσθήκη στην εκκίνηση</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1077"/>
         <source>Video aspect ratio</source>
-        <translation type="vanished">Λόγος πλευράς βίντεο</translation>
+        <translation>Αναλογία βίντεο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1094"/>
+        <location filename="../settingwindow.cpp" line="964"/>
         <source>default</source>
-        <translation type="vanished">προεπιλογή</translation>
+        <translation>Προεπιλογή</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1124"/>
+        <location filename="../settingwindow.cpp" line="976"/>
         <source>custom</source>
-        <translation type="vanished">προσαρμοσμένο</translation>
+        <translation>Προσαρμοσμένο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1160"/>
         <source>Apply scale</source>
-        <translation type="vanished">Εφαρμογή κλίμακας</translation>
+        <translation>Εφαρμογή κλίμακας</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1284"/>
         <source>X</source>
-        <translation type="vanished">X</translation>
+        <translation>Μετατόπιση X</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1313"/>
         <source>Y</source>
-        <translation type="vanished">Y</translation>
+        <translation>Μετατόπιση Y</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1213"/>
         <source>Width</source>
-        <translation type="vanished">Πλάτος</translation>
+        <translation>Πλάτος</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1242"/>
         <source>Height</source>
-        <translation type="vanished">Ύψος</translation>
+        <translation>Ύψος</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="1348"/>
         <source>Apply Custom Dimensions</source>
-        <translation type="vanished">Εφαρμογή προσαρμοσμένων διαστάσεων</translation>
+        <translation>Εφαρμογή προσαρμοσμένων διαστάσεων</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="288"/>
         <source>Version:</source>
-        <translation type="vanished">Έκδοση:</translation>
+        <translation>Έκδοση:</translation>
     </message>
     <message>
         <source>githubWeb</source>
@@ -942,99 +1643,135 @@
         <translation type="vanished">Bug reprotName</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="160"/>
         <source>Spark-Hub(Test)</source>
-        <translation type="vanished">Spark- Hub( δοκιμή)</translation>
+        <translation>Spark-Hub (Test)</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="167"/>
         <source>Download Wallpaper</source>
-        <translation type="vanished">Λήψη ταπετσαρίας</translation>
+        <translation>Λήψη ταπετσαρίας</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="184"/>
         <source>Other Display Tools</source>
-        <translation type="vanished">Άλλα εργαλεία προβολής</translation>
+        <translation>Άλλα γραφικά στοιχεία</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="208"/>
         <source>Advanced Settings</source>
-        <translation type="vanished">Προηγμένες ρυθμίσεις</translation>
+        <translation>Σύνθετες ρυθμίσεις</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="143"/>
         <source>Wallpaper Local</source>
-        <translation type="vanished">Τοπική ταπετσαρία</translation>
+        <translation>Τοπικές ταπετσαρίες</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="153"/>
+        <location filename="../settingwindow.cpp" line="163"/>
         <source>Wallpaper History</source>
-        <translation type="vanished">Ιστορικό ταπετσαριών</translation>
+        <translation>Ιστορικό ταπετσαριών</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="191"/>
         <source>Wallpaper Engine-plugin</source>
-        <translation type="vanished">Πρόσθετο μηχανής ταπετσαρίας</translation>
+        <translation>Πρόσθετο Wallpaper Engine</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="135"/>
         <source>Exit</source>
-        <translation type="vanished">Έξοδος</translation>
+        <translation>Έξοδος</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="151"/>
         <source>Screenshot</source>
-        <translation type="vanished">Στιγμιότυπο οθόνης</translation>
+        <translation>Στιγμιότυπο</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="167"/>
         <source>Main View</source>
-        <translation type="vanished">Κύρια προβολή</translation>
+        <translation>Κύρια προβολή</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="173"/>
         <source>Spark Hub</source>
-        <translation type="vanished">Hub Spark</translation>
+        <translation>Hub Spark</translation>
     </message>
     <message>
+        <location filename="../settingwindow.ui" line="215"/>
+        <location filename="../settingwindow.cpp" line="186"/>
+        <location filename="../settingwindow.cpp" line="194"/>
         <source>Help</source>
-        <translation type="vanished">Βοήθεια</translation>
+        <translation>Βοήθεια</translation>
     </message>
     <message>
         <source>github</source>
         <translation type="vanished">githhub</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="74"/>
+        <source>星火壁纸</source>
+        <translation>Spark Wallpaper</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="212"/>
         <source>Double click to open the configuration interface</source>
-        <translation type="vanished">Διπλό κλικ για να ανοίξετε τη διεπαφή ρύθμισης παραμέτρων</translation>
+        <translation>Διπλό κλικ ανοίγει τις ρυθμίσεις</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Latest version</source>
-        <translation type="vanished">Τελευταία έκδοση</translation>
+        <translation>Τελευταία έκδοση</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="279"/>
+        <source>未选择壁纸</source>
+        <translation>Δεν έχει επιλεγεί ταπετσαρία</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>Tips</source>
-        <translation type="vanished">Συμβουλές</translation>
+        <translation>Συμβουλές</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source>File </source>
-        <translation type="vanished">Αρχείο</translation>
+        <translation>Το αρχείο </translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1563"/>
         <source> does not exist</source>
-        <translation type="vanished">δεν υπάρχει</translation>
+        <translation> δεν υπάρχει</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close!!</source>
-        <translation type="vanished">Κλείσε!!</translation>
+        <translation>Κλείσιμο!</translation>
     </message>
     <message>
+        <location filename="../settingwindow.cpp" line="1602"/>
         <source>Close the App ?</source>
-        <translation type="vanished">Κλείσε την εφαρμογή;</translation>
+        <translation>Κλείσιμο της εφαρμογής;</translation>
     </message>
 </context>
 <context>
     <name>view</name>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete!!</source>
-        <translation type="vanished">Διαγραφή!!</translation>
+        <translation>Διαγραφή!</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="254"/>
         <source>The file does not exist. Do you want to delete it</source>
-        <translation type="vanished">Το αρχείο δεν υπάρχει. Θέλεις να το διαγράψεις;</translation>
+        <translation>Το αρχείο δεν υπάρχει. Θέλετε να το διαγράψετε;</translation>
     </message>
     <message>
+        <location filename="../listview/view.cpp" line="261"/>
         <source>Delete all history imports ?</source>
-        <translation type="vanished">Διαγραφή όλων των εισαγωγών ιστορικού;</translation>
+        <translation>Διαγραφή όλων των εισαγωγών από το ιστορικό;</translation>
     </message>
 </context>
 <context>
@@ -1044,24 +1781,51 @@
         <translation type="vanished">Έντυπο</translation>
     </message>
     <message>
-        <source>Select Path</source>
-        <translation type="vanished">Επιλογή διαδρομής</translation>
+        <location filename="../listview/wallpaperengineplugin.ui" line="14"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="25"/>
+        <source>Wallpaper Engine Plugin</source>
+        <translation>Πρόσθετο Wallpaper Engine</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="169"/>
+        <source>你需要在 Steam 中安装 Wallpaper Engine，否则无法使用。在 Linux 下安装后无法打开它，但可以遍历其中的视频。</source>
+        <translation>Πρέπει να εγκαταστήσετε το Wallpaper Engine στο Steam, αλλιώς δεν μπορεί να χρησιμοποιηθεί. Στο Linux μετά την εγκατάσταση δεν ανοίγει, αλλά τα βίντεο μέσα σε αυτό μπορούν να περιηγηθούν.</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="185"/>
+        <source>Wallpaper Engine 路径</source>
+        <translation>Διαδρομή Wallpaper Engine</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="216"/>
+        <source>Select Path</source>
+        <translation>Επιλογή διαδρομής</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="293"/>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
+        <location filename="../listview/wallpaperengineplugin.ui" line="309"/>
         <source>Apply</source>
-        <translation type="vanished">Εφαρμογή</translation>
+        <translation>Εφαρμογή</translation>
     </message>
     <message>
         <source>You have to provide the path of Wallpaper Engine from Steam. It doesn&apos;t work on Linux, but required functionality is present</source>
         <translation type="vanished">Θα πρέπει να παρέχετε τη διαδρομή της μηχανής ταπετσαρίας από το Steam. Δεν λειτουργεί στο Linux, αλλά η απαιτούμενη λειτουργικότητα είναι παρούσα</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Error</source>
-        <translation type="vanished">Σφάλμα</translation>
+        <translation>Σφάλμα</translation>
     </message>
     <message>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="183"/>
+        <location filename="../listview/wallpaperengineplugin.cpp" line="197"/>
         <source>Not containing the word steam!</source>
-        <translation type="vanished">Δεν περιέχει τη λέξη ατμός!</translation>
+        <translation>Δεν περιέχει τη λέξη «steam»!</translation>
     </message>
 </context>
 </TS>

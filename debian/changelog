@@ -1,3 +1,17 @@
+fantascene-dynamic-wallpaper (2.1.7-8) unstable; urgency=medium
+
+  * Retranslate all 29 translation files following zh_CN wording:
+    25 languages fully rewritten (de/fr/es/it/pt/pt_BR/nl/ru/pl/cs/sk/
+    bg/ro/hu/tr/el/fi/sv/da/et/ja/ko/vi/th/ms), en synced to source,
+    zh_TW/zh_HK regenerated via OpenCC from zh_CN
+  * Fill missing zh_CN entries (Select all, Open Terminal, Icon Size,
+    Trash, Cancel, True/False etc.), fix bad machine translations
+    (Tips, dark/white, Advanced Settings)
+  * Use QT_TRANSLATE_NOOP for playlist interval strings so lupdate
+    can extract them for every language
+
+-- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 10:30:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-7) unstable; urgency=medium
 
   * Redesign the built-in desktop (IconView): new icon delegate with
