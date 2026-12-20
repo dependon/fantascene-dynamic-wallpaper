@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>A seleção de cor usa o QColorDialog do sistema; as alterações são guardadas ao fechar</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>As alterações são guardadas automaticamente ao fechar</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ O conteúdo está na fila de aprovação e só será publicado após aprovação
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Fechar a aplicação?</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Voltar</translation>
     </message>
 </context>
 <context>

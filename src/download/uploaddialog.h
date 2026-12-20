@@ -15,7 +15,7 @@ class UploadDialog : public QDialog
 {
     Q_OBJECT
 public:
-    explicit UploadDialog(const QString &host, quint16 port, QWidget *parent = nullptr);
+    explicit UploadDialog(const QString &host, quint16 port, QWidget *parent = nullptr, bool embedded = false);
     ~UploadDialog();
 
 protected:

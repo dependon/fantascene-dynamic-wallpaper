@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Pemilihan warna menggunakan QColorDialog sistem; perubahan disimpan secara automatik apabila ditutup</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>Perubahan disimpan secara automatik apabila ditutup</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ Kandungan berada dalam baris gilir semakan dan hanya diterbitkan selepas dilulus
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Tutup aplikasi ini?</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Kembali</translation>
     </message>
 </context>
 <context>

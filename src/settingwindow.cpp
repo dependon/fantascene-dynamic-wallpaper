@@ -36,6 +36,16 @@
 #include <QStringList>
 #include <QMessageBox>
 #include <QSignalBlocker>
+#include <QStackedWidget>
+#include <QScrollArea>
+#include <QPushButton>
+#include <QLabel>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QGridLayout>
+#include <QLayoutItem>
+#include <QPointer>
+#include <QScreen>
 
 #include <QDropEvent>
 #include <QMimeData>
@@ -54,6 +64,9 @@
 #include "download/downloadwidget.h"
 #include "db/dbmanager.h"
 #include "othertools/othersetdialog.h"
+#include "listview/onlineclient.h"
+#include "moresetting.h"
+#include "utils/inpageui.h"
 
 #ifdef Q_OS_LINUX
 #include <X11/Xlib.h>
@@ -74,15 +87,17 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     setWindowTitle(tr("星火壁纸"));
 
     // ---- QSS v2：变体属性 / 图标 ----
-    const QList<QPushButton *> navButtons = { ui->localBtn, ui->history, ui->downBtn, ui->liveBtn,
-                                              ui->otherToolsBtn, ui->pluginBtn, ui->moreSettingBtn, ui->helpBtn };
+    m_navButtons = { ui->localBtn, ui->history, ui->downBtn, ui->liveBtn,
+                     ui->otherToolsBtn, ui->pluginBtn, ui->moreSettingBtn, ui->helpBtn };
     const QStringList navIcons = { ":/icons/nav-local.svg", ":/icons/nav-history.svg", ":/icons/nav-hub.svg",
                                    ":/icons/nav-download.svg", ":/icons/nav-tools.svg", ":/icons/nav-plugin.svg",
                                    ":/icons/nav-settings.svg", ":/icons/nav-help.svg" };
-    for (int i = 0; i < navButtons.size(); ++i) {
-        navButtons[i]->setProperty("variant", "navItem");
-        navButtons[i]->setIcon(QIcon(navIcons.at(i)));
-        navButtons[i]->setIconSize(QSize(18, 18));
+    for (int i = 0; i < m_navButtons.size(); ++i) {
+        m_navButtons[i]->setProperty("variant", "navItem");
+        m_navButtons[i]->setIcon(QIcon(navIcons.at(i)));
+        m_navButtons[i]->setIconSize(QSize(18, 18));
+        m_navButtons[i]->setCheckable(true);
+        m_navButtons[i]->setCursor(Qt::PointingHandCursor);
     }
     ui->setBtn->setProperty("variant", "primary");
     ui->setBtn->setIcon(QIcon(":/icons/check-white.svg"));
@@ -100,11 +115,19 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
                             ui->setManual, ui->cancelBtn, ui->closeBtn, ui->videoBZDY }) {
         b->setIconSize(QSize(15, 15));
     }
-    for (QPushButton *b : navButtons + QList<QPushButton *>{ ui->setBtn, ui->setBtn2, ui->startBtn, ui->pauseBtn,
+    for (QPushButton *b : m_navButtons + QList<QPushButton *>{ ui->setBtn, ui->setBtn2, ui->startBtn, ui->pauseBtn,
                                                              ui->cancelBtn, ui->closeBtn, ui->pathBtn, ui->pathBtn2,
                                                              ui->videoBZDY, ui->setManual }) {
         b->style()->unpolish(b);
         b->style()->polish(b);
+    }
+
+    // 右侧显示区改为页内页面栈：侧栏点击不再打开独立窗口
+    setupPageContainer();
+    InPageUi::attach(ui->contentArea);
+    m_inPageLayer = InPageUi::layerWidget();
+    if (m_inPageLayer) {
+        m_inPageLayer->installEventFilter(this);
     }
 
     //读配置之前需要判断是否有可以支持的原生桌面
@@ -112,6 +135,10 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     // 自启动副本自愈：升级后安装版 desktop 可能已变化，先刷新过期副本
     syncAutoStartEntry();
     readSettings();
+    // readSettings 中会加载翻译，返回栏文字需在翻译就绪后同步一次
+    if (m_backBtn) {
+        m_backBtn->setText(tr("返回"));
+    }
 
     // 透明度滑杆按设计稿显示在「播放与显示」卡片
     /*qApp->*/installEventFilter(this);
@@ -168,7 +195,7 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     QAction *setMainViewAction = new QAction(m_traymenu);
     setMainViewAction->setText(tr("Main View"));
     connect(setMainViewAction, &QAction::triggered, this, [ = ] {
-        showMe();
+        showPage(Page::Home);
     });
 
     QAction *setHubAction = new QAction(m_traymenu);
@@ -187,8 +214,7 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
         maingithub = new QAction(m_traymenu);
         maingithub->setText(tr("Help"));
         connect(maingithub, &QAction::triggered, this, [ = ] {
-            HelpDialog dialog;
-            dialog.exec();
+            showPage(Page::Help);
         });
     } else {
         // 当前语言环境不是中文
@@ -676,7 +702,7 @@ void settingWindow::showMe()
 {
     if (m_parentMainWindow)
     {
-        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT);
+        applyPageWindowSize();
         m_parentMainWindow->show();
         m_parentMainWindow->activateWindow();
     }
@@ -939,7 +965,7 @@ void settingWindow::on_autoStart_clicked()
             QSignalBlocker blocker(ui->autoStartBox);
             ui->autoStartBox->setCheckState(Qt::Unchecked);
         }
-        QMessageBox::warning(this, tr("开机自启动"), error);
+        InPageUi::warning(tr("开机自启动"), error);
         return;
     }
 }
@@ -1116,15 +1142,7 @@ void settingWindow::on_mainWeb_clicked()
  */
 void settingWindow::on_history_clicked()
 {
-    if (!m_history) {
-        m_history = new historyWidget();
-        m_history->resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT + TITLEBAR_HEIGHT);
-        m_history->showNormal();
-        m_history->move(QGuiApplication::primaryScreen()->geometry().center() - m_history->rect().center());
-    } else {
-        m_history->showNormal();
-        m_history->activateWindow();
-    }
+    showPage(Page::History);
 }
 
 /**
@@ -1236,6 +1254,17 @@ void settingWindow::on_videoBZDY_clicked()
  */
 bool settingWindow::eventFilter(QObject *obj, QEvent *event)
 {
+    // 页内浮层（确认卡片/颜色选择/面板）显示时禁用侧栏，避免切换页面
+    if (m_inPageLayer && obj == m_inPageLayer
+            && (event->type() == QEvent::Show || event->type() == QEvent::Hide)) {
+        const bool modal = (event->type() == QEvent::Show);
+        for (QPushButton *b : m_navButtons) {
+            if (b) {
+                b->setEnabled(!modal);
+            }
+        }
+        return false;
+    }
     if (obj->objectName() == "pathEdit") {
         if (event->type() == QEvent::DragEnter) {
             ui->pathEdit->setText("");
@@ -1290,6 +1319,10 @@ void settingWindow::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
         ui->retranslateUi(this);
+        // 返回栏按钮在构造函数中提前创建（早于翻译加载），语言切换时需同步更新
+        if (m_backBtn) {
+            m_backBtn->setText(tr("返回"));
+        }
     }
     QWidget::changeEvent(event);
 }
@@ -1300,13 +1333,7 @@ void settingWindow::changeEvent(QEvent *event)
  */
 void settingWindow::showEvent(QShowEvent *event)
 {
-    if(m_parentMainWindow)
-    {
-        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH-1, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT));
-        repaint();
-        m_parentMainWindow->setFixedSize(QSize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT));
-    }
-
+    applyPageWindowSize();
     QWidget::showEvent(event);
 }
 
@@ -1416,16 +1443,7 @@ void settingWindow::on_checkBox_stateChanged(int arg1)
  */
 void settingWindow::on_moreSettingBtn_clicked()
 {
-    if (!m_moreSetting) {
-        m_moreSetting = new MoreSetting();
-    }
-    m_moreSetting->setData(dApp->m_moreData);
-
-    int screenWidth = QGuiApplication::primaryScreen()->geometry().width();
-    int screenHeight = QGuiApplication::primaryScreen()->geometry().height();
-
-    m_moreSetting->show();
-    m_moreSetting->move(screenWidth/2 - m_moreSetting->width()/2,screenHeight/2 - m_moreSetting->height()/2);
+    showPage(Page::MoreSettings);
 }
 
 /**
@@ -1433,14 +1451,7 @@ void settingWindow::on_moreSettingBtn_clicked()
  */
 void settingWindow::on_pluginBtn_clicked()
 {
-    if (!m_wallpaperEnginePlugin) {
-        m_wallpaperEnginePlugin = new wallpaperEnginePlugin();
-        m_wallpaperEnginePlugin->showNormal();
-        m_wallpaperEnginePlugin->move(QGuiApplication::primaryScreen()->geometry().center() - m_wallpaperEnginePlugin->rect().center());
-    } else {
-        m_wallpaperEnginePlugin->showNormal();
-        m_wallpaperEnginePlugin->activateWindow();
-    }
+    showPage(Page::Plugin);
 }
 
 /**
@@ -1450,7 +1461,7 @@ void settingWindow::activeWindow()
 {
     this->show();
     if (m_parentMainWindow) {
-        m_parentMainWindow->resize(MAINWINDOWWIDTH, MAINWINDOWHEIGHT + TITLEBAR_HEIGHT);
+        applyPageWindowSize();
         m_parentMainWindow->show();
         m_parentMainWindow->activateWindow();
     }
@@ -1538,6 +1549,9 @@ void settingWindow::slotTimerSaveSettings()
 
     IniManager::instance()->setValue("Wallpaper/Language",dApp->m_moreData.language);
     dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language), dApp->m_moreData.language);
+    if (m_backBtn) {
+        m_backBtn->setText(tr("返回"));
+    }
 
     int indexLocal = 1;
 //    //去重
@@ -1792,15 +1806,7 @@ void settingWindow::initWallpaperWidget()
  */
 void settingWindow::on_localBtn_clicked()
 {
-    if (!m_local) {
-        m_local = new LocalWidget();
-        m_local->resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT + TITLEBAR_HEIGHT);
-        m_local->showNormal();
-        m_local->move(QGuiApplication::primaryScreen()->geometry().center() - m_local->rect().center());
-    } else {
-        m_local->showNormal();
-        m_local->activateWindow();
-    }
+    showPage(Page::Local);
 }
 #include "listview/onlineclient.h"
 /**
@@ -1808,16 +1814,7 @@ void settingWindow::on_localBtn_clicked()
  */
 void settingWindow::on_liveBtn_clicked()
 {
-    if(!m_downloadWidget)
-    {
-        m_downloadWidget =new DownloadWidget();
-    }
-    int screenWidth = QGuiApplication::primaryScreen()->geometry().width();
-    int screenHeight = QGuiApplication::primaryScreen()->geometry().height();
-
-    m_downloadWidget->show();
-    m_downloadWidget->move(screenWidth/2 - m_downloadWidget->width()/2,screenHeight/2 - m_downloadWidget->height()/2);
-    m_downloadWidget->activateWindow();
+    showPage(Page::Download);
 }
 
 /**
@@ -1893,7 +1890,7 @@ void settingWindow::on_setBtn2_clicked()
         bool isUrl = dApp->m_currentPath2.startsWith("http://") || dApp->m_currentPath2.startsWith("https://");
         if (!isUrl && !QFileInfo(dApp->m_currentPath2).exists())
         {
-            QMessageBox::information(this, tr("Tips"), tr("File ") + dApp->m_currentPath2 + tr(" does not exist"));
+            InPageUi::info(tr("Tips"), tr("File ") + dApp->m_currentPath2 + tr(" does not exist"));
         }
         Q_EMIT dApp->setPlayPath2(ui->pathEdit2->text());
         Q_EMIT dApp->setMpvPlay();
@@ -1913,16 +1910,7 @@ void settingWindow::on_setBtn2_clicked()
  */
 void settingWindow::on_downBtn_clicked()
 {
-    if(!m_onlineWidget)
-    {
-        m_onlineWidget = new OnlineClient();
-    }
-    int screenWidth = QGuiApplication::primaryScreen()->geometry().width();
-    int screenHeight = QGuiApplication::primaryScreen()->geometry().height();
-
-    m_onlineWidget->show();
-    m_onlineWidget->move(screenWidth/2 - m_onlineWidget->width()/2,screenHeight/2 - m_onlineWidget->height()/2);
-    m_onlineWidget->activateWindow();
+    showPage(Page::Online);
 }
 
 
@@ -1931,8 +1919,7 @@ void settingWindow::on_downBtn_clicked()
  */
 void settingWindow::on_otherToolsBtn_clicked()
 {
-    OtherSetDialog dialog;
-    dialog.exec();
+    showPage(Page::OtherTools);
 }
 
 
@@ -1941,11 +1928,10 @@ void settingWindow::on_otherToolsBtn_clicked()
  */
 void settingWindow::on_closeBtn_clicked()
 {
-    if (QMessageBox::Yes == QMessageBox::information(nullptr, tr("Close!!"), tr("Close the App ?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes))
+    if (InPageUi::confirm(tr("Close!!"), tr("Close the App ?")))
     {
         quitApp();
     }
-
 }
 
 /**
@@ -1953,6 +1939,347 @@ void settingWindow::on_closeBtn_clicked()
  */
 void settingWindow::on_helpBtn_clicked()
 {
-    HelpDialog dialog(this);
-    dialog.exec();
+    showPage(Page::Help);
+}
+
+/**
+ * @brief 构建右侧显示区页面栈与返回栏
+ *
+ * 原主页内容整体移入 homePage；其余页面在首次点击侧栏时懒加载进页面栈，
+ * 统一显示在右侧显示区，不再创建独立弹出窗口。
+ */
+void settingWindow::setupPageContainer()
+{
+    // 1. 把内容区原有主页控件整体移入 homePage，保持原布局与间距不变
+    m_homePage = new QWidget(ui->contentArea);
+    m_homePage->setObjectName("homePage");
+    m_homePage->setAttribute(Qt::WA_StyledBackground, true);
+    QVBoxLayout *homeLayout = new QVBoxLayout(m_homePage);
+    homeLayout->setContentsMargins(0, 0, 0, 0);
+    homeLayout->setSpacing(ui->contentLayout->spacing());
+    while (QLayoutItem *item = ui->contentLayout->takeAt(0)) {
+        if (QWidget *w = item->widget()) {
+            homeLayout->addWidget(w);
+        } else if (QLayout *l = item->layout()) {
+            homeLayout->addLayout(l);
+        }
+        delete item;
+    }
+
+    // 2. 返回栏：非主页页面时显示在右侧显示区顶部
+    m_backBar = new QWidget(ui->contentArea);
+    m_backBar->setObjectName("pageBackBar");
+    m_backBar->setAttribute(Qt::WA_StyledBackground, true);
+    m_backBar->setFixedHeight(34);
+    QHBoxLayout *barLayout = new QHBoxLayout(m_backBar);
+    barLayout->setContentsMargins(0, 0, 0, 0);
+    barLayout->setSpacing(8);
+    m_backBtn = new QPushButton(tr("返回"), m_backBar);
+    m_backBtn->setObjectName("pageBackBtn");
+    m_backBtn->setProperty("variant", "ghost");
+    m_backBtn->setIcon(QIcon(":/icons/chevron-left.svg"));
+    m_backBtn->setIconSize(QSize(15, 15));
+    m_backBtn->setCursor(Qt::PointingHandCursor);
+    barLayout->addWidget(m_backBtn);
+    barLayout->addStretch(1);
+    m_backBar->hide();
+    connect(m_backBtn, &QPushButton::clicked, this, [this]() {
+        showPage(Page::Home);
+    });
+
+    // 3. 页面栈
+    m_pageStack = new QStackedWidget(ui->contentArea);
+    m_pageStack->setObjectName("pageStack");
+    m_pageStack->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    m_pageStack->addWidget(m_homePage);
+
+    ui->contentLayout->addWidget(m_backBar);
+    ui->contentLayout->addWidget(m_pageStack, 1);
+}
+
+/**
+ * @brief 懒加载指定页面的内容控件并包装为滚动容器加入页面栈
+ * @param page 页面
+ * @return 页面栈中的包装控件
+ */
+QWidget *settingWindow::ensurePage(Page page)
+{
+    if (page == Page::Home) {
+        return m_homePage;
+    }
+    const int key = static_cast<int>(page);
+    if (m_pageWraps.contains(key)) {
+        return m_pageWraps.value(key);
+    }
+
+    QWidget *content = nullptr;
+    QSize natural;
+    switch (page) {
+    case Page::Local:
+        if (!m_local) {
+            m_local = new LocalWidget(nullptr, true);
+            connect(m_local, &LocalWidget::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_local;
+        natural = QSize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
+        break;
+    case Page::History:
+        if (!m_history) {
+            m_history = new historyWidget(nullptr, true);
+            connect(m_history, &historyWidget::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_history;
+        natural = QSize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
+        break;
+    case Page::Online:
+        if (!m_onlineWidget) {
+            m_onlineWidget = new OnlineClient(nullptr, true);
+        }
+        content = m_onlineWidget;
+        natural = QSize(1090, 700);
+        break;
+    case Page::Download:
+        if (!m_downloadWidget) {
+            m_downloadWidget = new DownloadWidget(nullptr, true);
+            connect(m_downloadWidget, &DownloadWidget::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_downloadWidget;
+        natural = QSize(760, 340);
+        break;
+    case Page::OtherTools:
+        if (!m_otherSet) {
+            m_otherSet = new OtherSetDialog(nullptr, true);
+            connect(m_otherSet, &OtherSetDialog::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_otherSet;
+        natural = QSize(1040, 670);
+        break;
+    case Page::Plugin:
+        if (!m_wallpaperEnginePlugin) {
+            m_wallpaperEnginePlugin = new wallpaperEnginePlugin(nullptr, true);
+            connect(m_wallpaperEnginePlugin, &wallpaperEnginePlugin::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_wallpaperEnginePlugin;
+        natural = QSize(680, 380);
+        break;
+    case Page::MoreSettings:
+        if (!m_moreSetting) {
+            m_moreSetting = new MoreSetting(nullptr, true);
+            connect(m_moreSetting, &MoreSetting::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_moreSetting;
+        natural = QSize(1000, 640);
+        break;
+    case Page::Help:
+        if (!m_helpDialog) {
+            m_helpDialog = new HelpDialog(nullptr, true);
+            connect(m_helpDialog, &HelpDialog::backRequested, this, [this]() {
+                showPage(Page::Home);
+            });
+        }
+        content = m_helpDialog;
+        natural = QSize(600, 640);
+        break;
+    default:
+        return m_homePage;
+    }
+
+    QWidget *wrap = wrapPage(content, natural);
+    m_pageContents.insert(key, content);
+    m_pageWraps.insert(key, wrap);
+    m_pageStack->addWidget(wrap);
+    return wrap;
+}
+
+/**
+ * @brief 给嵌入的页面套上无边框滚动容器（小屏幕时出现滚动条，不挤压原版式）
+ * @param content 页面内容控件
+ * @param naturalSize 页面设计尺寸
+ * @return 放入页面栈的包装控件
+ */
+QWidget *settingWindow::wrapPage(QWidget *content, const QSize &naturalSize)
+{
+    content->setFixedSize(naturalSize);
+
+    QScrollArea *scroll = new QScrollArea();
+    scroll->setObjectName("pageScroll");
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setWidgetResizable(false);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scroll->setWidget(content);
+    scroll->setAlignment(Qt::AlignCenter);
+    scroll->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    scroll->setMinimumSize(0, 0);
+    scroll->setStyleSheet(QStringLiteral("QScrollArea { background: transparent; border: none; }"));
+
+    QWidget *wrap = new QWidget();
+    wrap->setObjectName("pageWrap");
+    wrap->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    QGridLayout *grid = new QGridLayout(wrap);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setSpacing(0);
+    // 滚动区域铺满整个包装层，内容由 QScrollArea::setAlignment 居中；
+    // 屏幕不足时才会出现滚动条（AlignedCenter 仅取 sizeHint 会导致内容被裁切）
+    grid->addWidget(scroll, 0, 0);
+    return wrap;
+}
+
+/**
+ * @brief 页面对应的侧栏按钮
+ * @param page 页面
+ * @return 侧栏按钮；主页返回 nullptr
+ */
+QPushButton *settingWindow::navButtonForPage(Page page) const
+{
+    switch (page) {
+    case Page::Local:
+        return ui->localBtn;
+    case Page::History:
+        return ui->history;
+    case Page::Online:
+        return ui->downBtn;
+    case Page::Download:
+        return ui->liveBtn;
+    case Page::OtherTools:
+        return ui->otherToolsBtn;
+    case Page::Plugin:
+        return ui->pluginBtn;
+    case Page::MoreSettings:
+        return ui->moreSettingBtn;
+    case Page::Help:
+        return ui->helpBtn;
+    default:
+        return nullptr;
+    }
+}
+
+/**
+ * @brief 切换右侧显示区页面
+ * @param page 目标页面；再次点击当前页面对应的侧栏按钮会返回主页
+ */
+void settingWindow::showPage(Page page)
+{
+    if (!m_pageStack) {
+        return;
+    }
+    const int requested = static_cast<int>(page);
+    if (page != Page::Home && m_pageWraps.contains(requested)
+            && m_pageStack->currentWidget() == m_pageWraps.value(requested)) {
+        page = Page::Home;
+    }
+
+    QWidget *target = ensurePage(page);
+    if (!target) {
+        return;
+    }
+
+    // 高级设置每次进入都重新载入当前配置，保持与原独立窗口一致的行为
+    if (page == Page::MoreSettings && m_moreSetting) {
+        m_moreSetting->setData(dApp->m_moreData);
+    }
+
+    const bool home = (page == Page::Home);
+    m_backBar->setVisible(!home);
+    m_pageStack->setCurrentWidget(target);
+
+    for (QPushButton *b : m_navButtons) {
+        if (b) {
+            b->setChecked(false);
+        }
+    }
+    if (QPushButton *nav = navButtonForPage(page)) {
+        nav->setChecked(true);
+    }
+
+    applyPageWindowSize();
+
+    if (m_parentMainWindow) {
+        if (!m_parentMainWindow->isVisible()) {
+            m_parentMainWindow->show();
+        }
+        m_parentMainWindow->raise();
+        m_parentMainWindow->activateWindow();
+    }
+}
+
+/**
+ * @brief 按当前右侧页面调整主窗口尺寸（最小保持主页尺寸，超出屏幕则夹取）
+ */
+void settingWindow::applyPageWindowSize()
+{
+    if (!m_parentMainWindow || !m_pageStack) {
+        return;
+    }
+    QWidget *wrap = m_pageStack->currentWidget();
+    if (!wrap) {
+        return;
+    }
+
+    const int sideW = ui->sideNav->maximumWidth();
+    const QMargins cm = ui->contentLayout->contentsMargins();
+    QSize natural;
+
+    if (wrap == m_homePage) {
+        natural = QSize(MAINWINDOWWIDTH - sideW - cm.left() - cm.right(),
+                        MAINWINDOWHEIGHT - cm.top() - cm.bottom());
+    } else {
+        QWidget *content = nullptr;
+        for (auto it = m_pageWraps.constBegin(); it != m_pageWraps.constEnd(); ++it) {
+            if (it.value() == wrap) {
+                content = m_pageContents.value(it.key());
+                break;
+            }
+        }
+        natural = content ? content->size() : wrap->sizeHint();
+    }
+
+    int barH = 0;
+    if (m_backBar && m_backBar->isVisible()) {
+        barH = m_backBar->sizeHint().height() + ui->contentLayout->spacing();
+    }
+
+    const int width = sideW + cm.left() + cm.right() + natural.width();
+    const int height = TITLEBAR_HEIGHT + cm.top() + cm.bottom() + barH + natural.height();
+    int targetW = qMax(MAINWINDOWWIDTH, width);
+    int targetH = qMax(MAINWINDOWHEIGHT + TITLEBAR_HEIGHT, height);
+
+    QRect avail;
+    if (QScreen *screen = QGuiApplication::primaryScreen()) {
+        avail = screen->availableGeometry();
+        targetW = qMin(targetW, qMax(800, avail.width() - 16));
+        targetH = qMin(targetH, qMax(600, avail.height() - 72));
+    }
+
+    const QPoint oldPos = m_parentMainWindow->pos();
+    m_parentMainWindow->setFixedSize(targetW, targetH);
+
+    if (avail.isValid()) {
+        // 保持左上角不动；超出屏幕时向左/上回收
+        int x = oldPos.x();
+        int y = oldPos.y();
+        if (x + targetW > avail.right() + 1) {
+            x = avail.right() + 1 - targetW;
+        }
+        if (y + targetH > avail.bottom() + 1) {
+            y = avail.bottom() + 1 - targetH;
+        }
+        x = qMax(avail.left(), x);
+        y = qMax(avail.top(), y);
+        if (QPoint(x, y) != oldPos) {
+            m_parentMainWindow->move(x, y);
+        }
+    }
 }

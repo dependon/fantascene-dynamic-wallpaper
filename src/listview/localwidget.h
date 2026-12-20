@@ -13,9 +13,14 @@ class LocalWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit LocalWidget(QWidget *parent = nullptr);
+    explicit LocalWidget(QWidget *parent = nullptr, bool embedded = false);
     ~LocalWidget();
 
+Q_SIGNALS:
+    /** @brief 嵌入右侧显示区时请求返回主页 */
+    void backRequested();
+
+public:
     QStringList getAllpath();
     void watchDirectory(const QString &path, QFileSystemWatcher &watcher);
     void searchVideoFiles(const QString &path);
@@ -34,6 +39,7 @@ private:
     QString m_strLocalPATH;
     QFileSystemWatcher * m_fileWacher{nullptr};
     QStringList m_allPath;
+    bool m_embedded{false};
 };
 
 #endif // LOCALWIDGET_H

@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Renk seçimi sistem QColorDialog'unu kullanır; değişiklikler kapatıldığında otomatik kaydedilir</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>Değişiklikler kapatıldığında otomatik olarak kaydedilir</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ md5: %3
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Uygulama kapatılsın mı?</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Geri</translation>
     </message>
 </context>
 <context>

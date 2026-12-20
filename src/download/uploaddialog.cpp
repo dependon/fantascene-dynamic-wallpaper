@@ -18,8 +18,9 @@
 #include <QDropEvent>
 #include <QStyle>
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 
-UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
+UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent, bool embedded)
     : QDialog(parent), m_client(new UploadClient(host, port, this))
 {
     setObjectName("UploadDialog");
@@ -194,7 +195,10 @@ UploadDialog::UploadDialog(const QString &host, quint16 port, QWidget *parent)
     connect(m_client, &UploadClient::sigUploadResult, this, &UploadDialog::onResult);
 
     onModeChanged();
-    FramelessWindowHelper::install(this, windowTitle());
+    // 嵌入右侧显示区时不再额外安装自绘标题栏
+    if (!embedded) {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 UploadDialog::~UploadDialog() {}
@@ -349,11 +353,11 @@ void UploadDialog::onResult(bool success, const QString &msg, const QString &md5
     m_btnUpload->setEnabled(true);
     setResultText(msg, success ? QStringLiteral("ok") : QStringLiteral("error"));
     if (success) {
-        QMessageBox::information(this, tr("提交成功"),
-                                 tr("%1\n编号: %2\nmd5: %3\n\n内容已进入审核队列，审核通过后才会上架。")
-                                     .arg(msg).arg(id).arg(md5));
+        InPageUi::success(tr("提交成功"),
+                          tr("%1\n编号: %2\nmd5: %3\n\n内容已进入审核队列，审核通过后才会上架。")
+                              .arg(msg).arg(id).arg(md5));
         accept();
     } else {
-        QMessageBox::warning(this, tr("提交失败"), msg);
+        InPageUi::warning(tr("提交失败"), msg);
     }
 }

@@ -54,9 +54,10 @@ QPushButton *makeLinkRow(QWidget *parent, const QString &iconPath, const QString
 }
 }
 
-HelpDialog::HelpDialog(QWidget *parent) :
+HelpDialog::HelpDialog(QWidget *parent, bool embedded) :
     QDialog(parent),
-    ui(new Ui::HelpDialog)
+    ui(new Ui::HelpDialog),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -70,7 +71,13 @@ HelpDialog::HelpDialog(QWidget *parent) :
     ui->label_linkIcon->setPixmap(QIcon(":/icons/link.svg").pixmap(15, 15));
     ui->label_aboutIcon->setPixmap(QIcon(":/icons/info.svg").pixmap(15, 15));
     ui->qqIcon->setPixmap(QIcon(":/icons/chat.svg").pixmap(18, 18));
-    connect(ui->btnCloseX, &QPushButton::clicked, this, &QDialog::close);
+    connect(ui->btnCloseX, &QPushButton::clicked, this, [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            close();
+        }
+    });
 
     // 项目链接行：保留原有全部链接
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/spark.svg", tr("官网"),
@@ -82,7 +89,12 @@ HelpDialog::HelpDialog(QWidget *parent) :
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("GitHub 项目"),
                                             QStringLiteral("https://github.com/dependon/fantascene-dynamic-wallpaper"), 250));
 
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，右上角关闭按钮改为返回
+        ui->btnCloseX->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 HelpDialog::~HelpDialog()
@@ -95,5 +107,21 @@ HelpDialog::~HelpDialog()
  */
 void HelpDialog::on_closeBtn_clicked()
 {
+    if (m_embedded) {
+        Q_EMIT backRequested();
+        return;
+    }
     close();
+}
+
+/**
+ * @brief 嵌入模式下按 Esc 返回主页而不是隐藏页面
+ */
+void HelpDialog::reject()
+{
+    if (m_embedded) {
+        Q_EMIT backRequested();
+        return;
+    }
+    QDialog::reject();
 }

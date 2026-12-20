@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Selecția culorii folosește QColorDialog-ul sistemului; modificările se salvează automat la închidere</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>Modificările sunt salvate automat la închidere</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ Conținutul este în lista de verificare și va fi publicat doar după aprobare.
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Închideți aplicația?</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Înapoi</translation>
     </message>
 </context>
 <context>

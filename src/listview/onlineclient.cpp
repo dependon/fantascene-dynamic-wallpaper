@@ -16,6 +16,7 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #include <QMutexLocker>
 #include "application.h"
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 #include "downloadmanager.h"
 #ifdef FANTASCENE_USE_HTTP
 #include "uploaddialog.h"
@@ -53,9 +54,10 @@ QString replaceIfExists(const QString &input)
     return result;
 }
 
-OnlineClient::OnlineClient(QWidget *parent) :
+OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::OnlineClient)
+    ui(new Ui::OnlineClient),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setWindowTitle(tr("星火仓库"));
@@ -86,16 +88,37 @@ OnlineClient::OnlineClient(QWidget *parent) :
     ui->btn_try->setIconSize(QSize(15, 15));
 
     // 设置弹层：收纳 推荐 / 尝试连接 / 下载工具
-    ui->hubSettings->setWindowFlags(Qt::Popup);
-    ui->hubSettings->setAttribute(Qt::WA_StyledBackground, true);
-    ui->hubSettings->setFixedWidth(260);
-    ui->hubSettings->hide();
-    connect(ui->btn_hubSettings, &QPushButton::clicked, this, [this]() {
-        ui->hubSettings->adjustSize();
-        const QPoint p = ui->btn_hubSettings->mapToGlobal(QPoint(0, ui->btn_hubSettings->height() + 6));
-        ui->hubSettings->move(p.x() + ui->btn_hubSettings->width() - ui->hubSettings->width(), p.y());
-        ui->hubSettings->show();
-    });
+    if (m_embedded) {
+        // 嵌入右侧显示区：设置面板改为页内浮层，不再使用 Qt::Popup 独立弹窗
+        if (QVBoxLayout *rootLayout = qobject_cast<QVBoxLayout *>(layout())) {
+            rootLayout->removeWidget(ui->hubSettings);
+        }
+        ui->hubSettings->setWindowFlags(Qt::Widget);
+        ui->hubSettings->setAttribute(Qt::WA_StyledBackground, true);
+        ui->hubSettings->setFixedWidth(260);
+        ui->hubSettings->hide();
+        connect(ui->btn_hubSettings, &QPushButton::clicked, this, [this]() {
+            if (InPageUi::currentPanel() == ui->hubSettings) {
+                InPageUi::hidePanel();
+                return;
+            }
+            ui->hubSettings->adjustSize();
+            if (!InPageUi::showPanel(ui->hubSettings, true, false)) {
+                ui->hubSettings->show();
+            }
+        });
+    } else {
+        ui->hubSettings->setWindowFlags(Qt::Popup);
+        ui->hubSettings->setAttribute(Qt::WA_StyledBackground, true);
+        ui->hubSettings->setFixedWidth(260);
+        ui->hubSettings->hide();
+        connect(ui->btn_hubSettings, &QPushButton::clicked, this, [this]() {
+            ui->hubSettings->adjustSize();
+            const QPoint p = ui->btn_hubSettings->mapToGlobal(QPoint(0, ui->btn_hubSettings->height() + 6));
+            ui->hubSettings->move(p.x() + ui->btn_hubSettings->width() - ui->hubSettings->width(), p.y());
+            ui->hubSettings->show();
+        });
+    }
 
     m_viewDowload = new view(this);
     m_viewDowload->m_delegate->setCardSize(136, 162);
@@ -148,7 +171,7 @@ OnlineClient::OnlineClient(QWidget *parent) :
 
     connect(dApp,&Application::sigSetDownloadIng,ui->btn_download,&QPushButton::setEnabled);
     connect(dApp,&Application::sigDownloadError,this,[=]{
-        QMessageBox::information(nullptr, tr("Error"), tr("Downlaod Error!"));
+        InPageUi::error(tr("Error"), tr("Downlaod Error!"));
     });
 
      m_downloadManger = new DownloadManager();
@@ -177,11 +200,18 @@ OnlineClient::OnlineClient(QWidget *parent) :
      }
      connect(btnUpload, &QPushButton::clicked, this, [this]() {
          // 走 Cloudflare 代理的 HTTPS 域名（443），不再用明文 26669 端口。
+         if (InPageUi::isAttached()) {
+             // 嵌入右侧显示区：上传表单以页内浮层面板显示
+             InPageUi::showPanel(new UploadDialog("download1.fantacy.online", 443, nullptr, true), true, true);
+             return;
+         }
          UploadDialog dlg("download1.fantacy.online", 443, this);
          dlg.exec();
      });
 #endif
-    FramelessWindowHelper::install(this, windowTitle());
+    if (!m_embedded) {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 OnlineClient::~OnlineClient()

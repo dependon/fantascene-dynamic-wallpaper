@@ -22,6 +22,9 @@
 #define SETTINGWINDOW_H
 
 #include <QWidget>
+#include <QHash>
+#include <QList>
+#include <QPointer>
 #include "application.h"
 #include <QFileDialog>
 #include <QWindow>
@@ -39,6 +42,11 @@
 
 class QSystemTrayIcon;
 class QMenu;
+class QStackedWidget;
+class QScrollArea;
+class QPushButton;
+class OtherSetDialog;
+class HelpDialog;
 class historyWidget;
 class QThread;
 class MoreSetting;
@@ -56,8 +64,27 @@ class settingWindow : public QWidget
     Q_OBJECT
 
 public:
+    /** @brief 右侧显示区页面：主页与各侧栏入口 */
+    enum class Page {
+        Home = 0,
+        Local,
+        History,
+        Online,
+        Download,
+        OtherTools,
+        Plugin,
+        MoreSettings,
+        Help
+    };
+
     explicit settingWindow(QWidget *parent = nullptr, QWidget *mainWindow = nullptr);
     ~settingWindow();
+
+    /**
+     * @brief 切换右侧显示区页面（不再弹出独立窗口）
+     * @param page 目标页面；对非主页重复调用当前页会返回主页
+     */
+    void showPage(Page page);
 
     void readSettings();
 
@@ -223,6 +250,13 @@ private:
 
     void updateSourceInfo();
 
+    // ---- 右侧显示区页面栈 ----
+    void setupPageContainer();                                   // 构建返回栏 + 页面栈
+    QWidget *ensurePage(Page page);                              // 懒加载页面并加入栈
+    QWidget *wrapPage(QWidget *content, const QSize &naturalSize); // 页面外包裹滚动容器
+    QPushButton *navButtonForPage(Page page) const;              // 页面 -> 侧栏按钮
+    void applyPageWindowSize();                                  // 按当前页面调整主窗口尺寸
+
     // ---- 开机自启动条目管理（XDG autostart）----
     QString autoStartEntryPath() const;      // ~/.config/autostart/ 下的副本
     QString installedDesktopPath() const;    // 系统安装的源 desktop 文件
@@ -231,6 +265,17 @@ private:
     bool writeAutoStartEntry(QString *error = nullptr); // 以安装版本覆写副本（可选返回错误信息）
     DownloadWidget * m_downloadWidget{nullptr};
     OnlineClient * m_onlineWidget{nullptr};
+    OtherSetDialog *m_otherSet{nullptr};
+    HelpDialog *m_helpDialog{nullptr};
+
+    QStackedWidget *m_pageStack{nullptr};
+    QWidget *m_homePage{nullptr};
+    QWidget *m_backBar{nullptr};
+    QPushButton *m_backBtn{nullptr};
+    QList<QPushButton *> m_navButtons;
+    QHash<int, QWidget *> m_pageWraps;
+    QHash<int, QWidget *> m_pageContents;
+    QPointer<QWidget> m_inPageLayer;
 };
 
 

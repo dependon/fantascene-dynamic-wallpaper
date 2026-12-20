@@ -15,10 +15,12 @@
 #include "application.h"
 #include "inimanager.h"
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 
-wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
+wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::wallpaperEnginePlugin)
+    ui(new Ui::wallpaperEnginePlugin),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -35,8 +37,15 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     ui->setBtn->setIcon(QIcon(":/icons/check-white.svg"));
     ui->setBtn->setIconSize(QSize(15, 15));
     ui->viewContainer->hide();
-    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::close);
-    connect(ui->cancelBtn, &QPushButton::clicked, this, &QWidget::close);
+    const auto closeAction = [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            close();
+        }
+    };
+    connect(ui->btnClose, &QPushButton::clicked, this, closeAction);
+    connect(ui->cancelBtn, &QPushButton::clicked, this, closeAction);
 
     m_view = new view(this);
     m_view->setCompactMode(true);
@@ -58,7 +67,12 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent) :
     }
     ui->enginePath->setText(path);
     refresh(path);
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，关闭按钮改为返回
+        ui->btnClose->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 /**
@@ -204,7 +218,7 @@ void wallpaperEnginePlugin::on_setEnginePath_clicked()
     }
     else if (!path.isEmpty())
     {
-       QMessageBox::information(nullptr, tr("Error"), tr("Not containing the word steam!"));
+       InPageUi::warning(tr("Error"), tr("Not containing the word steam!"));
     }
 }
 
@@ -221,6 +235,6 @@ void wallpaperEnginePlugin::on_setBtn_clicked()
     }
     else
     {
-       QMessageBox::information(nullptr, tr("Error"), tr("Not containing the word steam!"));
+       InPageUi::warning(tr("Error"), tr("Not containing the word steam!"));
     }
 }

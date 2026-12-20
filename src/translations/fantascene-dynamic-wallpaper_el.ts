@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Η επιλογή χρώματος χρησιμοποιεί το QColorDialog του συστήματος· οι αλλαγές αποθηκεύονται αυτόματα στο κλείσιμο</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>Οι αλλαγές αποθηκεύονται αυτόματα κατά το κλείσιμο</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ md5: %3
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Κλείσιμο της εφαρμογής;</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Πίσω</translation>
     </message>
 </context>
 <context>

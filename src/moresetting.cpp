@@ -22,6 +22,7 @@
 #include "ui_moresetting.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 
 #include <QTimer>
 #include <QDBusInterface>
@@ -30,9 +31,10 @@
 #include <QIcon>
 #include <QFileDialog>
 #include "ini/inimanager.h"
-MoreSetting::MoreSetting(QWidget *parent) :
+MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::MoreSetting)
+    ui(new Ui::MoreSetting),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -63,7 +65,13 @@ MoreSetting::MoreSetting(QWidget *parent) :
     ui->setWorkPaper->setIconSize(QSize(15, 15));
     ui->setWorkPaper_2->setIconSize(QSize(15, 15));
 
-    connect(ui->moreClose, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->moreClose, &QPushButton::clicked, this, [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            close();
+        }
+    });
     connect(ui->desktop_transparency, &QSlider::valueChanged, this, [this](int v) {
         ui->label_desktopValue->setText(QString::number(v) + "%");
     });
@@ -114,7 +122,12 @@ MoreSetting::MoreSetting(QWidget *parent) :
     m_languageMap["el"] = u8"Ελληνική γλώσσα";
 
     setLanguageCombox();
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，右上角关闭按钮改为返回
+        ui->moreClose->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 MoreSetting::~MoreSetting()
@@ -274,7 +287,7 @@ void MoreSetting::on_okBtn_clicked()
     }
 
     if (dApp->m_moreData.fontColor != ui->fontBox->currentText()) {
-        QMessageBox::information(this, tr("Tips"), tr("The text color change will take effect after restarting this software!"));
+        InPageUi::info(tr("Tips"), tr("The text color change will take effect after restarting this software!"));
     }
     dApp->m_moreData.fontColor = ui->fontBox->currentText();
     dApp->m_moreData.language  = m_languageMap.key(ui->langbox->currentText());
@@ -282,7 +295,7 @@ void MoreSetting::on_okBtn_clicked()
     const int index = ui->themeBox->currentIndex();
     const QString theme = (index == 1) ? QStringLiteral("white") : QStringLiteral("dark");
     if (dApp->m_moreData.theme != theme) {
-        QMessageBox::information(this, tr("Tips"), tr("The theme change will take effect after restarting this software!"));
+        InPageUi::info(tr("Tips"), tr("The theme change will take effect after restarting this software!"));
     }
     dApp->m_moreData.theme = theme;
     dApp->m_moreData.defaultPath1 = ui->DefaultPath1Edit->text();
@@ -300,7 +313,11 @@ void MoreSetting::on_okBtn_clicked()
     VideoWidgetType type = VideoWidgetType(ui->comboxVideoPlugin->currentIndex());
     dApp->sigSetMeidaType(type);
 
-    close();
+    if (m_embedded) {
+        Q_EMIT backRequested();
+    } else {
+        close();
+    }
 }
 
 /**
@@ -308,7 +325,11 @@ void MoreSetting::on_okBtn_clicked()
  */
 void MoreSetting::on_cancelBtn_clicked()
 {
-    close();
+    if (m_embedded) {
+        Q_EMIT backRequested();
+    } else {
+        close();
+    }
 }
 
 /**

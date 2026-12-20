@@ -6,9 +6,10 @@
 #include "utils/customtitlebar.h"
 #include <QIcon>
 
-PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
+PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent, bool embedded) :
     QDialog(parent),
-    ui(new Ui::PlaylistSettingDialog)
+    ui(new Ui::PlaylistSettingDialog),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -32,7 +33,9 @@ PlaylistSettingDialog::PlaylistSettingDialog(QWidget *parent) :
     int timer = dApp->m_PlaylistTimer > 0 ? dApp->m_PlaylistTimer : 600;
     ui->timeEdit->setText(QString::number(timer));
     refreshState();
-    FramelessWindowHelper::install(this, windowTitle());
+    if (!m_embedded) {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 PlaylistSettingDialog::~PlaylistSettingDialog()

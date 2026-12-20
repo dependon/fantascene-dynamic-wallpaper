@@ -47,9 +47,14 @@ class wallpaperEnginePlugin : public QWidget
     Q_OBJECT
 
 public:
-    explicit wallpaperEnginePlugin(QWidget *parent = nullptr);
+    explicit wallpaperEnginePlugin(QWidget *parent = nullptr, bool embedded = false);
     ~wallpaperEnginePlugin();
 
+Q_SIGNALS:
+    /** @brief 嵌入右侧显示区时请求返回主页 */
+    void backRequested();
+
+public:
     void FindFile(const QString &_filePath);
     void readJson(const QString &path);
     void showView();
@@ -68,7 +73,7 @@ private:
     QMap <QString, wallpaperEengineData> m_map;
 
     view *m_view{nullptr};
-
+    bool m_embedded{false};
 };
 
 #endif // WALLPAPERENGINEPLUGIN_H

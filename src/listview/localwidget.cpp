@@ -24,9 +24,10 @@ const QStringList filetypes {
     "mp3", "ogg", "wav", "wma", "m4a", "aac", "ac3", "ape", "flac", "ra", "mka", "dts", "opus","html","htm"
 };
 
-LocalWidget::LocalWidget(QWidget *parent) :
+LocalWidget::LocalWidget(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::LocalWidget)
+    ui(new Ui::LocalWidget),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -73,15 +74,32 @@ LocalWidget::LocalWidget(QWidget *parent) :
             ui->label_selected->setText(QString(tr("已应用：")) + QFileInfo(path).completeBaseName());
         }
     });
-    connect(ui->btnCancel, &QPushButton::clicked, this, &QWidget::hide);
-    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::hide);
+    connect(ui->btnCancel, &QPushButton::clicked, this, [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            hide();
+        }
+    });
+    connect(ui->btnClose, &QPushButton::clicked, this, [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            hide();
+        }
+    });
     connect(m_viewLocal, &view::sigClickedChange, this, [this](const QString &path) {
         ui->label_selected->setText(QString(tr("已选：")) + QFileInfo(path).completeBaseName());
     });
 
     QString str=tr("Please place the local video on:");
     ui->label->setText(str+m_strLocalPATH);
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，关闭按钮改为返回
+        ui->btnClose->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 /**

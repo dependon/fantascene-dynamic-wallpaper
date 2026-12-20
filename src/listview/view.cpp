@@ -15,6 +15,7 @@
 #include <QScrollBar>
 #include <QMessageBox>
 #include "application.h"
+#include "utils/inpageui.h"
 
 const int ITEM_SPACING = 4;
 const int BASE_HEIGHT = 100;
@@ -293,14 +294,14 @@ void view::onDoubleClicked(const QModelIndex &index)
             dApp->saveSetting();
         }
         else {
-            if (QMessageBox::Yes == QMessageBox::information(NULL, tr("Delete!!"), tr("The file does not exist. Do you want to delete it"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes)) {
+            if (InPageUi::confirm(tr("Delete!!"), tr("The file does not exist. Do you want to delete it"))) {
                 if (m_allItemInfo.size() > currentIndex().row() && currentIndex().row() >= 0) {
                     QString path = m_allItemInfo[currentIndex().row()].path;
                     dApp->removeLocalPaths(QStringList(path));
                     m_allItemInfo.removeAt(currentIndex().row());
                     refresh();
                 } else if (currentIndex().row() < 0 && m_allItemInfo.size() > 0) {
-                    if (QMessageBox::Yes == QMessageBox::information(NULL, tr("Delete!!"), tr("Delete all history imports ?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes)) {
+                    if (InPageUi::confirm(tr("Delete!!"), tr("Delete all history imports ?"))) {
                         m_allItemInfo.clear();
                         dApp->clearLocalPaths();
                         refresh();

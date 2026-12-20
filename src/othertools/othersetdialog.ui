@@ -2109,7 +2109,7 @@
      <item>
       <widget class="QLabel" name="label_footerHint">
        <property name="text">
-        <string>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</string>
+        <string>修改后点击关闭自动保存</string>
        </property>
        <property name="role" stdset="0">
         <string notr="true">hint</string>

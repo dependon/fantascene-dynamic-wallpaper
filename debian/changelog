@@ -1,3 +1,20 @@
+fantascene-dynamic-wallpaper (2.1.7-14) unstable; urgency=medium
+
+  * Render every former pop-up page inside the right-hand display area:
+    - replace the right content area with a home page plus a QStackedWidget
+      and an in-page back bar; sidebar entries no longer open separate windows
+    - embed local wallpapers, history/playlist, Spark-Hub, download channels,
+      other display tools, Wallpaper Engine plugin, advanced settings and help
+      as in-page pages, with the window resizing per page and a back action
+    - embed all confirmation, prompt, toast and colour-picker dialogs in-page
+      via a shared InPageUi layer (cards and toasts, Esc/Enter shortcuts)
+    - show Spark-Hub settings and upload wallpapers as in-page panels, and
+      route the title-bar close button through the in-page confirm card
+    - add translations for the new back label in all languages and update QSS
+      for both light and dark themes
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 00:20:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-13) unstable; urgency=medium
 
   * Complete translations for all languages:

@@ -1047,8 +1047,8 @@
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2112"/>
-        <source>颜色选择沿用系统 QColorDialog；修改后点击关闭自动保存</source>
-        <translation>Chọn màu dùng QColorDialog của hệ thống; thay đổi được tự lưu khi đóng</translation>
+        <source>修改后点击关闭自动保存</source>
+        <translation>Các thay đổi được tự động lưu khi đóng</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2141"/>
@@ -2013,6 +2013,11 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
         <location filename="../settingwindow.cpp" line="1944"/>
         <source>Close the App ?</source>
         <translation>Đóng ứng dụng?</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.cpp" line="1"/>
+        <source>返回</source>
+        <translation>Quay lại</translation>
     </message>
 </context>
 <context>

@@ -33,9 +33,14 @@ class MoreSetting : public QWidget
     Q_OBJECT
 
 public:
-    explicit MoreSetting(QWidget *parent = nullptr);
+    explicit MoreSetting(QWidget *parent = nullptr, bool embedded = false);
     ~MoreSetting();
 
+Q_SIGNALS:
+    /** @brief 嵌入右侧显示区时请求返回主页 */
+    void backRequested();
+
+public:
     void setData(const MoreSetData &data);
 
     void setLanguageCombox();
@@ -66,6 +71,7 @@ private Q_SLOTS:
 private:
     Ui::MoreSetting *ui;
     QMap<QString, QString> m_languageMap;
+    bool m_embedded{false};
 };
 
 #endif // MORESETTING_H

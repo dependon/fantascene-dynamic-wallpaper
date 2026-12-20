@@ -622,3 +622,39 @@ QLabel#tipMainTitle { font-size: 15px; font-weight: 700; color: #18212F; }
 QLabel#tipBody { font-size: 12px; color: #5C6779; }
 QLabel#tipIcon { background-color: #EAF1FF; border-radius: 14px; }
 QFrame#viewContainer { background-color: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; }
+
+/* =====================================================================
+   页内提示 / 确认卡片 / 颜色选择 / 浮层面板（InPageUi）
+   ===================================================================== */
+QPushButton[variant="navItem"]:checked {
+    background-color: #EAF1FF; color: #2E6BFF; font-weight: 600;
+}
+QPushButton[variant="navItem"]:disabled {
+    background: transparent; color: #A9B3C2;
+}
+QPushButton#pageBackBtn { padding: 0 12px 0 6px; font-weight: 600; color: #5C6779; }
+QPushButton#pageBackBtn:hover { color: #2E6BFF; background-color: #EAF1FF; }
+QWidget#pageStack, QWidget#pageWrap, QWidget#homePage, QScrollArea#pageScroll {
+    background: transparent; border: none;
+}
+QWidget#inPageCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8F0;
+    border-radius: 14px;
+}
+QLabel#inPageCardTitle { font-size: 15px; font-weight: 700; color: #18212F; }
+QLabel#inPageCardText { font-size: 13px; color: #5C6779; }
+QLineEdit#inPageHexEdit { min-height: 34px; max-height: 34px; }
+QWidget#inPageToast {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8F0;
+    border-radius: 10px;
+}
+QLabel#inPageToastTitle { font-size: 13px; font-weight: 700; color: #18212F; }
+QLabel#inPageToastText { font-size: 12px; color: #5C6779; }
+QPushButton#inPageToastClose {
+    background: transparent; border: none; padding: 0;
+    min-width: 22px; max-width: 22px; min-height: 22px; max-height: 22px;
+    color: #909AA9; font-size: 16px; font-weight: 400; border-radius: 6px;
+}
+QPushButton#inPageToastClose:hover { background-color: #EFF3F9; color: #18212F; }

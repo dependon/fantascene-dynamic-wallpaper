@@ -3,6 +3,7 @@
 #include "view.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 #include "playlistsettingdialog.h"
 #include "db/dbmanager.h"
 #include <QFileDialog>
@@ -12,9 +13,10 @@
 #include <QIcon>
 #include <QResizeEvent>
 
-historyWidget::historyWidget(QWidget *parent) :
+historyWidget::historyWidget(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::historyWidget)
+    ui(new Ui::historyWidget),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -79,10 +81,21 @@ historyWidget::historyWidget(QWidget *parent) :
     ui->lbl_Path->setWordWrap(false);
     ui->lbl_thumbPath->setWordWrap(false);
 
-    connect(ui->btnClose, &QPushButton::clicked, this, &QWidget::hide);
+    connect(ui->btnClose, &QPushButton::clicked, this, [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            hide();
+        }
+    });
     updateCounts();
 
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，关闭按钮改为返回
+        ui->btnClose->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 historyWidget::~historyWidget()
@@ -136,7 +149,7 @@ void historyWidget::on_delWallPaper_clicked()
         m_viewHistory->m_allItemInfo.removeAt(m_viewHistory->currentIndex().row());
         m_viewHistory->refresh();
     }  else if (m_viewHistory->currentIndex().row() < 0 && m_viewHistory->m_allItemInfo.size() > 0) {
-        if (QMessageBox::Yes == QMessageBox::information(nullptr, tr("Delete!!"), tr("Delete all history imports ?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes)) {
+        if (InPageUi::confirm(tr("Delete!!"), tr("Delete all history imports ?"))) {
             m_viewHistory->m_allItemInfo.clear();
             dApp->clearLocalPaths();
             m_viewHistory->refresh();
@@ -192,6 +205,14 @@ void historyWidget::on_addPlaylistBtn_clicked()
  */
 void historyWidget::on_moreSetting_clicked()
 {
+    if (m_embedded && InPageUi::isAttached()) {
+        // 循环播放设置不弹出独立窗口，在右侧显示区中央以浮层面板显示
+        if (!m_playlistDlg) {
+            m_playlistDlg = new PlaylistSettingDialog(nullptr, true);
+        }
+        InPageUi::showPanel(m_playlistDlg, true, false);
+        return;
+    }
     PlaylistSettingDialog a;
     a.exec();
 }
@@ -218,7 +239,7 @@ void historyWidget::on_deletePlaylist_clicked()
         m_viewPlayList->m_allItemInfo.removeAt(m_viewPlayList->currentIndex().row());
         m_viewPlayList->refresh();
     } else if (m_viewPlayList->currentIndex().row() < 0 && m_viewPlayList->m_allItemInfo.size() > 0) {
-        if (QMessageBox::Yes == QMessageBox::information(nullptr, tr("Delete!!"), tr("Delete all playback ?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes)) {
+        if (InPageUi::confirm(tr("Delete!!"), tr("Delete all playback ?"))) {
             m_viewPlayList->m_allItemInfo.clear();
             dApp->clearPlayListPaths();
             m_viewPlayList->refresh();

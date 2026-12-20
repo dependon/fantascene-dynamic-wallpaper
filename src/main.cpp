@@ -25,6 +25,7 @@
 #include "wallpaper.h"
 #include "dbuswallpaperservice.h"
 #include "settingwindow.h"
+#include "utils/inpageui.h"
 #include "utils/customtitlebar.h"
 #ifdef HAVE_LAYER_SHELL_QT
 #include "utils/wayland_utils.h"
@@ -46,6 +47,7 @@
 #include <QScreen>
 #include <QTextStream>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QTimer>
 
 
@@ -229,14 +231,23 @@ int main(int argc, char *argv[])
     mainwindw->setCentralWidget(window);
     mainwindw->setWindowTitle(QObject::tr("星火壁纸"));
     mainwindw->setWindowIcon(QIcon(":/install/wallpaper.png"));
-    FramelessWindowHelper::installOnMainWindow(mainwindw, mainwindw->windowTitle());
+    CustomTitleBar *mainTitleBar = FramelessWindowHelper::installOnMainWindow(mainwindw, mainwindw->windowTitle());
+    // 自绘标题栏的关闭按钮改为触发页内确认卡片（不再直接退出）
+    if (mainTitleBar) {
+        if (QPushButton *titleClose = mainTitleBar->findChild<QPushButton *>(QStringLiteral("titleCloseBtn"))) {
+            titleClose->disconnect();
+            QObject::connect(titleClose, &QPushButton::clicked, window, [window]() {
+                QMetaObject::invokeMethod(window, "on_closeBtn_clicked", Qt::DirectConnection);
+            });
+        }
+    }
     mainwindw->move(QGuiApplication::primaryScreen()->geometry().center() - mainwindw->rect().center());
 
     if (layerShellUnavailable) {
         QTimer::singleShot(0, mainwindw, [mainwindw]() {
             mainwindw->show();
-            QMessageBox::warning(
-                mainwindw,
+            // 启动提示显示在主窗口右侧显示区内，不再弹出独立消息框
+            InPageUi::warning(
                 QObject::tr("Wayland compositor is not supported"),
                 QObject::tr("The current Wayland compositor does not provide "
                     "zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been "

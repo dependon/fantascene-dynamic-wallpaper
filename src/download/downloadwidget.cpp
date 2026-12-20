@@ -6,9 +6,10 @@
 #include <QScreen>
 #include "utils/customtitlebar.h"
 
-DownloadWidget::DownloadWidget(QWidget *parent) :
+DownloadWidget::DownloadWidget(QWidget *parent, bool embedded) :
     QWidget(parent),
-    ui(new Ui::DownloadWidget)
+    ui(new Ui::DownloadWidget),
+    m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -21,8 +22,15 @@ DownloadWidget::DownloadWidget(QWidget *parent) :
     ui->btnCloseX->setIconSize(QSize(14, 14));
     ui->loadBtn->setIcon(QIcon(":/icons/external-white.svg"));
     ui->loadBtn->setIconSize(QSize(15, 15));
-    connect(ui->btnCloseX, &QPushButton::clicked, this, &QWidget::close);
-    connect(ui->closeBtn, &QPushButton::clicked, this, &QWidget::close);
+    const auto closeAction = [this]() {
+        if (m_embedded) {
+            Q_EMIT backRequested();
+        } else {
+            close();
+        }
+    };
+    connect(ui->btnCloseX, &QPushButton::clicked, this, closeAction);
+    connect(ui->closeBtn, &QPushButton::clicked, this, closeAction);
 
     ui->comboBox->addItem("https://livewallp.com/");
     ui->comboBox->addItem("https://zhutix.com/animated/");
@@ -45,7 +53,12 @@ DownloadWidget::DownloadWidget(QWidget *parent) :
         ui->comboBox->setCurrentIndex(0);
     }
     setWindowTitle(tr("下载渠道"));
-    FramelessWindowHelper::install(this, windowTitle());
+    if (m_embedded) {
+        // 嵌入右侧显示区：不再安装独立窗口标题栏，右上角关闭按钮改为返回
+        ui->btnCloseX->hide();
+    } else {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
 }
 
 DownloadWidget::~DownloadWidget()

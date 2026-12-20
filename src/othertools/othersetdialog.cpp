@@ -3,6 +3,7 @@
 #include "ini/inimanager.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
+#include "utils/inpageui.h"
 #include <QColorDialog>
 #include <QIcon>
 #include <QLabel>
@@ -25,9 +26,10 @@ static QColor otherIniColor(const QString &key, const QColor &def)
     return def;
 }
 
-OtherSetDialog::OtherSetDialog(QWidget *parent)
+OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     : QDialog(parent)
     , ui(new Ui::OtherSetDialog)
+    , m_embedded(embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
@@ -145,7 +147,21 @@ OtherSetDialog::OtherSetDialog(QWidget *parent)
     connect(ui->trSlider_network, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     refreshColorUi();
     updateTransparencyLabels();
-    FramelessWindowHelper::install(this, windowTitle());
+    if (!m_embedded) {
+        FramelessWindowHelper::install(this, windowTitle());
+    }
+}
+
+/**
+ * @brief 嵌入模式下按 Esc 返回主页而不是隐藏页面
+ */
+void OtherSetDialog::reject()
+{
+    if (m_embedded) {
+        Q_EMIT backRequested();
+        return;
+    }
+    QDialog::reject();
 }
 
 /**
@@ -199,6 +215,10 @@ OtherSetDialog::~OtherSetDialog()
  */
 void OtherSetDialog::on_closeBtn_clicked()
 {
+    if (m_embedded) {
+        Q_EMIT backRequested();
+        return;
+    }
     this->close();
 }
 
@@ -262,7 +282,7 @@ void OtherSetDialog::on_checkBoxTimeVisible_toggled(bool checked)
  */
 void OtherSetDialog::on_selectBtn_clicked()
 {
-    QColor color = QColorDialog::getColor(otherIniColor("TimeDisplay/Color", QColor(170,255,255)));
+    QColor color = InPageUi::pickColor(otherIniColor("TimeDisplay/Color", QColor(170,255,255)), false);
     int sliderValue = ui->trSlider->value();
     if (color.isValid())
     {
@@ -357,7 +377,7 @@ void OtherSetDialog::on_y_memory_editingFinished()
  */
 void OtherSetDialog::on_selectBtn_memory_clicked()
 {
-    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color", QColor(170,255,255)));
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color", QColor(170,255,255)), false);
     int sliderValue = ui->trSlider_memory->value();
     if (color.isValid())
     {
@@ -437,7 +457,7 @@ void OtherSetDialog::on_trSlider_cpu_sliderReleased()
  */
 void OtherSetDialog::on_selectBtn_cpu_clicked()
 {
-    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color", QColor(170,255,255)));
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color", QColor(170,255,255)), false);
     int sliderValue = ui->trSlider_cpu->value();
     if (color.isValid())
     {
@@ -494,9 +514,7 @@ void OtherSetDialog::on_height_memory_editingFinished()
 void OtherSetDialog::on_selectBtn_memory_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
-
-    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)), nullptr, "Select Color", options);
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Font",color);
@@ -512,9 +530,7 @@ void OtherSetDialog::on_selectBtn_memory_2_clicked()
 void OtherSetDialog::on_selectBtn_memory_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
-
-    QColor color = QColorDialog::getColor(otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)), nullptr, "Select Color", options);
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Background",color);
@@ -530,9 +546,7 @@ void OtherSetDialog::on_selectBtn_memory_3_clicked()
 void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
-
-    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)), nullptr, "Select Color", options);
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Font",color);
@@ -548,9 +562,7 @@ void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColorDialog::ColorDialogOptions options = QColorDialog::ShowAlphaChannel;
-
-    QColor color = QColorDialog::getColor(otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)), nullptr, "Select Color", options);
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Background",color);
@@ -597,7 +609,7 @@ void OtherSetDialog::on_y_network_editingFinished()
  */
 void OtherSetDialog::on_selectBtn_networkUp_clicked()
 {
-    QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Up", QColor(170,255,255)));
+    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Up", QColor(170,255,255)), false);
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {
@@ -613,7 +625,7 @@ void OtherSetDialog::on_selectBtn_networkUp_clicked()
  */
 void OtherSetDialog::on_selectBtn_networkDown_clicked()
 {
-    QColor color = QColorDialog::getColor(otherIniColor("NetworkDisplay/Color_Down", QColor(170,255,255)));
+    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Down", QColor(170,255,255)), false);
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {

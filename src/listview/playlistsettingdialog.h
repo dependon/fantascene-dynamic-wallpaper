@@ -32,7 +32,7 @@ class PlaylistSettingDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit PlaylistSettingDialog(QWidget *parent = nullptr);
+    explicit PlaylistSettingDialog(QWidget *parent = nullptr, bool embedded = false);
     ~PlaylistSettingDialog();
 protected:
     void changeEvent(QEvent *event) override;
@@ -45,6 +45,7 @@ private:
     void refreshState();
 
     Ui::PlaylistSettingDialog *ui;
+    bool m_embedded{false};
 };
 
 #endif // PLAYLISTSETTINGDIALOG_H

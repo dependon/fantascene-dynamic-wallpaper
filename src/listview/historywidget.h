@@ -23,6 +23,7 @@
 
 #include <QWidget>
 class view;
+class PlaylistSettingDialog;
 namespace Ui {
 class historyWidget;
 }
@@ -32,8 +33,12 @@ class historyWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit historyWidget(QWidget *parent = nullptr);
+    explicit historyWidget(QWidget *parent = nullptr, bool embedded = false);
     ~historyWidget();
+
+Q_SIGNALS:
+    /** @brief 嵌入右侧显示区时请求返回主页 */
+    void backRequested();
 protected:
     void showEvent(QShowEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
@@ -70,6 +75,8 @@ private:
     QString m_fullThumb;
     view *m_viewHistory{nullptr};
     view *m_viewPlayList{nullptr};
+    PlaylistSettingDialog *m_playlistDlg{nullptr};
+    bool m_embedded{false};
 };
 
 #endif // HISTORYWIDGET_H

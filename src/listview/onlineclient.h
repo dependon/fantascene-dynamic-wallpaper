@@ -23,7 +23,7 @@ class OnlineClient : public QWidget
     Q_OBJECT
 
 public:
-    explicit OnlineClient(QWidget *parent = nullptr);
+    explicit OnlineClient(QWidget *parent = nullptr, bool embedded = false);
     ~OnlineClient();
 
      bool downloadFileWithCurl(const QString &url, const QString &outputFilePath,const QString& extraPath = "");
@@ -82,6 +82,7 @@ private:
     DownloadManager * m_downloadManger{nullptr};
 
     DownloadInfo m_downlaodData;
+    bool m_embedded{false};
 };
 
 #endif // ONLINECLIENT_H
