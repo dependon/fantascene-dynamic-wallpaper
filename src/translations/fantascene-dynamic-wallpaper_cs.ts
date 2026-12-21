@@ -395,6 +395,16 @@
         <source>New Txt Files</source>
         <translation>Nový TXT</translation>
     </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Unable to open this file</source>
+        <translation>Soubor nelze otevřít</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
 </context>
 <context>
     <name>LocalWidget</name>
@@ -2098,6 +2108,169 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
         <location filename="../listview/wallpaperengineplugin.cpp" line="224"/>
         <source>Not containing the word steam!</source>
         <translation>Neobsahuje slovo „steam“!</translation>
+    </message>
+</context>
+<context>
+    <name>InPageFilePicker</name>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select wallpaper file</source>
+        <translation>Vybrat soubor s tapetou</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Import videos</source>
+        <translation>Importovat videa</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select thumbnail</source>
+        <translation>Vybrat miniaturu</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select video file</source>
+        <translation>Vybrat videosoubor</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Wallpaper Engine directory</source>
+        <translation>Vybrat složku Wallpaper Engine</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select application</source>
+        <translation>Vybrat aplikaci</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Open</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select</source>
+        <translation>Vybrat</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select this folder</source>
+        <translation>Vybrat tuto složku</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Up</source>
+        <translation>Nahoru</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Home</source>
+        <translation>Domů</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Videos</source>
+        <translation>Videa</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Images</source>
+        <translation>Obrázky</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Download</source>
+        <translation>Stáhnout</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Desktop</source>
+        <translation>Plocha</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Root</source>
+        <translation>Kořen</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Application directory</source>
+        <translation>Složka aplikací</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Applications</source>
+        <translation>Aplikace</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Name</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Size</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Modified</source>
+        <translation>Změněno</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>All files</source>
+        <translation>Všechny soubory</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Selected %1 files</source>
+        <translation>Vybráno %1 souborů</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Current selection: %1</source>
+        <translation>Aktuální výběr: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Please select a file</source>
+        <translation>Vyberte soubor</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Path does not exist or permission denied</source>
+        <translation>Cesta neexistuje nebo chybí oprávnění</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Got it</source>
+        <translation>Rozumím</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>File Name</source>
+        <translation>Název souboru</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Refresh</source>
+        <translation>Aktualizovat</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Path</source>
+        <translation>Vybrat cestu</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Files</source>
+        <translation>Soubory</translation>
     </message>
 </context>
 </TS>

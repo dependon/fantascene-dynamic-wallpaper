@@ -395,6 +395,16 @@
         <source>New Txt Files</source>
         <translation>Uus TXT</translation>
     </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Unable to open this file</source>
+        <translation>Seda faili ei saa avada</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
 </context>
 <context>
     <name>LocalWidget</name>
@@ -2098,6 +2108,169 @@ Sisu on ülevaatamise järjekorras ja avaldatakse alles pärast kinnitamist.</tr
         <location filename="../listview/wallpaperengineplugin.cpp" line="224"/>
         <source>Not containing the word steam!</source>
         <translation>Ei sisalda sõna „steam”!</translation>
+    </message>
+</context>
+<context>
+    <name>InPageFilePicker</name>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select wallpaper file</source>
+        <translation>Vali taustapildi fail</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Import videos</source>
+        <translation>Impordi videod</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select thumbnail</source>
+        <translation>Vali pisipilt</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select video file</source>
+        <translation>Vali videofail</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Wallpaper Engine directory</source>
+        <translation>Vali Wallpaper Engine'i kaust</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select application</source>
+        <translation>Vali rakendus</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Open</source>
+        <translation>Ava</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select</source>
+        <translation>Vali</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select this folder</source>
+        <translation>Vali see kaust</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Cancel</source>
+        <translation>Tühista</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Up</source>
+        <translation>Üles</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Home</source>
+        <translation>Avaleht</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Videos</source>
+        <translation>Videod</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Images</source>
+        <translation>Pildid</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Download</source>
+        <translation>Laadi alla</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Desktop</source>
+        <translation>Töölaud</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Root</source>
+        <translation>Juur</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Application directory</source>
+        <translation>Rakenduste kaust</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Applications</source>
+        <translation>Rakendused</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Size</source>
+        <translation>Suurus</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Modified</source>
+        <translation>Muudetud</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>All files</source>
+        <translation>Kõik failid</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Selected %1 files</source>
+        <translation>Valitud %1 faili</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Current selection: %1</source>
+        <translation>Praegune valik: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Please select a file</source>
+        <translation>Valige fail</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Path does not exist or permission denied</source>
+        <translation>Teed ei ole või puudub luba</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Got it</source>
+        <translation>Sain aru</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>File Name</source>
+        <translation>Faili nimi</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Refresh</source>
+        <translation>Värskenda</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Path</source>
+        <translation>Vali asukoht</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Files</source>
+        <translation>Failid</translation>
     </message>
 </context>
 </TS>

@@ -728,7 +728,10 @@ void settingWindow::on_pathBtn_clicked()
     {
         Q_EMIT dApp->setMpvpause();
         dApp->m_isNoMpvPause = false;
-        path = QFileDialog::getOpenFileUrl().toLocalFile();
+        InPageUi::FileRequest req;
+        req.preset = InPageUi::FileRequest::Preset::WallpaperVideo;
+        req.startDir = ui->pathEdit->text();
+        path = InPageUi::pickFile(this, req);
 
         Q_EMIT dApp->setMpvPlay();
         dApp->m_isNoMpvPause = true;
@@ -1862,7 +1865,10 @@ void settingWindow::on_pathBtn2_clicked()
     {
         Q_EMIT dApp->setMpvpause();
         dApp->m_isNoMpvPause = false;
-        path = QFileDialog::getOpenFileUrl().toLocalFile();
+        InPageUi::FileRequest req;
+        req.preset = InPageUi::FileRequest::Preset::WallpaperVideo;
+        req.startDir = ui->pathEdit2->text();
+        path = InPageUi::pickFile(this, req);
 
         Q_EMIT dApp->setMpvPlay();
         dApp->m_isNoMpvPause = true;

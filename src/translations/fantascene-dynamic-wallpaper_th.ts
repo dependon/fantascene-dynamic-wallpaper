@@ -395,6 +395,16 @@
         <source>New Txt Files</source>
         <translation>TXT ใหม่</translation>
     </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Unable to open this file</source>
+        <translation>ไม่สามารถเปิดไฟล์นี้ได้</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
 </context>
 <context>
     <name>LocalWidget</name>
@@ -2098,6 +2108,169 @@ md5: %3
         <location filename="../listview/wallpaperengineplugin.cpp" line="224"/>
         <source>Not containing the word steam!</source>
         <translation>ไม่มีคำว่า „steam”!</translation>
+    </message>
+</context>
+<context>
+    <name>InPageFilePicker</name>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select wallpaper file</source>
+        <translation>เลือกไฟล์วอลเปเปอร์</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Import videos</source>
+        <translation>นำเข้าวิดีโอ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select thumbnail</source>
+        <translation>เลือกรูปขนาดย่อ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select video file</source>
+        <translation>เลือกไฟล์วิดีโอ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Wallpaper Engine directory</source>
+        <translation>เลือกโฟลเดอร์ Wallpaper Engine</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select application</source>
+        <translation>เลือกแอปพลิเคชัน</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Open</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select</source>
+        <translation>เลือก</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select this folder</source>
+        <translation>เลือกโฟลเดอร์นี้</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Up</source>
+        <translation>ขึ้นไป</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Home</source>
+        <translation>หน้าหลัก</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Videos</source>
+        <translation>วิดีโอ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Images</source>
+        <translation>รูปภาพ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Download</source>
+        <translation>ดาวน์โหลด</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Desktop</source>
+        <translation>เดสก์ท็อป</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Root</source>
+        <translation>รูท</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Application directory</source>
+        <translation>โฟลเดอร์แอปพลิเคชัน</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Applications</source>
+        <translation>แอปพลิเคชัน</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Name</source>
+        <translation>ชื่อ</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Size</source>
+        <translation>ขนาด</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Modified</source>
+        <translation>แก้ไขล่าสุด</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>All files</source>
+        <translation>ไฟล์ทั้งหมด</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Selected %1 files</source>
+        <translation>เลือกแล้ว %1 ไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Current selection: %1</source>
+        <translation>การเลือกปัจจุบัน: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Please select a file</source>
+        <translation>กรุณาเลือกไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Path does not exist or permission denied</source>
+        <translation>ไม่มีเส้นทางนี้หรือไม่มีสิทธิ์เข้าถึง</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Got it</source>
+        <translation>เข้าใจแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>File Name</source>
+        <translation>ชื่อไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Refresh</source>
+        <translation>รีเฟรช</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Path</source>
+        <translation>เลือกตำแหน่ง</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Files</source>
+        <translation>ไฟล์</translation>
     </message>
 </context>
 </TS>

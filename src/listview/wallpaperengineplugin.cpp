@@ -212,7 +212,10 @@ wallpaperEnginePlugin::~wallpaperEnginePlugin()
  */
 void wallpaperEnginePlugin::on_setEnginePath_clicked()
 {
-    QString path = QFileDialog::getExistingDirectory();
+    InPageUi::FileRequest req;
+    req.preset = InPageUi::FileRequest::Preset::SteamDirectory;
+    req.startDir = ui->enginePath->text();
+    QString path = InPageUi::pickFiles(this, req).value(0);
     if (!path.isEmpty() && path.toLower().contains("steam")) {
         ui->enginePath->setText(path);
     }

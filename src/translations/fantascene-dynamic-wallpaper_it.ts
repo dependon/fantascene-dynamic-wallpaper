@@ -395,6 +395,16 @@
         <source>New Txt Files</source>
         <translation>Nuovo TXT</translation>
     </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Unable to open this file</source>
+        <translation>Impossibile aprire questo file</translation>
+    </message>
+    <message>
+        <location filename="../desktop/iconview.cpp" line="0"/>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
 </context>
 <context>
     <name>LocalWidget</name>
@@ -2098,6 +2108,169 @@ Il contenuto è in coda di revisione e verrà pubblicato solo dopo l&apos;approv
         <location filename="../listview/wallpaperengineplugin.cpp" line="224"/>
         <source>Not containing the word steam!</source>
         <translation>Non contiene la parola «steam»!</translation>
+    </message>
+</context>
+<context>
+    <name>InPageFilePicker</name>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select wallpaper file</source>
+        <translation>Seleziona file sfondo</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Import videos</source>
+        <translation>Importa video</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select thumbnail</source>
+        <translation>Seleziona miniatura</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select video file</source>
+        <translation>Scegli file video</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Wallpaper Engine directory</source>
+        <translation>Seleziona cartella Wallpaper Engine</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select application</source>
+        <translation>Seleziona applicazione</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Open</source>
+        <translation>Apri</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select</source>
+        <translation>Seleziona</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select this folder</source>
+        <translation>Seleziona questa cartella</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Up</source>
+        <translation>Su</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Home</source>
+        <translation>Cartella personale</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Videos</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Images</source>
+        <translation>Immagini</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Download</source>
+        <translation>Scarica</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Desktop</source>
+        <translation>Scrivania</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Root</source>
+        <translation>Radice</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Application directory</source>
+        <translation>Cartella applicazioni</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Applications</source>
+        <translation>Applicazioni</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Size</source>
+        <translation>Dimensione</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Modified</source>
+        <translation>Modificato</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>All files</source>
+        <translation>Tutti i file</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Selected %1 files</source>
+        <translation>%1 file selezionati</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Current selection: %1</source>
+        <translation>Selezione corrente: %1</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Please select a file</source>
+        <translation>Seleziona un file</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Path does not exist or permission denied</source>
+        <translation>Il percorso non esiste o permesso negato</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Got it</source>
+        <translation>Ho capito</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>File Name</source>
+        <translation>Nome file</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Refresh</source>
+        <translation>Aggiorna</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Select Path</source>
+        <translation>Scegli percorso</translation>
+    </message>
+    <message>
+        <location filename="../utils/inpagefilepicker.cpp" line="0"/>
+        <source>Files</source>
+        <translation>File</translation>
     </message>
 </context>
 </TS>

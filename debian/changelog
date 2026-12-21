@@ -1,3 +1,29 @@
+fantascene-dynamic-wallpaper (2.1.7-16) unstable; urgency=medium
+
+  * Move the remaining file, directory and application pickers, alert cards
+    and desktop confirmations into in-page overlays:
+    - add a host registry and overlay card stack to InPageUi so modal cards
+      stack above panels, only the top card receives input, and Esc, cancel
+      or clicking the backdrop closes just that card and restores the panel
+    - add InPageFileCard, a compact in-page picker with a places sidebar,
+      editable path bar, localized file tree columns, preset filters,
+      multi-select counter, remembered last directory per purpose and
+      inline error hints for invalid paths or unselected items
+    - support single file, multiple files and existing-directory modes plus
+      keyboard operation (Enter to open/confirm, Backspace for parent, Esc
+      to cancel) and shrink the card to fit the available display area
+    - replace all QFileDialog calls in the main window (wallpaper path and
+      second screen, history import and thumbnail, Wallpaper Engine path,
+      upload video, advanced default wallpaper paths) and in the desktop
+      icon view (choose application)
+    - replace the desktop icon view's QMessageBox prompts (properties,
+      delete confirmation, open failure) with in-page alert and confirm cards
+    - add light/dark stylesheet rules and translations for all 29 locales
+  * Fix the desktop icon context menu reopening after an action by removing
+    the duplicated QMenu::exec call
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 09:45:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-15) unstable; urgency=medium
 
   * Make the main window freely resizable instead of fixed-size:

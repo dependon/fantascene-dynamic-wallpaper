@@ -154,6 +154,7 @@ SOURCES += main.cpp \
     utils/clientutils.cpp \
     utils/customtitlebar.cpp \
     utils/inpageui.cpp \
+    utils/inpagefilepicker.cpp \
     utils/desktoputils.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
@@ -205,6 +206,7 @@ HEADERS += \
     utils/clientutils.h \
     utils/customtitlebar.h \
     utils/inpageui.h \
+    utils/inpagefilepicker.h \
     utils/desktoputils.h
 
 RESOURCES += \

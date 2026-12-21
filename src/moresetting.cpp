@@ -79,14 +79,18 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
         ui->label_backValue->setText(QString::number(v) + "%");
     });
     connect(ui->btn_path1, &QPushButton::clicked, this, [this]() {
-        QString path = QFileDialog::getOpenFileName(this, tr("默认壁纸路径"), ui->DefaultPath1Edit->text(),
-                                                    tr("视频 (*.mp4 *.mkv *.webm);;所有文件 (*)"));
+        InPageUi::FileRequest req;
+        req.preset = InPageUi::FileRequest::Preset::WallpaperVideo;
+        req.startDir = ui->DefaultPath1Edit->text();
+        QString path = InPageUi::pickFile(this, req);
         if (!path.isEmpty())
             ui->DefaultPath1Edit->setText(path);
     });
     connect(ui->btn_path2, &QPushButton::clicked, this, [this]() {
-        QString path = QFileDialog::getOpenFileName(this, tr("默认壁纸路径"), ui->DefaultPath2Edit->text(),
-                                                    tr("视频 (*.mp4 *.mkv *.webm);;所有文件 (*)"));
+        InPageUi::FileRequest req;
+        req.preset = InPageUi::FileRequest::Preset::WallpaperVideo;
+        req.startDir = ui->DefaultPath2Edit->text();
+        QString path = InPageUi::pickFile(this, req);
         if (!path.isEmpty())
             ui->DefaultPath2Edit->setText(path);
     });

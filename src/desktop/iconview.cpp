@@ -61,6 +61,7 @@
 #include "application.h"
 #include "inimanager.h"
 #include "gioclass.h"
+#include "utils/inpageui.h"
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QFileSystemWatcher>
@@ -600,7 +601,6 @@ void IconView::showContextMenu()
         m_menu->addAction(propertiesAction);
     }
     m_menu->exec(QCursor::pos());
-    m_menu->exec(QCursor::pos());
 }
 
 /**
@@ -721,7 +721,7 @@ void IconView::showProperties()
         const QString body = tr("Name") + ": " + tr("%1 items").arg(QString::number(indexes.count())) + "\n"
                            + tr("Type") + ": " + typeStr + "\n"
                            + tr("Total Size") + ": " + sizeStr;
-        QMessageBox::information(this, tr("Properties"), body);
+        InPageUi::alert(this, InPageUi::Kind::Info, tr("Properties"), body);
         return;
     }
 
@@ -749,7 +749,7 @@ void IconView::showProperties()
                  + tr("Size") + ": " + sizeStr + "\n"
                  + tr("Location") + ": " + info.absolutePath() + "\n"
                  + tr("Modified") + ": " + info.lastModified().toString("yyyy-MM-dd HH:mm");
-    QMessageBox::information(this, tr("Properties"), body);
+    InPageUi::alert(this, InPageUi::Kind::Info, tr("Properties"), body);
 }
 
 /**
@@ -782,7 +782,9 @@ void IconView::onActionTriggered()
  */
 void IconView::onSetOhterActionTriggered()
 {
-    QString filePath = QFileDialog::getOpenFileName(nullptr,tr("Please Select App"),"/usr/share/applications/");
+    InPageUi::FileRequest req;
+    req.preset = InPageUi::FileRequest::Preset::ApplicationFile;
+    QString filePath = InPageUi::pickFile(this, req);
     if (filePath.isEmpty()) {
         return;
     }
@@ -808,7 +810,7 @@ void IconView::onSetOhterActionTriggered()
     }
     else
     {
-        QMessageBox::information(this,tr(""),tr(""));
+        InPageUi::alert(this, InPageUi::Kind::Error, tr("Error"), tr("Unable to open this file"));
     }
 }
 
@@ -1273,7 +1275,7 @@ void IconView::deleteFile()
     const int n = paths.count();
     const QString question = n > 1 ? tr("Move %1 items to Trash?").arg(n)
                                    : tr("Move 1 item to Trash?");
-    if (QMessageBox::question(this, tr("Delete"), question) != QMessageBox::Yes) {
+    if (!InPageUi::confirm(this, tr("Delete"), question)) {
         return;
     }
 

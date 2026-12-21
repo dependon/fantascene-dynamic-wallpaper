@@ -292,8 +292,9 @@ void UploadDialog::dropEvent(QDropEvent *event)
  */
 void UploadDialog::onChooseFile()
 {
-    QString path = QFileDialog::getOpenFileName(this, tr("选择视频文件"), QString(),
-                                                tr("视频 (*.mp4 *.mkv *.avi *.mov *.webm);;所有文件 (*)"));
+    InPageUi::FileRequest req;
+    req.preset = InPageUi::FileRequest::Preset::UploadVideo;
+    const QString path = InPageUi::pickFile(this, req);
     applyChosenFile(path);
 }
 

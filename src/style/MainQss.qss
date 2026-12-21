@@ -658,3 +658,67 @@ QPushButton#inPageToastClose {
     color: #909AA9; font-size: 16px; font-weight: 400; border-radius: 6px;
 }
 QPushButton#inPageToastClose:hover { background-color: #EFF3F9; color: #18212F; }
+
+/* =====================================================================
+   页内文件选择卡（InPageFileCard）
+   ===================================================================== */
+QWidget#inPageFileCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8F0;
+    border-radius: 14px;
+}
+QWidget#inPageFileHead {
+    background: transparent; border: none; border-bottom: 1px solid #EDF1F7;
+}
+QLabel#inPageFilePathTitle { font-size: 15px; font-weight: 700; color: #18212F; }
+QPushButton#inPageFileClose {
+    background: transparent; border: none; border-radius: 8px; padding: 0;
+    min-width: 28px; max-width: 28px; min-height: 28px; max-height: 28px;
+}
+QPushButton#inPageFileClose:hover { background-color: #EFF3F9; }
+QWidget#inPageFilePathRow { background: transparent; border: none; }
+QPushButton#inPageFileIconBtn {
+    background-color: #F5F8FC; border: 1px solid #E3E8F0; border-radius: 8px; padding: 0;
+    min-width: 30px; max-width: 30px; min-height: 30px; max-height: 30px;
+}
+QPushButton#inPageFileIconBtn:hover { background-color: #EAF1FF; border-color: #C9DBFF; }
+QPushButton#inPageFileIconBtn:pressed { background-color: #DCE8FF; }
+QLineEdit#inPagePathEdit, QLineEdit#inPageFileNameEdit {
+    min-height: 32px; max-height: 32px; padding: 0 10px; border-radius: 9px;
+}
+QLineEdit#inPageFileNameEdit { padding: 0 8px; }
+QLineEdit#inPagePathEdit[state="error"], QLineEdit#inPageFileNameEdit[state="error"] {
+    border: 1px solid #E5484D;
+}
+QWidget#inPageFileBody { background: transparent; border: none; }
+QListWidget#inPagePlaces {
+    background: transparent; border: none; border-right: 1px solid #EDF1F7;
+    padding: 8px 6px; outline: none;
+}
+QListWidget#inPagePlaces::item {
+    height: 30px; padding: 0 8px; border-radius: 8px;
+    color: #5C6779; font-size: 12.5px;
+}
+QListWidget#inPagePlaces::item:hover { background-color: #F3F7FF; color: #18212F; }
+QListWidget#inPagePlaces::item:selected {
+    background-color: #EAF1FF; color: #2E6BFF; font-weight: 600;
+}
+QTreeView#inPageFileTree {
+    background: transparent; border: none; outline: none;
+    color: #18212F; font-size: 12.5px;
+}
+QTreeView#inPageFileTree::item { height: 30px; padding: 0 4px; border: none; }
+QTreeView#inPageFileTree::item:hover { background-color: #F5F8FC; }
+QTreeView#inPageFileTree::item:selected { background-color: #EAF1FF; color: #2E6BFF; }
+QTreeView#inPageFileTree QHeaderView::section {
+    background-color: #F7F9FC; border: none; border-bottom: 1px solid #EDF1F7;
+    padding: 0 10px; height: 28px; font-size: 11px; font-weight: 600; color: #7A8597;
+}
+QComboBox#inPageFilterCombo {
+    min-height: 32px; max-height: 32px; padding: 0 8px; font-size: 12px;
+}
+QWidget#inPageFileFoot {
+    background: transparent; border: none; border-top: 1px solid #EDF1F7;
+}
+QLabel#inPageFilePathHint { font-size: 12px; color: #5C6779; }
+QLabel#inPageFilePathHint[state="error"] { color: #E5484D; }

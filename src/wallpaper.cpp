@@ -89,6 +89,7 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #endif
 #include "othertools/systemmonitor.h"
 #include "othertools/networkmonitorwidget.h"
+#include "utils/inpageui.h"
 
 Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
         : QWidget(parent), m_currentScreen(currentScreen) {
@@ -135,6 +136,9 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
     layout->addLayout(rightlayout);
 
     registerDesktop();
+
+    // 桌面根窗口自带页内 UI 宿主：图标浮层的提示/确认/选应用渲染在本窗口内
+    InPageUi::attach(this);
 
     connect(dApp, &Application::refreshPix, this, &Wallpaper::slotrefreshPix);
     connect(dApp, &Application::setScreenMode, this, &Wallpaper::slotsetScreenMode);
@@ -282,6 +286,7 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
 
 Wallpaper::~Wallpaper()
 {
+    InPageUi::detach(this);
 #ifdef HAVE_LAYER_SHELL_QT
     if (m_iconView && isLayerShellController()) {
         m_iconView->setParent(this);

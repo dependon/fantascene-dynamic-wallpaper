@@ -19,6 +19,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include "inpageui.h"
+#include "inpagefilepicker.h"
 
 #include <QApplication>
 #include <QColorDialog>
@@ -26,6 +27,7 @@
 #include <QDialog>
 #include <QEvent>
 #include <QEventLoop>
+#include <QFileDialog>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QKeySequence>
@@ -68,6 +70,12 @@ QString textOk()
 QString textTips()
 {
     return QCoreApplication::translate("MoreSetting", "Tips");
+}
+
+/** @brief 页内信息卡的单按钮文字（「知道了」） */
+QString textGotIt()
+{
+    return QCoreApplication::translate("InPageFilePicker", "Got it");
 }
 
 } // namespace
@@ -538,11 +546,22 @@ private:
 };
 
 /**
- * @brief 右侧显示区浮层：遮罩 + 居中卡片/面板
+ * @brief 右侧显示区浮层：遮罩 + 卡片/面板栈
+ *
+ * 栈底为基础面板（如上传壁纸），栈顶为模态卡片（文件选择卡、确认卡等）。
+ * 下层条目保持可见但禁用输入，弹出栈顶后自动恢复；遮罩与几何按栈顶卡片计算。
  */
 class InPageUiLayer : public QWidget
 {
 public:
+    struct Entry {
+        QPointer<QWidget> widget;
+        quintptr key{0};
+        bool owned{false};
+        bool closeOnBackdrop{false};
+        bool panel{false};
+    };
+
     explicit InPageUiLayer(QWidget *parent) : QWidget(parent)
     {
         setObjectName("inPageLayer");
@@ -551,64 +570,113 @@ public:
         hide();
     }
 
-    QWidget *currentCard() const
+    bool isEmpty() const { return m_stack.isEmpty(); }
+    int count() const { return m_stack.size(); }
+
+    QWidget *topCard() const
     {
-        return m_card;
+        return m_stack.isEmpty() ? nullptr : m_stack.last().widget.data();
     }
 
-    void showCard(QWidget *card, bool owned, bool closeOnBackdrop)
+    /** @brief 栈底的基础面板（没有则返回 nullptr） */
+    QWidget *basePanel() const
+    {
+        for (int i = 0; i < m_stack.size(); ++i) {
+            if (m_stack.at(i).panel) {
+                return m_stack.at(i).widget.data();
+            }
+        }
+        return nullptr;
+    }
+
+    /** @brief 压入一张卡片（模态） */
+    void pushEntry(QWidget *card, bool owned, bool closeOnBackdrop, bool panel)
     {
         if (!card) {
             return;
         }
-        clearCard();
-        m_card = card;
-        m_owned = owned;
-        m_closeOnBackdrop = closeOnBackdrop;
+        // 浮层内的对话框子控件必须按普通子控件显示，不能作为顶层窗口
+        if (qobject_cast<QDialog *>(card)) {
+            card->setWindowFlags(Qt::Widget);
+        }
         card->setParent(this);
         card->installEventFilter(this);
-        setGeometry(parentWidget()->rect());
-        card->show();
-        card->raise();
-        raise();
-        show();
-        relayout();
-        card->setFocus();
+        Entry e;
+        e.widget = card;
+        e.key = reinterpret_cast<quintptr>(card);
+        e.owned = owned;
+        e.closeOnBackdrop = closeOnBackdrop;
+        e.panel = panel;
+        m_stack.append(e);
+        const quintptr key = e.key;
+        QObject::connect(card, &QObject::destroyed, this, [this, key]() {
+            removeByKey(key);
+        });
+        refresh();
     }
 
-    void clearCard()
+    /** @brief 作为基础面板显示（先清空旧栈） */
+    void showPanelEntry(QWidget *panel, bool closeOnBackdrop, bool owned)
     {
-        if (!m_card) {
-            hide();
+        if (!panel) {
             return;
         }
-        QWidget *card = m_card;
-        const bool owned = m_owned;
-        m_card = nullptr;
-        m_owned = false;
-        m_closeOnBackdrop = false;
-        card->removeEventFilter(this);
-        card->hide();
-        hide();
-        if (owned) {
-            card->deleteLater();
+        clearAll();
+        pushEntry(panel, owned, closeOnBackdrop, true);
+    }
+
+    /** @brief 弹出并移除栈顶 */
+    void popCard()
+    {
+        if (m_stack.isEmpty()) {
+            return;
+        }
+        removeFrom(m_stack.size() - 1);
+        refresh();
+    }
+
+    /** @brief 清空整个栈 */
+    void clearAll()
+    {
+        if (m_stack.isEmpty()) {
+            refresh();
+            return;
+        }
+        removeFrom(0);
+        refresh();
+    }
+
+    /** @brief 移除指定控件及其上方的所有条目（不存在时忽略） */
+    void removeWidget(QWidget *widget)
+    {
+        if (!widget) {
+            return;
+        }
+        const quintptr key = reinterpret_cast<quintptr>(widget);
+        for (int i = m_stack.size() - 1; i >= 0; --i) {
+            if (m_stack.at(i).key == key) {
+                removeFrom(i);
+                refresh();
+                return;
+            }
         }
     }
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override
     {
-        if (watched == m_card && event->type() == QEvent::Hide) {
-            // 面板/对话框自行隐藏（关闭、确定、取消）时同步收起遮罩
-            QWidget *card = m_card;
-            const bool owned = m_owned;
-            m_card = nullptr;
-            m_owned = false;
-            m_closeOnBackdrop = false;
-            card->removeEventFilter(this);
-            hide();
-            if (owned) {
-                card->deleteLater();
+        if (event->type() == QEvent::Hide && !m_mutating) {
+            QWidget *w = qobject_cast<QWidget *>(watched);
+            if (w) {
+                const quintptr key = reinterpret_cast<quintptr>(w);
+                for (int i = m_stack.size() - 1; i >= 0; --i) {
+                    if (m_stack.at(i).key == key) {
+                        // 面板/卡片自行隐藏（关闭、确定、取消）时同步弹出
+                        removeFrom(i);
+                        refresh();
+                        break;
+                    }
+                }
             }
         }
         return QWidget::eventFilter(watched, event);
@@ -623,11 +691,14 @@ protected:
 
     void mousePressEvent(QMouseEvent *event) override
     {
-        if (m_card && m_closeOnBackdrop) {
-            if (qobject_cast<QDialog *>(m_card)) {
-                m_card->close();
-            } else {
-                m_card->hide();
+        if (!m_stack.isEmpty() && m_stack.last().closeOnBackdrop) {
+            QWidget *top = m_stack.last().widget.data();
+            if (top) {
+                if (qobject_cast<QDialog *>(top)) {
+                    top->close();
+                } else {
+                    top->hide();
+                }
             }
             event->accept();
             return;
@@ -642,30 +713,121 @@ protected:
     }
 
 private:
-    void relayout()
+    void removeByKey(quintptr key)
     {
-        if (!m_card) {
+        if (m_mutating) {
             return;
         }
-        const QSize cardSize = m_card->size();
-        if (cardSize.isEmpty()) {
-            return;
+        for (int i = m_stack.size() - 1; i >= 0; --i) {
+            if (m_stack.at(i).key == key) {
+                removeFrom(i);
+                refresh();
+                return;
+            }
         }
-        QRect rect(QPoint(0, 0), cardSize);
-        rect.moveCenter(this->rect().center());
-        if (rect.left() < 8) {
-            rect.moveLeft(8);
-        }
-        if (rect.top() < 8) {
-            rect.moveTop(8);
-        }
-        m_card->setGeometry(rect);
     }
 
-    QWidget *m_card{nullptr};
-    bool m_owned{false};
-    bool m_closeOnBackdrop{false};
+    void removeFrom(int index)
+    {
+        if (index < 0 || index >= m_stack.size()) {
+            return;
+        }
+        m_mutating = true;
+        for (int i = m_stack.size() - 1; i >= index; --i) {
+            Entry e = m_stack.takeLast();
+            QWidget *w = e.widget.data();
+            if (!w) {
+                continue;
+            }
+            w->removeEventFilter(this);
+            if (e.owned) {
+                w->hide();
+                w->deleteLater();
+            } else if (w->isVisible()) {
+                w->hide();
+            }
+        }
+        m_mutating = false;
+    }
+
+    /** @brief 根据栈内容刷新输入隔离、层级、几何与焦点 */
+    void refresh()
+    {
+        // 清理失效条目
+        for (int i = m_stack.size() - 1; i >= 0; --i) {
+            if (m_stack.at(i).widget.isNull()) {
+                m_stack.removeAt(i);
+            }
+        }
+        if (m_stack.isEmpty()) {
+            hide();
+            return;
+        }
+
+        // 非栈顶条目保持可见但禁用输入，栈顶恢复输入
+        for (int i = 0; i < m_stack.size(); ++i) {
+            QWidget *w = m_stack.at(i).widget.data();
+            if (!w) {
+                continue;
+            }
+            const bool isTop = (i == m_stack.size() - 1);
+            w->setAttribute(Qt::WA_TransparentForMouseEvents, !isTop);
+            if (w->isEnabled() != isTop) {
+                w->setEnabled(isTop);
+            }
+        }
+
+        QWidget *top = m_stack.last().widget.data();
+        if (!top) {
+            refresh();
+            return;
+        }
+
+        if (parentWidget()) {
+            setGeometry(parentWidget()->rect());
+        }
+        show();
+        raise();
+        top->show();
+        top->raise();
+        relayout();
+        if (top->isVisible()) {
+            top->setFocus();
+        }
+    }
+
+    void relayout()
+    {
+        for (int i = 0; i < m_stack.size(); ++i) {
+            QWidget *w = m_stack.at(i).widget.data();
+            if (!w) {
+                continue;
+            }
+            const QSize cardSize = w->size();
+            if (cardSize.isEmpty()) {
+                continue;
+            }
+            QRect rect(QPoint(0, 0), cardSize);
+            rect.moveCenter(this->rect().center());
+            if (rect.left() < 8) {
+                rect.moveLeft(8);
+            }
+            if (rect.top() < 8) {
+                rect.moveTop(8);
+            }
+            w->setGeometry(rect);
+        }
+    }
+
+    QList<Entry> m_stack;
+    bool m_mutating{false};
 };
+
+class InPageHost;
+
+namespace {
+void unregisterHost(InPageHost *host);
+}
 
 /**
  * @brief 宿主区域事件监听：区域尺寸变化时同步浮层与提示条的位置
@@ -683,6 +845,7 @@ public:
 
     ~InPageHost() override
     {
+        unregisterHost(this);
         if (m_layer) {
             delete m_layer.data();
         }
@@ -691,16 +854,11 @@ public:
         }
     }
 
+    QWidget *areaWidget() const { return m_area.data(); }
+
     QSize areaSize() const
     {
         return m_area ? m_area->size() : QSize();
-    }
-
-    void raiseLayer()
-    {
-        if (m_layer) {
-            m_layer->raise();
-        }
     }
 
     QPointer<InPageUiLayer> m_layer;
@@ -724,55 +882,120 @@ protected:
 
 namespace {
 
-QPointer<InPageHost> g_host;
+QList<QPointer<InPageHost>> g_hosts;
+
+void unregisterHost(InPageHost *host)
+{
+    for (int i = g_hosts.size() - 1; i >= 0; --i) {
+        if (g_hosts.at(i).isNull() || g_hosts.at(i).data() == host) {
+            g_hosts.removeAt(i);
+        }
+    }
+}
+
+/** @brief 默认宿主：第一个注册的宿主（主窗口内容区） */
+InPageHost *primaryHost()
+{
+    for (int i = 0; i < g_hosts.size(); ++i) {
+        if (g_hosts.at(i)) {
+            return g_hosts.at(i).data();
+        }
+    }
+    return nullptr;
+}
+
+/** @brief 解析作用域控件所属的宿主；找不到时回退到默认宿主 */
+InPageHost *hostForScope(QWidget *scope)
+{
+    for (QWidget *w = scope; w; w = w->parentWidget()) {
+        for (int i = 0; i < g_hosts.size(); ++i) {
+            InPageHost *h = g_hosts.at(i).data();
+            if (h && h->areaWidget() == w) {
+                return h;
+            }
+        }
+    }
+    return primaryHost();
+}
 
 } // namespace
 
 void InPageUi::attach(QWidget *area)
 {
-    detach();
     if (!area) {
         return;
     }
-    g_host = new InPageHost(area);
-    if (g_host->m_layer) {
-        g_host->m_layer->setGeometry(area->rect());
+    for (int i = 0; i < g_hosts.size(); ++i) {
+        InPageHost *h = g_hosts.at(i).data();
+        if (h && h->areaWidget() == area) {
+            return;
+        }
+    }
+    InPageHost *host = new InPageHost(area);
+    g_hosts.append(QPointer<InPageHost>(host));
+    if (host->m_layer) {
+        host->m_layer->setGeometry(area->rect());
     }
 }
 
-void InPageUi::detach()
+void InPageUi::detach(QWidget *area)
 {
-    if (g_host) {
-        delete g_host.data();
+    if (!area) {
+        while (!g_hosts.isEmpty()) {
+            InPageHost *h = g_hosts.last().data();
+            if (h) {
+                delete h;
+            } else {
+                g_hosts.removeLast();
+            }
+        }
+        return;
     }
-    g_host = nullptr;
+    for (int i = g_hosts.size() - 1; i >= 0; --i) {
+        InPageHost *h = g_hosts.at(i).data();
+        if (!h) {
+            g_hosts.removeAt(i);
+            continue;
+        }
+        if (h->areaWidget() == area) {
+            delete h;
+        }
+    }
 }
 
 bool InPageUi::isAttached()
 {
-    return !g_host.isNull() && !g_host->m_layer.isNull();
+    return primaryHost() != nullptr;
 }
 
 QWidget *InPageUi::layerWidget()
 {
-    if (!isAttached()) {
+    InPageHost *host = primaryHost();
+    if (!host) {
         return nullptr;
     }
-    return g_host->m_layer.data();
+    return host->m_layer.data();
 }
 
 void InPageUi::notify(Kind kind, const QString &title, const QString &text)
 {
-    if (!isAttached() || !g_host->m_toast) {
-        // 未绑定右侧显示区时回退为系统消息框
+    notify(nullptr, kind, title, text);
+}
+
+void InPageUi::notify(QWidget *scope, Kind kind, const QString &title, const QString &text)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_toast) {
+        // 未绑定宿主时回退为系统消息框
+        QWidget *parent = scope ? scope->window() : nullptr;
         if (kind == Kind::Warning || kind == Kind::Error) {
-            QMessageBox::warning(nullptr, title.isEmpty() ? textTips() : title, text);
+            QMessageBox::warning(parent, title.isEmpty() ? textTips() : title, text);
         } else {
-            QMessageBox::information(nullptr, title.isEmpty() ? textTips() : title, text);
+            QMessageBox::information(parent, title.isEmpty() ? textTips() : title, text);
         }
         return;
     }
-    g_host->m_toast->showNotice(kind, title, text, g_host->areaSize());
+    host->m_toast->showNotice(kind, title, text, host->areaSize());
 }
 
 void InPageUi::info(const QString &title, const QString &text)
@@ -780,9 +1003,19 @@ void InPageUi::info(const QString &title, const QString &text)
     notify(Kind::Info, title, text);
 }
 
+void InPageUi::info(QWidget *scope, const QString &title, const QString &text)
+{
+    notify(scope, Kind::Info, title, text);
+}
+
 void InPageUi::success(const QString &title, const QString &text)
 {
     notify(Kind::Success, title, text);
+}
+
+void InPageUi::success(QWidget *scope, const QString &title, const QString &text)
+{
+    notify(scope, Kind::Success, title, text);
 }
 
 void InPageUi::warning(const QString &title, const QString &text)
@@ -790,19 +1023,36 @@ void InPageUi::warning(const QString &title, const QString &text)
     notify(Kind::Warning, title, text);
 }
 
+void InPageUi::warning(QWidget *scope, const QString &title, const QString &text)
+{
+    notify(scope, Kind::Warning, title, text);
+}
+
 void InPageUi::error(const QString &title, const QString &text)
 {
     notify(Kind::Error, title, text);
 }
 
+void InPageUi::error(QWidget *scope, const QString &title, const QString &text)
+{
+    notify(scope, Kind::Error, title, text);
+}
+
 bool InPageUi::confirm(const QString &title, const QString &text)
 {
-    if (!isAttached()) {
+    return confirm(nullptr, title, text);
+}
+
+bool InPageUi::confirm(QWidget *scope, const QString &title, const QString &text)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_layer) {
+        QWidget *parent = scope ? scope->window() : nullptr;
         return QMessageBox::Yes == QMessageBox::information(
-                   nullptr, title, text, QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+                   parent, title, text, QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
     }
 
-    InPageUiLayer *layer = g_host->m_layer;
+    InPageUiLayer *layer = host->m_layer;
     QEventLoop loop;
     bool result = false;
     bool answered = false;
@@ -818,24 +1068,63 @@ bool InPageUi::confirm(const QString &title, const QString &text)
         loop.quit();
     });
 
-    layer->showCard(card, true, false);
+    layer->pushEntry(card, true, false, false);
     loop.exec();
 
     if (guard) {
-        layer->clearCard();
+        layer->removeWidget(guard.data());
     }
     return answered && result;
 }
 
+void InPageUi::alert(QWidget *scope, Kind kind, const QString &title, const QString &text)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_layer) {
+        QWidget *parent = scope ? scope->window() : nullptr;
+        if (kind == Kind::Warning || kind == Kind::Error) {
+            QMessageBox::warning(parent, title, text);
+        } else {
+            QMessageBox::information(parent, title, text);
+        }
+        return;
+    }
+
+    InPageUiLayer *layer = host->m_layer;
+    QEventLoop loop;
+    InPagePromptCard *card = new InPagePromptCard(title, text, textGotIt(), QString(),
+                                                   [&](bool) {
+                                                       loop.quit();
+                                                   });
+    QPointer<InPagePromptCard> guard(card);
+    QObject::connect(card, &QObject::destroyed, &loop, [&]() {
+        loop.quit();
+    });
+
+    layer->pushEntry(card, true, false, false);
+    loop.exec();
+
+    if (guard) {
+        layer->removeWidget(guard.data());
+    }
+}
+
 QColor InPageUi::pickColor(const QColor &initial, bool withAlpha)
 {
-    if (!isAttached()) {
-        return QColorDialog::getColor(initial, nullptr, QString(),
+    return pickColor(nullptr, initial, withAlpha);
+}
+
+QColor InPageUi::pickColor(QWidget *scope, const QColor &initial, bool withAlpha)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_layer) {
+        QWidget *parent = scope ? scope->window() : nullptr;
+        return QColorDialog::getColor(initial, parent, QString(),
                                       withAlpha ? QColorDialog::ShowAlphaChannel
                                                 : QColorDialog::ColorDialogOptions());
     }
 
-    InPageUiLayer *layer = g_host->m_layer;
+    InPageUiLayer *layer = host->m_layer;
     QEventLoop loop;
     QColor result;
     InPageColorCard *card = new InPageColorCard(initial, withAlpha, [&](const QColor &color) {
@@ -847,41 +1136,118 @@ QColor InPageUi::pickColor(const QColor &initial, bool withAlpha)
         loop.quit();
     });
 
-    layer->showCard(card, true, false);
+    layer->pushEntry(card, true, false, false);
     loop.exec();
 
     if (guard) {
-        layer->clearCard();
+        layer->removeWidget(guard.data());
     }
     return result;
 }
 
+QString InPageUi::pickFile(QWidget *scope, const FileRequest &req)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_layer) {
+        return InPageFileCard::nativePickFile(scope ? scope->window() : nullptr, req);
+    }
+
+    QEventLoop loop;
+    QStringList picked;
+    bool accepted = false;
+    InPageFileCard *card = new InPageFileCard(req, host->areaSize(), true,
+                                              [&](const QStringList &paths) {
+                                                  picked = paths;
+                                                  accepted = !paths.isEmpty();
+                                                  loop.quit();
+                                              });
+    QPointer<InPageFileCard> guard(card);
+    QObject::connect(card, &QObject::destroyed, &loop, [&]() {
+        loop.quit();
+    });
+
+    // 文件选择卡：点遮罩 / Esc 均取消并回到下层
+    host->m_layer->pushEntry(card, true, true, false);
+    loop.exec();
+
+    if (guard) {
+        host->m_layer->removeWidget(guard.data());
+    }
+    return accepted ? picked.value(0) : QString();
+}
+
+QStringList InPageUi::pickFiles(QWidget *scope, const FileRequest &req)
+{
+    InPageHost *host = hostForScope(scope);
+    if (!host || !host->m_layer) {
+        return InPageFileCard::nativePickFiles(scope ? scope->window() : nullptr, req);
+    }
+
+    QEventLoop loop;
+    QStringList picked;
+    InPageFileCard *card = new InPageFileCard(req, host->areaSize(), false,
+                                              [&](const QStringList &paths) {
+                                                  picked = paths;
+                                                  loop.quit();
+                                              });
+    QPointer<InPageFileCard> guard(card);
+    QObject::connect(card, &QObject::destroyed, &loop, [&]() {
+        loop.quit();
+    });
+
+    host->m_layer->pushEntry(card, true, true, false);
+    loop.exec();
+
+    if (guard) {
+        host->m_layer->removeWidget(guard.data());
+    }
+    return picked;
+}
+
 bool InPageUi::showPanel(QWidget *content, bool closeOnBackdrop, bool owned)
 {
-    if (!isAttached() || !content) {
+    InPageHost *host = primaryHost();
+    if (!host || !host->m_layer || !content) {
         return false;
     }
 
-    // 浮层内的对话框子控件必须按普通子控件显示，不能作为顶层窗口
     const bool isDialog = qobject_cast<QDialog *>(content) != nullptr;
     if (isDialog) {
         content->setWindowFlags(Qt::Widget);
     } else if (content->size().isEmpty() || content->width() <= 0) {
         content->adjustSize();
     }
-    g_host->m_layer->showCard(content, owned, closeOnBackdrop);
+    host->m_layer->showPanelEntry(content, closeOnBackdrop, owned);
     return true;
+}
+
+void InPageUi::pushCard(QWidget *content, bool closeOnBackdrop, bool owned)
+{
+    InPageHost *host = primaryHost();
+    if (!host || !host->m_layer || !content) {
+        return;
+    }
+    host->m_layer->pushEntry(content, owned, closeOnBackdrop, false);
+}
+
+void InPageUi::popCard()
+{
+    InPageHost *host = primaryHost();
+    if (host && host->m_layer) {
+        host->m_layer->popCard();
+    }
 }
 
 void InPageUi::hidePanel()
 {
-    if (!isAttached()) {
+    InPageHost *host = primaryHost();
+    if (!host || !host->m_layer) {
         return;
     }
-    InPageUiLayer *layer = g_host->m_layer;
-    QWidget *card = layer->currentCard();
+    InPageUiLayer *layer = host->m_layer;
+    QWidget *card = layer->basePanel();
     if (!card) {
-        layer->hide();
+        layer->clearAll();
         return;
     }
     if (qobject_cast<QDialog *>(card)) {
@@ -898,8 +1264,9 @@ bool InPageUi::hasPanel()
 
 QWidget *InPageUi::currentPanel()
 {
-    if (!isAttached() || !g_host->m_layer->isVisible()) {
+    InPageHost *host = primaryHost();
+    if (!host || !host->m_layer || !host->m_layer->isVisible()) {
         return nullptr;
     }
-    return g_host->m_layer->currentCard();
+    return host->m_layer->basePanel();
 }

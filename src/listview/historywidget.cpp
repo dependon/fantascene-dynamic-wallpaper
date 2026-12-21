@@ -169,7 +169,9 @@ void historyWidget::on_importBtn_clicked()
     {
         Q_EMIT dApp->setMpvpause();
         dApp->m_isNoMpvPause = false;
-        list = QFileDialog::getOpenFileNames();
+        InPageUi::FileRequest req;
+        req.preset = InPageUi::FileRequest::Preset::ImportVideos;
+        list = InPageUi::pickFiles(this, req);
 
         Q_EMIT dApp->setMpvPlay();
         dApp->m_isNoMpvPause = true;
@@ -348,18 +350,20 @@ void historyWidget::on_btn_reload_clicked()
 void historyWidget::on_btn_select_clicked()
 {
     QString str;
+    InPageUi::FileRequest req;
+    req.preset = InPageUi::FileRequest::Preset::ThumbnailImage;
     if(dApp->m_isNoMpvPause)
     {
         Q_EMIT dApp->setMpvpause();
         dApp->m_isNoMpvPause = false;
-        str = QFileDialog::getOpenFileName();
+        str = InPageUi::pickFile(this, req);
 
         Q_EMIT dApp->setMpvPlay();
         dApp->m_isNoMpvPause = true;
     }
     else
     {
-        str = QFileDialog::getOpenFileName();
+        str = InPageUi::pickFile(this, req);
     }
     if(str.isEmpty() || m_fullPath.isEmpty())
     {
