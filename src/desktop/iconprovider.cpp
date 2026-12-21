@@ -28,6 +28,7 @@
 
 #include <QImage>
 #include <QImageReader>
+#include <QFileInfo>
 #include <QDebug>
 
 IconProvider::IconProvider()
