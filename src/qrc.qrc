@@ -43,6 +43,10 @@
         <file>icons/toggle-off.svg</file>
         <file>icons/toggle-on-dark.svg</file>
         <file>icons/toggle-on.svg</file>
+        <file>icons/toggle-on.png</file>
+        <file>icons/toggle-off.png</file>
+        <file>icons/toggle-on-dark.png</file>
+        <file>icons/toggle-off-dark.png</file>
         <file>icons/upload-white.svg</file>
         <file>icons/upload.svg</file>
         <file>icons/plus.svg</file>

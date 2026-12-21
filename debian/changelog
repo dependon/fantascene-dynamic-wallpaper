@@ -1,3 +1,17 @@
+fantascene-dynamic-wallpaper (2.1.7-18) unstable; urgency=medium
+
+  * Fix a deadlock when dragging desktop icons: onindexesMoved() locked the
+    non-recursive m_mutex twice via saveDragPositions(). Added an unlocked
+    variant for the locked call path (iconview.cpp/.h).
+  * Fix the three More Settings toggles disappearing: switch indicator images
+    now use PNG (Qt built-in decoder) instead of SVG plugin, with a
+    background-color fallback so the track stays visible even if the image
+    fails to load (qrc.qrc, MainQss.qss, MainQss-DarkTheme.qss, 4 new PNGs).
+  * Add tst_iconviewdeadlock regression test (verified it catches the bug)
+    and add an InPageUi stub so IconView tests link after the in-page refactor.
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 22:14:32 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-17) unstable; urgency=medium
 
   * Harden runtime paths, threading and error handling while keeping all

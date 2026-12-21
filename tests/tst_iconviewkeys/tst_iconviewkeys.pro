@@ -16,6 +16,7 @@ CONFIG += link_pkgconfig no_keywords
 SOURCES += \
     tst_iconviewkeys.cpp \
     application_stub.cpp \
+    ../stubs/inpageui_stub.cpp \
     ../../src/desktop/iconview.cpp \
     ../../src/desktop/filemodel.cpp \
     ../../src/desktop/customsortfilterproxymodel.cpp \

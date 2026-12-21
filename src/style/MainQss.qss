@@ -425,12 +425,35 @@ QSlider::handle:horizontal:hover {
     background: #EAF1FF;
 }
 
-/* ---------- QCheckBox → 开关（配 :/icons/toggle-on.svg / toggle-off.svg） ---------- */
+/* ---------- QCheckBox → 开关 ----------
+   图片用 PNG（Qt 内置解码，不依赖 imageformats 的 SVG 插件）；
+   同时给 background-color 兜底：即便图片加载失败，也能看到圆角开关轨道，
+   不会出现「开关整块消失」的现象。 */
 QCheckBox { spacing: 8px; font-size: 12px; color: #5C6779; }
-QCheckBox::indicator { width: 36px; height: 20px; }
-QCheckBox::indicator:unchecked { image: url(:/icons/toggle-off.svg); }
-QCheckBox::indicator:checked { image: url(:/icons/toggle-on.svg); }
-QCheckBox::indicator:disabled { image: url(:/icons/toggle-off.svg); }
+QCheckBox::indicator {
+    width: 36px; height: 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+QCheckBox::indicator:unchecked,
+QCheckBox::indicator:unchecked:hover,
+QCheckBox::indicator:unchecked:pressed {
+    image: url(:/icons/toggle-off.png);
+    background-color: #C7D1DE;
+    border-color: #C7D1DE;
+}
+QCheckBox::indicator:checked,
+QCheckBox::indicator:checked:hover,
+QCheckBox::indicator:checked:pressed {
+    image: url(:/icons/toggle-on.png);
+    background-color: #2E6BFF;
+    border-color: #2E6BFF;
+}
+QCheckBox::indicator:disabled {
+    image: url(:/icons/toggle-off.png);
+    background-color: #E3E8EF;
+    border-color: #E3E8EF;
+}
 
 /* ---------- QGroupBox（其他显示控件等旧分组框统一成卡片） ---------- */
 QGroupBox {

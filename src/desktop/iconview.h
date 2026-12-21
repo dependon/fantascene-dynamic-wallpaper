@@ -109,6 +109,9 @@ public:
 
     void saveDragPositions();
 
+    // 调用方已持有 m_mutex 时使用，不重复加锁（供 onindexesMoved 走此路径避免死锁）
+    void saveDragPositionsUnlocked();
+
     void loadDragPositions();
 
     void moveFileToPosition(QListView *listView, QSortFilterProxyModel *proxyModel, const QString &filePath, int x, int y);

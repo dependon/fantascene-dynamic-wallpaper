@@ -7,4 +7,5 @@ SUBDIRS += \
     tst_httpclient \
     tst_uploadclient \
     tst_desktoputils \
-    tst_iconviewkeys
+    tst_iconviewkeys \
+    tst_iconviewdeadlock

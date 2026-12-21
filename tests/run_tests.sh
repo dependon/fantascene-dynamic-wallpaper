@@ -13,7 +13,7 @@ cd "$BUILD"
 make -j"$(nproc 2>/dev/null || echo 2)"
 
 failed=0
-for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient tst_desktoputils tst_iconviewkeys; do
+for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient tst_desktoputils tst_iconviewkeys tst_iconviewdeadlock; do
     bin="$BUILD/$t/$t"
     if [ ! -x "$bin" ]; then
         echo "FAIL: missing test binary $bin" >&2

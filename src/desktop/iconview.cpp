@@ -867,7 +867,8 @@ void IconView::onindexesMoved(const QModelIndexList &indexes)
         QString filePath = model->filePath(sourceIndex);
         dragPositions.insert(filePath, rectForIndex(index).topLeft());
     }
-    saveDragPositions();
+    // 本函数开头已持有 m_mutex，调用无锁版本，避免重复加锁死锁
+    saveDragPositionsUnlocked();
 }
 
 /**
@@ -1025,6 +1026,12 @@ void IconView::openExeFile(bool isExe)
 void IconView::saveDragPositions()
 {
     QMutexLocker locker(&m_mutex);
+    saveDragPositionsUnlocked();
+}
+
+// 调用方已持有 m_mutex 时使用，避免对非递归锁重复加锁导致死锁
+void IconView::saveDragPositionsUnlocked()
+{
     DesktopUtils::saveIconPositions(dragPositions);
 }
 

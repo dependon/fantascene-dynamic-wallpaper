@@ -415,12 +415,35 @@ QSlider::handle:horizontal:hover {
     background: #1B2A4A;
 }
 
-/* ---------- QCheckBox → 开关（配 :/icons/toggle-on-dark.svg / toggle-off-dark.svg） ---------- */
+/* ---------- QCheckBox → 开关 ----------
+   图片用 PNG（Qt 内置解码，不依赖 imageformats 的 SVG 插件）；
+   同时给 background-color 兜底：即便图片加载失败，也能看到圆角开关轨道，
+   不会出现「开关整块消失」的现象。 */
 QCheckBox { spacing: 8px; font-size: 12px; color: #96A2B4; }
-QCheckBox::indicator { width: 36px; height: 20px; }
-QCheckBox::indicator:unchecked { image: url(:/icons/toggle-off-dark.svg); }
-QCheckBox::indicator:checked { image: url(:/icons/toggle-on-dark.svg); }
-QCheckBox::indicator:disabled { image: url(:/icons/toggle-off-dark.svg); }
+QCheckBox::indicator {
+    width: 36px; height: 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+QCheckBox::indicator:unchecked,
+QCheckBox::indicator:unchecked:hover,
+QCheckBox::indicator:unchecked:pressed {
+    image: url(:/icons/toggle-off-dark.png);
+    background-color: #C7D1DE;
+    border-color: #C7D1DE;
+}
+QCheckBox::indicator:checked,
+QCheckBox::indicator:checked:hover,
+QCheckBox::indicator:checked:pressed {
+    image: url(:/icons/toggle-on-dark.png);
+    background-color: #5B8CFF;
+    border-color: #5B8CFF;
+}
+QCheckBox::indicator:disabled {
+    image: url(:/icons/toggle-off-dark.png);
+    background-color: #3A4454;
+    border-color: #3A4454;
+}
 
 /* ---------- QGroupBox ---------- */
 QGroupBox {
