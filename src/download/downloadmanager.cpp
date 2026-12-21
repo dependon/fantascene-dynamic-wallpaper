@@ -4,23 +4,49 @@ DownloadManager::DownloadManager(QObject *parent) : QObject(parent)
 {
     qRegisterMetaType<DownloadInfo>("DownloadInfo");
 
-    QThread *thread = new QThread();
-    moveToThread(thread);
-    thread->start();
+    m_thread = new QThread();
+    moveToThread(m_thread);
+    m_thread->start();
+}
+
+DownloadManager::~DownloadManager()
+{
+    m_stopping.store(true);
+    if (m_thread) {
+        if (QThread::currentThread() == m_thread) {
+            m_thread->quit();
+        } else {
+            m_thread->quit();
+            if (!m_thread->wait(5000)) {
+                m_thread->terminate();
+                m_thread->wait(1000);
+            }
+        }
+        delete m_thread;
+        m_thread = nullptr;
+    }
 }
 
 /**
- * @brief 添加下载任务到队列
+ * @brief 线程安全地把下载任务投递到下载线程
+ * @param data 任务信息
+ */
+void DownloadManager::enqueue(const DownloadInfo &data)
+{
+    if (QThread::currentThread() == thread()) {
+        addDownload(data);
+    } else {
+        QMetaObject::invokeMethod(this, "addDownload", Qt::QueuedConnection, Q_ARG(DownloadInfo, data));
+    }
+}
+
+/**
+ * @brief 添加下载任务到队列（仅下载线程调用）
  * @param data 数据
  */
 void DownloadManager::addDownload(const DownloadInfo &data)
 {
-    bool isNull =false;
-    if(downloadQueue.size() == 0)
-    {
-        isNull =true;
-    }
-    for(DownloadInfo info :downloadQueue)
+    for (const DownloadInfo &info : downloadQueue)
     {
         //存在相同，则不重复
         if(info.outputFilePath == data.outputFilePath)
@@ -28,46 +54,78 @@ void DownloadManager::addDownload(const DownloadInfo &data)
             return ;
         }
     }
+    const bool wasEmpty = downloadQueue.isEmpty();
     downloadQueue.append(data);
     qDebug() << "Added download:" << data.outputFilePath;
 
-    if(isNull)
+    if(wasEmpty)
     {
-         QMetaObject::invokeMethod(this, "processDownloadQueue", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, "processDownloadQueue", Qt::QueuedConnection);
     }
 }
 
 /**
- * @brief 按队列顺序启动下载任务
+ * @brief 按队列顺序启动下载任务（仅下载线程调用）
  */
 void DownloadManager::processDownloadQueue()
 {
-    QMutexLocker locker(&m_mutex);
-    while (!downloadQueue.isEmpty()) {
+    while (!downloadQueue.isEmpty() && !m_stopping.load()) {
 
         DownloadInfo data = downloadQueue.takeFirst();
         data.downloadIngTaskCount = downloadQueue.size();
         Q_EMIT downloadStarted(data);
-#ifdef Q_OS_LINUX
-        system(data.dowloadCode.toStdString().c_str());
-#else
-        QProcess process;
-        process.start(data.dowloadCode);
-        if (!process.waitForStarted()) {
-            Q_EMIT downloadError(data, tr("Failed to start wget."));
+
+        if (data.program.isEmpty()) {
+            data.bDownloaded = false;
+            Q_EMIT downloadError(data, tr("Download tool is not configured."));
             continue;
         }
 
-        if (!process.waitForFinished(-1)) {
-            Q_EMIT downloadError(data,  tr("Download failed."));
+        QProcess process;
+        if (data.appendLog && !data.logFilePath.isEmpty()) {
+            process.setStandardOutputFile(data.logFilePath, QIODevice::Append);
+        }
+        process.start(data.program, data.programArgs);
+        if (!process.waitForStarted(5000)) {
+            Q_EMIT downloadError(data, tr("Failed to start download tool: %1").arg(process.errorString()));
+            continue;
+        }
+
+        // 轮询等待，期间响应退出请求，避免析构卡死
+        while (process.state() != QProcess::NotRunning) {
+            if (m_stopping.load()) {
+                process.kill();
+                process.waitForFinished(1000);
+                break;
+            }
+            if (process.waitForFinished(200)) {
+                break;
+            }
+        }
+
+        const bool stopped = m_stopping.load();
+        const bool bFinished = process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+        if (stopped) {
+            data.bDownloaded = false;
+            Q_EMIT downloadError(data, tr("Download cancelled."));
+            continue;
+        }
+
+#ifdef Q_OS_WIN
+        if (!bFinished) {
+            data.bDownloaded = false;
+            Q_EMIT downloadError(data, tr("Download failed."));
+            continue;
+        }
+        data.bDownloaded = true;
+#else
+        // Linux 下同样以退出码为准，避免下载失败仍被标记为成功
+        data.bDownloaded = bFinished;
+        if (!data.bDownloaded) {
+            Q_EMIT downloadError(data, tr("Download failed."));
             continue;
         }
 #endif
-        data.bDownloaded = true;
         Q_EMIT downloadFinished(data);
-    }
-
-    if (!downloadQueue.isEmpty()) {
-        QMetaObject::invokeMethod(this, "processDownloadQueue", Qt::QueuedConnection);
     }
 }

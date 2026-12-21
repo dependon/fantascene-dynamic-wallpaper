@@ -60,6 +60,36 @@ bool DBManager::execSql(const QString &str)
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         bRet = query.exec(str);
+        if (!bRet) {
+            qWarning() << "SQL failed:" << str << query.lastError().text();
+        }
+    }
+    return bRet;
+}
+
+/**
+ * @brief 执行带占位符的 SQL（参数绑定，避免拼接注入与特殊字符破坏语句）
+ * @param sql 带 ? 占位符的 SQL
+ * @param values 依次绑定的参数
+ * @return 操作成功返回 true，否则返回 false
+ */
+bool DBManager::execPrepared(const QString &sql, const QVariantList &values)
+{
+    bool bRet = false;
+    QMutexLocker locker(&m_mutex);
+    if (m_db.isValid()) {
+        QSqlQuery query(m_db);
+        if (!query.prepare(sql)) {
+            qWarning() << "SQL prepare failed:" << sql << query.lastError().text();
+            return false;
+        }
+        for (const QVariant &value : values) {
+            query.addBindValue(value);
+        }
+        bRet = query.exec();
+        if (!bRet) {
+            qWarning() << "SQL failed:" << sql << query.lastError().text();
+        }
     }
     return bRet;
 }
@@ -71,6 +101,7 @@ bool DBManager::execSql(const QString &str)
 QStringList DBManager::getAllPath()
 {
     QStringList list;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         query.exec("select * from WallpaperData");
@@ -92,6 +123,7 @@ QStringList DBManager::getAllPath()
 QList<WallpaperData> DBManager::getAllData()
 {
     QList <WallpaperData> list;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         query.exec("select * from WallpaperData");
@@ -119,20 +151,20 @@ WallpaperData DBManager::getData(const QString &path)
 {
     WallpaperData tmpData;
     QList <WallpaperData> list;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
-        QString strSql = QString("select * from WallpaperData where path = '%1';").arg(path);
-        query.exec(strSql);
-
-        while (query.next()) { //一行一行遍历
-            //取出当前行的内容
-            //以列为单位的     //第0列
-            WallpaperData data;
-            data.path = query.value("path").toString();
-            data.name = query.value("name").toString();
-            data.iconPath = query.value("iconPath").toString();
-            data.type = query.value("type").toString();
-            list << data;
+        query.prepare("select * from WallpaperData where path = ?;");
+        query.addBindValue(path);
+        if (query.exec()) {
+            while (query.next()) { //一行一行遍历
+                WallpaperData data;
+                data.path = query.value("path").toString();
+                data.name = query.value("name").toString();
+                data.iconPath = query.value("iconPath").toString();
+                data.type = query.value("type").toString();
+                list << data;
+            }
         }
     }
     if(list.size() > 0)
@@ -149,6 +181,7 @@ WallpaperData DBManager::getData(const QString &path)
 int DBManager::getAllCount()
 {
     int i=0;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         query.exec("select COUNT(*) from WallpaperData");
@@ -167,6 +200,7 @@ int DBManager::getAllCount()
 QString DBManager::getCurrentPath()
 {
     QString str;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         query.exec("select * from CurrentWallpaper");
@@ -188,11 +222,8 @@ QString DBManager::getCurrentPath()
  */
 bool DBManager::setCurrentPath(const QString & path)
 {
-    bool bRet=false;
     execSql("DELETE FROM CurrentWallpaper");
-    QString strSql = QString("insert into CurrentWallpaper(path) values('%1')").arg(path);
-    bRet = execSql(strSql);
-    return bRet;
+    return execPrepared("insert into CurrentWallpaper(path) values(?)", {path});
 }
 
 /**
@@ -203,12 +234,13 @@ bool DBManager::setCurrentPath(const QString & path)
 bool DBManager::isContainsPath(const QString &path)
 {
     bool bRet=false;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
-        query.exec(QString("SELECT * FROM WallpaperData WHERE path = '%1';").arg(path));
-
-        while (query.next()) { //一行一行遍历
-            bRet =true;
+        query.prepare("SELECT 1 FROM WallpaperData WHERE path = ? LIMIT 1;");
+        query.addBindValue(path);
+        if (query.exec() && query.next()) {
+            bRet = true;
         }
     }
     return bRet;
@@ -226,8 +258,8 @@ bool DBManager::addDatas(const QList<WallpaperData> &list)
     {
         if(!isContainsPath(data.path))
         {
-            QString strSql = QString("insert into WallpaperData(path,name,iconpath,type) values('%1','%2','%3','%4')").arg(data.path).arg(data.name).arg(data.iconPath).arg(data.type);
-            bRet = execSql(strSql);
+            bRet = execPrepared("insert into WallpaperData(path,name,iconpath,type) values(?,?,?,?)",
+                                {data.path, data.name, data.iconPath, data.type});
         }
     }
     return bRet;
@@ -252,8 +284,7 @@ bool DBManager::deleteLocalPaths(const QStringList &paths)
     bool bRet = false;
    for(QString str :paths)
    {
-       QString strSql = QString("DELETE FROM WallpaperData where path = '%1';").arg(str);
-       bRet = execSql(strSql);
+       bRet = execPrepared("DELETE FROM WallpaperData where path = ?;", {str});
    }
    return bRet;
 }
@@ -265,6 +296,7 @@ bool DBManager::deleteLocalPaths(const QStringList &paths)
 QStringList DBManager::getAllPlayList()
 {
     QStringList list;
+    QMutexLocker locker(&m_mutex);
     if (m_db.isValid()) {
         QSqlQuery query(m_db);
         query.exec("select * from PlaylistPath");
@@ -289,8 +321,7 @@ bool DBManager::addPlayList(const QStringList &paths)
      bool bRet = false;
     for(QString str :paths)
     {
-        QString strSql = QString("insert into PlaylistPath(path) values('%1')").arg(str);
-        bRet = execSql(strSql);
+        bRet = execPrepared("insert into PlaylistPath(path) values(?)", {str});
     }
     return bRet;
 }
@@ -316,8 +347,7 @@ bool DBManager::deletePlayList(const QStringList &paths)
     bool bRet = false;
    for(QString str :paths)
    {
-       QString strSql = QString("DELETE FROM PlaylistPath where path = '%1';").arg(str);
-       bRet = execSql(strSql);
+       bRet = execPrepared("DELETE FROM PlaylistPath where path = ?;", {str});
    }
    return bRet;
 }

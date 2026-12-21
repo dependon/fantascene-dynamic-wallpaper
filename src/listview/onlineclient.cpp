@@ -9,15 +9,18 @@ static constexpr quint16 kNetPort = 26669; // HTTP 服务端口
 static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #endif
 #include <QProcess>
+#include <QTimer>
 #include <QStandardPaths>
-#include <QFuture>
-#include <QtConcurrent>
 #include <QMessageBox>
 #include <QMutexLocker>
+#include <QFileInfo>
+#include <QRegularExpression>
+#include <QLocale>
 #include "application.h"
 #include "utils/customtitlebar.h"
 #include "utils/inpageui.h"
 #include "downloadmanager.h"
+#include "inimanager.h"
 #ifdef FANTASCENE_USE_HTTP
 #include "uploaddialog.h"
 #include <QPushButton>
@@ -41,9 +44,13 @@ const QString downlog = QDir::homePath() +
 QString replaceIfExists(const QString &input)
 {
     QString result = input;
-    QLocale locale = QLocale::system();
-    QString language = locale.name();
-    if (language == "zh_CN" ) {
+    // 兼容镜像可通过 Download/CompatMirror 配置显式开关；
+    // 未配置时保持旧行为（中文环境使用兼容镜像）。
+    bool useMirror = (QLocale::system().language() == QLocale::Chinese);
+    if (IniManager::instance()->contains("Download/CompatMirror")) {
+        useMirror = IniManager::instance()->value("Download/CompatMirror").toBool();
+    }
+    if (useMirror) {
         if (result.contains("http://download.fantacy.online/")) {
             result.replace("http://download.fantacy.online/", "http://server.fantacy.online:26668/");
         }
@@ -124,7 +131,15 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
     m_viewDowload->m_delegate->setCardSize(136, 162);
     ui->verticalLayout->addWidget(m_viewDowload);
 
+    // 下载工具选项使用 itemData 做逻辑判断，不依赖界面文本
+    ui->com_tool->setItemData(0, QStringLiteral("wget"));
+    ui->com_tool->setItemData(1, QStringLiteral("aria2"));
+
+#ifdef FANTASCENE_USE_HTTP
+    m_client = new NetClient("server.fantacy.online", kNetPort, this);
+#else
     m_client = new NetClient("server.fantacy.online", kNetPort);
+#endif
 
     connect(this,&OnlineClient::sigStart,m_client,&NetClient::slotStart,Qt::QueuedConnection);
     connect(this,&OnlineClient::sigSendData,m_client,&NetClient::sendData,Qt::QueuedConnection);
@@ -171,7 +186,7 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
 
     connect(dApp,&Application::sigSetDownloadIng,ui->btn_download,&QPushButton::setEnabled);
     connect(dApp,&Application::sigDownloadError,this,[=]{
-        InPageUi::error(tr("Error"), tr("Downlaod Error!"));
+        InPageUi::error(tr("Error"), tr("Download Error!"));
     });
 
      m_downloadManger = new DownloadManager();
@@ -216,6 +231,15 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
 
 OnlineClient::~OnlineClient()
 {
+    // DownloadManager 在独立线程运行，先停止并回收线程，再销毁界面
+    if (m_downloadManger) {
+        delete m_downloadManger;
+        m_downloadManger = nullptr;
+    }
+    if (m_client) {
+        delete m_client;
+        m_client = nullptr;
+    }
     delete ui;
 }
 
@@ -228,91 +252,75 @@ OnlineClient::~OnlineClient()
  */
 bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &outputFilePath, const QString &extraPath)
 {
-    QString url = replaceIfExists(oldurl);
-    qDebug()<< url;
-    // 构建curl命令
+    const QString url = replaceIfExists(oldurl);
+    qDebug() << url;
+
+    const QString tool = ui->com_tool->currentData().toString();
+    const bool useAria2 = (tool == QLatin1String("aria2"));
+
 #ifdef Q_OS_WIN
-    QString strWget = QApplication::applicationDirPath()+"/wget.exe ";
+    const QString wgetProgram = QApplication::applicationDirPath() + "/wget.exe";
+    const QString ariaProgram = QApplication::applicationDirPath() + "/aria2c.exe";
 #else
-    QString strWget = "wget ";
+    const QString wgetProgram = QStringLiteral("wget");
+    const QString ariaProgram = QStringLiteral("aria2c");
 #endif
-    QString command = strWget + " -o "+downlog +" -O " + outputFilePath + " " + url;
 
-
-
-    if(outputFilePath.contains(".html"))
-    {
-        QString path = saveDir+"/fantascene/"+extraPath;
-
-        // 构建wget命令
-        if (url.endsWith('/') || url.endsWith("mp4") || url.endsWith("webm") || url.endsWith("mkv")) {
-            command = strWget + " -o "+downlog +" -r -np -nH --cut-dirs=3 -P " + path + " " + url;
-        } else {
-            command = strWget + " -o "+downlog +" -r -np -nH --cut-dirs=3 -P " + path + " " + url+"/";
-        }
-    }
-
-    if (url.endsWith(".mp4", Qt::CaseInsensitive) || url.endsWith(".mkv", Qt::CaseInsensitive) || url.endsWith(".webm", Qt::CaseInsensitive)) {
-        int slashIndex = url.lastIndexOf('/');
-        if (slashIndex!= -1) {
-            QString part1 = url.left(slashIndex);
-            QString part2 = url.mid(slashIndex + 1);
-            QString encodedFilename = QUrl::toPercentEncoding(part2);
-            command = strWget + " -o "+downlog +" -O " + outputFilePath + " " + part1+"/"+encodedFilename;
-            if(ui->com_tool->currentText() == "aria2")
-            {
-                command = "aria2c -d "+outputFilePath+" "+part1+"/"+encodedFilename + " >> " +downlog;
-            }
-        } else {
-            qDebug() << "未找到'/'";
-        }
-    } else {
-        qDebug() << "字符串后缀不是.mp4 mkv webm";
-    }
-#if 0
-    // 创建QProcess对象
-    QProcess process;
-
-    // 启动进程并执行命令
-    process.start(command);
-    if (!process.waitForStarted()) {
-        qDebug() << "Failed to start process: " + process.errorString();
-        return false;
-    }
-    // 等待命令执行完成
-    process.waitForFinished(900000);//15min
-
-
-    // 检查命令执行结果
-    if (process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0) {
-        qDebug() << "Download finished successfully.";
-        QFileInfo fileInfo(outputFilePath);
-        QString suffix = fileInfo.suffix();
-        if(suffix == "zip")
-        {
-            QProcess processUnzip;
-            QString str ="unzip -o "+outputFilePath + " -d "+fileInfo.path()+"/";
-            processUnzip.start(str);
-            if (!processUnzip.waitForStarted()) {
-                return false;
-            }
-
-            if (!processUnzip.waitForFinished(-1)) {
-                return false;
-            }
-        }
-    } else {
-        qDebug() << "Download failed with exit code: " + QString::number(process.exitCode());
-        return false;
-    }
-#else
     DownloadInfo info;
     info.url = url;
     info.outputFilePath = outputFilePath;
     info.extraPath = extraPath;
-    info.dowloadCode = command;
-    m_downloadManger->addDownload(info);
-#endif
+    info.logFilePath = downlog;
+
+    const auto isVideoUrl = [](const QString &u) {
+        return u.endsWith(".mp4", Qt::CaseInsensitive)
+                || u.endsWith(".mkv", Qt::CaseInsensitive)
+                || u.endsWith(".webm", Qt::CaseInsensitive);
+    };
+
+    if (outputFilePath.contains(".html")) {
+        const QString savePath = saveDir + "/fantascene/" + extraPath;
+        QString targetUrl = url;
+        if (!(url.endsWith('/') || isVideoUrl(url))) {
+            targetUrl = url + "/";
+        }
+        info.program = wgetProgram;
+        info.programArgs = QStringList() << "-o" << downlog
+                                         << "-r" << "-np" << "-nH" << "--cut-dirs=3"
+                                         << "-P" << savePath << targetUrl;
+    } else if (isVideoUrl(url)) {
+        const int slashIndex = url.lastIndexOf('/');
+        if (slashIndex != -1) {
+            const QString part1 = url.left(slashIndex);
+            const QString part2 = url.mid(slashIndex + 1);
+            const QString encodedFilename = QUrl::toPercentEncoding(part2);
+            const QString fullUrl = part1 + "/" + encodedFilename;
+            if (useAria2) {
+                const QFileInfo outputInfo(outputFilePath);
+                info.program = ariaProgram;
+                // aria2 的 -d 需要目录，-o 才是文件名
+                info.programArgs = QStringList() << "-d" << outputInfo.absolutePath()
+                                                 << "-o" << outputInfo.fileName()
+                                                 << fullUrl;
+                info.appendLog = true;
+            } else {
+                info.program = wgetProgram;
+                info.programArgs = QStringList() << "-o" << downlog
+                                                 << "-O" << outputFilePath << fullUrl;
+            }
+        } else {
+            qDebug() << "未找到'/'";
+            info.program = wgetProgram;
+            info.programArgs = QStringList() << "-o" << downlog
+                                             << "-O" << outputFilePath << url;
+        }
+    } else {
+        info.program = wgetProgram;
+        info.programArgs = QStringList() << "-o" << downlog
+                                         << "-O" << outputFilePath << url;
+    }
+
+    m_downloadManger->enqueue(info);
     return true;
 }
 
@@ -415,95 +423,45 @@ void OnlineClient::slotClickedChange(const QString &md5)
 void OnlineClient::slotDoubleClickedChange(const QString &md5)
 {
     slotClickedChange(md5);
-    QString name = m_datas.value(m_currentMd5).fileName;
+    // 固定本次操作的 md5/文件信息，避免下载过程中切换选中项导致错配
+    const QString targetMd5 = md5;
+    const VideoData videoData = m_datas.value(targetMd5);
+    QString newName = videoData.fileName;
 #if QT_VERSION_MAJOR == 5
-    QString newName = name.replace(QRegExp("\\s+"), "");
+    newName.replace(QRegExp("\\s+"), "");
 #else
-    QString newName = name.replace(QRegularExpression("\\s+"), "");
+    newName.replace(QRegularExpression("\\s+"), "");
 #endif
+    if (newName.isEmpty()) {
+        qWarning() << "No file name for md5:" << targetMd5;
+        return;
+    }
 
+    const QString saveFile = saveDir + "/fantascene/" + newName;
+    const QString saveHtml = saveDir + "/fantascene/" + targetMd5 + "/" + newName;
 
-    QString saveFile = saveDir+"/fantascene/"+newName;
-    QString saveHtml = saveDir+"/fantascene/"+m_currentMd5+"/"+newName;
-    QFuture<void> future = QtConcurrent::run([=]()
-    {
-        QMutexLocker locker(&m_downloadMutex);
-        ui->label_DTip->setText(tr("Download Ing....."));
-        bool isExists = QFileInfo(saveFile).exists();
-        bool isExistsHtml = QFileInfo(saveHtml).exists();
-        if(isExists )
-        {
-            if(QFileInfo(saveFile).size() <10)
-            {
-                QFile(saveFile).remove();
-                isExists = false;
-            }
-        }
+    ui->label_DTip->setText(tr("Download Ing....."));
+    bool isExists = QFileInfo(saveFile).exists();
+    bool isExistsHtml = QFileInfo(saveHtml).exists();
+    if (isExists && QFileInfo(saveFile).size() < 10) {
+        QFile(saveFile).remove();
+        isExists = false;
+    }
+    if (isExistsHtml && QFileInfo(saveHtml).size() < 10) {
+        QFile(saveHtml).remove();
+        isExistsHtml = false;
+    }
 
-        if(isExistsHtml )
-        {
-            if(QFileInfo(saveHtml).size() <10)
-            {
-                QFile(saveHtml).remove();
-                isExistsHtml = false;
-            }
-        }
-
-
-        if(!isExists && !isExistsHtml)
-        {
-            ui->label_DownloadCount->setText(QString::number(ui->label_DownloadCount->text().toInt()+1));
-            //Q_EMIT dApp->sigSetDownloadIng(false);
-            QString strExtra;
-            strExtra = m_currentMd5;
-            bool bDown = downloadFileWithCurl(m_datas.value(m_currentMd5).downloadPath,
-                                              saveFile,strExtra);
-#if 0
-            if(bDown && QFileInfo(saveFile).exists())
-            {
-                QString newPath = removeZipSuffix(saveFile);
-                QString newPathMp4 = newPath+".mp4";
-                QString newPathHtml= newPath+"/"+QFileInfo(saveFile).baseName()+".html";
-                if(QFileInfo(newPathMp4).exists())
-                {
-                    dApp->setWallPaper(newPathMp4);
-                }
-                else if(QFileInfo(newPathHtml).exists())
-                {
-                    dApp->setWallPaper(newPathHtml);
-                }
-                else
-                {
-                    dApp->setWallPaper(newPath);
-                }
-                //ui->label_Count->setText(QString::number(ui->label_Count->text().toInt()+1));
-                Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + m_currentMd5.toLatin1());
-            }
-            else if(QFileInfo(saveDir+"/fantascene/"+m_currentMd5+"/"+ newName).exists())
-            {
-                dApp->setWallPaper(saveDir+"/fantascene/"+m_currentMd5+"/"+ newName);
-
-                //ui->label_Count->setText(QString::number(ui->label_Count->text().toInt()+1));
-                Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + m_currentMd5.toLatin1());
-            }
-            else
-            {
-                Q_EMIT dApp->sigDownloadError();
-            }
-            Q_EMIT dApp->sigSetDownloadIng(true);
-#endif
-        }
-        else if(isExistsHtml)
-        {
-            dApp->setWallPaper(saveHtml);
-        }
-        else
-        {
-            dApp->setWallPaper(saveFile);
-        }
-        ui->label_DTip->setText("");
-    });
-
+    if (!isExists && !isExistsHtml) {
+        ui->label_DownloadCount->setText(QString::number(ui->label_DownloadCount->text().toInt() + 1));
+        // 下载任务由 DownloadManager 工作线程异步执行，主线程只负责界面与状态切换
+        downloadFileWithCurl(videoData.downloadPath, saveFile, targetMd5);
+    } else if (isExistsHtml) {
+        dApp->setWallPaper(saveHtml);
+    } else {
+        dApp->setWallPaper(saveFile);
+    }
+    ui->label_DTip->setText("");
 }
 
 
@@ -746,10 +704,17 @@ void OnlineClient::downloadStarted(const DownloadInfo &data)
 void OnlineClient::downloadFinished(const DownloadInfo &data)
 {
     //Q_EMIT dApp->sigSetDownloadIng(false);
-    QString strExtra;
-    strExtra = data.extraPath;
-    QString name = m_datas.value(strExtra).fileName;
-    QString newName = name.replace(QRegularExpression("\\s+"), "");
+    const QString extra = data.extraPath;
+    QString name = m_datas.value(extra).fileName;
+    if (name.isEmpty()) {
+        name = QFileInfo(data.outputFilePath).fileName();
+    }
+    QString newName = name;
+#if QT_VERSION_MAJOR == 5
+    newName.replace(QRegExp("\\s+"), "");
+#else
+    newName.replace(QRegularExpression("\\s+"), "");
+#endif
 
     if(data.bDownloaded && QFileInfo(data.outputFilePath).exists())
     {
@@ -768,12 +733,13 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
         {
             dApp->setWallPaper(newPath);
         }
-        Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + strExtra.toLatin1());
+        Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + extra.toLatin1());
     }
-    else if(QFileInfo(saveDir+"/fantascene/"+m_currentMd5+"/"+ newName).exists())
+    else if(QFileInfo(saveDir+"/fantascene/"+extra+"/"+ newName).exists())
     {
-        dApp->setWallPaper(saveDir+"/fantascene/"+m_currentMd5+"/"+ newName);
-        Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + m_currentMd5.toLatin1());
+        // 兜底路径必须使用任务自身的 extraPath，而不是当前界面选中的 md5
+        dApp->setWallPaper(saveDir+"/fantascene/"+extra+"/"+ newName);
+        Q_EMIT sigSendData(QByteArrayLiteral("VIDEO_COUNT_ADD|") + extra.toLatin1());
     }
     else
     {
@@ -790,6 +756,7 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
  */
 void OnlineClient::downloadError(const DownloadInfo &data, const QString &errorMessage)
 {
+    Q_UNUSED(errorMessage)
     Q_EMIT dApp->sigDownloadError();
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
 }
@@ -800,11 +767,13 @@ void OnlineClient::downloadError(const DownloadInfo &data, const QString &errorM
  */
 void OnlineClient::on_com_tool_currentIndexChanged(const QString &arg1)
 {
-    if(arg1 == "wget")
+    Q_UNUSED(arg1)
+    const QString tool = ui->com_tool->currentData().toString();
+    if(tool == QLatin1String("wget"))
     {
         ui->label_wTip->setText(tr("If unable to download, please check if 'wget' is installed on the command line."));
     }
-    else if(arg1 == "aria2")
+    else if(tool == QLatin1String("aria2"))
     {
         ui->label_wTip->setText(tr("If unable to download, please check if 'aria2' is installed on the command line.But download html web wallpaper need 'wget' ."));
     }

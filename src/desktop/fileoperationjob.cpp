@@ -31,6 +31,32 @@
 #include <QDebug>
 
 static bool copyRecursively(QString srcFilePath, QString tgtFilePath);
+static bool moveEntry(const QString &sourcePath, const QString &destPath);
+
+/**
+ * @brief 把路径移入回收站
+ * @param srcPath 本地路径
+ * @return 成功返回 true
+ */
+static bool trashLocalPath(const QString &srcPath)
+{
+    if (srcPath.isEmpty()) {
+        return false;
+    }
+    const QByteArray utf8 = srcPath.toUtf8();
+    GFile *file = g_file_new_for_path(utf8.constData());
+    if (!file) {
+        return false;
+    }
+    GError *error = nullptr;
+    const gboolean ok = g_file_trash(file, nullptr, &error);
+    if (!ok) {
+        qWarning() << "Failed to move to trash:" << srcPath << (error ? error->message : "");
+        g_clear_error(&error);
+    }
+    g_object_unref(file);
+    return ok == TRUE;
+}
 
 FileOperationJob::FileOperationJob(QObject *parent) : QObject(parent)
 {
@@ -45,119 +71,77 @@ void FileOperationJob::jobStart()
     if (origList.isEmpty() && origList1.isEmpty()) {
         return;
     }
+
+    // 统一把两种来源整理为本地路径列表，避免各分支重复实现
+    QStringList sources;
+    if (!origList1.isEmpty()) {
+        sources = origList1;
+    } else {
+        for (const QUrl &url : origList) {
+            const QString local = url.isLocalFile() ? url.toLocalFile() : url.path();
+            if (!local.isEmpty()) {
+                sources << local;
+            }
+        }
+    }
+
     switch (opFlag) {
     case FILE_OPERATION_MOVE:
         //move
-        if (destDir == nullptr) {
+        if (destDir.isEmpty()) {
             break;
         }
-        if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QUrl srcFileUrl = origList.at(i);
-
-                QFileInfo tmpInfo = QFileInfo(srcFileUrl.path());
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                if (tmpInfo.isFile()) {
-                    qDebug() << "is file";
-                    qDebug() << QFile::rename(sourcePath, destPath);
-                } else if (tmpInfo.isDir()) {
-                    qDebug() << "is dir";
-                    qDebug() << QDir(sourcePath).rename(sourcePath, destPath);
-                } else {
-                    qDebug() << "tmpInfo has not type?";
-                }
+        for (const QString &sourcePath : sources) {
+            QFileInfo info(sourcePath);
+            const QString destPath = destDir + QLatin1Char('/') + info.fileName();
+            if (!info.exists()) {
+                qWarning() << "Move source does not exist:" << sourcePath;
+                continue;
             }
-        } else if (!origList1.isEmpty()) {
-
+            if (!moveEntry(sourcePath, destPath)) {
+                qWarning() << "Failed to move" << sourcePath << "to" << destPath;
+            }
         }
         break;
 
     case FILE_OPERATION_COPY:
         //copy
-        if (destDir == nullptr) {
+        if (destDir.isEmpty()) {
             break;
         }
-        if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QUrl srcFileUrl = origList.at(i);
-
-                QFileInfo tmpInfo = QFileInfo(srcFileUrl.path());
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                copyRecursively(sourcePath, destPath);
+        for (const QString &sourcePath : sources) {
+            QFileInfo info(sourcePath);
+            const QString destPath = destDir + QLatin1Char('/') + info.fileName();
+            if (!info.exists()) {
+                qWarning() << "Copy source does not exist:" << sourcePath;
+                continue;
             }
-        } else if (!origList1.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QString srcPath = origList.at(i).path();
-                QFileInfo tmpInfo = QFileInfo(srcPath);
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + filename;
-
-                copyRecursively(sourcePath, destPath);
+            if (!copyRecursively(sourcePath, destPath)) {
+                qWarning() << "Failed to copy" << sourcePath << "to" << destPath;
             }
         }
         break;
 
     case FILE_OPERATION_TRASH:
         //trash
-        if (!origList1.isEmpty()) {
-            for (int i = 0; i < origList1.count(); i++) {
-                QString srcPath = origList1.at(i);
-
-                std::string tmp_str = srcPath.toStdString();
-                GFile *file = g_file_new_for_path(tmp_str.c_str());
-                g_file_trash(file, nullptr, nullptr);
-                g_object_unref(file);
-            }
-        } else if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QUrl srcUrl = origList.at(i);
-                qDebug() << srcUrl;
-
-                QString tmpStr = srcUrl.toString();
-                std::string tmp_str = tmpStr.toStdString();
-                GFile *file = g_file_new_for_uri(tmp_str.c_str());
-                g_file_trash(file, nullptr, nullptr);
-                g_object_unref(file);
+        for (const QString &sourcePath : sources) {
+            if (!trashLocalPath(sourcePath)) {
+                qWarning() << "Failed to trash" << sourcePath;
             }
         }
         break;
 
     case FILE_OPERATION_DELETE:
         //delete
-        if (!origList1.isEmpty()) {
-            for (int i = 0; i < origList1.count(); i++) {
-                QString srcPath = origList1.at(i);
-
-                QFileInfo info(srcPath);
-                if (info.isDir()) {
-                    QDir dir(srcPath);
-                    dir.removeRecursively();
-                } else {
-                    QFile(srcPath).remove();
+        for (const QString &sourcePath : sources) {
+            QFileInfo info(sourcePath);
+            if (info.isDir()) {
+                if (!QDir(sourcePath).removeRecursively()) {
+                    qWarning() << "Failed to remove directory" << sourcePath;
                 }
-            }
-        } else if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QUrl srcUrl = origList.at(i);
-                qDebug() << srcUrl;
-
-                QString srcPath = srcUrl.path();
-                QFileInfo info(srcPath);
-                if (info.isDir()) {
-                    QDir dir(srcPath);
-                    dir.removeRecursively();
-                } else {
-                    QFile(srcPath).remove();
+            } else if (info.exists()) {
+                if (!QFile::remove(sourcePath)) {
+                    qWarning() << "Failed to remove file" << sourcePath;
                 }
             }
         }
@@ -165,100 +149,35 @@ void FileOperationJob::jobStart()
 
     case FILE_OPERATION_SENDTO_DESKTOP:
         destDir = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-        if (!origList1.isEmpty()) {
-            for (int i = 0; i < origList1.count(); i++) {
-                QString srcPath = origList1.at(i);
-
-                QFileInfo tmpInfo = QFileInfo(srcPath);
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                if (tmpInfo.isFile()) {
-                    qDebug() << "is file";
-                    qDebug() << QFile::rename(sourcePath, destPath);
-                } else if (tmpInfo.isDir()) {
-                    qDebug() << "is dir";
-                    qDebug() << QDir(sourcePath).rename(sourcePath, destPath);
-                } else {
-                    qDebug() << "tmpInfo has not type?";
-                }
+        for (const QString &sourcePath : sources) {
+            QFileInfo info(sourcePath);
+            const QString destPath = destDir + QLatin1Char('/') + info.fileName();
+            if (!info.exists()) {
+                qWarning() << "Send-to-desktop source does not exist:" << sourcePath;
+                continue;
             }
-        } else if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QString srcPath = origList.at(i).path();
-
-                QFileInfo tmpInfo = QFileInfo(srcPath);
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                if (tmpInfo.isFile()) {
-                    qDebug() << "is file";
-                    qDebug() << QFile::rename(sourcePath, destPath);
-                } else if (tmpInfo.isDir()) {
-                    qDebug() << "is dir";
-                    qDebug() << QDir(sourcePath).rename(sourcePath, destPath);
-                } else {
-                    qDebug() << "tmpInfo has not type?";
-                }
+            if (!moveEntry(sourcePath, destPath)) {
+                qWarning() << "Failed to send" << sourcePath << "to desktop";
             }
         }
         break;
 
     case FILE_OPERATION_SENDTO_DESKTOP_AND_TRASH:
         destDir = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-        if (!origList1.isEmpty()) {
-            for (int i = 0; i < origList1.count(); i++) {
-                QString srcPath = origList1.at(i);
-
-                QFileInfo tmpInfo = QFileInfo(srcPath);
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                if (tmpInfo.isFile()) {
-                    qDebug() << "is file";
-                    qDebug() << QFile::rename(sourcePath, destPath);
-                } else if (tmpInfo.isDir()) {
-                    qDebug() << "is dir";
-                    qDebug() << QDir(sourcePath).rename(sourcePath, destPath);
-                } else {
-                    qDebug() << "tmpInfo has not type?";
-                }
-
-                std::string tmp_str = destPath.toStdString();
-                GFile *file = g_file_new_for_path(tmp_str.c_str());
-                g_file_trash(file, nullptr, nullptr);
-                g_object_unref(file);
+        for (const QString &sourcePath : sources) {
+            QFileInfo info(sourcePath);
+            const QString destPath = destDir + QLatin1Char('/') + info.fileName();
+            if (!info.exists()) {
+                qWarning() << "Send-to-desktop source does not exist:" << sourcePath;
+                continue;
             }
-        } else if (!origList.isEmpty()) {
-            for (int i = 0; i < origList.count(); i++) {
-                QString srcPath = origList.at(i).path();
-
-                QFileInfo tmpInfo = QFileInfo(srcPath);
-                QString sourcePath = tmpInfo.filePath();
-
-                QString filename = tmpInfo.fileName();
-                QString destPath = destDir + "/" + filename;
-
-                if (tmpInfo.isFile()) {
-                    qDebug() << "is file";
-                    qDebug() << QFile::rename(sourcePath, destPath);
-                } else if (tmpInfo.isDir()) {
-                    qDebug() << "is dir";
-                    qDebug() << QDir(sourcePath).rename(sourcePath, destPath);
-                } else {
-                    qDebug() << "tmpInfo has not type?";
+            // 先复制一份到桌面，成功后再把原文件移入回收站
+            if (copyRecursively(sourcePath, destPath)) {
+                if (!trashLocalPath(sourcePath)) {
+                    qWarning() << "Copied to desktop but failed to trash" << sourcePath;
                 }
-
-                std::string tmp_str = destPath.toStdString();
-                GFile *file = g_file_new_for_path(tmp_str.c_str());
-                g_file_trash(file, nullptr, nullptr);
-                g_object_unref(file);
+            } else {
+                qWarning() << "Failed to copy" << sourcePath << "to desktop, skip trashing source";
             }
         }
         break;
@@ -267,6 +186,36 @@ void FileOperationJob::jobStart()
         break;
     }
     Q_EMIT jobDone();
+}
+
+/**
+ * @brief 移动文件或目录；跨文件系统 rename 失败时回退为复制后删除
+ * @param sourcePath 源路径
+ * @param destPath 目标路径
+ * @return 操作成功返回 true
+ */
+static bool moveEntry(const QString &sourcePath, const QString &destPath)
+{
+    QFileInfo info(sourcePath);
+    if (!info.exists()) {
+        return false;
+    }
+    if (info.isDir()) {
+        if (QDir().rename(sourcePath, destPath)) {
+            return true;
+        }
+        if (copyRecursively(sourcePath, destPath)) {
+            return QDir(sourcePath).removeRecursively();
+        }
+        return false;
+    }
+    if (QFile::rename(sourcePath, destPath)) {
+        return true;
+    }
+    if (copyRecursively(sourcePath, destPath)) {
+        return QFile::remove(sourcePath);
+    }
+    return false;
 }
 
 /**

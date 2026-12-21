@@ -3,10 +3,9 @@
 
 #include <QThread>
 #include <QTcpSocket>
-#include <QQueue>
-#include <QMutex>
-#include <QWaitCondition>
+#include <atomic>
 #include "data.h"
+
 class TcpClient : public QObject
 {
     Q_OBJECT
@@ -15,12 +14,12 @@ public:
     TcpClient(const QString& host, quint16 port, QObject* parent = nullptr);
     ~TcpClient();
 
-    void run() ;
+    void run();
     void stop();
 
     bool isCompleteDataPacket();
 
-    //解析数据
+    // 解析数据
     void parseData(const QByteArray& data);
 Q_SIGNALS:
     void connected();
@@ -37,15 +36,13 @@ public Q_SLOTS:
     void sendData(const QByteArray& data);
 
 private:
-    QTcpSocket* socket;
+    QTcpSocket* socket{nullptr};
+    QThread* thread{nullptr};
     QString host;
     quint16 port;
-    QQueue<QByteArray> dataQueue;
-    QMutex queueMutex;
-    QWaitCondition queueNotEmpty;
-    bool running;
+    std::atomic_bool running{false};
 
-    QByteArray dataBuffer;//缓存
+    QByteArray dataBuffer; // 缓存
 };
 
 #endif // TCPCLIENT_H

@@ -238,30 +238,3 @@ void LocalWidget::watchDirectory(const QString& path, QFileSystemWatcher& watche
         watchDirectory(subPath, watcher);
     }
 }
-
-/**
- * @brief on_fileChanged：文件操作
- * @param path 路径
- */
-void LocalWidget::on_fileChanged(const QString &path)
-{
-    //未知原因,不触发
-    return ;
-    if(QFile::exists(path))
-    {
-        if(!m_allPath.contains(path))
-        {
-            m_allPath.push_back(path);
-            m_viewLocal->addPath(path);
-
-        }
-
-    }
-    else {
-        if(m_allPath.contains(path))
-        {
-            m_allPath.push_back(path);
-            m_viewLocal->removePath(path);
-        }
-    }
-}

@@ -5,14 +5,18 @@
 #include <QThread>
 #include <QDebug>
 #include <QProcess>
-#include <QMutex>
-#include <QMutexLocker>
 #include "data.h"
+#include <atomic>
+
 class DownloadManager : public QObject
 {
     Q_OBJECT
 public:
     explicit DownloadManager(QObject *parent = nullptr);
+    ~DownloadManager();
+
+    // 线程安全入口：把任务投递到 DownloadManager 所在的工作线程
+    void enqueue(const DownloadInfo &data);
 
 Q_SIGNALS:
     void downloadStarted(const DownloadInfo &data);
@@ -24,11 +28,9 @@ public Q_SLOTS:
     void processDownloadQueue();
 
 private:
-    QList<DownloadInfo> downloadQueue;
-    int activeDownloadsCount = 0;
-    const int maxConcurrentDownloads = 1;
-    QMutex m_mutex;
+    QThread *m_thread{nullptr};
+    QList<DownloadInfo> downloadQueue; // 仅在下载线程内访问
+    std::atomic_bool m_stopping{false};
 };
-
 
 #endif // DOWNLOADMANAGER_H

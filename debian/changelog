@@ -1,3 +1,30 @@
+fantascene-dynamic-wallpaper (2.1.7-17) unstable; urgency=medium
+
+  * Harden runtime paths, threading and error handling while keeping all
+    deliberate timer/sleep delays unchanged:
+    - replace system()/shell command construction with QProcess argument
+      lists for ffmpeg thumbnails, wget/aria2 downloads and gsettings calls;
+      check exit codes and output files, add timeouts, fix aria2 -d/-o
+    - bind parameters in all DBManager SQL queries, lock read paths and log
+      query errors
+    - fix GLib/GIO ownership, null checks and themed-icon bounds in GioClass;
+      fix file operation paths, cross-device moves and trash/desktop handling
+      in FileOperationJob
+    - scan Wallpaper Engine folders in cancellable worker threads with
+      depth/count limits, deduplication and stale-result sequence guards
+    - run the auto-pause window check on the GUI thread via a 2000ms QTimer
+      with the same delay semantics, validate X11 replies, and give every
+      QTimer::singleShot call an explicit receiver context
+    - rewrite TcpClient socket/thread ownership and packet framing; run
+      downloads through DownloadManager with queued commands, atomic stop
+      and proper thread shutdown; handle completion on the GUI thread
+    - fix desktop icon launching and menu action parents, CPU/memory
+      monitoring parsing, wallpaper type detection, log rotation and thread
+      safety, version string, and use itemData instead of UI text for logic
+  * Remove dead LocalWidget::on_fileChanged() and unused QtConcurrent includes
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 15:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-16) unstable; urgency=medium
 
   * Move the remaining file, directory and application pickers, alert cards

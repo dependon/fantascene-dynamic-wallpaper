@@ -1,110 +1,85 @@
 ﻿#include "tcpclient.h"
 #include <QHostAddress>
+#include <QHostInfo>
 #include <QDebug>
-#include <QtConcurrent/QtConcurrent>
 #include <QImage>
+#include <QMetaObject>
 
-/**
- * @brief 提取两个标记之间的字符串
- * @param data 数据
- * @param startMarker 起始标记
- * @param endMarker 结束标记
- * @return 处理结果
- */
-QByteArray extractBetweenMarkers(const QByteArray &data, const QByteArray &startMarker, const QByteArray &endMarker) {
-    // 查找起始和结束标记的位置
-    int startPos = data.indexOf(startMarker);
-    if (startPos == -1) {
-        // 没有找到起始标记，返回空
-        return QByteArray();
-    }
-
-    // 起始标记后的位置（跳过标记本身）
-    startPos += startMarker.length();
-
-    // 查找结束标记的位置
-    int endPos = data.indexOf(endMarker, startPos);
-    if (endPos == -1) {
-        // 没有找到结束标记，返回从起始标记到数据末尾的部分
-        return data.mid(startPos);
-    }
-
-    // 提取并返回起始标记和结束标记之间的内容
-    return data.mid(startPos, endPos - startPos);
+namespace {
+const QByteArray kStartMarker("TTTSTART");
+const QByteArray kEndMarker("TTTOVER");
 }
 
 TcpClient::TcpClient(const QString& host, quint16 port, QObject* parent)
-    : QObject(parent), host(host), port(port), running(false)
+    : QObject(parent), host(host), port(port)
 {
-    QThread * thread =new QThread();
+    // moveToThread 要求对象没有父对象，这里统一不挂父对象，由调用方负责 delete
+    if (parent) {
+        setParent(nullptr);
+    }
+    thread = new QThread();
     this->moveToThread(thread);
     thread->start();
-
-    socket = new QTcpSocket(this);
-
-    connect(socket, &QTcpSocket::readyRead, this, &TcpClient::onReadyRead);
-    connect(socket, &QTcpSocket::disconnected, this, &TcpClient::onDisconnected);
 
     qRegisterMetaType<VideoData>("VideoData");
     qRegisterMetaType<QList<VideoData>>("QList<VideoData>");
 }
-#include <QHostInfo>
+
 TcpClient::~TcpClient()
 {
     stop();
+    if (thread && thread->isRunning()) {
+        // socket 的线程亲和性在工作线程，必须在工作线程内销毁
+        if (socket && QThread::currentThread() != thread) {
+            QMetaObject::invokeMethod(this, [this]() {
+                if (socket) {
+                    socket->disconnectFromHost();
+                    delete socket;
+                    socket = nullptr;
+                }
+            }, Qt::BlockingQueuedConnection);
+        }
+        thread->quit();
+        thread->wait(3000);
+    }
     delete socket;
     socket = nullptr;
+    delete thread;
+    thread = nullptr;
 }
 
 /**
- * @brief 线程主循环：接收 TCP 数据
+ * @brief 线程主循环：解析地址并连接 TCP 服务
+ * 在工作线程中执行（由 slotStart 通过队列连接触发）
  */
 void TcpClient::run()
 {
+    if (QThread::currentThread() != thread) {
+        QMetaObject::invokeMethod(this, [this]() { run(); }, Qt::QueuedConnection);
+        return;
+    }
 
+    if (!socket) {
+        socket = new QTcpSocket(this);
+        connect(socket, &QTcpSocket::readyRead, this, &TcpClient::onReadyRead);
+        connect(socket, &QTcpSocket::disconnected, this, &TcpClient::onDisconnected);
+        connect(socket, &QTcpSocket::errorOccurred, this, &TcpClient::onErrorOccurred);
+    }
 
     running = true;
     QHostInfo info = QHostInfo::fromName(host);
-    qDebug()<< info.addresses().size();
-    for(QHostAddress hostName : info.addresses())
-    {
+    qDebug() << info.addresses().size();
+    for (const QHostAddress &hostName : info.addresses()) {
         socket->connectToHost(hostName, port);
         if (socket->waitForConnected(1000)) {
             Q_EMIT connected();
             qDebug() << "Connected to server";
-            return ;
+            return;
         } else {
             qDebug() << "Dis Connected to server";
             Q_EMIT errorOccurred(socket->errorString());
         }
-
     }
-
-//    QFuture<void> future = QtConcurrent::run([=](){
-//        while (running) {
-//            queueMutex.lock();
-//            if (dataQueue.isEmpty()) {
-//                queueNotEmpty.wait(&queueMutex);
-//            }
-//            QByteArray data = dataQueue.dequeue();
-//            queueMutex.unlock();
-
-//            if (!data.isEmpty()) {
-//                socket->write(data);
-//                if (!socket->waitForBytesWritten(3000)) {
-//                    Q_EMIT errorOccurred(socket->errorString());
-//                }
-//            }
-//            QThread::msleep(100);
-//        }
-
-//        socket->disconnectFromHost();
-//        if (socket->state() == QAbstractSocket::UnconnectedState ||
-//                socket->waitForDisconnected(3000)) {
-//            Q_EMIT disconnected();
-//        }
-//    });
-
 }
 
 /**
@@ -113,7 +88,6 @@ void TcpClient::run()
 void TcpClient::stop()
 {
     running = false;
-    queueNotEmpty.wakeAll();
 }
 
 /**
@@ -122,20 +96,19 @@ void TcpClient::stop()
  */
 void TcpClient::sendData(const QByteArray& data)
 {
+    if (!socket) {
+        return;
+    }
     socket->write(data);
-    return ;
-    QMutexLocker locker(&queueMutex);
-    dataQueue.enqueue(data);
-    queueNotEmpty.wakeOne();
 }
 
 /**
  * @brief 判断收到的数据包是否完整
  * @return 操作成功返回 true，否则返回 false
  */
-bool TcpClient::TcpClient::isCompleteDataPacket()
+bool TcpClient::isCompleteDataPacket()
 {
-    return dataBuffer.contains("TTTOVER") && dataBuffer.contains("TTTSTART");
+    return dataBuffer.contains(kEndMarker) && dataBuffer.contains(kStartMarker);
 }
 
 /**
@@ -152,7 +125,7 @@ void TcpClient::parseData(const QByteArray &data)
     QString dataStr(data);
 
     // 遍历每一行
-    for (const QString &line : data.split('\n')) {
+    for (const QString &line : dataStr.split('\n')) {
         // 跳过空行
         if (line.trimmed().isEmpty()) continue;
 
@@ -173,17 +146,17 @@ void TcpClient::parseData(const QByteArray &data)
     }
     int count = 0;
     QStringList strList;
-    for(QStringList list : result)
+    for (const QStringList &list : result)
     {
         VideoData data;
 
-        if(list.size() == 2 && list.at(0) == "COUNT")
+        if (list.size() == 2 && list.at(0) == "COUNT")
         {
             count = list.at(1).toInt();
             Q_EMIT sigSearchTotalCount(count);
             continue;
         }
-        else if(list.size() >= 12)
+        else if (list.size() >= 12)
         {
             data.md5 = list.at(0);
             data.name = list.at(1);
@@ -201,10 +174,9 @@ void TcpClient::parseData(const QByteArray &data)
         }
         else
         {
-            int i =0 ;
-            for(int i =0 ; i< list.size() ;i++)
+            for (int i = 0; i < list.size(); i++)
             {
-                if(strList.size() == 0)
+                if (strList.size() == 0)
                 {
                     strList.push_back(list.at(i));
                 }
@@ -217,7 +189,7 @@ void TcpClient::parseData(const QByteArray &data)
                     strList.push_back(list.at(i));
                 }
             }
-            if(strList.size() >= 12)
+            if (strList.size() >= 12)
             {
                 data.md5 = strList.at(0);
                 data.name = strList.at(1);
@@ -235,12 +207,8 @@ void TcpClient::parseData(const QByteArray &data)
                 strList.clear();
             }
         }
-
     }
     Q_EMIT sigShowData(datas);
-
-
-
 }
 
 /**
@@ -256,37 +224,36 @@ void TcpClient::slotStart()
  */
 void TcpClient::onReadyRead()
 {
-    QByteArray dataAll = socket->readAll();
-    dataBuffer.append(dataAll);
-    // 处理接收到的数据，判断是否已经接收到完整的数据包
-    if (isCompleteDataPacket())
-    {
-        QList<QByteArray> splitPackets; // 存储分割后的数据包
-        int startIndex = 0;
-        while (true) {
-            // 查找TTTOVER的位置
-            int eotIndex = dataBuffer.indexOf("TTTOVER", startIndex);
-            if (eotIndex == -1) {
-                // 没有找到TTTOVER，将剩余数据存入dataBuffer
-                dataBuffer= dataBuffer.mid(startIndex);
-                break;
-            } else {
-                // 找到TTTOVER，提取一个完整的数据包
-                QByteArray packet = extractBetweenMarkers(dataBuffer, "TTTSTART", "TTTOVER");
-
-                // 将数据包存入splitPackets列表
-                splitPackets.append(packet);
-
-                // 更新下一个数据包的开始位置
-                startIndex = eotIndex + 1;
-            }
-        }
-        for(QByteArray data : splitPackets)
-        {
-            parseData(data);
-        }
+    if (!socket) {
+        return;
     }
+    dataBuffer.append(socket->readAll());
 
+    // 循环解析缓冲区中的每一个完整数据包（TTTSTART ... TTTOVER）
+    while (true) {
+        const int startIndex = dataBuffer.indexOf(kStartMarker);
+        if (startIndex < 0) {
+            // 没有起始标记：仅保留末尾可能是标记前缀的少量字节，避免缓存无限增长
+            if (dataBuffer.size() > kStartMarker.size() - 1) {
+                dataBuffer = dataBuffer.right(kStartMarker.size() - 1);
+            }
+            break;
+        }
+        const int bodyStart = startIndex + kStartMarker.size();
+        const int endIndex = dataBuffer.indexOf(kEndMarker, bodyStart);
+        if (endIndex < 0) {
+            // 结束标记尚未到达：丢弃起始标记之前的内容，等待后续数据
+            if (startIndex > 0) {
+                dataBuffer.remove(0, startIndex);
+            }
+            break;
+        }
+
+        const QByteArray packet = dataBuffer.mid(bodyStart, endIndex - bodyStart);
+        parseData(packet);
+        // 移除已处理的数据包（含结束标记）
+        dataBuffer.remove(0, endIndex + kEndMarker.size());
+    }
 }
 
 /**
@@ -305,5 +272,7 @@ void TcpClient::onDisconnected()
 void TcpClient::onErrorOccurred(QAbstractSocket::SocketError socketError)
 {
     Q_UNUSED(socketError)
-    Q_EMIT errorOccurred(socket->errorString());
+    if (socket) {
+        Q_EMIT errorOccurred(socket->errorString());
+    }
 }

@@ -37,6 +37,20 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
     m_embedded(embedded)
 {
     ui->setupUi(this);
+    // 为下拉框选项绑定稳定的 itemData，界面文本被翻译时不影响逻辑判断
+    ui->autoBox->setItemData(0, QStringLiteral("continue"));
+    ui->autoBox->setItemData(1, QStringLiteral("pause"));
+    ui->fpsbox->setItemData(0, QStringLiteral("default"));
+    for (int i = 0; i < ui->hwdecBox->count(); ++i) {
+        if (ui->hwdecBox->itemText(i) == QLatin1String("other")) {
+            ui->hwdecBox->setItemData(i, QStringLiteral("other"));
+        }
+    }
+    for (int i = 0; i < ui->voBox->count(); ++i) {
+        if (ui->voBox->itemText(i) == QLatin1String("other")) {
+            ui->voBox->setItemData(i, QStringLiteral("other"));
+        }
+    }
     setAttribute(Qt::WA_StyledBackground, true);
     resize(1000, 640);
     this->setWindowTitle(tr("高级设置"));
@@ -145,15 +159,17 @@ MoreSetting::~MoreSetting()
  */
 void MoreSetting::setData(const MoreSetData &data)
 {
-    if (data.isAuto == 0) {
-        ui->autoBox->setCurrentText(tr("continue playing"));
-    } else {
-        ui->autoBox->setCurrentText(tr("pause"));
+    int autoIndex = ui->autoBox->findData(data.isAuto == 0 ? QStringLiteral("continue") : QStringLiteral("pause"));
+    if (autoIndex >= 0) {
+        ui->autoBox->setCurrentIndex(autoIndex);
     }
     if (data.fps != 0) {
         ui->fpsbox->setCurrentText(QString::number(data.fps));
     } else {
-        ui->fpsbox->setCurrentText(tr("default"));
+        int defaultFpsIndex = ui->fpsbox->findData(QStringLiteral("default"));
+        if (defaultFpsIndex >= 0) {
+            ui->fpsbox->setCurrentIndex(defaultFpsIndex);
+        }
     }
     if (data.hwdec.contains("gpu")  ||
             data.hwdec.contains("vaapi")  ||
@@ -164,7 +180,10 @@ void MoreSetting::setData(const MoreSetData &data)
         ui->hwdecEdit->hide();
         ui->hwdecBox->setCurrentText(data.hwdec);
     } else {
-        ui->hwdecBox->setCurrentText("other");
+        int otherIndex = ui->hwdecBox->findData(QStringLiteral("other"));
+        if (otherIndex >= 0) {
+            ui->hwdecBox->setCurrentIndex(otherIndex);
+        }
         ui->hwdecEdit->setText(data.hwdec);
     }
 
@@ -177,7 +196,10 @@ void MoreSetting::setData(const MoreSetData &data)
         ui->voEdit->hide();
         ui->voBox->setCurrentText(data.vo);
     } else {
-        ui->voBox->setCurrentText("other");
+        int otherIndex = ui->voBox->findData(QStringLiteral("other"));
+        if (otherIndex >= 0) {
+            ui->voBox->setCurrentIndex(otherIndex);
+        }
         ui->voEdit->setText(data.vo);
     }
 
@@ -233,29 +255,26 @@ void MoreSetting::changeEvent(QEvent *event)
 void MoreSetting::on_okBtn_clicked()
 {
     dApp->m_moreData.fps = ui->fpsbox->currentText().toInt();
-    if (ui->autoBox->currentText() == tr("continue playing")) {
+    if (ui->autoBox->currentData().toString() == QLatin1String("continue")) {
         dApp->m_moreData.isAuto = 0;
     } else {
         dApp->m_moreData.isAuto = 1;
     }
     //    dApp->setMpvValue("correct-pts", "no");
     dApp->m_moreData.fps = ui->fpsbox->currentText().toInt();
-    QString str = ui->fpsbox->currentText();
-    if (!str.contains(tr("default"))) {
+    if (ui->fpsbox->currentData().toString() != QLatin1String("default")) {
         dApp->setMpvValue("fps", ui->fpsbox->currentText());
     } else {
         dApp->setMpvValue("fps", "0");
     }
 
-    QString hwdecBoxStr = ui->hwdecBox->currentText();
-    if (hwdecBoxStr.contains("other")) {
+    if (ui->hwdecBox->currentData().toString() == QLatin1String("other")) {
         dApp->m_moreData.hwdec = ui->hwdecEdit->text();
     } else {
         dApp->m_moreData.hwdec = ui->hwdecBox->currentText();
     }
 
-    QString voBoxStr = ui->voBox->currentText();
-    if (voBoxStr.contains("other")) {
+    if (ui->voBox->currentData().toString() == QLatin1String("other")) {
         dApp->m_moreData.vo = ui->voEdit->text();
     } else {
         dApp->m_moreData.vo = ui->voBox->currentText();
@@ -342,7 +361,8 @@ void MoreSetting::on_cancelBtn_clicked()
  */
 void MoreSetting::on_hwdecBox_activated(const QString &arg1)
 {
-    if (arg1.contains("other")) {
+    Q_UNUSED(arg1);
+    if (ui->hwdecBox->currentData().toString() == QLatin1String("other")) {
         ui->hwdecEdit->show();
     } else {
         ui->hwdecEdit->hide();
@@ -381,7 +401,8 @@ void MoreSetting::on_back_transparency_valueChanged(int value)
  */
 void MoreSetting::on_voBox_currentTextChanged(const QString &arg1)
 {
-    if (arg1.contains("other")) {
+    Q_UNUSED(arg1);
+    if (ui->voBox->currentData().toString() == QLatin1String("other")) {
         ui->voEdit->show();
     } else {
         ui->voEdit->hide();
@@ -464,11 +485,11 @@ void MoreSetting::on_comboxVideoPlugin_currentIndexChanged(int index)
         ui->hwdecBox->setVisible(true);
         ui->fpsbox->setVisible(true);
         ui->voBox->setVisible(true);
-        if(ui->hwdecBox->currentText() == "other")
+        if (ui->hwdecBox->currentData().toString() == QLatin1String("other"))
         {
             ui->hwdecEdit->setVisible(true);
         }
-        if(ui->voBox->currentText() == "other")
+        if (ui->voBox->currentData().toString() == QLatin1String("other"))
         {
             ui->voEdit->setVisible(true);
         }

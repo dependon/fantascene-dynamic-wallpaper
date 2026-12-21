@@ -46,6 +46,9 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #include <QLabel>
 #include <QDBusConnection>
 #include <QFontDatabase>
+#include <QDir>
+#include <QFileInfo>
+#include <QUrl>
 
 #include <QGuiApplication>
 #include <QEvent>
@@ -434,7 +437,7 @@ void Wallpaper::changeScreenMode(ScreenMode mode) {
             break;
     }
     //暂时调用两次,为保证切换顺利
-    QTimer::singleShot(10, [=] {
+    QTimer::singleShot(10, this, [=] {
         updateGeometry();
     });
     updateGeometry();
@@ -446,6 +449,48 @@ void Wallpaper::changeScreenMode(ScreenMode mode) {
  */
 void Wallpaper::setScreen(const int &index) {
     m_currentScreen = index;
+}
+
+/**
+ * @brief 判断壁纸路径是否为网页类型（网络地址或本地 html/网页包目录）
+ * @param path 壁纸路径或 URL
+ * @return 网页壁纸返回 true
+ */
+static bool isWebWallpaper(const QString &path)
+{
+    const QString trimmed = path.trimmed();
+    if (trimmed.isEmpty()) {
+        return false;
+    }
+    const QUrl url(trimmed);
+    if (url.isValid() && !url.scheme().isEmpty()) {
+        const QString scheme = url.scheme().toLower();
+        if (scheme == QLatin1String("http") || scheme == QLatin1String("https")) {
+            return true;
+        }
+        if (scheme == QLatin1String("file")) {
+            return isWebWallpaper(url.toLocalFile());
+        }
+    }
+
+    const QFileInfo info(trimmed);
+    if (info.exists()) {
+        if (info.isFile()) {
+            const QString suffix = info.suffix().toLower();
+            return suffix == QLatin1String("html") || suffix == QLatin1String("htm");
+        }
+        if (info.isDir()) {
+            const QDir dir(trimmed);
+            if (dir.exists(QStringLiteral("index.html")) || dir.exists(QStringLiteral("index.htm"))) {
+                return true;
+            }
+            return !dir.entryList(QStringList() << QStringLiteral("*.html") << QStringLiteral("*.htm"),
+                                  QDir::Files).isEmpty();
+        }
+    }
+    // 路径尚不存在时按扩展名兜底判断
+    return trimmed.endsWith(QLatin1String(".html"), Qt::CaseInsensitive)
+            || trimmed.endsWith(QLatin1String(".htm"), Qt::CaseInsensitive);
 }
 
 /**
@@ -472,7 +517,7 @@ void Wallpaper::setFile(const QString &path) {
 #ifdef Q_OS_LINUX
     malloc_trim(0);
 #endif
-    if (path.contains("html") || path.contains("www") || path.contains("http//") || path.contains("https//")) {
+    if (isWebWallpaper(path)) {
         if (m_media) {
             m_leftLayout->removeWidget(m_media);
             m_media->pause();
@@ -485,7 +530,7 @@ void Wallpaper::setFile(const QString &path) {
             m_webView->setContextMenuPolicy(Qt::NoContextMenu);
         }
         if (QFileInfo(path).isFile()) {
-            m_webView->load(QUrl("file://" + path));
+            m_webView->load(QUrl::fromLocalFile(path));
         } else {
             m_webView->load(QUrl(path));
         }
@@ -530,7 +575,7 @@ void Wallpaper::setFile2(const QString &path) {
 #endif
         return;
     }
-    if (path.contains("html") || path.contains("www") || path.contains("http//") || path.contains("https//")) {
+    if (isWebWallpaper(path)) {
         if (qApp->screens().count() > 1 && dApp->m_cuurentMode == IdCopyScreen) {
 
             QString path = dApp->m_currentPath;
@@ -541,7 +586,7 @@ void Wallpaper::setFile2(const QString &path) {
                 }
 
                 if (QFileInfo(path).isFile()) {
-                    m_webView2->load(QUrl("file://" + path));
+                    m_webView2->load(QUrl::fromLocalFile(path));
                 } else {
                     m_webView2->load(QUrl(path));
                 }
@@ -862,12 +907,13 @@ void Wallpaper::registerDesktop() {
     // }
     if(QGuiApplication::platformName() == "xcb") {
 
-        Display * display = display = XOpenDisplay(NULL);
-        Atom net_wm_window_type_desktop = XInternAtom(display, "_NET_WM_WINDOW_TYPE_DESKTOP", False);
-        XChangeProperty(display, winId(), XInternAtom(display, "_NET_WM_WINDOW_TYPE", False),
-                        XA_ATOM, 32, PropModeReplace, (unsigned char *) &net_wm_window_type_desktop, 1);
-
-        XCloseDisplay(display);
+        Display *display = XOpenDisplay(NULL);
+        if (display) {
+            Atom net_wm_window_type_desktop = XInternAtom(display, "_NET_WM_WINDOW_TYPE_DESKTOP", False);
+            XChangeProperty(display, winId(), XInternAtom(display, "_NET_WM_WINDOW_TYPE", False),
+                            XA_ATOM, 32, PropModeReplace, (unsigned char *) &net_wm_window_type_desktop, 1);
+            XCloseDisplay(display);
+        }
 
 
     } else if(QGuiApplication::platformName() == "wayland") {
@@ -897,7 +943,7 @@ void Wallpaper::registerDesktop() {
     bool bb = sws_WindowHelpers_EnsureWallpaperHWND();
     qDebug() << bb;
 
-    QTimer::singleShot(200, [=] {
+    QTimer::singleShot(200, this, [=] {
         workerW = GetWorkerDesktop();
 
 
@@ -989,7 +1035,7 @@ bool Wallpaper::event(QEvent *event) {
 
     if (event->type() == QEvent::ActivationChange) {
         slotActiveWallpaper(dApp->m_moreData.isTop);
-        QTimer::singleShot(1500, [=] {
+        QTimer::singleShot(1500, this, [=] {
             slotActiveWallpaper(dApp->m_moreData.isTop);
         });
     }
@@ -1081,7 +1127,7 @@ void Wallpaper::updateGeometry() {
 #endif
         return;
     }
-    QTimer::singleShot(0, [=] {
+    QTimer::singleShot(0, this, [=] {
         dApp->m_currentScreenNum = QGuiApplication::screens().size();
 
         QRect rec;

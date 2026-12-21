@@ -95,16 +95,21 @@ double SystemMonitor::getCpuUsage()
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         QTextStream in(&file);
         QString line = in.readLine();
-        QStringList parts = line.split(' ');
+        const QStringList parts = line.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
         if (parts.size() >= 5) {
             static qint64 prevIdle = 0;
             static qint64 prevTotal = 0;
 
-            qint64 user = parts[2].toLongLong();
-            qint64 nice = parts[3].toLongLong();
-            qint64 system = parts[4].toLongLong();
-            qint64 idle = parts[5].toLongLong();
-            qint64 total = user + nice + system + idle;
+            // /proc/stat: cpu user nice system idle iowait irq softirq steal ...
+            const int fieldCount = qMin(parts.size(), 9);
+            qint64 total = 0;
+            for (int i = 1; i < fieldCount; ++i) {
+                total += parts.at(i).toLongLong();
+            }
+            qint64 idle = parts.at(4).toLongLong();
+            if (parts.size() > 5) {
+                idle += parts.at(5).toLongLong(); // iowait 计入空闲
+            }
 
             qint64 idleDiff = idle - prevIdle;
             qint64 totalDiff = total - prevTotal;
@@ -141,29 +146,27 @@ double SystemMonitor::getMemoryUsage()
         QTextStream in(&file);
         qint64 totalMemory = 0;
         qint64 freeMemory = 0;
+        qint64 availableMemory = 0;
         while (!in.atEnd()) {
             QString line = in.readLine();
-            if (line.startsWith("MemTotal:")) {
-                QStringList parts = line.split(' ');
-                for (const QString &part : parts) {
-                    if (!part.isEmpty()) {
-                        totalMemory = part.toLongLong();
-                        break;
-                    }
-                }
-            } else if (line.startsWith("MemFree:")) {
-                QStringList parts = line.split(' ');
-                for (const QString &part : parts) {
-                    if (!part.isEmpty()) {
-                        freeMemory = part.toLongLong();
-                        break;
-                    }
-                }
+            const QStringList parts = line.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            if (parts.size() < 2) {
+                continue;
+            }
+            const qint64 value = parts.at(1).toLongLong();
+            if (parts.at(0) == QLatin1String("MemTotal:")) {
+                totalMemory = value;
+            } else if (parts.at(0) == QLatin1String("MemFree:")) {
+                freeMemory = value;
+            } else if (parts.at(0) == QLatin1String("MemAvailable:")) {
+                availableMemory = value;
             }
         }
         file.close();
         if (totalMemory > 0) {
-            return (1.0 - (double)freeMemory / totalMemory) * 100.0;
+            // 优先使用 MemAvailable（包含可回收缓存），旧内核回退到 MemFree
+            const qint64 usable = availableMemory > 0 ? availableMemory : freeMemory;
+            return (1.0 - (double)usable / totalMemory) * 100.0;
         }
     }
     return 0.0;

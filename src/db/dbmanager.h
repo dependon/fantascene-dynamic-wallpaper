@@ -48,6 +48,7 @@ private Q_SLOTS:
 
 private:
     explicit DBManager(QObject *parent = nullptr);
+    bool execPrepared(const QString &sql, const QVariantList &values = QVariantList());
     static DBManager * dbmanager;
     QSqlDatabase m_db;
     QMutex m_mutex;

@@ -67,6 +67,7 @@
 #include <QFileSystemWatcher>
 #include <QTimer>
 #include <QDateTime>
+#include <QRegularExpression>
 #include <gio/gio.h>
 
 #define ICONSIZE_SMALL 100
@@ -491,7 +492,7 @@ void IconView::showContextMenu()
         m_createNew->addSeparator();
         for (const QString &usePath : templates) {
             QIcon icon = GioClass::getIcon(QFileInfo(usePath));
-            QAction *action = new QAction(icon, QFileInfo(usePath).fileName(), nullptr);
+            QAction *action = new QAction(icon, QFileInfo(usePath).fileName(), m_createNew);
             action->setData(usePath);
             m_createNew->addAction(action);
             connect(action, &QAction::triggered, this, &IconView::onNewActionTriggered);
@@ -560,14 +561,14 @@ void IconView::showContextMenu()
                     {
                         QIcon icon = GioClass::getIcon(QFileInfo(useFile));
                         QString name = GioClass::getDesktop2Name(useFile);
-                        QAction * action =new QAction(icon,name,nullptr);
+                        QAction * action =new QAction(icon,name,m_openSelect);
                         action->setData(useFile);
                         m_openSelect->addAction(action);
                         connect(action, &QAction::triggered, this, &IconView::onActionTriggered);
                     }
 
                     //other
-                    QAction * action =new QAction(tr("Select Other Application"),nullptr);
+                    QAction * action =new QAction(tr("Select Other Application"),m_openSelect);
                     m_openSelect->addAction(action);
                     connect(action, &QAction::triggered, this, &IconView::onSetOhterActionTriggered);
                 }
@@ -973,28 +974,49 @@ void IconView::setIconTextSize(int size)
  */
 void IconView::openExeFile(bool isExe)
 {
-    QProcess *proc = new QProcess;
     QModelIndexList indexes = selectedIndexes();
     QFileSystemModel *model = qobject_cast<QFileSystemModel*>(m_proxyModel->sourceModel());
+    if (!model) {
+        return;
+    }
+    // 去掉 .desktop Exec 中的字段码（%f/%F/%u/%U 等）
+    static const QRegularExpression fieldCodeRe(QStringLiteral("%[fFuUdDnNickvm%]"));
+    const auto launchWithAlert = [this](const QString &program, const QStringList &args, const QString &workDir) {
+        const bool ok = QProcess::startDetached(program, args, workDir);
+        if (!ok) {
+            qWarning() << "Failed to launch" << program << args;
+            InPageUi::alert(this, InPageUi::Kind::Error, tr("Error"), tr("Unable to open this file"));
+        }
+    };
     for (int i = 0, imax = indexes.count(); i < imax; ++i) {
-        if(model)
-        {
-            QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes[i]);
-            QString fileName = model->filePath(sourceIndex);
-            QString MIME = QMimeDatabase().mimeTypeForFile(fileName).name();
+        QModelIndex sourceIndex = m_proxyModel->mapToSource(indexes[i]);
+        QString fileName = model->filePath(sourceIndex);
+        QString MIME = QMimeDatabase().mimeTypeForFile(fileName).name();
 
-            qDebug() << "Execution file now: " + fileName + ", Mime type is: " + MIME;
-            if (MIME == "application/x-desktop" && isExe) {
-                QString sexec = readSettings(fileName, "Desktop Entry", "Exec");
-                if (!sexec.isNull())
-                    proc->setWorkingDirectory(readSettings(fileName, "Desktop Entry", "Path"));
-                    proc->start(sexec);
-            } else if (MIME == "application/vnd.appimage") {
-                proc->start(fileName);
-            } else {
-                QString Url = QString("file:///") + fileName;
-                QDesktopServices::openUrl(QUrl(Url));
+        qDebug() << "Execution file now: " + fileName + ", Mime type is: " + MIME;
+        if (MIME == "application/x-desktop" && isExe) {
+            const QString sexec = readSettings(fileName, "Desktop Entry", "Exec");
+            if (sexec.trimmed().isEmpty()) {
+                continue;
             }
+            QStringList tokens = QProcess::splitCommand(sexec);
+            QStringList args;
+            for (QString token : tokens) {
+                token.remove(fieldCodeRe);
+                if (!token.isEmpty()) {
+                    args << token;
+                }
+            }
+            if (args.isEmpty()) {
+                continue;
+            }
+            const QString program = args.takeFirst();
+            const QString workDir = readSettings(fileName, "Desktop Entry", "Path");
+            launchWithAlert(program, args, workDir);
+        } else if (MIME == "application/vnd.appimage") {
+            launchWithAlert(fileName, QStringList(), QFileInfo(fileName).absolutePath());
+        } else {
+            QDesktopServices::openUrl(QUrl::fromLocalFile(fileName));
         }
     }
 }
@@ -1085,7 +1107,7 @@ void IconView::scaleDragPositions(double factor)
  */
 void IconView::moveFileToPosition(QListView *listView, QSortFilterProxyModel *proxyModel, const QString &filePath, int x, int y)
 {
-    QTimer::singleShot(1000,[=]
+    QTimer::singleShot(1000, this, [=]
     {
         // 获取源模型
         QFileSystemModel *sourceModel = qobject_cast<QFileSystemModel *>(proxyModel->sourceModel());

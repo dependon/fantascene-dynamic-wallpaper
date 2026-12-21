@@ -21,6 +21,8 @@
 #ifndef DATA_H
 #define DATA_H
 #include <QString>
+#include <QStringList>
+#include <QMetaType>
 enum ScreenMode {
     IdCopyScreen,
     IdlayoutScreen,
@@ -64,10 +66,14 @@ struct DownloadInfo
     QString url; //原始下载地址
     QString outputFilePath; //保存名称
     QString extraPath; //额外信息
-    QString dowloadCode; //下载指令
+    QString program; //下载程序（wget/aria2c）
+    QStringList programArgs; //下载程序参数（直接传给 QProcess，不经过 shell）
+    QString logFilePath; //日志文件路径
+    bool appendLog = false; //是否把进程输出追加到 logFilePath
     int downloadIngTaskCount = 0; //正在下载的任务数量
     bool bDownloaded = false; //下载成功与否
 };
+Q_DECLARE_METATYPE(DownloadInfo)
 
 enum VideoWidgetType {
     Type_Mpv = 0,

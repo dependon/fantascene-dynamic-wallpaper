@@ -29,10 +29,17 @@ QString GioClass::getDefaultApp(const QString &mimeType)
         return "";
 
     const char* desktop_id = g_app_info_get_id(defaultApp);
-    GDesktopAppInfo* desktopAppInfo = g_desktop_app_info_new(desktop_id);
-    if(!desktopAppInfo)
+    if (!desktop_id) {
+        g_object_unref(defaultApp);
         return "";
-    QString desktopFile = g_desktop_app_info_get_filename(desktopAppInfo);
+    }
+    GDesktopAppInfo* desktopAppInfo = g_desktop_app_info_new(desktop_id);
+    if(!desktopAppInfo) {
+        g_object_unref(defaultApp);
+        return "";
+    }
+    const char *desktopFileName = g_desktop_app_info_get_filename(desktopAppInfo);
+    QString desktopFile = desktopFileName ? QString::fromLocal8Bit(desktopFileName) : QString();
 
     g_object_unref(defaultApp);
     g_object_unref(desktopAppInfo);
@@ -49,31 +56,33 @@ QString GioClass::getDefaultApp(const QString &mimeType)
 bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
 {
     GAppInfo* app = nullptr;
-    GList* apps = nullptr;
-    apps = g_app_info_get_all();
+    GList* apps = g_app_info_get_all();
     GList* iterator = apps;
     while (iterator)
     {
-        const char* desktop_id = g_app_info_get_id((GAppInfo*)iterator->data);
-        GDesktopAppInfo* desktopAppInfo = g_desktop_app_info_new(desktop_id);
-        if (desktopAppInfo)
-        {
-            if (appPath == g_desktop_app_info_get_filename(desktopAppInfo))
+        GAppInfo *candidate = G_APP_INFO(iterator->data);
+        const char* desktop_id = g_app_info_get_id(candidate);
+        if (desktop_id) {
+            GDesktopAppInfo* desktopAppInfo = g_desktop_app_info_new(desktop_id);
+            if (desktopAppInfo)
             {
-                app = (GAppInfo*)iterator->data;
+                const char *fileName = g_desktop_app_info_get_filename(desktopAppInfo);
+                const bool sameFile = fileName && appPath == QString::fromLocal8Bit(fileName);
                 g_object_unref(desktopAppInfo);
+                if (sameFile) {
+                    app = G_APP_INFO(g_object_ref(candidate));
+                    break;
+                }
+            }
+            if (appPath.endsWith("/" + QString::fromLocal8Bit(desktop_id)))
+            {
+                app = G_APP_INFO(g_object_ref(candidate));
                 break;
             }
-            g_object_unref(desktopAppInfo);
-        }
-        if (appPath.endsWith("/" + QString::fromLocal8Bit(desktop_id)))
-        {
-            app = (GAppInfo*)iterator->data;
-            break;
         }
         iterator = iterator->next;
     }
-    g_list_free(apps);
+    g_list_free_full(apps, g_object_unref);
     if (!app)
     {
         qDebug() << "App没找到:" << appPath;
@@ -81,19 +90,30 @@ bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
     }
 
     GError* error = nullptr;
+    gboolean ok = TRUE;
     //xml类型的文件，需要同时设置application/xml和text/xml字段
     if (mimeType == "application/xml")
     {
         QString spMimeType = "text/xml";
-        g_app_info_set_as_default_for_type(app,spMimeType.toLocal8Bit().constData(),&error);
+        g_clear_error(&error);
+        ok = g_app_info_set_as_default_for_type(app, spMimeType.toLocal8Bit().constData(), &error);
+        if (!ok) {
+            qDebug() << "无法设置默认的程序:" << (error ? error->message : "unknown error");
+            g_clear_error(&error);
+            g_object_unref(app);
+            return false;
+        }
     }
-    g_app_info_set_as_default_for_type(app,mimeType.toLocal8Bit().constData(),&error);
-    if (error) {
-        qDebug () << "无法设置默认的程序:" << error->message;
-        g_free(error);
+    g_clear_error(&error);
+    ok = g_app_info_set_as_default_for_type(app, mimeType.toLocal8Bit().constData(), &error);
+    if (!ok) {
+        qDebug() << "无法设置默认的程序:" << (error ? error->message : "unknown error");
+        g_clear_error(&error);
+        g_object_unref(app);
         return false;
     }
-
+    g_clear_error(&error);
+    g_object_unref(app);
     return true;
 }
 
@@ -104,8 +124,8 @@ bool GioClass::setDefautlApp(const QString &mimeType, const QString &appPath)
  */
 QStringList GioClass::getCanUseApps(const QMimeType &mimeType)
 {
-    qDebug()<<mimeType.iconName();
-    return getCanUseApps(mimeType.iconName());
+    qDebug() << mimeType.name();
+    return getCanUseApps(mimeType.name());
 }
 
 
@@ -121,18 +141,24 @@ QStringList GioClass::getCanUseApps(const QString &mimeType)
     GList* iterator = AppInfoList;
 
     while(iterator){
-        GAppInfo* appInfo = (GAppInfo*)iterator->data;
+        GAppInfo* appInfo = G_APP_INFO(iterator->data);
         if(appInfo)
         {
             const char* desktopId = g_app_info_get_id(appInfo);
-            GDesktopAppInfo* dekstopAppInfo = g_desktop_app_info_new(desktopId);
-            QString app = g_desktop_app_info_get_filename(dekstopAppInfo);
-            canUseApps << app;
-            g_object_unref(dekstopAppInfo);
+            if (desktopId) {
+                GDesktopAppInfo* dekstopAppInfo = g_desktop_app_info_new(desktopId);
+                if (dekstopAppInfo) {
+                    const char *fileName = g_desktop_app_info_get_filename(dekstopAppInfo);
+                    if (fileName) {
+                        canUseApps << QString::fromLocal8Bit(fileName);
+                    }
+                    g_object_unref(dekstopAppInfo);
+                }
+            }
         }
         iterator = iterator->next;
     }
-    g_list_free(AppInfoList);
+    g_list_free_full(AppInfoList, g_object_unref);
     return canUseApps;
 }
 
@@ -204,21 +230,26 @@ QIcon GioClass::getIcon(const QFileInfo &info)
         GDesktopAppInfo *desktop_app_info = g_desktop_app_info_new_from_filename(file_path);
         if (desktop_app_info != nullptr) {
             char *tmp_icon_name = g_desktop_app_info_get_string(desktop_app_info, "Icon");
-            QIcon desktopFileIcon = QIcon::fromTheme(QString(tmp_icon_name));
-            if (desktopFileIcon.isNull()) {
-                QPixmap pixmap = QPixmap(QString(tmp_icon_name));
-                if (pixmap.isNull()) {
-                    fileIcon = QIcon::fromTheme("application-x-desktop");
-                } else {
-                    pixmap = pixmap.scaled(ICONSIZE, ICONSIZE);
-                    QIcon pixmapIcon = QIcon(pixmap);
-                    fileIcon = pixmapIcon;
-                }
-            } else {
-                fileIcon = desktopFileIcon;
-            }
+            const QString iconName = tmp_icon_name ? QString::fromUtf8(tmp_icon_name) : QString();
             if (tmp_icon_name != nullptr) {
                 g_free(tmp_icon_name);
+            }
+            g_object_unref(desktop_app_info);
+
+            if (!iconName.isEmpty()) {
+                QIcon desktopFileIcon = QIcon::fromTheme(iconName);
+                if (desktopFileIcon.isNull()) {
+                    QPixmap pixmap(iconName);
+                    if (!pixmap.isNull()) {
+                        desktopFileIcon = QIcon(pixmap.scaled(ICONSIZE, ICONSIZE));
+                    }
+                }
+                if (!desktopFileIcon.isNull()) {
+                    fileIcon = desktopFileIcon;
+                }
+            }
+            if (fileIcon.isNull()) {
+                fileIcon = QIcon::fromTheme("application-x-desktop");
             }
         }
         return fileIcon;
@@ -233,20 +264,36 @@ QIcon GioClass::getIcon(const QFileInfo &info)
                                              nullptr,
                                              nullptr);
 
-    GIcon *g_icon = g_file_info_get_icon(file_info);
-    const gchar *const *icon_names = g_themed_icon_get_names(G_THEMED_ICON(g_icon));
     QIcon icon;
-    if (icon_names != nullptr) {
-        QString iconName = QString(*icon_names);
-        while (iconName.contains(".") || iconName.contains("/")) {
-            qDebug() << *icon_names;
-            icon_names++; //we need use second string, first string is not correct some times (for example, a wps-office-doc).
-            iconName = QString(*icon_names);
+    if (file_info != nullptr) {
+        GIcon *g_icon = g_file_info_get_icon(file_info);
+        if (g_icon != nullptr) {
+            if (G_IS_THEMED_ICON(g_icon)) {
+                const gchar *const *icon_names = g_themed_icon_get_names(G_THEMED_ICON(g_icon));
+                if (icon_names != nullptr) {
+                    for (int i = 0; icon_names[i] != nullptr; ++i) {
+                        const QString iconName = QString::fromUtf8(icon_names[i]);
+                        // 带扩展名/路径的条目通常不是可用的主题图标名，跳过
+                        if (iconName.contains('.') || iconName.contains('/')) {
+                            continue;
+                        }
+                        icon = QIcon::fromTheme(iconName);
+                        if (!icon.isNull()) {
+                            break;
+                        }
+                    }
+                }
+            } else {
+                gchar *iconStr = g_icon_to_string(g_icon);
+                if (iconStr != nullptr) {
+                    const QString iconName = QString::fromUtf8(iconStr);
+                    g_free(iconStr);
+                    icon = QIcon::fromTheme(iconName);
+                }
+            }
         }
-        icon = QIcon::fromTheme(iconName);
+        g_object_unref(file_info);
     }
-
-    g_object_unref(file_info);
     g_object_unref(g_file);
 
     return icon;

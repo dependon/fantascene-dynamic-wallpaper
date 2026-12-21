@@ -317,16 +317,7 @@ Application::~Application()
  */
 const QString Application::thumbnailCachePath()
 {
-    QString cacheP;
-
-    QStringList systemEnvs = QProcess::systemEnvironment();
-    for (QString it : systemEnvs) {
-        QStringList el = it.split("=");
-        if (el.length() == 2 && el.first() == "XDG_CACHE_HOME") {
-            cacheP = el.last();
-            break;
-        }
-    }
+    QString cacheP = qEnvironmentVariable("XDG_CACHE_HOME");
     cacheP = cacheP.isEmpty() ? (QDir::homePath() + "/.cache") : cacheP;
 
     // Check specific size dir
@@ -354,30 +345,44 @@ bool Application::setThumbnail(const QString &path)
     const QString md5s = ClientUtils::md5Hex(url.toString(QUrl::FullyEncoded).toLocal8Bit());
     const QString thumPath = PIC_DIR_PATH + "/" + md5s + ".png";
 
-#ifdef Q_OS_WIN
-    QString commod = QCoreApplication::applicationDirPath() +"/ffmpeg.exe -i " + path + " -ss 00:00:00.000 -vframes 1 -vf scale=256:144 " + thumPath ;
-#else
-    QString commod = "ffmpeg -i " + path + " -ss 00:00:00.000 -vframes 1 -vf 'scale=256:144' " + thumPath ;
-#endif
-    qDebug() << commod;
-    if (!QFileInfo(thumPath).isFile()) {
-#ifdef Q_OS_LINUX
-        system(commod.toStdString().c_str());
-#else
-        // 创建QProcess对象
-        QProcess process;
-
-        // 启动进程并执行命令
-        process.start(commod);
-        if (!process.waitForStarted()) {
-            qDebug() << "Failed to start process: " + process.errorString();
-            return false;
-        }
-        process.waitForFinished(10000);
-#endif
+    if (QFileInfo(thumPath).isFile()) {
+        return true;
+    }
+    if (path.isEmpty()) {
+        return false;
     }
 
-    return true;
+#ifdef Q_OS_WIN
+    const QString program = QCoreApplication::applicationDirPath() + "/ffmpeg.exe";
+#else
+    const QString program = QStringLiteral("ffmpeg");
+#endif
+    const QStringList args = {
+        QStringLiteral("-y"),
+        QStringLiteral("-i"), path,
+        QStringLiteral("-ss"), QStringLiteral("00:00:00.000"),
+        QStringLiteral("-vframes"), QStringLiteral("1"),
+        QStringLiteral("-vf"), QStringLiteral("scale=256:144"),
+        thumPath
+    };
+    qDebug() << program << args;
+    QProcess process;
+    process.start(program, args);
+    if (!process.waitForStarted(5000)) {
+        qWarning() << "Failed to start ffmpeg:" << process.errorString();
+        return false;
+    }
+    if (!process.waitForFinished(10000)) {
+        process.kill();
+        process.waitForFinished(1000);
+        qWarning() << "ffmpeg timed out while generating thumbnail for" << path;
+        return false;
+    }
+    if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0) {
+        qWarning() << "ffmpeg failed to generate thumbnail:" << process.readAllStandardError();
+        return false;
+    }
+    return QFileInfo(thumPath).isFile();
 }
 
 /**
@@ -403,6 +408,45 @@ void Application::setisPlayList(bool bRet)
 }
 
 /**
+ * @brief 调用 gsettings 设置 MATE 桌面壁纸路径（使用参数列表，避免 shell 拼接）
+ * @param value 壁纸路径
+ */
+static void runGsettingsSet(const QString &value)
+{
+    QProcess process;
+    process.start(QStringLiteral("gsettings"),
+                  QStringList() << QStringLiteral("set")
+                                << QStringLiteral("org.mate.background")
+                                << QStringLiteral("picture-filename")
+                                << value);
+    if (!process.waitForStarted(2000)) {
+        qWarning() << "Failed to start gsettings:" << process.errorString();
+        return;
+    }
+    if (!process.waitForFinished(3000)) {
+        process.kill();
+        process.waitForFinished(1000);
+        qWarning() << "gsettings set timed out";
+    }
+}
+
+/**
+ * @brief 去掉 gsettings get 输出外层的引号
+ * @param value 原始输出
+ * @return 去除引号后的字符串
+ */
+static QString stripShellQuotes(QString value)
+{
+    value = value.trimmed();
+    if (value.size() >= 2 &&
+            ((value.startsWith(QLatin1Char('\'')) && value.endsWith(QLatin1Char('\''))) ||
+             (value.startsWith(QLatin1Char('"')) && value.endsWith(QLatin1Char('"'))))) {
+        value = value.mid(1, value.size() - 2);
+    }
+    return value;
+}
+
+/**
  * @brief 根据当前桌面环境配置壁纸显示方式
  */
 void Application::setSpecialDesktop()
@@ -418,10 +462,17 @@ void Application::setSpecialDesktop()
             QString currentWallpaper1;
             QString currentWallpaper2;
             QProcess getProcess;
-            getProcess.start("gsettings get org.mate.background picture-filename");
-            getProcess.waitForFinished(-1);
-            currentWallpaper1 = getProcess.readAllStandardOutput().trimmed();
-            currentWallpaper2 = getProcess.readAllStandardError().trimmed();
+            getProcess.start(QStringLiteral("gsettings"),
+                             QStringList() << QStringLiteral("get")
+                                           << QStringLiteral("org.mate.background")
+                                           << QStringLiteral("picture-filename"));
+            if (getProcess.waitForStarted(2000) && getProcess.waitForFinished(3000)) {
+                currentWallpaper1 = stripShellQuotes(QString::fromLocal8Bit(getProcess.readAllStandardOutput()));
+            } else {
+                getProcess.kill();
+                getProcess.waitForFinished(1000);
+            }
+            currentWallpaper2 = QString::fromLocal8Bit(getProcess.readAllStandardError()).trimmed();
 
             if(!currentWallpaper1.isEmpty())
             {
@@ -434,28 +485,16 @@ void Application::setSpecialDesktop()
 
            if(QFile::exists("/usr/share/fantascene-dynamic-wallpaper/normal/touming.png"))
            {
-               QString command1 = "gsettings set org.mate.background picture-filename 'usr/share/fantascene-dynamic-wallpaper/normal/touming.png'";
-               QProcess process1;
-               process1.start(command1);
-               process1.waitForFinished(-1);  // 等待进程执行完成
+               runGsettingsSet(QStringLiteral("/usr/share/fantascene-dynamic-wallpaper/normal/touming.png"));
            }
            else if(QFile::exists(toumingCurr))
            {
-               QString command1 = QString("gsettings set org.mate.background picture-filename '%1'").arg(toumingCurr);
-               QProcess process1;
-               process1.start(command1);
-               process1.waitForFinished(-1);  // 等待进程执行完成
+               runGsettingsSet(toumingCurr);
            }
            else
            {
-               QString command1 = "gsettings set org.mate.background picture-filename ''";
-               QProcess process1;
-               process1.start(command1);
-               process1.waitForFinished(-1);  // 等待进程执行完成
-               QString command2 = "gsettings set org.mate.background picture-filename 'none'";
-               QProcess process2;
-               process2.start(command2);
-               process2.waitForFinished(-1);  // 等待进程执行完成
+               runGsettingsSet(QString());
+               runGsettingsSet(QStringLiteral("none"));
            }
         }
         else if(dApp->m_isGXDE)
@@ -513,7 +552,10 @@ void Application::setSpecialDesktop()
             {
                 QProcess process;
                 process.start("pgrep", QStringList() << "-x" << "dde-desktop");
-                process.waitForFinished();
+                if (!process.waitForFinished(2000)) {
+                    process.kill();
+                    process.waitForFinished(1000);
+                }
                 QByteArray result = process.readAllStandardOutput();
 
                 if (result.isEmpty() && m_screenDesktopWid.isEmpty())
@@ -536,7 +578,10 @@ void Application::setSpecialDesktop()
             arguments << "--set" << "-a" << "org.deepin.dde.file-manager" << "-r" << "org.deepin.dde.file-manager.plugins" << "-k" << "desktop.blackList" << "-v" << "[]";
             QProcess process;
             process.start("dde-dconfig", arguments);
-            process.waitForFinished(-1);
+            if (!process.waitForFinished(5000)) {
+                process.kill();
+                process.waitForFinished(1000);
+            }
 
 
             //dde21旧
@@ -611,14 +656,14 @@ void Application::setSpecialDesktop()
         //kylin os quit!
         if(dApp->m_isUKUI)
         {
-            QString command1 = "gsettings set org.mate.background picture-filename ''";
             if(!m_UKUICurrentWallpaper.isEmpty())
             {
-                command1 = "gsettings set org.mate.background picture-filename "+m_UKUICurrentWallpaper;
+                runGsettingsSet(stripShellQuotes(m_UKUICurrentWallpaper));
             }
-            QProcess process1;
-            process1.start(command1);
-            process1.waitForFinished(-1);  // 等待进程执行完成
+            else
+            {
+                runGsettingsSet(QString());
+            }
         }
     }
 #endif

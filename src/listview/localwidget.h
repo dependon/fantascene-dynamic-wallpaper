@@ -31,7 +31,6 @@ protected:
 private Q_SLOTS:
     void on_playBtn_clicked();
     void on_directoryChanged(const QString &path);
-    void on_fileChanged(const QString &path);
 
 private:
     Ui::LocalWidget *ui;

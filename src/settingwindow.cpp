@@ -51,7 +51,6 @@
 #include <QDropEvent>
 #include <QMimeData>
 #include <QDebug>
-#include <QtConcurrent>
 #include <QScreen>
 #include "inimanager.h"
 
@@ -75,6 +74,45 @@
 #include <xcb/shape.h>
 #include <xcb/xcb.h>
 #include <xcb/xproto.h>
+
+/**
+ * @brief 调用 gsettings 设置 MATE 桌面壁纸路径（参数列表方式，避免 shell 拼接）
+ * @param value 壁纸路径
+ */
+static void setMateBackgroundPicture(const QString &value)
+{
+    QProcess process;
+    process.start(QStringLiteral("gsettings"),
+                  QStringList() << QStringLiteral("set")
+                                << QStringLiteral("org.mate.background")
+                                << QStringLiteral("picture-filename")
+                                << value);
+    if (!process.waitForStarted(2000)) {
+        qWarning() << "Failed to start gsettings:" << process.errorString();
+        return;
+    }
+    if (!process.waitForFinished(3000)) {
+        process.kill();
+        process.waitForFinished(1000);
+        qWarning() << "gsettings set timed out";
+    }
+}
+
+/**
+ * @brief 去掉 gsettings get 输出外层引号
+ * @param value 原始输出
+ * @return 去除引号后的值
+ */
+static QString stripOuterQuotes(QString value)
+{
+    value = value.trimmed();
+    if (value.size() >= 2 &&
+            ((value.startsWith(QLatin1Char('\'')) && value.endsWith(QLatin1Char('\''))) ||
+             (value.startsWith(QLatin1Char('"')) && value.endsWith(QLatin1Char('"'))))) {
+        value = value.mid(1, value.size() - 2);
+    }
+    return value;
+}
 #endif
 
 
@@ -86,6 +124,16 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setWindowTitle(tr("星火壁纸"));
+
+    // 多屏模式下拉框使用固定的 itemData 做逻辑判断，不依赖翻译后的界面文本
+    ui->comboBox->setItemData(0, QStringLiteral("Copy"));
+    ui->comboBox->setItemData(1, QStringLiteral("Extend"));
+    ui->comboBox->setItemData(2, QStringLiteral("Manual"));
+
+    // 自动暂停轮询：在 GUI 线程定时检查前台窗口状态（保留原有 2000ms 间隔）
+    m_autoCheckTimer = new QTimer(this);
+    m_autoCheckTimer->setInterval(2000);
+    connect(m_autoCheckTimer, &QTimer::timeout, this, &settingWindow::checkAutoPlayState);
 
     // ---- QSS v2：变体属性 / 图标 ----
     m_navButtons = { ui->localBtn, ui->history, ui->downBtn, ui->liveBtn,
@@ -562,8 +610,15 @@ void settingWindow::executeSettings()
 {
 
     if (!m_currentMode.isEmpty()) {
-        ui->comboBox->setCurrentText(m_currentMode);
-        setScreenMode(m_currentMode);
+        int modeIndex = ui->comboBox->findData(m_currentMode);
+        if (modeIndex < 0) {
+            // 兼容旧配置中保存的界面文本（可能是翻译后的文案）
+            modeIndex = ui->comboBox->findText(m_currentMode);
+        }
+        if (modeIndex >= 0) {
+            ui->comboBox->setCurrentIndex(modeIndex);
+            setScreenMode(ui->comboBox->itemData(modeIndex).toString());
+        }
     }
     if (!dApp->m_currentPath.isEmpty()) {
         ui->pathEdit->setText(dApp->m_currentPath);
@@ -590,8 +645,15 @@ void settingWindow::executeSettings()
         on_Slider_valueChanged(m_voiceVolume);
     }
     if (!m_currentMode.isEmpty()) {
-        ui->comboBox->setCurrentText(m_currentMode);
-        setScreenMode(m_currentMode);
+        int modeIndex = ui->comboBox->findData(m_currentMode);
+        if (modeIndex < 0) {
+            // 兼容旧配置中保存的界面文本（可能是翻译后的文案）
+            modeIndex = ui->comboBox->findText(m_currentMode);
+        }
+        if (modeIndex >= 0) {
+            ui->comboBox->setCurrentIndex(modeIndex);
+            setScreenMode(ui->comboBox->itemData(modeIndex).toString());
+        }
     }
     if (m_crrenNumber > 1) {
         //        ui->autoisMScreen->setCheckState(Qt::Checked);
@@ -751,7 +813,7 @@ void settingWindow::on_pathBtn_clicked()
  */
 void settingWindow::on_setBtn_clicked()
 {
-    if (ui->pathEdit->text() != nullptr) {
+    if (!ui->pathEdit->text().isEmpty()) {
         dApp->m_currentPath = ui->pathEdit->text();
         dApp->m_currentPath = dApp->m_currentPath.replace("file://", "");
         Q_EMIT dApp->setPlayPath(ui->pathEdit->text());
@@ -1013,7 +1075,9 @@ void settingWindow::on_autoStartBox_stateChanged(int arg1)
  */
 void settingWindow::on_comboBox_activated(const QString &arg1)
 {
-    setScreenMode(arg1);
+    Q_UNUSED(arg1)
+    const QString mode = ui->comboBox->currentData().toString();
+    setScreenMode(mode);
     saveSettings();
 }
 
@@ -1035,7 +1099,7 @@ void settingWindow::on_setManual_clicked()
         height = 1;
     }
     dApp->m_manual.setRect(widthPY, heightPY, width, height);
-    if (ui->comboBox->currentText() == tr("Manual")) {
+    if (ui->comboBox->currentData().toString() == QLatin1String("Manual")) {
         Q_EMIT dApp->sigupdateGeometry();
     }
     saveSettings();
@@ -1064,25 +1128,21 @@ void settingWindow::quitApp()
     //dbus关闭壁纸透明
 
     //    system("qdbus --literal com.deepin.dde.desktop /com/deepin/dde/desktop com.deepin.dde.desktop.EnableBackground true");
-    m_stopx11Thread = true;
-    if (m_x11thread) {
-        m_x11thread->wait();
-        m_x11thread->quit();
-    }
+    m_autoCheckTimer->stop();
 
     if(!dApp->m_moreData.isShowDesktopIcon && !dApp->m_moreData.isTop )
     {
         //kylin os quit!
         if(dApp->m_isUKUI)
         {
-            QString command1 = "gsettings set org.mate.background picture-filename ''";
             if(!dApp->m_UKUICurrentWallpaper.isEmpty())
             {
-                command1 = "gsettings set org.mate.background picture-filename " + dApp->m_UKUICurrentWallpaper;
+                setMateBackgroundPicture(stripOuterQuotes(dApp->m_UKUICurrentWallpaper));
             }
-           QProcess process1;
-           process1.start(command1);
-           process1.waitForFinished(-1);  // 等待进程执行完成
+            else
+            {
+                setMateBackgroundPicture(QString());
+            }
         }
         else if(dApp->m_isGXDE)
         {
@@ -1390,63 +1450,57 @@ void settingWindow::on_checkBox_stateChanged(int arg1)
         return ;
     }
 #ifdef Q_OS_LINUX
-    //问题很多
     if (arg1 == 0) {
         dApp->m_moreData.isAuto = 0;
-        m_stopx11Thread = true;
-        if (m_future.isRunning()) {
-            //            m_x11thread->wait();
-            //            m_x11thread->quit();
-            //            m_x11thread->terminate();
-        }
+        m_autoCheckTimer->stop();
         if (dApp->m_isNoMpvPause) {
             dApp->setMpvPlay();
         }
     } else {
-        m_stopx11Thread = false;
         dApp->m_moreData.isAuto = 1;
-        if (!m_future.isRunning()) {
-            m_future = QtConcurrent::run([=](){
-                int screenwidth = QGuiApplication::primaryScreen()->geometry().width() - 150;
-                int screenheight = QGuiApplication::primaryScreen()->geometry().height() - 150;
-                while (!m_stopx11Thread) {
-                    if (dApp->m_isNoMpvPause) {
-                        int index = 0;
-
-                        for (auto wid : currentWorkWindow()) {
-
-                            QRect rect = geometry(wid);
-                            Qt::WindowState state = getWindowState(wid);
-
-                            if (state == Qt::WindowState::WindowMaximized || state == Qt::WindowState::WindowFullScreen) {
-
-
-                                int wwidth = rect.width();
-                                int wheight = rect.height();
-
-                                if (wwidth > screenwidth && wheight > screenheight) {
-
-                                    index++;
-                                }
-
-                            }
-
-                        }
-                        if (0 == index && !dApp->m_currentIsPlay &&  dApp->m_isNoMpvPause) {
-                            dApp->setMpvPlay();
-                        } else if (0 != index &&  dApp->m_currentIsPlay) {
-                            dApp->setMpvpause();
-                        }
-
-                    }
-                    QThread::msleep(2000);
-                }
-            });
-//            m_x11thread->start();
+        if (!m_autoCheckTimer->isActive()) {
+            // 保留原有延时语义：启动后立即检测一次，之后每 2000ms 检测一次
+            m_autoCheckTimer->start();
+            checkAutoPlayState();
         }
     }
     saveSettings();
 #endif
+}
+
+/**
+ * @brief 定时检测前台全屏/最大化窗口，自动暂停或恢复动态壁纸播放
+ * 由 m_autoCheckTimer 在主线程中每 2000ms 触发一次
+ */
+void settingWindow::checkAutoPlayState()
+{
+    if (!dApp->m_isNoMpvPause) {
+        return;
+    }
+
+    const int screenwidth = QGuiApplication::primaryScreen()->geometry().width() - 150;
+    const int screenheight = QGuiApplication::primaryScreen()->geometry().height() - 150;
+    int index = 0;
+
+    for (auto wid : currentWorkWindow()) {
+        QRect rect = geometry(wid);
+        Qt::WindowState state = getWindowState(wid);
+
+        if (state == Qt::WindowState::WindowMaximized || state == Qt::WindowState::WindowFullScreen) {
+            int wwidth = rect.width();
+            int wheight = rect.height();
+
+            if (wwidth > screenwidth && wheight > screenheight) {
+                index++;
+            }
+        }
+    }
+
+    if (0 == index && !dApp->m_currentIsPlay && dApp->m_isNoMpvPause) {
+        dApp->setMpvPlay();
+    } else if (0 != index && dApp->m_currentIsPlay) {
+        dApp->setMpvpause();
+    }
 }
 
 
@@ -1528,7 +1582,7 @@ void settingWindow::slotTimerSaveSettings()
     IniManager::instance()->setValue("WallPaper/IsPath2", dApp->m_isPath2);
     IniManager::instance()->setValue("WallPaper/CurrentPath2", dApp->m_currentPath2);
 
-    IniManager::instance()->setValue("WallPaper/Mode", ui->comboBox->currentText());
+    IniManager::instance()->setValue("WallPaper/Mode", ui->comboBox->currentData().toString());
     IniManager::instance()->setValue("WallPaper/widthPY", dApp->m_manual.x());
     IniManager::instance()->setValue("WallPaper/heightPY", dApp->m_manual.y());
     IniManager::instance()->setValue("WallPaper/width", dApp->m_manual.width());
@@ -1703,10 +1757,14 @@ QVector<uint> settingWindow::getCurrentWorkspaceWindows()
  */
 QRect settingWindow::geometry(WId id) const
 {
-    XWindowAttributes bute;
-    XGetWindowAttributes(static_cast<Display *>(dApp->getDisplay()), id, &bute);
     QRect rect;
-    if (&bute) {
+    Display *display = static_cast<Display *>(dApp->getDisplay());
+    if (!display) {
+        return rect;
+    }
+    XWindowAttributes bute;
+    memset(&bute, 0, sizeof(bute));
+    if (XGetWindowAttributes(display, id, &bute)) {
         rect.setX(bute.x);
         rect.setY(bute.y);
         rect.setWidth(bute.width);
@@ -1722,29 +1780,46 @@ QRect settingWindow::geometry(WId id) const
  */
 Qt::WindowState settingWindow::getWindowState(WId id)
 {
+    if (!dApp->getXcb_connection_t()) {
+        return Qt::WindowNoState;
+    }
+
     xcb_window_t window = id;
     Qt::WindowState newState = Qt::WindowNoState;
     const xcb_get_property_cookie_t get_cookie =
             xcb_get_property(dApp->getXcb_connection_t(), 0, window, m_ewmh_connection._NET_WM_STATE,
-                             XCB_ATOM_ANY, 0, 1024);
+                             XCB_ATOM_ATOM, 0, 1024);
 
     xcb_get_property_reply_t *reply =
             xcb_get_property_reply(dApp->getXcb_connection_t(), get_cookie, NULL);
 
     if (reply) {
-        const quint32 *data = (const quint32 *)xcb_get_property_value(reply);
-        if (data[0] == m_ewmh_connection._NET_WM_STATE_FULLSCREEN) {
-            newState = Qt::WindowFullScreen;
-        } else if (data[0] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_VERT || data[0] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_HORZ) {
-            newState = Qt::WindowMaximized;
-            if (data[2] == m_ewmh_connection._NET_WM_STATE_HIDDEN) {
+        const int len = xcb_get_property_value_length(reply) / static_cast<int>(sizeof(quint32));
+        if (len > 0 && reply->format == 32) {
+            const quint32 *data = static_cast<const quint32 *>(xcb_get_property_value(reply));
+            bool fullscreen = false;
+            bool maximized = false;
+            bool hidden = false;
+            for (int i = 0; i < len; ++i) {
+                if (data[i] == m_ewmh_connection._NET_WM_STATE_FULLSCREEN) {
+                    fullscreen = true;
+                } else if (data[i] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_VERT
+                           || data[i] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_HORZ) {
+                    maximized = true;
+                } else if (data[i] == m_ewmh_connection._NET_WM_STATE_HIDDEN) {
+                    hidden = true;
+                }
+            }
+            if (fullscreen) {
+                newState = Qt::WindowFullScreen;
+            } else if (maximized) {
+                newState = hidden ? Qt::WindowMinimized : Qt::WindowMaximized;
+            } else if (hidden) {
                 newState = Qt::WindowMinimized;
             }
-        } else if (data[0] == m_ewmh_connection._NET_WM_STATE_HIDDEN) {
-            newState = Qt::WindowMinimized;
         }
+        free(reply);
     }
-    free(reply);
 
     return newState;
 }
@@ -1900,7 +1975,7 @@ void settingWindow::on_pathEdit2_textChanged(const QString &arg1)
  */
 void settingWindow::on_setBtn2_clicked()
 {
-    if (ui->pathEdit2->text() != nullptr) {
+    if (!ui->pathEdit2->text().isEmpty()) {
         dApp->m_currentPath2 = ui->pathEdit2->text();
         dApp->m_currentPath2 = dApp->m_currentPath2.replace("file://", "");
         bool isUrl = dApp->m_currentPath2.startsWith("http://") || dApp->m_currentPath2.startsWith("https://");

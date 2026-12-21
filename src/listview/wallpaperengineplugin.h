@@ -23,6 +23,9 @@
 
 #include <QWidget>
 #include <QMap>
+#include <QSet>
+#include <QList>
+class QThread;
 
 struct wallpaperEengineData {
     QString JsonPath;
@@ -67,10 +70,20 @@ private Q_SLOTS:
     void on_setBtn_clicked();
 
 private:
+    struct ScanResult {
+        QStringList jsonFiles;
+        QMap<QString, wallpaperEengineData> map;
+    };
+    static void scanDirectory(const QString &dirPath, int depth, QSet<QString> &visited, ScanResult &result);
+    static bool parseJsonFile(const QString &path, QMap<QString, wallpaperEengineData> &map);
+    void applyScanResult(quint64 seq, const QMap<QString, wallpaperEengineData> &map);
+
     Ui::wallpaperEnginePlugin *ui;
 
     QStringList m_JasonList;
     QMap <QString, wallpaperEengineData> m_map;
+    QList<QThread *> m_scanThreads;
+    quint64 m_scanSeq{0};
 
     view *m_view{nullptr};
     bool m_embedded{false};

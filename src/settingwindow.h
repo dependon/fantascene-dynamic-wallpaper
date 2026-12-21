@@ -232,10 +232,6 @@ private:
     QString m_videoASpectStr{"默认"};
     double m_videoAspect{1.33};
 
-    QThread *m_x11thread{nullptr};
-    QFuture<void> m_future;
-    bool m_stopx11Thread{false};
-
     QMenu *m_aboutMenu{nullptr};
     MoreSetting *m_moreSetting{nullptr};
 
@@ -247,6 +243,8 @@ private:
 
     Wallpaper *m_wallpaper{nullptr};
     QTimer *m_timerSave{nullptr};
+    QTimer *m_autoCheckTimer{nullptr};
+    void checkAutoPlayState();
 
     void updateSourceInfo();
 

@@ -49,6 +49,8 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QTimer>
+#include <QMutex>
+#include <QDate>
 
 
 /* instance lock path */
@@ -67,8 +69,9 @@
  */
 void customMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
+    Q_UNUSED(context)
     QString txt;
-    QString timestampS = QDateTime::currentDateTime().toString("yyyy_MM_dd_hh:mm:ss");
+    QString timestampS = QDateTime::currentDateTime().toString("yyyy_MM_dd_HH:mm:ss");
     switch (type) {
     case QtDebugMsg:
         txt = timestampS + QString(" Debug: %1").arg(msg);
@@ -90,38 +93,43 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
     QString timestamp = QDateTime::currentDateTime().toString("yyyy_MM_dd");
 #ifdef Q_OS_LINUX
     QString logFolder = QDir::homePath() + "/"+INSTANCE_LOCK_PATH +"/log";
-    QDir().mkpath(logFolder); // 创建log文件夹
-
     QString logFileName = QString("%1/log/log_%2.txt").arg(QDir::homePath() + "/"+INSTANCE_LOCK_PATH ).arg(timestamp);
 #else
     QString logFolder = "log";
-    QDir().mkpath(logFolder); // 创建log文件夹
-
     QString logFileName = QString("%1/log/log_%2.txt").arg(QCoreApplication::applicationDirPath()).arg(timestamp);
 #endif
-    QFile outFile(logFileName);
-    outFile.open(QIODevice::WriteOnly | QIODevice::Append);
-    QTextStream textStream(&outFile);
-#if QT_VERSION_MAJOR == 5
-    textStream << txt << endl;
-#else
-    textStream << txt << Qt::endl;
-#endif
-    // 删除10天前的日志文件
-    QDir logDir(logFolder);
-    QStringList filters;
-    filters << "log_*.txt";
-    logDir.setNameFilters(filters);
 
-    QFileInfoList fileList = logDir.entryInfoList();
-    for (QFileInfo fileInfo: fileList) {
-#if QT_VERSION_MAJOR == 5
-        QDateTime fileTime = fileInfo.created();
-#else
-        QDateTime fileTime = fileInfo.fileTime(QFile::FileBirthTime);
-#endif
-        if (fileTime.daysTo(QDateTime::currentDateTime()) > 10) {
-            QFile::remove(fileInfo.absoluteFilePath());
+    // 日志器可能被多个线程同时调用：加锁并缓存目录准备/清理状态，
+    // 避免每条日志都 mkpath、扫描目录与删除旧文件
+    static QMutex logMutex;
+    QMutexLocker locker(&logMutex);
+    static QString preparedFolder;
+    static QDate lastCleanupDate;
+    if (preparedFolder != logFolder) {
+        QDir().mkpath(logFolder);
+        preparedFolder = logFolder;
+        lastCleanupDate = QDate();
+    }
+
+    {
+        QFile outFile(logFileName);
+        if (outFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+            QTextStream textStream(&outFile);
+            textStream << txt << '\n';
+        }
+    }
+
+    // 删除10天前的日志文件（每个自然日只扫描一次）
+    if (lastCleanupDate != QDate::currentDate()) {
+        lastCleanupDate = QDate::currentDate();
+        QDir logDir(logFolder);
+        logDir.setNameFilters(QStringList() << "log_*.txt");
+        const QFileInfoList fileList = logDir.entryInfoList();
+        const QDateTime now = QDateTime::currentDateTime();
+        for (const QFileInfo &fileInfo : fileList) {
+            if (fileInfo.lastModified().daysTo(now) > 10) {
+                QFile::remove(fileInfo.absoluteFilePath());
+            }
         }
     }
 }
@@ -184,7 +192,7 @@ int main(int argc, char *argv[])
     mallopt(M_ARENA_MAX, 1);
 #endif
     Application a(argc, argv);
-    a.setApplicationVersion("1.0.0");
+    a.setApplicationVersion(QStringLiteral("2.1.7"));
 
     bool layerShellUnavailable = false;
 #ifdef HAVE_LAYER_SHELL_QT

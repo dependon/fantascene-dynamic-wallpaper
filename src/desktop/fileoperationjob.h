@@ -53,7 +53,7 @@ public Q_SLOTS:
 private:
     QList<QUrl> origList;
     QStringList origList1;
-    QString destDir = nullptr;
+    QString destDir;
     int opFlag = -1;
 };
 
