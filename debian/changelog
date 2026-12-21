@@ -1,3 +1,19 @@
+fantascene-dynamic-wallpaper (2.1.7-15) unstable; urgency=medium
+
+  * Make the main window freely resizable instead of fixed-size:
+    - stop fixing the main window size; keep the 1060x756 default and let
+      the per-page fit only expand the window when it is smaller than needed
+    - add eight edge/corner resize grips for the frameless window with
+      direction cursors, minimum-size clamping and hiding while maximized
+    - derive a minimum window size from the home page layout so controls
+      are not squashed or clipped when the window is made smaller
+    - keep the user-chosen window size when switching pages, returning
+      home or activating the window; pull an off-screen window back in
+    - fix the home page header layout by keeping the moved sub-layout and
+      spacer, so the title/subtitle and Hide/Close buttons no longer overlap
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 08:55:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-14) unstable; urgency=medium
 
   * Render every former pop-up page inside the right-hand display area:

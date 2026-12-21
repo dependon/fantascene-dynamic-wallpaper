@@ -43,6 +43,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QGridLayout>
+#include <QLayout>
 #include <QLayoutItem>
 #include <QPointer>
 #include <QScreen>
@@ -124,6 +125,15 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
 
     // 右侧显示区改为页内页面栈：侧栏点击不再打开独立窗口
     setupPageContainer();
+    // 主窗口允许自由缩放：最小尺寸按主页布局的最小需求计算，避免卡片被压扁裁切
+    if (m_parentMainWindow && m_homePage && m_homePage->layout()) {
+        const QSize homeMin = m_homePage->layout()->minimumSize();
+        const int sideW = ui->sideNav->maximumWidth();
+        const QMargins cm = ui->contentLayout->contentsMargins();
+        const QSize minSize(sideW + cm.left() + cm.right() + homeMin.width(),
+                            TITLEBAR_HEIGHT + cm.top() + cm.bottom() + homeMin.height());
+        m_parentMainWindow->setMinimumSize(minSize.expandedTo(QSize(880, 640)));
+    }
     InPageUi::attach(ui->contentArea);
     m_inPageLayer = InPageUi::layerWidget();
     if (m_inPageLayer) {
@@ -1960,10 +1970,16 @@ void settingWindow::setupPageContainer()
     while (QLayoutItem *item = ui->contentLayout->takeAt(0)) {
         if (QWidget *w = item->widget()) {
             homeLayout->addWidget(w);
+            delete item;
         } else if (QLayout *l = item->layout()) {
+            // item 本身就是这个子布局（QLayout 继承自 QLayoutItem），
+            // addLayout 之后不能再 delete，否则会把整个子布局删掉，
+            // 导致标题/副标题/隐藏与关闭按钮脱离布局并叠在一起
             homeLayout->addLayout(l);
+        } else {
+            // 保留原来的弹性空白项，窗口拉高时主页内容保持顶部紧凑排列
+            homeLayout->addItem(item);
         }
-        delete item;
     }
 
     // 2. 返回栏：非主页页面时显示在右侧显示区顶部
@@ -2204,7 +2220,8 @@ void settingWindow::showPage(Page page)
         nav->setChecked(true);
     }
 
-    applyPageWindowSize();
+    // 切到具体页面时按页面自然尺寸放大窗口；回到主页保持用户当前窗口尺寸
+    applyPageWindowSize(page != Page::Home);
 
     if (m_parentMainWindow) {
         if (!m_parentMainWindow->isVisible()) {
@@ -2216,9 +2233,14 @@ void settingWindow::showPage(Page page)
 }
 
 /**
- * @brief 按当前右侧页面调整主窗口尺寸（最小保持主页尺寸，超出屏幕则夹取）
+ * @brief 按当前右侧页面适配主窗口尺寸（只放大不缩小，不再固定窗口大小）
+ *
+ * 主窗口允许用户拖拽边缘自由缩放；切换页面时如果窗口小于当前页面所需
+ * 尺寸，则扩大到适配尺寸，否则保持用户调整后的尺寸。放大结果会夹取到
+ * 屏幕可用区域，并在窗口越出屏幕时回收位置。
+ * @param expandToPage 是否允许为容纳当前页面而放大窗口；false 时仅保持当前尺寸
  */
-void settingWindow::applyPageWindowSize()
+void settingWindow::applyPageWindowSize(bool expandToPage)
 {
     if (!m_parentMainWindow || !m_pageStack) {
         return;
@@ -2228,58 +2250,80 @@ void settingWindow::applyPageWindowSize()
         return;
     }
 
-    const int sideW = ui->sideNav->maximumWidth();
-    const QMargins cm = ui->contentLayout->contentsMargins();
-    QSize natural;
+    const QSize oldSize = m_parentMainWindow->size();
+    QSize target = oldSize;
 
-    if (wrap == m_homePage) {
-        natural = QSize(MAINWINDOWWIDTH - sideW - cm.left() - cm.right(),
-                        MAINWINDOWHEIGHT - cm.top() - cm.bottom());
-    } else {
-        QWidget *content = nullptr;
-        for (auto it = m_pageWraps.constBegin(); it != m_pageWraps.constEnd(); ++it) {
-            if (it.value() == wrap) {
-                content = m_pageContents.value(it.key());
-                break;
+    if (expandToPage) {
+        const int sideW = ui->sideNav->maximumWidth();
+        const QMargins cm = ui->contentLayout->contentsMargins();
+        QSize natural;
+
+        if (wrap == m_homePage) {
+            natural = QSize(MAINWINDOWWIDTH - sideW - cm.left() - cm.right(),
+                            MAINWINDOWHEIGHT - cm.top() - cm.bottom());
+        } else {
+            QWidget *content = nullptr;
+            for (auto it = m_pageWraps.constBegin(); it != m_pageWraps.constEnd(); ++it) {
+                if (it.value() == wrap) {
+                    content = m_pageContents.value(it.key());
+                    break;
+                }
             }
+            natural = content ? content->size() : wrap->sizeHint();
         }
-        natural = content ? content->size() : wrap->sizeHint();
+
+        int barH = 0;
+        // 窗口隐藏时 isVisible() 为 false，这里用显式隐藏状态判断返回栏是否出现
+        if (m_backBar && !m_backBar->isHidden()) {
+            barH = m_backBar->sizeHint().height() + ui->contentLayout->spacing();
+        }
+
+        const int width = sideW + cm.left() + cm.right() + natural.width();
+        const int height = TITLEBAR_HEIGHT + cm.top() + cm.bottom() + barH + natural.height();
+        const int needW = qMax(MAINWINDOWWIDTH, width);
+        const int needH = qMax(MAINWINDOWHEIGHT + TITLEBAR_HEIGHT, height);
+
+        // 只在当前窗口小于页面需求时放大，绝不缩小用户已经调整好的窗口
+        target.setWidth(qMax(target.width(), needW));
+        target.setHeight(qMax(target.height(), needH));
+
+        // 自动适配尺寸不超过屏幕可用区域（用户手动拖拽不受此限制）
+        if (QScreen *screen = QGuiApplication::primaryScreen()) {
+            const QRect avail = screen->availableGeometry();
+            target.setWidth(qMin(target.width(), qMax(800, avail.width() - 16)));
+            target.setHeight(qMin(target.height(), qMax(600, avail.height() - 72)));
+        }
     }
 
-    int barH = 0;
-    if (m_backBar && m_backBar->isVisible()) {
-        barH = m_backBar->sizeHint().height() + ui->contentLayout->spacing();
+    // 不小于窗口最小尺寸（由主页布局的最小需求决定）
+    const QSize minSize = m_parentMainWindow->minimumSize();
+    target.setWidth(qMax(target.width(), minSize.width()));
+    target.setHeight(qMax(target.height(), minSize.height()));
+
+    if (target != oldSize) {
+        // 使用 resize 而非 setFixedSize：窗口尺寸仍可由用户继续缩放
+        m_parentMainWindow->resize(target);
     }
 
-    const int width = sideW + cm.left() + cm.right() + natural.width();
-    const int height = TITLEBAR_HEIGHT + cm.top() + cm.bottom() + barH + natural.height();
-    int targetW = qMax(MAINWINDOWWIDTH, width);
-    int targetH = qMax(MAINWINDOWHEIGHT + TITLEBAR_HEIGHT, height);
-
-    QRect avail;
     if (QScreen *screen = QGuiApplication::primaryScreen()) {
-        avail = screen->availableGeometry();
-        targetW = qMin(targetW, qMax(800, avail.width() - 16));
-        targetH = qMin(targetH, qMax(600, avail.height() - 72));
-    }
-
-    const QPoint oldPos = m_parentMainWindow->pos();
-    m_parentMainWindow->setFixedSize(targetW, targetH);
-
-    if (avail.isValid()) {
-        // 保持左上角不动；超出屏幕时向左/上回收
-        int x = oldPos.x();
-        int y = oldPos.y();
-        if (x + targetW > avail.right() + 1) {
-            x = avail.right() + 1 - targetW;
-        }
-        if (y + targetH > avail.bottom() + 1) {
-            y = avail.bottom() + 1 - targetH;
-        }
-        x = qMax(avail.left(), x);
-        y = qMax(avail.top(), y);
-        if (QPoint(x, y) != oldPos) {
-            m_parentMainWindow->move(x, y);
+        const QRect avail = screen->availableGeometry();
+        if (avail.isValid()) {
+            // 保持左上角不动；超出屏幕时向左/上回收
+            const QPoint oldPos = m_parentMainWindow->pos();
+            const QSize nowSize = m_parentMainWindow->size();
+            int x = oldPos.x();
+            int y = oldPos.y();
+            if (x + nowSize.width() > avail.right() + 1) {
+                x = avail.right() + 1 - nowSize.width();
+            }
+            if (y + nowSize.height() > avail.bottom() + 1) {
+                y = avail.bottom() + 1 - nowSize.height();
+            }
+            x = qMax(avail.left(), x);
+            y = qMax(avail.top(), y);
+            if (QPoint(x, y) != oldPos) {
+                m_parentMainWindow->move(x, y);
+            }
         }
     }
 }

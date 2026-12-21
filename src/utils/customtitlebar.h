@@ -129,6 +129,17 @@ public:
      */
     static CustomTitleBar *installOnMainWindow(QMainWindow *window,
                                                const QString &title = QString());
+
+    /**
+     * @brief 为无边框顶层窗口启用边缘拖拽缩放
+     *
+     * 使用 FramelessWindowHint 的窗口没有系统缩放边框，此处在窗口四边与四角
+     * 放置透明热区，按下拖动时直接调整窗口 geometry；窗口最大化/全屏时隐藏。
+     * 同一窗口重复调用只生效一次。
+     * @param window 顶层窗口
+     * @param margin 边缘可拖拽宽度（像素）
+     */
+    static void enableResize(QWidget *window, int margin = 6);
 };
 
 #endif // CUSTOMTITLEBAR_H

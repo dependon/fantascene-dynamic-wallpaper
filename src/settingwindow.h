@@ -255,7 +255,7 @@ private:
     QWidget *ensurePage(Page page);                              // 懒加载页面并加入栈
     QWidget *wrapPage(QWidget *content, const QSize &naturalSize); // 页面外包裹滚动容器
     QPushButton *navButtonForPage(Page page) const;              // 页面 -> 侧栏按钮
-    void applyPageWindowSize();                                  // 按当前页面调整主窗口尺寸
+    void applyPageWindowSize(bool expandToPage = false);          // 按当前页面适配主窗口尺寸（仅放大，不固定）
 
     // ---- 开机自启动条目管理（XDG autostart）----
     QString autoStartEntryPath() const;      // ~/.config/autostart/ 下的副本
