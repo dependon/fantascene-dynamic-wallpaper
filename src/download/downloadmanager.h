@@ -20,12 +20,17 @@ public:
 
 Q_SIGNALS:
     void downloadStarted(const DownloadInfo &data);
+    void downloadProgress(const DownloadInfo &data, qint64 received, qint64 total);
     void downloadFinished(const DownloadInfo &data);
     void downloadError(const DownloadInfo &data, const QString &errorMessage);
 
 public Q_SLOTS:
     void addDownload(const DownloadInfo &data);
     void processDownloadQueue();
+
+private:
+    void runBuiltinDownload(DownloadInfo &data);
+    void runExternalDownload(DownloadInfo &data);
 
 private:
     QThread *m_thread{nullptr};

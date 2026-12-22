@@ -60,6 +60,7 @@ private Q_SLOTS:
     void delayedPageFunction();
 
     void downloadStarted(const DownloadInfo &data);
+    void downloadProgress(const DownloadInfo &data, qint64 received, qint64 total);
     void downloadFinished(const DownloadInfo &data);
     void downloadError(const DownloadInfo &data, const QString &errorMessage);
 

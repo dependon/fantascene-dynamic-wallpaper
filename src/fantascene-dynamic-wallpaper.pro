@@ -119,6 +119,7 @@ HEADERS += download/uploadclient.h \
 
 SOURCES += main.cpp \
     download/downloadmanager.cpp \
+    download/httpdownloader.cpp \
     download/tcpclient.cpp \
     download/httpclient.cpp \
     download/uploadclient.cpp \
@@ -173,6 +174,7 @@ contains(DEFINES, USE_CHARTS) {
 
 HEADERS += \
     download/downloadmanager.h \
+    download/httpdownloader.h \
     download/tcpclient.h \
     help/tipdeepindialog.h \
     listview/onlineclient.h \

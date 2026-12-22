@@ -132,8 +132,11 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
     ui->verticalLayout->addWidget(m_viewDowload);
 
     // 下载工具选项使用 itemData 做逻辑判断，不依赖界面文本
-    ui->com_tool->setItemData(0, QStringLiteral("wget"));
-    ui->com_tool->setItemData(1, QStringLiteral("aria2"));
+    ui->com_tool->setItemData(0, QStringLiteral("builtin"));
+    ui->com_tool->setItemData(1, QStringLiteral("wget"));
+    ui->com_tool->setItemData(2, QStringLiteral("aria2"));
+    ui->com_tool->setCurrentIndex(0); // 默认内置下载
+    ui->downloadProgressBox->setVisible(false);
 
 #ifdef FANTASCENE_USE_HTTP
     m_client = new NetClient("server.fantacy.online", kNetPort, this);
@@ -193,6 +196,10 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
      connect(m_downloadManger,&DownloadManager::downloadStarted,this,&OnlineClient::downloadStarted);
      connect(m_downloadManger,&DownloadManager::downloadFinished,this,&OnlineClient::downloadFinished);
      connect(m_downloadManger,&DownloadManager::downloadError,this,&OnlineClient::downloadError);
+     connect(m_downloadManger,&DownloadManager::downloadProgress,this,&OnlineClient::downloadProgress,Qt::QueuedConnection);
+     QTimer::singleShot(0, this, [this]() {
+         ui->com_tool->setCurrentIndex(0);
+     });
 
      ui->label_wTip->setWordWrap(true);
 
@@ -256,6 +263,7 @@ bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &ou
     qDebug() << url;
 
     const QString tool = ui->com_tool->currentData().toString();
+    const bool useBuiltin = (tool == QLatin1String("builtin"));
     const bool useAria2 = (tool == QLatin1String("aria2"));
 
 #ifdef Q_OS_WIN
@@ -290,34 +298,45 @@ bool OnlineClient::downloadFileWithCurl(const QString &oldurl, const QString &ou
                                          << "-P" << savePath << targetUrl;
     } else if (isVideoUrl(url)) {
         const int slashIndex = url.lastIndexOf('/');
+        QString fullUrl = url;
         if (slashIndex != -1) {
             const QString part1 = url.left(slashIndex);
             const QString part2 = url.mid(slashIndex + 1);
             const QString encodedFilename = QUrl::toPercentEncoding(part2);
-            const QString fullUrl = part1 + "/" + encodedFilename;
-            if (useAria2) {
-                const QFileInfo outputInfo(outputFilePath);
-                info.program = ariaProgram;
-                // aria2 的 -d 需要目录，-o 才是文件名
-                info.programArgs = QStringList() << "-d" << outputInfo.absolutePath()
-                                                 << "-o" << outputInfo.fileName()
-                                                 << fullUrl;
-                info.appendLog = true;
-            } else {
-                info.program = wgetProgram;
-                info.programArgs = QStringList() << "-o" << downlog
-                                                 << "-O" << outputFilePath << fullUrl;
-            }
+            fullUrl = part1 + "/" + encodedFilename;
         } else {
             qDebug() << "未找到'/'";
+        }
+        if (useBuiltin) {
+            // 内置下载：QNetworkAccessManager 直接请求，跟随重定向，无需外部进程
+            info.useBuiltin = true;
+            info.url = fullUrl;
+            info.program.clear();
+            info.programArgs.clear();
+        } else if (useAria2) {
+            const QFileInfo outputInfo(outputFilePath);
+            info.program = ariaProgram;
+            // aria2 的 -d 需要目录，-o 才是文件名
+            info.programArgs = QStringList() << "-d" << outputInfo.absolutePath()
+                                             << "-o" << outputInfo.fileName()
+                                             << fullUrl;
+            info.appendLog = true;
+        } else {
+            info.program = wgetProgram;
+            info.programArgs = QStringList() << "-o" << downlog
+                                             << "-O" << outputFilePath << fullUrl;
+        }
+    } else {
+        // 非视频直链（如少见格式）：内置下载同样可用
+        if (useBuiltin) {
+            info.useBuiltin = true;
+            info.program.clear();
+            info.programArgs.clear();
+        } else {
             info.program = wgetProgram;
             info.programArgs = QStringList() << "-o" << downlog
                                              << "-O" << outputFilePath << url;
         }
-    } else {
-        info.program = wgetProgram;
-        info.programArgs = QStringList() << "-o" << downlog
-                                         << "-O" << outputFilePath << url;
     }
 
     m_downloadManger->enqueue(info);
@@ -695,6 +714,45 @@ void OnlineClient::downloadStarted(const DownloadInfo &data)
 {
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
     m_downlaodData = data;
+
+    // 显示进度条（仅内置下载有实时进度；外部工具仍显示占位）
+    QString name = m_datas.value(data.extraPath).fileName;
+    if (name.isEmpty()) {
+        name = QFileInfo(data.outputFilePath).fileName();
+    }
+    ui->label_dlFileName->setText(name);
+    ui->progressBar_download->setRange(0, 100);
+    ui->progressBar_download->setValue(0);
+    ui->label_dlDetail->setText(data.useBuiltin ? tr("准备下载…") : tr("下载中（外部工具）…"));
+    ui->downloadProgressBox->setVisible(true);
+}
+
+/**
+ * @brief 下载进度更新（内置下载）
+ * @param data 任务信息
+ * @param received 已下载字节
+ * @param total 总字节（<=0 表示未知）
+ */
+void OnlineClient::downloadProgress(const DownloadInfo &data, qint64 received, qint64 total)
+{
+    Q_UNUSED(data)
+    int percent = 0;
+    if (total > 0) {
+        percent = static_cast<int>(received * 100 / total);
+        if (percent < 0) percent = 0;
+        if (percent > 100) percent = 100;
+    }
+    ui->progressBar_download->setValue(percent);
+    QString detail;
+    if (total > 0) {
+        detail = QStringLiteral("%1 / %2  (%3%)")
+                 .arg(fileSizeToMString(received))
+                 .arg(fileSizeToMString(total))
+                 .arg(percent);
+    } else {
+        detail = fileSizeToMString(received);
+    }
+    ui->label_dlDetail->setText(detail);
 }
 
 /**
@@ -715,6 +773,11 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
 #else
     newName.replace(QRegularExpression("\\s+"), "");
 #endif
+
+    ui->progressBar_download->setValue(100);
+    if (data.useBuiltin) {
+        ui->label_dlDetail->setText(tr("下载完成，正在打开…"));
+    }
 
     if(data.bDownloaded && QFileInfo(data.outputFilePath).exists())
     {
@@ -747,6 +810,11 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
     }
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
     //Q_EMIT dApp->sigSetDownloadIng(true);
+    QTimer::singleShot(1200, this, [this]() {
+        ui->downloadProgressBox->setVisible(false);
+        ui->label_dlFileName->clear();
+        ui->label_dlDetail->clear();
+    });
 }
 
 /**
@@ -756,9 +824,36 @@ void OnlineClient::downloadFinished(const DownloadInfo &data)
  */
 void OnlineClient::downloadError(const DownloadInfo &data, const QString &errorMessage)
 {
-    Q_UNUSED(errorMessage)
-    Q_EMIT dApp->sigDownloadError();
+    qWarning() << "Download failed:" << data.outputFilePath << errorMessage;
     ui->label_DownloadCount->setText(QString::number(data.downloadIngTaskCount));
+
+    // 清理失败后残留的空/不完整文件（包含 .part 临时文件）
+    const QString target = data.outputFilePath;
+    if (QFileInfo::exists(target) && QFileInfo(target).size() < 10) {
+        QFile::remove(target);
+    }
+    if (QFileInfo::exists(target + QStringLiteral(".part"))) {
+        QFile::remove(target + QStringLiteral(".part"));
+    }
+
+    // 显示具体失败原因，而不是笼统的 Error 框
+    ui->downloadProgressBox->setVisible(true);
+    ui->progressBar_download->setValue(0);
+    ui->label_dlFileName->setText(m_datas.value(data.extraPath).fileName);
+    const QString reason = tr("下载失败: %1").arg(errorMessage);
+    ui->label_dlDetail->setText(reason);
+    ui->label_downStatus->setText(reason);
+    InPageUi::error(tr("下载失败"),
+                    tr("壁纸下载失败：%1\n\n请检查网络或该壁纸的原始下载地址是否仍然有效。")
+                        .arg(errorMessage));
+
+    // 保留错误文案 8 秒，避免 toast 一闪而过看不到原因
+    QTimer::singleShot(8000, this, [this]() {
+        ui->downloadProgressBox->setVisible(false);
+        ui->label_dlFileName->clear();
+        ui->label_dlDetail->clear();
+        ui->label_downStatus->clear();
+    });
 }
 
 /**

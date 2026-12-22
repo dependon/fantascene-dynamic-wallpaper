@@ -245,3 +245,20 @@ export FANTASCENE_HTTP_BASE=https://你的域名
 实现文件：`src/download/uploadclient.h/.cpp`（对接 `/api/upload`，multipart 文件 + JSON URL）、`src/download/uploaddialog.h/.cpp`（对话框 UI，代码构建不依赖 .ui）。入口按钮在 `onlineclient.cpp` 构造函数中动态添加，用 `FANTASCENE_USE_HTTP` 宏保护——TCP 模式的旧服务端没有上传接口，故不显示。
 
 上传地址固定为 `server.fantacy.online:26669`（与元数据 HTTP 服务同端口）。投稿无鉴权；审核在服务端网页后台 `/admin` 完成（需密码）。
+
+## 测试与提交规范
+
+- 新增功能必须补充对应的单元测试用例，修复缺陷需补充回归测试。
+- 每次提交代码前必须运行完整测试套件并全部通过：
+
+```bash
+./tests/run_tests.sh
+```
+
+- 仓库内置 `.githooks/pre-commit`，启用方式：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+启用后每次 `git commit` 会自动运行测试，有任何失败会阻止提交。详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。

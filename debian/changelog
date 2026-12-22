@@ -1,3 +1,16 @@
+fantascene-dynamic-wallpaper (2.1.7-19) unstable; urgency=medium
+
+  * Add built-in HTTP downloader (QNetworkAccessManager) as the default
+    download tool for Spark-Hub: follows redirects, streams to a .part file,
+    atomic rename on success, removes partial files on failure, with real
+    progress (bytes/total). wget/aria2 remain selectable as fallback.
+  * Show a progress bar with file name and downloaded/total size in the
+    Spark-Hub detail panel; double-click download then auto-opens the wallpaper.
+  * Report the concrete failure reason (e.g. HTTP 522 / origin timeout) and
+    clean up 0-byte leftovers instead of a generic error dialog.
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Tue, 22 Dec 2026 21:45:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-18) unstable; urgency=medium
 
   * Fix a deadlock when dragging desktop icons: onindexesMoved() locked the

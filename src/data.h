@@ -72,6 +72,9 @@ struct DownloadInfo
     bool appendLog = false; //是否把进程输出追加到 logFilePath
     int downloadIngTaskCount = 0; //正在下载的任务数量
     bool bDownloaded = false; //下载成功与否
+    bool useBuiltin = false; // true=使用内置 QNetworkAccessManager 下载；false=外部 wget/aria2 进程
+    qint64 downloadedBytes = 0; //已下载字节数（内置下载）
+    qint64 totalBytes = 0; //总字节数（内置下载，来自 Content-Length）
 };
 Q_DECLARE_METATYPE(DownloadInfo)
 

@@ -1,6 +1,7 @@
 #!/bin/sh
 # 构建并运行客户端单元测试（Qt Test）。
 # 每个测试进程使用独立的临时 HOME，不会读写真实用户配置或数据库。
+# 提交前必须运行本脚本且全部通过（见 CONTRIBUTING.md）。
 set -e
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
@@ -13,7 +14,7 @@ cd "$BUILD"
 make -j"$(nproc 2>/dev/null || echo 2)"
 
 failed=0
-for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient tst_desktoputils tst_iconviewkeys tst_iconviewdeadlock; do
+for t in tst_clientutils tst_inimanager tst_dbmanager tst_httpclient tst_uploadclient tst_desktoputils tst_iconviewkeys tst_iconviewdeadlock tst_httpdownloader tst_downloadmanager; do
     bin="$BUILD/$t/$t"
     if [ ! -x "$bin" ]; then
         echo "FAIL: missing test binary $bin" >&2

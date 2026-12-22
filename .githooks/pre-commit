@@ -1,0 +1,16 @@
+#!/bin/sh
+# 提交前强制运行全部单元测试：新增/修改功能必须带测试且通过（见 CONTRIBUTING.md）。
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+if [ ! -x "$ROOT/tests/run_tests.sh" ]; then
+    echo "pre-commit: 找不到 tests/run_tests.sh，拒绝提交" >&2
+    exit 1
+fi
+
+echo "pre-commit: 正在运行单元测试（tests/run_tests.sh）..."
+if ! "$ROOT/tests/run_tests.sh"; then
+    echo "pre-commit: 单元测试未通过，提交已中止。请先修复测试失败再提交。" >&2
+    exit 1
+fi
+echo "pre-commit: 单元测试全部通过。"

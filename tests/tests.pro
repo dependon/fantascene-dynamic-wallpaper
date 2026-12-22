@@ -8,4 +8,6 @@ SUBDIRS += \
     tst_uploadclient \
     tst_desktoputils \
     tst_iconviewkeys \
-    tst_iconviewdeadlock
+    tst_iconviewdeadlock \
+    tst_httpdownloader \
+    tst_downloadmanager

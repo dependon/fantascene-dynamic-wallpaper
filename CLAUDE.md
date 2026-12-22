@@ -121,3 +121,16 @@ Special handling detected in `Application::CheckSystem()`:
 - LingMo
 
 Desktop-specific workarounds are applied based on these detections.
+
+## 测试与提交规范（强制）
+
+- 新增功能必须同步新增对应的 Qt Test 用例（`tests/tst_*`），修复缺陷需补回归测试。
+- 每次提交前必须运行完整测试套件并通过：
+
+```bash
+./tests/run_tests.sh
+```
+
+- 只有输出 `ALL UNIT TESTS PASSED` 才允许提交；新增测试需同时加入 `tests/tests.pro` 与 `tests/run_tests.sh`。
+- 仓库提供 `.githooks/pre-commit` 自动执行测试，克隆后执行一次 `git config core.hooksPath .githooks` 启用。
+- 详细规范见 `CONTRIBUTING.md`。
