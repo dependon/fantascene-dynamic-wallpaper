@@ -23,6 +23,7 @@
 #include "application.h"
 #include "utils/customtitlebar.h"
 #include "utils/inpageui.h"
+#include "othertools/backuppanel.h"
 #include "othertools/playbackpolicypanel.h"
 
 #include <QTimer>
@@ -149,6 +150,15 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
         });
         refreshPolicyPresence();
     }
+
+    // 配置备份卡片：导入/撤销后刷新播放策略面板
+    m_backupPanel = new BackupPanel(this);
+    ui->backupHostLayout->addWidget(m_backupPanel);
+    connect(m_backupPanel, &BackupPanel::settingsApplied, this, [this]() {
+        if (m_policyPanel)
+            m_policyPanel->reload();
+        refreshPolicyPresence();
+    });
 
     setLanguageCombox();
     if (m_embedded) {

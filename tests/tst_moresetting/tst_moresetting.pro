@@ -16,7 +16,10 @@ SOURCES += \
     ../stubs/app_opacity_stub.cpp \
     ../stubs/inpageui_stub.cpp \
     ../../src/moresetting.cpp \
+    ../../src/othertools/backuppanel.cpp \
     ../../src/othertools/playbackpolicypanel.cpp \
+    ../../src/runtime/backupio.cpp \
+    ../../src/runtime/backupcodec.cpp \
     ../../src/runtime/policystatus.cpp \
     ../../src/runtime/playbackpolicy.cpp \
     ../../src/runtime/playbacksettings.cpp \
@@ -29,7 +32,10 @@ HEADERS += \
     ../../src/data.h \
     ../../src/ini/inimanager.h \
     ../../src/moresetting.h \
+    ../../src/othertools/backuppanel.h \
     ../../src/othertools/playbackpolicypanel.h \
+    ../../src/runtime/backupio.h \
+    ../../src/runtime/backupcodec.h \
     ../../src/runtime/policystatus.h \
     ../../src/runtime/playbackpolicy.h \
     ../../src/runtime/playbacksettings.h \

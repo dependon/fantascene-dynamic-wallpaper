@@ -29,6 +29,7 @@ class MoreSetting;
 }
 
 class PlaybackPolicyPanel;
+class BackupPanel;
 
 class MoreSetting : public QWidget
 {
@@ -77,6 +78,7 @@ private:
     QMap<QString, QString> m_languageMap;
     bool m_embedded{false};
     PlaybackPolicyPanel *m_policyPanel{nullptr};
+    BackupPanel *m_backupPanel{nullptr};
 };
 
 #endif // MORESETTING_H

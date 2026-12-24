@@ -134,6 +134,7 @@ SOURCES += main.cpp \
     othertools/networkmonitorwidget.cpp \
     othertools/layouteditorwidget.cpp \
     othertools/othersetdialog.cpp \
+    othertools/backuppanel.cpp \
     othertools/playbackpolicypanel.cpp \
     othertools/systemmonitor.cpp \
     othertools/timedisplaywidget.cpp \
@@ -170,6 +171,7 @@ SOURCES += main.cpp \
     runtime/presenceservice.cpp \
     runtime/playbacksettings.cpp \
     runtime/playbackcontroller.cpp \
+    runtime/backupio.cpp \
     runtime/policystatus.cpp \
     runtime/layoutstore.cpp
 
@@ -193,6 +195,7 @@ HEADERS += \
     othertools/networkmonitorwidget.h \
     othertools/layouteditorwidget.h \
     othertools/othersetdialog.h \
+    othertools/backuppanel.h \
     othertools/playbackpolicypanel.h \
     othertools/systemmonitor.h \
     othertools/timedisplaywidget.h \
@@ -230,6 +233,7 @@ HEADERS += \
     runtime/presenceservice.h \
     runtime/playbacksettings.h \
     runtime/playbackcontroller.h \
+    runtime/backupio.h \
     runtime/policystatus.h \
     runtime/presencestatus.h \
     runtime/layoutstore.h

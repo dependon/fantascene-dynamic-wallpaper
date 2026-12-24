@@ -1360,6 +1360,13 @@
          </layout>
         </widget>
        </item>
+       <item>
+        <layout class="QVBoxLayout" name="backupHostLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+        </layout>
+       </item>
       </layout>
      </item>
       </layout>

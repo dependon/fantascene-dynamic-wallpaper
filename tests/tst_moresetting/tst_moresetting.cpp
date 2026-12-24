@@ -23,8 +23,14 @@
 #include "application.h"
 #include "inimanager.h"
 #include "moresetting.h"
+#include "othertools/backuppanel.h"
 #include "othertools/playbackpolicypanel.h"
+#include "runtime/backupcodec.h"
 #include "runtime/presencestatus.h"
+
+#include <QDateTime>
+#include <QFile>
+#include <QTemporaryDir>
 
 extern double g_lastPidOpacity;
 extern double g_lastMeOpacity;
@@ -63,6 +69,7 @@ private Q_SLOTS:
     void playbackPolicyDefaults();
     void playbackPolicyWritesAndReloads();
     void playbackPolicyPillsFollowPresence();
+    void backupCardPresentAndReloadsPolicy();
 };
 
 void TstMoreSetting::init()
@@ -560,6 +567,42 @@ void TstMoreSetting::playbackPolicyPillsFollowPresence()
     QVERIFY(!child<QFrame>(*panel, "policyCardBattery")->isEnabled());
     QCOMPARE(pillBat->text(), QStringLiteral("未检测到电池，此功能不可用"));
     QCOMPARE(pillBat->property("state").toString(), QStringLiteral("muted"));
+}
+
+void TstMoreSetting::backupCardPresentAndReloadsPolicy()
+{
+    IniManager::instance()->setValue("Playback/AutoPauseFullscreen", false);
+    IniManager::instance()->sync();
+
+    MoreSetting dlg(nullptr, true);
+    BackupPanel *backup = child<BackupPanel>(dlg, "backupPanel");
+    QVERIFY(backup);
+    PlaybackPolicyPanel *policy = dlg.findChild<PlaybackPolicyPanel *>("playbackPolicyPanel");
+    QVERIFY(policy);
+    QCheckBox *fs = child<QCheckBox>(*policy, "policyFullscreenCheck");
+    QVERIFY(fs);
+    QVERIFY(!fs->isChecked());
+
+    QMap<QString, QString> incoming;
+    incoming.insert(QStringLiteral("Playback/AutoPauseFullscreen"), QStringLiteral("true"));
+    const QByteArray bytes = BackupCodec::buildBackup(
+                incoming, BackupCodec::GroupPlayback,
+                QDateTime::currentDateTime().toString(Qt::ISODate), QStringLiteral("2.1.7"));
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    const QString path = tmp.filePath(QStringLiteral("policy.fanta.json"));
+    QFile f(path);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    f.write(bytes);
+    f.close();
+
+    QSignalSpy applied(backup, &BackupPanel::settingsApplied);
+    QVERIFY(backup->beginImportFromFile(path));
+    QCOMPARE(backup->currentPage(), BackupPanel::Page::Import);
+    child<QPushButton>(*backup, "btnImportConfirm")->click();
+    QCOMPARE(backup->currentPage(), BackupPanel::Page::Done);
+    QCOMPARE(applied.count(), 1);
+    QVERIFY(fs->isChecked());
 }
 
 int main(int argc, char **argv)

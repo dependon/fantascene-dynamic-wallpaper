@@ -564,6 +564,21 @@ QLabel[role="statusPill"][state="ok"] { color: #3CCB7F; background-color: #12301
 QLabel[role="statusPill"][state="warn"] { color: #F0B24A; background-color: #3A2B12; }
 QLabel[role="statusPill"][state="off"] { color: #96A2B4; background-color: #1C222D; }
 QLabel[role="statusPill"][state="muted"] { color: #6B7789; background-color: #171C25; }
+/* 配置备份卡片：错误文案 / 统计数字 / 结果与差异列表 */
+QLabel[role="errorText"] { font-size: 12px; color: #FF7A7D; }
+QLabel[role="statValue"] { font-size: 18px; font-weight: 700; color: #E7ECF3; }
+QFrame#exportResultBox {
+    background-color: #12301F;
+    border: 1px solid #1F5A3C;
+    border-radius: 8px;
+}
+QListWidget#importDiffList {
+    background-color: #11161E;
+    border: 1px solid #232B38;
+    border-radius: 8px;
+    padding: 4px;
+}
+QListWidget#importDiffList::item { padding: 3px 6px; color: #D5DCE6; font-size: 12px; }
 QLabel[role="runState"] {
     font-size: 11px; font-weight: 600; color: #3CCB7F;
     background-color: #12301F; border-radius: 10px; padding: 3px 10px;

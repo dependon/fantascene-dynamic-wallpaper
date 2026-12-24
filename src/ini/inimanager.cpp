@@ -79,3 +79,17 @@ void IniManager::sync()
 {
     m_settings->sync();
 }
+
+QString IniManager::filePath() const
+{
+    return m_settings->fileName();
+}
+
+QMap<QString, QString> IniManager::allValues() const
+{
+    QMap<QString, QString> values;
+    const QStringList keys = m_settings->allKeys();
+    for (const QString &key : keys)
+        values.insert(key, m_settings->value(key).toString());
+    return values;
+}
