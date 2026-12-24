@@ -2,43 +2,38 @@
 #define CPUMONITORWIDGET_H
 
 #include <QWidget>
-#ifdef USE_CHARTS
-#include <QtCharts/QChartView>
-#include <QtCharts/QLineSeries>
-#include <QtCharts/QValueAxis>
-#include <QtCharts/QAreaSeries>
 #include "systemmonitor.h"
 
-#if QT_VERSION_MAJOR == 5
-QT_CHARTS_USE_NAMESPACE
-#endif
-
+/**
+ * @brief 桌面 CPU 监控控件（QPainter 自绘，不再依赖 QtCharts / USE_CHARTS）。
+ */
 class CpuMonitorWidget : public QWidget
 {
     Q_OBJECT
 public:
     explicit CpuMonitorWidget(QWidget *parent = nullptr);
-private Q_SLOTS:
-    void updateCpuUsage(const QVector<double>& usage);
 
-    // 设置控件位置
+public Q_SLOTS:
+    void updateCpuUsage(const QVector<double> &usage);
     void setMove(int x, int y);
-    // 设置颜色的接口
     void setColor(const QColor &color);
     void setFontColor(const QColor &color);
     void setBackgroundColor(const QColor &color);
+    void setSize(int width, int height);
+    void setCardEnabled(bool enabled);
 
-    void setSize(int width,int height);
+protected:
+    void paintEvent(QPaintEvent *event) override;
 
 private:
-    QChart *m_cpuChart{nullptr};
-    QLineSeries *m_cpuSeries{nullptr};
-    QValueAxis *m_cpuAxisX{nullptr};
-    QValueAxis *m_cpuAxisY{nullptr};
-    QChartView *m_cpuChartView{nullptr};
-    QAreaSeries *m_areaSeries{nullptr};
+    QVector<double> m_history;
+    QString m_shortModel;
     SystemMonitor *m_monitor{nullptr};
+    QColor m_color{QColor(56, 189, 248)};
+    QColor m_fontColor{QColor(243, 247, 253)};
+    QColor m_bgColor{QColor(15, 22, 36, 170)};
+    double m_opacity{1.0};
+    bool m_cardEnabled{true};
 };
 
-#endif // USE_CHARTS
 #endif // CPUMONITORWIDGET_H

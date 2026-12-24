@@ -128,6 +128,9 @@ SOURCES += main.cpp \
     listview/onlineclient.cpp \
     media/mediapluginwidget.cpp \
     media/qmediawid.cpp \
+    othertools/cpumonitorwidget.cpp \
+    othertools/memorymonitorwidget.cpp \
+    othertools/monitorformat.cpp \
     othertools/networkmonitorwidget.cpp \
     othertools/othersetdialog.cpp \
     othertools/systemmonitor.cpp \
@@ -163,15 +166,6 @@ contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     HEADERS += utils/wayland_utils.h
 }
 
-contains(DEFINES, USE_CHARTS) {
-    SOURCES += \
-        othertools/cpumonitorwidget.cpp \
-        othertools/memorymonitorwidget.cpp
-    HEADERS += \
-        othertools/cpumonitorwidget.h \
-        othertools/memorymonitorwidget.h
-}
-
 HEADERS += \
     download/downloadmanager.h \
     download/httpdownloader.h \
@@ -180,6 +174,10 @@ HEADERS += \
     listview/onlineclient.h \
     media/mediapluginwidget.h \
     media/qmediawid.h \
+    othertools/cpumonitorwidget.h \
+    othertools/memorymonitorwidget.h \
+    othertools/monitorformat.h \
+    othertools/monitorpaint.h \
     othertools/networkmonitorwidget.h \
     othertools/othersetdialog.h \
     othertools/systemmonitor.h \

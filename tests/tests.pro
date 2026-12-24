@@ -10,4 +10,6 @@ SUBDIRS += \
     tst_iconviewkeys \
     tst_iconviewdeadlock \
     tst_httpdownloader \
-    tst_downloadmanager
+    tst_downloadmanager \
+    tst_monitorformat \
+    tst_monitorwidgets

@@ -38,11 +38,13 @@ SystemMonitor::SystemMonitor(QObject *parent) : QObject(parent)
     connect(timer, &QTimer::timeout, this, &SystemMonitor::updateUsage);
     timer->start(1000); // 每秒更新一次
 
-    cpuUsageData.resize(61);
-    memoryUsageData.resize(61);
+    cpuUsageData.fill(0.0, 61);
+    memoryUsageData.fill(0.0, 61);
+    uploadSpeedData.fill(0.0, 61);
+    downloadSpeedData.fill(0.0, 61);
 
     cpuModel = getCpuModel();
-    memoryInfo = getMemoryInfo();
+    getMemoryUsage(); // 同步初始化 m_memoryStats 与 memoryInfo（不改历史数组）
 }
 
 // 删除多余的析构函数
@@ -133,29 +135,33 @@ double SystemMonitor::getCpuUsage()
  */
 double SystemMonitor::getMemoryUsage()
 {
+    qint64 totalKb = 0;
+    qint64 availKb = 0;
 #ifdef Q_OS_WIN
     // Windows系统
     MEMORYSTATUSEX memInfo;
     memInfo.dwLength = sizeof(MEMORYSTATUSEX);
-    GlobalMemoryStatusEx(&memInfo);
-    return (1.0 - (double)memInfo.ullAvailPhys / memInfo.ullTotalPhys) * 100.0;
+    if (GlobalMemoryStatusEx(&memInfo) && memInfo.ullTotalPhys > 0) {
+        totalKb = static_cast<qint64>(memInfo.ullTotalPhys / 1024);
+        availKb = static_cast<qint64>(memInfo.ullAvailPhys / 1024);
+    }
 #else
-    // Linux系统
+    // Linux系统：优先 MemAvailable，旧内核回退 MemFree
     QFile file("/proc/meminfo");
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         QTextStream in(&file);
-        qint64 totalMemory = 0;
         qint64 freeMemory = 0;
         qint64 availableMemory = 0;
-        while (!in.atEnd()) {
-            QString line = in.readLine();
+        // 注意：procfs 文件 size()==0，Qt6 QTextStream::atEnd() 会立即为真，必须用 readLineInto 循环
+        QString line;
+        while (in.readLineInto(&line)) {
             const QStringList parts = line.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
             if (parts.size() < 2) {
                 continue;
             }
             const qint64 value = parts.at(1).toLongLong();
             if (parts.at(0) == QLatin1String("MemTotal:")) {
-                totalMemory = value;
+                totalKb = value;
             } else if (parts.at(0) == QLatin1String("MemFree:")) {
                 freeMemory = value;
             } else if (parts.at(0) == QLatin1String("MemAvailable:")) {
@@ -163,14 +169,12 @@ double SystemMonitor::getMemoryUsage()
             }
         }
         file.close();
-        if (totalMemory > 0) {
-            // 优先使用 MemAvailable（包含可回收缓存），旧内核回退到 MemFree
-            const qint64 usable = availableMemory > 0 ? availableMemory : freeMemory;
-            return (1.0 - (double)usable / totalMemory) * 100.0;
-        }
+        availKb = availableMemory > 0 ? availableMemory : freeMemory;
     }
-    return 0.0;
 #endif
+    m_memoryStats = MonitorFormat::computeMemoryStats(totalKb, availKb);
+    memoryInfo = MonitorFormat::memoryInfoString(m_memoryStats);
+    return m_memoryStats.percent;
 }
 
 /**
@@ -218,60 +222,9 @@ QString SystemMonitor::getCpuModel()
  */
 QString SystemMonitor::getMemoryInfo()
 {
-#ifdef Q_OS_WIN
-        MEMORYSTATUSEX memInfo;
-        memInfo.dwLength = sizeof(MEMORYSTATUSEX);
-        GlobalMemoryStatusEx(&memInfo);
-        double totalMemory = static_cast<double>(memInfo.ullTotalPhys) / (1024 * 1024 * 1024);
-        double usedMemory = static_cast<double>(memInfo.ullTotalPhys - memInfo.ullAvailPhys) / (1024 * 1024 * 1024);
-        return QString("%1GB/%2GB").arg(usedMemory, 0, 'f', 1).arg(totalMemory, 0, 'f', 1);
-#else
-    std::ifstream meminfo("/proc/meminfo");
-    if (!meminfo.is_open()) {
-        return "0/0";
-    }
-
-    double totalMemory = 0, freeMemory = 0, buffers = 0, cached = 0;
-    std::string line;
-    while (std::getline(meminfo, line)) {
-        if (line.find("MemTotal:") != std::string::npos) {
-            std::istringstream iss(line);
-            std::string label;
-            iss >> label >> totalMemory;
-        } else if (line.find("MemFree:") != std::string::npos) {
-            std::istringstream iss(line);
-            std::string label;
-            iss >> label >> freeMemory;
-        } else if (line.find("Buffers:") != std::string::npos) {
-            std::istringstream iss(line);
-            std::string label;
-            iss >> label >> buffers;
-        } else if (line.find("Cached:") != std::string::npos) {
-            std::istringstream iss(line);
-            std::string label;
-            iss >> label >> cached;
-        }
-    }
-    meminfo.close();
-
-    double usedMemory = totalMemory - freeMemory - buffers - cached;
-
-
-    if (totalMemory == 0) {
-        return 0;
-    }
-    else
-    {
-        double memoryUsage = ((double)usedMemory / totalMemory) * 100.0;
-        // 更新数据
-        memoryUsageData.removeFirst();
-        memoryUsageData.append(memoryUsage);
-
-        totalMemory = (double)totalMemory / (1024.0 * 1024.0);
-        usedMemory = (double)usedMemory / (1024.0 * 1024.0);
-    }
-    return QString("%1GB/%2GB").arg(usedMemory, 0, 'f', 1).arg(totalMemory, 0, 'f', 1);
-#endif
+    // 统一复用 getMemoryUsage 的统计口径；不再偷偷修改 memoryUsageData（原实现存在副作用且与曲线口径不一致）
+    getMemoryUsage();
+    return memoryInfo;
 }
 
 /**
@@ -309,8 +262,9 @@ void SystemMonitor::updateNetworkSpeed()
     if (PdhGetFormattedCounterValue(txCounterPDH, PDH_FMT_DOUBLE, nullptr, &txValue) != ERROR_SUCCESS) {
         return ;
     }
-    double uploadSpeed = rxValue.doubleValue / 1024.0;  // 转换为 KB/s
-    double downloadSpeed = txValue.doubleValue / 1024.0;
+    // rx = 接收 = 下载，tx = 发送 = 上传；直接赋值成员变量（原先局部变量遮蔽成员且收发写反）
+    uploadSpeed = qMax(0.0, txValue.doubleValue / 1024.0);  // 转换为 KB/s
+    downloadSpeed = qMax(0.0, rxValue.doubleValue / 1024.0);
 
 #else
     QFile file("/proc/net/dev");
@@ -321,33 +275,31 @@ void SystemMonitor::updateNetworkSpeed()
 
         qint64 newSent = 0;
         qint64 newReceived = 0;
-
-        while (!in.atEnd()) {
-            QString line = in.readLine().trimmed();
-            QStringList parts = line.split(QRegularExpression("\\s+"));
-            if (parts.size() > 9) {
-                newReceived += parts[1].toLongLong();
-                newSent += parts[9].toLongLong();
-            }
+        // procfs 的 size() 为 0，atEnd() 不可用于循环判断，改用 readLineInto
+        QString line;
+        while (in.readLineInto(&line)) {
+            // 过滤 lo/lo0 回环网卡，避免本机互访流量计入网速
+            MonitorFormat::addNetDevLine(line, newReceived, newSent);
         }
 
-        uploadSpeed = (newSent - lastBytesSent) / 1024.0;
-        downloadSpeed = (newReceived - lastBytesReceived) / 1024.0;
-
+        if (!m_netInitialized) {
+            // 首次采样只记录基线，速率从下一次差值开始，避免把开机以来累计字节当成 1 秒速率
+            m_netInitialized = true;
+            uploadSpeed = 0.0;
+            downloadSpeed = 0.0;
+        } else {
+            uploadSpeed = MonitorFormat::networkDeltaKbps(newSent, lastBytesSent);
+            downloadSpeed = MonitorFormat::networkDeltaKbps(newReceived, lastBytesReceived);
+        }
         lastBytesSent = newSent;
         lastBytesReceived = newReceived;
+    } else {
+        return;
     }
 #endif
 
-    uploadSpeedData.append(uploadSpeed);
-    downloadSpeedData.append(downloadSpeed);
-
-    if (uploadSpeedData.size() > 61) {
-        uploadSpeedData.removeFirst();
-    }
-    if (downloadSpeedData.size() > 61) {
-        downloadSpeedData.removeFirst();
-    }
+    pushSample(uploadSpeedData, uploadSpeed, 61);
+    pushSample(downloadSpeedData, downloadSpeed, 61);
 
     Q_EMIT uploadSpeedChanged(uploadSpeedData);
     Q_EMIT downloadSpeedChanged(downloadSpeedData);
@@ -360,16 +312,15 @@ void SystemMonitor::updateUsage()
 {
     if(m_readCpu)
     {
-        double cpuUsage = getCpuUsage();
-        // 更新数据
-        cpuUsageData.removeFirst();
-        cpuUsageData.append(cpuUsage);
-
+        const double cpuUsage = getCpuUsage();
+        pushSample(cpuUsageData, cpuUsage, 61);
         Q_EMIT cpuUsageChanged(cpuUsageData);
     }
     if(m_readMemory)
     {
-        memoryInfo= getMemoryInfo();
+        // getMemoryUsage 内部同步刷新 m_memoryStats 与 memoryInfo，此处统一压入百分比队列
+        const double memUsage = getMemoryUsage();
+        pushSample(memoryUsageData, memUsage, 61);
         Q_EMIT memoryUsageChanged(memoryUsageData);
     }
     if(m_readNetwork)

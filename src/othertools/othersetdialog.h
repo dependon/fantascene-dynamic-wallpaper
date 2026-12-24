@@ -47,7 +47,6 @@ private Q_SLOTS:
     void on_trSlider_sliderReleased();
 
 
-#ifdef USE_CHARTS
    //Cpu Tool
     void on_checkBoxCpuVisible_toggled(bool checked);
 
@@ -86,7 +85,7 @@ private Q_SLOTS:
     void on_selectBtn_memory_2_clicked();
 
     void on_selectBtn_memory_3_clicked();
-#endif
+    void on_checkBoxCardMode_toggled(bool checked);
 
 
     //NetWork tool

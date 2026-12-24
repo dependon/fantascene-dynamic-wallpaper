@@ -1,3 +1,23 @@
+fantascene-dynamic-wallpaper (2.1.7-20) unstable; urgency=medium
+
+  * Redesign desktop Time/Network/CPU/Memory widgets with QPainter custom
+    painting (Style A dark translucent cards: large clock + date/week pill,
+    shortened CPU model + gradient area curve, memory ring + used/avail GB,
+    colored upload/download rates with individual 60s mini curves).
+  * Add global Card / No-card pure-text toggle (MonitorStyle/CardEnabled)
+    in Other Display settings; remove USE_CHARTS build guards so CPU/Memory
+    widgets build even without QtCharts.
+  * Make Background Color truly color card background, and apply the
+    transparency slider alpha to whole-widget painting via painter opacity.
+  * Fix SystemMonitor: use QTextStream::readLineInto for procfs files (size 0
+    caused atEnd() to be true immediately, producing 0 speeds/memory); unify
+    memory stats on MemAvailable and remove getMemoryInfo side effect; filter
+    lo/lo0 loopback, clamp negative deltas and skip first-sample spike; fix
+    Windows PDH rx/tx swap and local variable shadowing.
+  * Add tst_monitorformat and tst_monitorwidgets unit test suites.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Thu, 24 Dec 2026 21:12:18 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-19) unstable; urgency=medium
 
   * Add built-in HTTP downloader (QNetworkAccessManager) as the default

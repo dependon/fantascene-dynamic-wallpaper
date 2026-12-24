@@ -2,37 +2,38 @@
 #define NETWORKMONITORWIDGET_H
 
 #include <QWidget>
-#include <QLabel>
-#include <QVBoxLayout>
 #include "systemmonitor.h"
 
+/**
+ * @brief 桌面网速监控控件（QPainter 自绘上下行数值 + 各自 60s 迷你曲线）。
+ */
 class NetworkMonitorWidget : public QWidget
 {
     Q_OBJECT
 public:
     explicit NetworkMonitorWidget(QWidget *parent = nullptr);
 
-private Q_SLOTS:
-    void updateUploadSpeed(const QVector<double>& speed);
-    void updateDownloadSpeed(const QVector<double>& speed);
-
-    // 设置控件位置
+public Q_SLOTS:
+    void updateUploadSpeed(const QVector<double> &speed);
+    void updateDownloadSpeed(const QVector<double> &speed);
     void setMove(int x, int y);
-    // 设置上行颜色的接口
     void setFontUpColor(const QColor &color);
-    //设置下行颜色的接口
     void setFontDownColor(const QColor &color);
-    //设置控件大小
-    void setSize(int width,int height);
+    void setSize(int width, int height);
+    void setCardEnabled(bool enabled);
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
 
 private:
-    void applyLabelStyle();
-
-    QLabel *uploadLabel;
-    QLabel *downloadLabel;
-    SystemMonitor *monitor;
-    QColor m_upColor{QColor(170, 255, 255)};
-    QColor m_downColor{QColor(170, 255, 255)};
+    QVector<double> m_upHistory;
+    QVector<double> m_downHistory;
+    SystemMonitor *monitor{nullptr};
+    QColor m_upColor{QColor(52, 211, 153)};
+    QColor m_downColor{QColor(56, 189, 248)};
+    QColor m_bgColor{QColor(15, 22, 36, 170)};
+    double m_opacity{1.0};
+    bool m_cardEnabled{true};
 };
 
 #endif // NETWORKMONITORWIDGET_H

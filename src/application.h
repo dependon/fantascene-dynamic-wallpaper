@@ -192,7 +192,6 @@ Q_SIGNALS:
     // 设置视频播放插件
     void sigSetMeidaType(VideoWidgetType type);
 
-#ifdef USE_CHARTS
     // 设置Cpu控件显示
     void setCpuVisible(bool bVisble);
     // 设置控件位置
@@ -218,7 +217,6 @@ Q_SIGNALS:
     void setMemoryBackgroundColor(const QColor &color);
     // 设置控件透明度
     void setMemoryTransparent(int value);
-#endif
 
     //设置网速控件显示
     void setNetworkVisible(bool bVisble);
@@ -232,6 +230,8 @@ Q_SIGNALS:
     void setNetworkDownFontColor(const QColor &color);
     // 设置控件透明度
     void setNetworkTransparent(int value);
+    // 桌面四控件卡片 / 无卡片模式切换
+    void setMonitorCardEnabled(bool enabled);
 
 public:
 

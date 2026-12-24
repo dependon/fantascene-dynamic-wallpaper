@@ -44,14 +44,25 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     ui->closeBtn->setProperty("variant", "primary");
     ui->closeBtn->setIcon(QIcon(":/icons/check-white.svg"));
     ui->closeBtn->setIconSize(QSize(15, 15));
-    QString FontName = IniManager::instance()->value("TimeDisplay/FontName","Winter Trendy").toString();
+    QString FontName = IniManager::instance()->value("TimeDisplay/FontName", QFont().defaultFamily()).toString();
+    if (FontName.isEmpty()) FontName = QFont().defaultFamily();
     int FontSize = IniManager::instance()->value("TimeDisplay/FontSize",25).toInt();
     int FontX= IniManager::instance()->value("TimeDisplay/X",0).toInt();
     int FontY = IniManager::instance()->value("TimeDisplay/Y",0).toInt();
 
-    QString timeFormat = IniManager::instance()->value("TimeDisplay/TimeFormat","yyyy-MM-dd HH:mm:ss").toString();
+    QString timeFormat = IniManager::instance()->value("TimeDisplay/TimeFormat","HH:mm:ss").toString();
 
-    QColor color = QColor(170,255,255);
+    // 卡片 / 无卡片开关（先阻断信号再回填，避免打开页面时误触发保存与广播）
+    const bool cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
+    if (ui->checkBoxCardMode) {
+        ui->checkBoxCardMode->blockSignals(true);
+        ui->checkBoxCardMode->setChecked(cardEnabled);
+        ui->checkBoxCardMode->blockSignals(false);
+    }
+    ui->selectBtn_cpu_3->setEnabled(cardEnabled);
+    ui->selectBtn_memory_3->setEnabled(cardEnabled);
+
+    QColor color = QColor(243,247,253);
     QVariant variantColor = IniManager::instance()->value("TimeDisplay/Color",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
@@ -74,15 +85,17 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     bool bCpuVisible = IniManager::instance()->value("CpuDisplay/Visible",false).toBool();
     int CpuX= IniManager::instance()->value("CpuDisplay/X",0).toInt();
     int CpuY = IniManager::instance()->value("CpuDisplay/Y",0).toInt();
-    int CpuWidth= IniManager::instance()->value("CpuDisplay/Width",0).toInt();
-    int CpuHeight= IniManager::instance()->value("CpuDisplay/Height",0).toInt();
+    int CpuWidth= IniManager::instance()->value("CpuDisplay/Width",224).toInt();
+    int CpuHeight= IniManager::instance()->value("CpuDisplay/Height",144).toInt();
+    if (CpuWidth <= 0) CpuWidth = 224;
+    if (CpuHeight <= 0) CpuHeight = 144;
 
-    color = QColor(170,255,255);
+    color = QColor(56,189,248);
     variantColor = IniManager::instance()->value("CpuDisplay/Color",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
     } else {
-        color = QColor(170,255,255);
+        color = QColor(56,189,248);
     }
     ui->trSlider_cpu->setValue(color.alpha());
     ui->x_cpu->setText(QString::number(CpuX));
@@ -97,15 +110,17 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     int MemoryX= IniManager::instance()->value("MemoryDisplay/X",0).toInt();
     int MemoryY = IniManager::instance()->value("MemoryDisplay/Y",0).toInt();
 
-    int MemoryWidth= IniManager::instance()->value("MemoryDisplay/Width",0).toInt();
-    int MemoryHeight= IniManager::instance()->value("MemoryDisplay/Height",0).toInt();
+    int MemoryWidth= IniManager::instance()->value("MemoryDisplay/Width",224).toInt();
+    int MemoryHeight= IniManager::instance()->value("MemoryDisplay/Height",144).toInt();
+    if (MemoryWidth <= 0) MemoryWidth = 224;
+    if (MemoryHeight <= 0) MemoryHeight = 144;
 
-    color = QColor(170,255,255);
+    color = QColor(167,139,250);
     variantColor = IniManager::instance()->value("MemoryDisplay/Color",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
     } else {
-        color = QColor(170,255,255);
+        color = QColor(167,139,250);
     }
     ui->trSlider_memory->setValue(color.alpha());
     ui->x_memory->setText(QString::number(MemoryX));
@@ -120,15 +135,17 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     int NetworkX= IniManager::instance()->value("NetworkDisplay/X",0).toInt();
     int NetworkY = IniManager::instance()->value("NetworkDisplay/Y",0).toInt();
 
-    int NetworkWidth= IniManager::instance()->value("NetworkDisplay/Width",0).toInt();
-    int NetworkHeight= IniManager::instance()->value("NetworkDisplay/Height",0).toInt();
+    int NetworkWidth= IniManager::instance()->value("NetworkDisplay/Width",460).toInt();
+    int NetworkHeight= IniManager::instance()->value("NetworkDisplay/Height",112).toInt();
+    if (NetworkWidth <= 0) NetworkWidth = 460;
+    if (NetworkHeight <= 0) NetworkHeight = 112;
 
-    color = QColor(170,255,255);
+    color = QColor(52,211,153);
     variantColor = IniManager::instance()->value("NetworkDisplay/Color_Up",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
     } else {
-        color = QColor(170,255,255);
+        color = QColor(52,211,153);
     }
     ui->trSlider_network->setValue(color.alpha());
 
@@ -182,15 +199,15 @@ void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor 
  */
 void OtherSetDialog::refreshColorUi()
 {
-    applySwatch(ui->sw_time, ui->hex_time, otherIniColor("TimeDisplay/Color", QColor(170, 255, 255)));
-    applySwatch(ui->sw_cpuColor, ui->hex_cpuColor, otherIniColor("CpuDisplay/Color", QColor(170, 255, 255)));
-    applySwatch(ui->sw_cpuFont, ui->hex_cpuFont, otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)));
-    applySwatch(ui->sw_cpuBg, ui->hex_cpuBg, otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)));
-    applySwatch(ui->sw_memColor, ui->hex_memColor, otherIniColor("MemoryDisplay/Color", QColor(170, 255, 255)));
-    applySwatch(ui->sw_memFont, ui->hex_memFont, otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)));
-    applySwatch(ui->sw_memBg, ui->hex_memBg, otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)));
-    applySwatch(ui->sw_netUp, ui->hex_netUp, otherIniColor("NetworkDisplay/Color_Up", QColor(170, 255, 255)));
-    applySwatch(ui->sw_netDown, ui->hex_netDown, otherIniColor("NetworkDisplay/Color_Down", QColor(170, 255, 255)));
+    applySwatch(ui->sw_time, ui->hex_time, otherIniColor("TimeDisplay/Color", QColor(243, 247, 253)));
+    applySwatch(ui->sw_cpuColor, ui->hex_cpuColor, otherIniColor("CpuDisplay/Color", QColor(56, 189, 248)));
+    applySwatch(ui->sw_cpuFont, ui->hex_cpuFont, otherIniColor("CpuDisplay/Color_Font", QColor(243, 247, 253)));
+    applySwatch(ui->sw_cpuBg, ui->hex_cpuBg, otherIniColor("CpuDisplay/Color_Background", QColor(15, 22, 36, 170)));
+    applySwatch(ui->sw_memColor, ui->hex_memColor, otherIniColor("MemoryDisplay/Color", QColor(167, 139, 250)));
+    applySwatch(ui->sw_memFont, ui->hex_memFont, otherIniColor("MemoryDisplay/Color_Font", QColor(243, 247, 253)));
+    applySwatch(ui->sw_memBg, ui->hex_memBg, otherIniColor("MemoryDisplay/Color_Background", QColor(15, 22, 36, 170)));
+    applySwatch(ui->sw_netUp, ui->hex_netUp, otherIniColor("NetworkDisplay/Color_Up", QColor(52, 211, 153)));
+    applySwatch(ui->sw_netDown, ui->hex_netDown, otherIniColor("NetworkDisplay/Color_Down", QColor(56, 189, 248)));
 }
 
 /**
@@ -300,10 +317,11 @@ void OtherSetDialog::on_selectBtn_clicked()
 void OtherSetDialog::on_fontSizeEdit_editingFinished()
 {
     int FontSize = ui->fontSizeEdit->text().toInt();
-    if(FontSize > 0 && FontSize < 200)
-    {
-        IniManager::instance()->setValue("TimeDisplay/FontSize",FontSize);
+    if (FontSize <= 0 || FontSize >= 200) {
+        FontSize = 25;
+        ui->fontSizeEdit->setText(QString::number(FontSize));
     }
+    IniManager::instance()->setValue("TimeDisplay/FontSize",FontSize);
     Q_EMIT dApp->setTimeFontPointSize(FontSize);
 }
 
@@ -331,7 +349,6 @@ void OtherSetDialog::on_trSlider_sliderReleased()
 }
 
 
-#ifdef USE_CHARTS
 /**
  * @brief 响应界面元素「checkBoxCpuVisible」开关状态变化的槽函数：持久化配置
  * @param checked 选中状态
@@ -351,9 +368,17 @@ void OtherSetDialog::on_checkBoxMemoryVisible_toggled(bool checked)
     IniManager::instance()->setValue("MemoryDisplay/Visible", checked);
     Q_EMIT dApp->setMemoryVisible(checked);
 }
-#endif
 
-#ifdef USE_CHARTS
+/**
+ * @brief 响应界面元素「checkBoxCardMode」开关：卡片背景 / 无卡片纯字切换（四个控件共用）
+ */
+void OtherSetDialog::on_checkBoxCardMode_toggled(bool checked)
+{
+    IniManager::instance()->setValue("MonitorStyle/CardEnabled", checked);
+    Q_EMIT dApp->setMonitorCardEnabled(checked);
+    if (ui->selectBtn_cpu_3) ui->selectBtn_cpu_3->setEnabled(checked);
+    if (ui->selectBtn_memory_3) ui->selectBtn_memory_3->setEnabled(checked);
+}
 /**
  * @brief 响应界面元素「x memory」编辑完成的槽函数：持久化配置
  */
@@ -473,6 +498,7 @@ void OtherSetDialog::on_selectBtn_cpu_clicked()
  */
 void OtherSetDialog::on_width_cpu_editingFinished()
 {
+    if (ui->width_cpu->text().toInt() <= 0) ui->width_cpu->setText(QStringLiteral("224"));
     IniManager::instance()->setValue("CpuDisplay/Width",ui->width_cpu->text().toInt());
     Q_EMIT dApp->setCpuSize(ui->width_cpu->text().toInt(),ui->height_cpu->text().toInt());
 }
@@ -483,6 +509,7 @@ void OtherSetDialog::on_width_cpu_editingFinished()
  */
 void OtherSetDialog::on_height_cpu_editingFinished()
 {
+    if (ui->height_cpu->text().toInt() <= 0) ui->height_cpu->setText(QStringLiteral("144"));
     IniManager::instance()->setValue("CpuDisplay/Height",ui->height_cpu->text().toInt());
     Q_EMIT dApp->setCpuSize(ui->width_cpu->text().toInt(),ui->height_cpu->text().toInt());
 }
@@ -493,6 +520,7 @@ void OtherSetDialog::on_height_cpu_editingFinished()
  */
 void OtherSetDialog::on_width_memory_editingFinished()
 {
+    if (ui->width_memory->text().toInt() <= 0) ui->width_memory->setText(QStringLiteral("224"));
     IniManager::instance()->setValue("MemoryDisplay/Width",ui->width_memory->text().toInt());
     Q_EMIT dApp->setMemorySize(ui->width_memory->text().toInt(),ui->height_memory->text().toInt());
 }
@@ -503,6 +531,7 @@ void OtherSetDialog::on_width_memory_editingFinished()
  */
 void OtherSetDialog::on_height_memory_editingFinished()
 {
+    if (ui->height_memory->text().toInt() <= 0) ui->height_memory->setText(QStringLiteral("144"));
     IniManager::instance()->setValue("MemoryDisplay/Height",ui->height_memory->text().toInt());
     Q_EMIT dApp->setMemorySize(ui->width_memory->text().toInt(),ui->height_memory->text().toInt());
 }
@@ -572,8 +601,6 @@ void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 
 }
 
-
-#endif
 
 
 /**
@@ -684,6 +711,7 @@ void OtherSetDialog::on_trSlider_network_sliderReleased()
  */
 void OtherSetDialog::on_width_network_editingFinished()
 {
+    if (ui->width_network->text().toInt() <= 0) ui->width_network->setText(QStringLiteral("460"));
     IniManager::instance()->setValue("NetworkDisplay/Width",ui->width_network->text().toInt());
     Q_EMIT dApp->setNetworkSize(ui->width_network->text().toInt(),ui->height_network->text().toInt());
 }
@@ -693,6 +721,7 @@ void OtherSetDialog::on_width_network_editingFinished()
  */
 void OtherSetDialog::on_height_network_editingFinished()
 {
+    if (ui->height_network->text().toInt() <= 0) ui->height_network->setText(QStringLiteral("112"));
     IniManager::instance()->setValue("NetworkDisplay/Height",ui->height_network->text().toInt());
     Q_EMIT dApp->setNetworkSize(ui->width_network->text().toInt(),ui->height_network->text().toInt());
 }

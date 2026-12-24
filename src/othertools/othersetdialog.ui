@@ -99,6 +99,19 @@
        </property>
       </spacer>
      </item>
+     <item>
+      <widget class="QCheckBox" name="checkBoxCardMode">
+       <property name="toolTip">
+        <string>开启为暗夜磨砂卡片，关闭为无卡片纯字模式（时间、网速、CPU、内存共用）</string>
+       </property>
+       <property name="text">
+        <string>卡片背景</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>

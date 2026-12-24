@@ -2,45 +2,38 @@
 #define MEMORYMONITORWIDGET_H
 
 #include <QWidget>
-#ifdef USE_CHARTS
-#include <QtCharts/QChartView>
-#include <QtCharts/QLineSeries>
-#include <QtCharts/QValueAxis>
-#include <QtCharts/QAreaSeries>
 #include "systemmonitor.h"
 
-#if QT_VERSION_MAJOR == 5
-QT_CHARTS_USE_NAMESPACE
-#endif
-
+/**
+ * @brief 桌面内存监控控件（QPainter 自绘圆环进度，不依赖 QtCharts / USE_CHARTS）。
+ */
 class MemoryMonitorWidget : public QWidget
 {
     Q_OBJECT
 public:
     explicit MemoryMonitorWidget(QWidget *parent = nullptr);
 
-private Q_SLOTS:
-    void updateMemoryUsage(const QVector<double>& usage);
-    void updateMemoryTitle();
-
-    // 设置控件位置
+public Q_SLOTS:
+    void updateMemoryUsage(const QVector<double> &usage);
     void setMove(int x, int y);
-    // 设置字体颜色的接口
     void setColor(const QColor &color);
     void setFontColor(const QColor &color);
     void setBackgroundColor(const QColor &color);
+    void setSize(int width, int height);
+    void setCardEnabled(bool enabled);
 
-    void setSize(int width,int height);
+protected:
+    void paintEvent(QPaintEvent *event) override;
 
 private:
-    QChart *m_memoryChart{nullptr};
-    QLineSeries *m_memorySeries{nullptr};
-    QValueAxis *m_memoryAxisX{nullptr};
-    QValueAxis *m_memoryAxisY{nullptr};
-    QChartView *m_memoryChartView{nullptr};
-    QAreaSeries *m_areaSeries{nullptr};
     SystemMonitor *m_monitor{nullptr};
+    double m_percent{0.0};
+    MonitorFormat::MemoryStats m_stats;
+    QColor m_color{QColor(167, 139, 250)};
+    QColor m_fontColor{QColor(243, 247, 253)};
+    QColor m_bgColor{QColor(15, 22, 36, 170)};
+    double m_opacity{1.0};
+    bool m_cardEnabled{true};
 };
 
-#endif // USE_CHARTS
 #endif // MEMORYMONITORWIDGET_H
