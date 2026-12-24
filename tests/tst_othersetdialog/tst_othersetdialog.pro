@@ -1,0 +1,28 @@
+QT += core gui widgets testlib
+CONFIG += console testcase c++11
+CONFIG -= app_bundle
+TEMPLATE = app
+TARGET = tst_othersetdialog
+
+INCLUDEPATH += $$PWD/../../src \
+    $$PWD/../../src/ini \
+    $$PWD/../../src/othertools \
+    $$PWD/../../src/utils
+
+FORMS += \
+    ../../src/othertools/othersetdialog.ui
+
+SOURCES += \
+    tst_othersetdialog.cpp \
+    application_stub.cpp \
+    ../stubs/inpageui_stub.cpp \
+    ../../src/othertools/othersetdialog.cpp \
+    ../../src/utils/customtitlebar.cpp \
+    ../../src/ini/inimanager.cpp
+
+HEADERS += \
+    ../../src/application.h \
+    ../../src/ini/inimanager.h \
+    ../../src/othertools/othersetdialog.h \
+    ../../src/utils/customtitlebar.h \
+    ../../src/utils/inpageui.h

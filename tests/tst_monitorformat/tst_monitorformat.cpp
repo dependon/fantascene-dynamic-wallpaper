@@ -8,6 +8,7 @@
 
 #include <QtTest>
 #include "monitorformat.h"
+#include "monitorpaint.h"
 
 class TstMonitorFormat : public QObject
 {
@@ -25,6 +26,8 @@ private Q_SLOTS:
     void timeFormatSplitAndCustom();
     void weekdayNames();
     void readableTextOnCard();
+    void smoothPathGeometry();
+    void accentColorForBackground();
 };
 
 void TstMonitorFormat::speedFormat_data()
@@ -195,6 +198,53 @@ void TstMonitorFormat::readableTextOnCard()
     QVERIFY(MonitorFormat::relativeLuminance(fixed) < 0.05);
     // 无卡片模式不强制替换（由文字光晕负责可读性）
     QCOMPARE(MonitorFormat::readableTextColor(white, whiteCard, false), white);
+}
+
+void TstMonitorFormat::smoothPathGeometry()
+{
+    // 空输入与单点输入安全处理
+    QVERIFY(MonitorPaint::smoothLinePath(QVector<QPointF>()).isEmpty());
+    QVector<QPointF> one{ QPointF(10, 20) };
+    const QPainterPath singlePath = MonitorPaint::smoothLinePath(one);
+    QCOMPARE(singlePath.elementCount(), 1);
+
+    // 多点平滑路径：起点/终点精确经过首尾采样点，横向包围盒不越界
+    QVector<QPointF> pts;
+    for (int i = 0; i < 12; ++i) {
+        pts.append(QPointF(i * 20.0, 10.0 + (i % 3) * 15.0));
+    }
+    const QPainterPath path = MonitorPaint::smoothLinePath(pts);
+    QVERIFY(!path.isEmpty());
+    QVERIFY(path.elementCount() >= pts.size()); // moveTo + 每段 cubicTo 4 个元素
+    const QPainterPath::Element first = path.elementAt(0);
+    const QPainterPath::Element last = path.elementAt(path.elementCount() - 1);
+    QCOMPARE(first.x, pts.first().x());
+    QCOMPARE(first.y, pts.first().y());
+    QCOMPARE(last.x, pts.last().x());
+    QCOMPARE(last.y, pts.last().y());
+    const QRectF br = path.boundingRect();
+    QVERIFY(br.left() >= pts.first().x() - 0.01);
+    QVERIFY(br.right() <= pts.last().x() + 0.01);
+    QVERIFY(br.top() >= -0.01 && br.bottom() <= 60.0);
+}
+
+void TstMonitorFormat::accentColorForBackground()
+{
+    // 深色底上的过暗颜色需要提亮，且 alpha 归一化为 255
+    QColor darkAccent(10, 30, 40, 120);
+    const QColor onDark = MonitorPaint::accentForBg(darkAccent, true);
+    QCOMPARE(onDark.alpha(), 255);
+    QVERIFY(MonitorFormat::relativeLuminance(onDark) >= MonitorFormat::relativeLuminance(QColor(10, 30, 40)));
+
+    // 浅底上的过亮青色需要压暗，避免浅卡上曲线看不清
+    QColor brightCyan(170, 255, 255, 200);
+    const QColor onLight = MonitorPaint::accentForBg(brightCyan, false);
+    QCOMPARE(onLight.alpha(), 255);
+    QVERIFY(MonitorFormat::relativeLuminance(onLight) < MonitorFormat::relativeLuminance(QColor(170, 255, 255)));
+
+    // isDarkBg 对深色卡片与白色卡片判断正确
+    QVERIFY(MonitorPaint::isDarkBg(QColor(15, 22, 36)));
+    QVERIFY(!MonitorPaint::isDarkBg(QColor(255, 255, 255)));
 }
 
 QTEST_MAIN(TstMonitorFormat)

@@ -12,4 +12,5 @@ SUBDIRS += \
     tst_httpdownloader \
     tst_downloadmanager \
     tst_monitorformat \
-    tst_monitorwidgets
+    tst_monitorwidgets \
+    tst_othersetdialog

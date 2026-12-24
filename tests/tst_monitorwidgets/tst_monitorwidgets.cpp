@@ -9,6 +9,7 @@
  */
 
 #include <QtTest>
+#include <QSignalSpy>
 #include <QImage>
 #include <QPixmap>
 #include <QVector>
@@ -85,6 +86,7 @@ private Q_SLOTS:
     void memoryRenderAndDataUpdate();
     void networkRenderAndDataUpdate();
     void monitorMemoryAndQueueHygiene();
+    void systemMonitorSignalPipeline();
 };
 
 void TstMonitorWidgets::initTestCase()
@@ -250,6 +252,34 @@ void TstMonitorWidgets::monitorMemoryAndQueueHygiene()
     QCOMPARE(mon->uploadSpeedData.size(), 61);
     QCOMPARE(mon->downloadSpeedData.size(), 61);
     QVERIFY(mon->cpuUsageData.size() <= 61);
+}
+
+void TstMonitorWidgets::systemMonitorSignalPipeline()
+{
+    SystemMonitor *mon = SystemMonitor::getInstance();
+    mon->m_readCpu = true;
+    mon->m_readMemory = true;
+    mon->m_readNetwork = true;
+
+    QSignalSpy spyCpu(mon, &SystemMonitor::cpuUsageChanged);
+    QSignalSpy spyMem(mon, &SystemMonitor::memoryUsageChanged);
+    QSignalSpy spyUp(mon, &SystemMonitor::uploadSpeedChanged);
+    QSignalSpy spyDown(mon, &SystemMonitor::downloadSpeedChanged);
+
+    QVERIFY(QMetaObject::invokeMethod(mon, "updateUsage", Qt::DirectConnection));
+    QCOMPARE(spyCpu.count(), 1);
+    QCOMPARE(spyMem.count(), 1);
+    QCOMPARE(spyUp.count(), 1);
+    QCOMPARE(spyDown.count(), 1);
+
+    // 信号携带的内存历史数组最新值与 SystemMonitor 当前内存统计百分比一致
+    const QVector<double> memArr = spyMem.at(0).at(0).value<QVector<double> >();
+    QVERIFY(memArr.size() >= 1 && memArr.size() <= 61);
+    QVERIFY(qAbs(memArr.last() - mon->getMemoryStats().percent) < 1e-6);
+
+    const QVector<double> upArr = spyUp.at(0).at(0).value<QVector<double> >();
+    QCOMPARE(upArr.size(), 61);
+    QVERIFY(upArr.last() >= 0.0);
 }
 
 QTEST_MAIN(TstMonitorWidgets)
