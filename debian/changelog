@@ -1,3 +1,33 @@
+fantascene-dynamic-wallpaper (2.1.7-22) unstable; urgency=medium
+
+  * Phase 1 desktop awareness & layout:
+    - PresenceService: X11 EWMH fullscreen probe, UPower/sysfs battery,
+      logind lock/sleep with graceful degradation and unified PresenceStatus.
+    - Playback policy & controller wiring: auto pause on fullscreen (apps-only
+      filter, enter/exit debounce), battery fps limit / pause / low-battery
+      pause, lock & sleep pause with wake recovery watchdog, hardware-decoding
+      retry and static first-frame fallback; read-only DBus state.
+    - Layout: 9-anchor geometry with legacy X/Y migration, safe margin, grid
+      snap, LayoutStore persistence (Version=2, dual-write X/Y). Monitor
+      widgets resolve position from LayoutStore and follow layoutChanged.
+    - OtherSetDialog: per-card position summary, advanced manual offset
+      toggle and in-page layout editor (canvas drag/snap, anchor grid, undo &
+      redo, keyboard nudge, reset, commit/cancel).
+  * Advanced settings:
+    - Playback policy section with three cards (fullscreen / battery / lock &
+      sleep) and live status pills; writes Playback/*, Power/*, Session/*.
+    - Config Backup card: .fanta.json export with whitelist groups and
+      sensitive-key filtering, import diff preview (merge/replace with
+      confirmation), automatic config.ini.bak-* snapshot, undo and hot apply
+      without restarting; old backups pruned to newest 5.
+  * Tests: 27 targets / 384 cases passing, adding tst_presenceservice,
+    tst_playbackcontroller, tst_policystatus, tst_layoutstore,
+    tst_layouteditor, tst_backupio, tst_backuppanel and extending existing
+    suites; documentation updated (doc/代码架构说明.md,
+    doc/设置功能单元测试覆盖矩阵.md).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 01:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-21) unstable; urgency=medium
 
   * Add full settings unit test coverage: tst_moresetting, tst_playlistsetting,
