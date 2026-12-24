@@ -49,11 +49,15 @@ public:
     void command(const QVariant &params);
     void setProperty(const QString &name, const QVariant &value);
     QVariant getProperty(const QString &name) const;
+    bool setPropertyString(const QString &name, const QString &value);
+    bool commandChecked(const QStringList &args);
+    double doubleProperty(const QString &name, bool *ok = nullptr) const;
     QSize sizeHint() const { return QSize(480, 270);}
 
 Q_SIGNALS:
     void durationChanged(int value);
     void positionChanged(int value);
+    void decodeFailed();
 protected:
     void initializeGL() Q_DECL_OVERRIDE;
     void paintGL() Q_DECL_OVERRIDE;

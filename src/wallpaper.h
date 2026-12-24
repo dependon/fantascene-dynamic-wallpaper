@@ -45,6 +45,9 @@ class NetworkMonitorWidget;
 
 class QLabel;
 class QScreen;
+class QResizeEvent;
+class PlaybackController;
+class WallpaperRenderer;
 #ifdef HAVE_LAYER_SHELL_QT
 namespace Utils {
 namespace LayerShell {
@@ -67,6 +70,14 @@ public:
 
     void setIconVisble(bool visble);
     void refreashLayout();
+
+    /** 阶段一：只读播放状态（供 DBus 适配器查询） */
+    QString playbackState() const;
+    QString pauseReason() const;
+
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+
 public Q_SLOTS:
     void setFile(const QString &path);
     void setFile2(const QString &path);
@@ -93,6 +104,22 @@ public Q_SLOTS:
     void setNetworkVisible(bool bVisible );
 
 private:
+    friend class WallpaperRenderer;
+    void setupPlaybackController();
+    void fadeInMonitorWidgets();
+    void updateStaticFallbackGeometry();
+
+    // 渲染器适配器回调（PlaybackRenderer 实现调用，不对外暴露）
+    void rendererPlay();
+    void rendererPause();
+    void rendererStop();
+    bool rendererSetFpsLimit(int fps);
+    double rendererPosition() const;
+    bool rendererReload(bool disableHardwareDecoding);
+    bool rendererSeek(double seconds);
+    void rendererShowStaticFallback(const QString &path);
+    void rendererClearStaticFallback();
+
     void registerDesktop();
     void updateWindowTypeForLayering();
     bool isLayerShellController() const;
@@ -143,6 +170,11 @@ private:
     QSpacerItem *m_leftSpacer{nullptr};
     QSpacerItem *m_rightSpacer{nullptr};
     qint32 m_volume{0};
+
+    PlaybackController *m_playbackController{nullptr};
+    WallpaperRenderer *m_renderer{nullptr};
+    QLabel *m_staticLabel{nullptr};
+    QTimer *m_frameWatcher{nullptr};
 
 #ifdef HAVE_LAYER_SHELL_QT
     QHash<QScreen *, Utils::LayerShell::WaylandWallpaperSurface *> m_waylandSurfaces;

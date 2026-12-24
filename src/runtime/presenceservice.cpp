@@ -744,6 +744,11 @@ void PresenceService::onFullscreenChanged(bool active, const QString &appName)
     Q_EMIT fullscreenChanged(m_fullscreenActive, m_fullscreenAppName);
 }
 
+void PresenceService::reportLockedFromDesktop(bool locked)
+{
+    onLockChanged(locked);
+}
+
 void PresenceService::onLockChanged(bool locked)
 {
     if (m_locked == locked)

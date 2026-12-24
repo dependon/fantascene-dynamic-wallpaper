@@ -165,7 +165,9 @@ SOURCES += main.cpp \
     runtime/playbackpolicy.cpp \
     runtime/backupcodec.cpp \
     runtime/presenceparse.cpp \
-    runtime/presenceservice.cpp
+    runtime/presenceservice.cpp \
+    runtime/playbacksettings.cpp \
+    runtime/playbackcontroller.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -219,7 +221,9 @@ HEADERS += \
     runtime/playbackpolicy.h \
     runtime/backupcodec.h \
     runtime/presenceparse.h \
-    runtime/presenceservice.h
+    runtime/presenceservice.h \
+    runtime/playbacksettings.h \
+    runtime/playbackcontroller.h
 
 RESOURCES += \
     qrc.qrc

@@ -44,6 +44,10 @@ public Q_SLOTS:
 
     void activeWindow();
 
+    // 阶段一：只读播放状态
+    QString playbackState();
+    QString pauseReason();
+
 private:
     Wallpaper *m_parent;
 };

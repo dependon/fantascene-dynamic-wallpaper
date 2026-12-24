@@ -61,6 +61,7 @@ const QString PIC_DIR_PATH =   QDir::homePath() +
 #define OTHERSETWINDOWHEIGHT 650
 
 class xcb_connection_t;
+class PresenceService;
 
 class Application : public QApplication
 {
@@ -125,6 +126,8 @@ public:
     void load_translation_sys_files(const QString path);
 
     void load_translation_files(const QString path,const QString code);
+
+    PresenceService *presenceService() const { return m_presence; }
 
 Q_SIGNALS:
     void setPlayPath(const QString &PATH);
@@ -232,6 +235,8 @@ Q_SIGNALS:
     void setNetworkTransparent(int value);
     // 桌面四控件卡片 / 无卡片模式切换
     void setMonitorCardEnabled(bool enabled);
+    // 播放策略/省电/锁屏设置已更新，通知控制器热加载
+    void playbackSettingsChanged();
 
 public:
 
@@ -276,6 +281,7 @@ public:
 
     QTranslator *m_translator{nullptr};
 
+    PresenceService *m_presence{nullptr};
 };
 
 #endif // APPLICATION_H

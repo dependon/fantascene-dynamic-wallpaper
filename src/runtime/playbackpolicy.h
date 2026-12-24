@@ -22,7 +22,8 @@ enum class PauseReason {
     Locked,
     User,
     Fullscreen,
-    LowBattery
+    LowBattery,
+    DecodeError
 };
 
 enum class PlaybackState {
@@ -98,6 +99,7 @@ public:
     void setUserPaused(bool paused);
     void setForcePlayWhileFullscreen(bool force, qint64 nowMs);
     void setStopped(bool stopped);
+    bool isStopped() const { return m_stopped; }
 
     /** 推进防抖定时并计算决策。 */
     PlaybackOutput evaluate(qint64 nowMs);

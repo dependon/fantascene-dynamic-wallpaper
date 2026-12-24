@@ -41,6 +41,9 @@ public:
     bool sleeping() const { return m_sleeping; }
     bool logindAvailable() const;
 
+    /** 外部（如 deepin SessionManager 属性变化）上报的锁屏状态，与 logind 去重。 */
+    void reportLockedFromDesktop(bool locked);
+
     bool batteryDetected() const { return m_batteryDetected; }
     bool onBattery() const { return m_onBattery; }
     int batteryPercent() const { return m_batteryPercent; }

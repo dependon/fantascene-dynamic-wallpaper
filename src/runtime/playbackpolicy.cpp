@@ -44,6 +44,7 @@ QString pauseReasonKey(PauseReason reason)
     case PauseReason::User: return QStringLiteral("user");
     case PauseReason::Fullscreen: return QStringLiteral("fullscreen");
     case PauseReason::LowBattery: return QStringLiteral("lowbattery");
+    case PauseReason::DecodeError: return QStringLiteral("decodeerror");
     }
     return QStringLiteral("none");
 }

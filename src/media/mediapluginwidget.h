@@ -27,6 +27,14 @@ public:
     void setAspect(double value); //设置比例
     void setProperty(const QString &name, const QVariant &value);
     QVariant getProperty(const QString &name) const;
+    // 播放策略控制接口（阶段一）
+    bool setFpsLimit(int fps);
+    double positionSeconds() const;
+    bool reload(bool disableHardwareDecoding);
+    bool seek(double seconds);
+
+Q_SIGNALS:
+    void decodeFailed();
 
 private Q_SLOTS:
     void setType(VideoWidgetType type);

@@ -91,3 +91,19 @@ void DBusWallpaperService::activeWindow()
 {
     Q_EMIT dApp->sigActiveWindow();
 }
+
+/**
+ * @brief 当前播放状态：playing / paused:<reason> / static / stopped（只读）
+ */
+QString DBusWallpaperService::playbackState()
+{
+    return m_parent->playbackState();
+}
+
+/**
+ * @brief 当前暂停原因（只读）
+ */
+QString DBusWallpaperService::pauseReason()
+{
+    return m_parent->pauseReason();
+}

@@ -85,12 +85,48 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #endif
 
 #include "application.h"
+#include "runtime/playbackcontroller.h"
+#include "runtime/playbacksettings.h"
+#include "runtime/presenceservice.h"
+#include <QPropertyAnimation>
+#include <QResizeEvent>
+#include <QTimer>
+#include <QLinearGradient>
+#include <QPainter>
+#include <QFontMetrics>
 #include "othertools/timedisplaywidget.h"
 #include "othertools/memorymonitorwidget.h"
 #include "othertools/cpumonitorwidget.h"
 #include "othertools/systemmonitor.h"
 #include "othertools/networkmonitorwidget.h"
 #include "utils/inpageui.h"
+
+/**
+ * @brief 把 Wallpaper 的媒体组件适配成 PlaybackRenderer（阶段一播放策略落地用）
+ */
+class WallpaperRenderer : public PlaybackRenderer
+{
+public:
+    explicit WallpaperRenderer(Wallpaper *wallpaper) : m_wallpaper(wallpaper) {}
+    void play() override { m_wallpaper->rendererPlay(); }
+    void pause() override { m_wallpaper->rendererPause(); }
+    void stop() override { m_wallpaper->rendererStop(); }
+    bool setFpsLimit(int fps) override { return m_wallpaper->rendererSetFpsLimit(fps); }
+    double position() const override { return m_wallpaper->rendererPosition(); }
+    bool reload(bool disableHardwareDecoding) override
+    {
+        return m_wallpaper->rendererReload(disableHardwareDecoding);
+    }
+    bool seek(double seconds) override { return m_wallpaper->rendererSeek(seconds); }
+    void showStaticFallback(const QString &path) override
+    {
+        m_wallpaper->rendererShowStaticFallback(path);
+    }
+    void clearStaticFallback() override { m_wallpaper->rendererClearStaticFallback(); }
+
+private:
+    Wallpaper *m_wallpaper;
+};
 
 Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
         : QWidget(parent), m_currentScreen(currentScreen) {
@@ -140,6 +176,8 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
 
     // 桌面根窗口自带页内 UI 宿主：图标浮层的提示/确认/选应用渲染在本窗口内
     InPageUi::attach(this);
+
+    setupPlaybackController();
 
     connect(dApp, &Application::refreshPix, this, &Wallpaper::slotrefreshPix);
     connect(dApp, &Application::setScreenMode, this, &Wallpaper::slotsetScreenMode);
@@ -284,6 +322,8 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
 Wallpaper::~Wallpaper()
 {
     InPageUi::detach(this);
+    delete m_renderer;
+    m_renderer = nullptr;
 #ifdef HAVE_LAYER_SHELL_QT
     if (m_iconView && isLayerShellController()) {
         m_iconView->setParent(this);
@@ -530,7 +570,11 @@ void Wallpaper::setFile(const QString &path) {
         }
 
         m_webView->show();
-        pause();
+        if (m_playbackController)
+            m_playbackController->requestStop();
+        if (m_media2)
+            m_media2->pause();
+        dApp->m_currentIsPlay = false;
     } else {
         if (m_webView) {
             m_leftLayout->removeWidget(m_webView);
@@ -539,12 +583,19 @@ void Wallpaper::setFile(const QString &path) {
         }
         if (!m_media) {
             m_media = new MediaPluginWidget(this);
+            connect(m_media, &MediaPluginWidget::decodeFailed, this, [this]() {
+                if (m_playbackController)
+                    m_playbackController->onDecodeError();
+            });
             m_media->setGeometry(geometry());
             m_media->show();
         }
 
         m_media->setFile(path);
         m_media->pause();
+        rendererClearStaticFallback();
+        if (m_playbackController)
+            m_playbackController->setFilePath(path);
     }
     //        //发送读取配置文件
     Q_EMIT dApp->sigReadPlayerConfig();
@@ -660,6 +711,10 @@ void Wallpaper::play() {
         dApp->m_currentIsPlay = true;
         return;
     }
+    if (m_playbackController) {
+        m_playbackController->requestPlay();
+        return;
+    }
     if (!m_webView && m_media) {
         m_media->show();
         m_media->play();
@@ -684,6 +739,10 @@ void Wallpaper::pause() {
         dApp->m_currentIsPlay = false;
         return;
     }
+    if (m_playbackController) {
+        m_playbackController->requestPause();
+        return;
+    }
     dApp->m_currentIsPlay = false;
     if (m_media) {
         m_media->pause();
@@ -704,6 +763,10 @@ void Wallpaper::stop() {
         }
 #endif
         dApp->m_currentIsPlay = false;
+        return;
+    }
+    if (m_playbackController) {
+        m_playbackController->requestStop();
         return;
     }
     if (m_media) {
@@ -1060,13 +1123,13 @@ void Wallpaper::showEvent(QShowEvent *event)
  * @param 字符串列表参数
  */
 void Wallpaper::onSysLockState(QString, QVariantMap key2value, QStringList) {
-    if (key2value.value("Locked").value<bool>()) {
-        dApp->m_isNoMpvPause = false;
-        pause();
-    } else {
-        play();
-        dApp->m_isNoMpvPause = true;
-    }
+    // 阶段一：自身不再直接暂停/恢复，统一上报给 PresenceService 由播放策略决策；
+    // 避免旧逻辑无视"手动暂停优先"在解锁后强行恢复播放。
+    if (!key2value.contains(QStringLiteral("Locked")))
+        return;
+    const bool locked = key2value.value(QStringLiteral("Locked")).toBool();
+    if (dApp && dApp->presenceService())
+        dApp->presenceService()->reportLockedFromDesktop(locked);
 }
 
 /**
@@ -1695,4 +1758,232 @@ void Wallpaper::setIconVisble(bool visble) {
     if (m_iconView) {
         m_iconView->setVisible(visble);
     }
+}
+
+// ---------------------------------------------------------------------------
+// 阶段一：播放策略控制器接线、静态首帧兜底与控件淡入
+// ---------------------------------------------------------------------------
+void Wallpaper::setupPlaybackController()
+{
+    if (m_playbackController)
+        return;
+    m_renderer = new WallpaperRenderer(this);
+    m_playbackController = new PlaybackController(m_renderer, this);
+    m_playbackController->setSettings(PlaybackSettingsStore::load());
+
+    if (dApp) {
+        PresenceService *presence = dApp->presenceService();
+        if (presence) {
+            connect(presence, &PresenceService::fullscreenChanged,
+                    m_playbackController, &PlaybackController::setFullscreen);
+            connect(presence, &PresenceService::lockChanged,
+                    m_playbackController, &PlaybackController::setLocked);
+            connect(presence, &PresenceService::sleepChanged,
+                    m_playbackController, &PlaybackController::setSleeping);
+            connect(presence, &PresenceService::batteryChanged,
+                    m_playbackController, &PlaybackController::setBattery);
+            // 同步启动时已探测到的状态
+            m_playbackController->setBattery(presence->onBattery(),
+                                             presence->batteryDetected(),
+                                             presence->batteryPercent());
+            m_playbackController->setLocked(presence->locked());
+            m_playbackController->setFullscreen(presence->fullscreenActive(),
+                                                presence->fullscreenAppName());
+            m_playbackController->setSleeping(presence->sleeping());
+        }
+        connect(dApp, &Application::playbackSettingsChanged, this, [this]() {
+            if (m_playbackController)
+                m_playbackController->setSettings(PlaybackSettingsStore::load());
+        });
+    }
+
+    connect(m_playbackController, &PlaybackController::resumeFadeInRequested,
+            this, &Wallpaper::fadeInMonitorWidgets);
+
+    // 唤醒恢复/解码重试时通过轮询播放位置判断是否已出帧（mpv time-pos > 0）
+    m_frameWatcher = new QTimer(this);
+    m_frameWatcher->setInterval(150);
+    connect(m_frameWatcher, &QTimer::timeout, this, [this]() {
+        if (!m_playbackController || !m_media)
+            return;
+        if (m_media->positionSeconds() > 0.05)
+            m_playbackController->onFrameRendered();
+    });
+    m_frameWatcher->start();
+}
+
+void Wallpaper::fadeInMonitorWidgets()
+{
+    const QList<QWidget *> widgets = {
+        static_cast<QWidget *>(m_timedisplayWidget),
+        static_cast<QWidget *>(m_cpudisplayWidget),
+        static_cast<QWidget *>(m_memorydisplayWidget),
+        static_cast<QWidget *>(m_networkMonitorWidget)
+    };
+    for (QWidget *w : widgets) {
+        if (!w || !w->isVisible() || w->graphicsEffect())
+            continue;
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect(w);
+        effect->setOpacity(0.0);
+        w->setGraphicsEffect(effect);
+        QPropertyAnimation *anim = new QPropertyAnimation(effect, "opacity", w);
+        anim->setDuration(200);
+        anim->setStartValue(0.0);
+        anim->setEndValue(1.0);
+        anim->setEasingCurve(QEasingCurve::OutCubic);
+        connect(anim, &QPropertyAnimation::finished, w, [w, anim]() {
+            w->setGraphicsEffect(nullptr);
+            anim->deleteLater();
+        });
+        anim->start();
+    }
+}
+
+void Wallpaper::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    updateStaticFallbackGeometry();
+}
+
+void Wallpaper::updateStaticFallbackGeometry()
+{
+    if (m_staticLabel && m_staticLabel->isVisible())
+        m_staticLabel->setGeometry(rect());
+}
+
+QString Wallpaper::playbackState() const
+{
+    if (m_playbackController)
+        return m_playbackController->stateKey();
+    return QStringLiteral("unknown");
+}
+
+QString Wallpaper::pauseReason() const
+{
+    if (m_playbackController)
+        return pauseReasonKey(m_playbackController->pauseReason());
+    return QStringLiteral("none");
+}
+
+void Wallpaper::rendererPlay()
+{
+    if (m_webView)
+        return;
+    if (m_media) {
+        m_media->show();
+        m_media->play();
+    }
+    if (m_media2) {
+        m_media2->show();
+        m_media2->play();
+    }
+    dApp->m_currentIsPlay = true;
+}
+
+void Wallpaper::rendererPause()
+{
+    dApp->m_currentIsPlay = false;
+    if (m_media)
+        m_media->pause();
+    if (m_media2)
+        m_media2->pause();
+}
+
+void Wallpaper::rendererStop()
+{
+    dApp->m_currentIsPlay = false;
+    if (m_media)
+        m_media->stop();
+    if (m_media2)
+        m_media2->stop();
+}
+
+bool Wallpaper::rendererSetFpsLimit(int fps)
+{
+    if (!m_media)
+        return true; // 尚未加载视频时不报"不支持"
+    const bool ok = m_media->setFpsLimit(fps);
+    if (m_media2)
+        m_media2->setFpsLimit(fps);
+    return ok;
+}
+
+double Wallpaper::rendererPosition() const
+{
+    if (m_media)
+        return m_media->positionSeconds();
+    return -1.0;
+}
+
+bool Wallpaper::rendererReload(bool disableHardwareDecoding)
+{
+    if (!m_media)
+        return false;
+    const bool ok = m_media->reload(disableHardwareDecoding);
+    if (m_media2)
+        m_media2->reload(disableHardwareDecoding);
+    return ok;
+}
+
+bool Wallpaper::rendererSeek(double seconds)
+{
+    if (!m_media)
+        return false;
+    return m_media->seek(seconds);
+}
+
+void Wallpaper::rendererShowStaticFallback(const QString &path)
+{
+    if (!m_staticLabel) {
+        m_staticLabel = new QLabel(this);
+        m_staticLabel->setAlignment(Qt::AlignCenter);
+        m_staticLabel->setStyleSheet(QStringLiteral("background-color:#0b1220;"));
+        m_staticLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+        m_staticLabel->setScaledContents(true);
+    }
+    QPixmap pix;
+    if (qobject_cast<Application *>(QCoreApplication::instance()))
+        pix = dApp->getThumbnail(path);
+    if (pix.isNull()) {
+        // 品牌占位：深色渐变 + 文件名 + 说明
+        const QSize target = size().isEmpty() ? QSize(1920, 1080) : size();
+        pix = QPixmap(target);
+        pix.fill(QColor(11, 18, 32));
+        QPainter painter(&pix);
+        painter.setRenderHint(QPainter::Antialiasing);
+        QLinearGradient gradient(0, 0, target.width(), target.height());
+        gradient.setColorAt(0.0, QColor(11, 18, 32));
+        gradient.setColorAt(0.55, QColor(18, 30, 52));
+        gradient.setColorAt(1.0, QColor(28, 44, 74));
+        painter.fillRect(pix.rect(), gradient);
+
+        const int titleSize = qMax(16, target.width() / 42);
+        QFont titleFont = painter.font();
+        titleFont.setPixelSize(titleSize);
+        titleFont.setBold(true);
+        painter.setFont(titleFont);
+        painter.setPen(QColor(243, 247, 253));
+        const QString fileName = QFileInfo(path).fileName();
+        const QRect titleRect(0, target.height() / 2 - titleSize * 2, target.width(), titleSize * 2);
+        painter.drawText(titleRect, Qt::AlignCenter,
+                         fileName.isEmpty() ? tr("静态壁纸") : fileName);
+
+        QFont hintFont = painter.font();
+        hintFont.setPixelSize(qMax(12, titleSize / 2));
+        hintFont.setBold(false);
+        painter.setFont(hintFont);
+        painter.setPen(QColor(160, 178, 204));
+        const QRect hintRect(0, target.height() / 2 + titleSize / 2, target.width(), titleSize * 2);
+        painter.drawText(hintRect, Qt::AlignCenter, tr("无法播放，已切换为静态显示"));
+    }
+    m_staticLabel->setPixmap(pix);
+    m_staticLabel->setGeometry(rect());
+    m_staticLabel->show();
+    m_staticLabel->raise();
+}
+
+void Wallpaper::rendererClearStaticFallback()
+{
+    if (m_staticLabel)
+        m_staticLabel->hide();
 }

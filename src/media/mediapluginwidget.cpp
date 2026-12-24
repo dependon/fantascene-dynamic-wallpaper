@@ -44,6 +44,7 @@ void MediaPluginWidget::setType(VideoWidgetType type)
             m_qmedia = nullptr;
         }
         m_mpv = new MpvWidget(this);
+        connect(m_mpv, &MpvWidget::decodeFailed, this, &MediaPluginWidget::decodeFailed);
         ui->layout->addWidget(m_mpv);
     }
     else if (type == Type_QMedia)
@@ -210,4 +211,55 @@ QVariant MediaPluginWidget::getProperty(const QString &name) const
         reValue = m_mpv->getProperty(name);
     }
     return reValue;
+}
+
+/**
+ * @brief 设置/取消视频帧率上限（mpv 视频滤镜 vf=fps=N）；返回是否被解码链路接受
+ */
+bool MediaPluginWidget::setFpsLimit(int fps)
+{
+    if (m_currentType == Type_Mpv && m_mpv) {
+        const QString vf = fps > 0 ? QStringLiteral("fps=%1").arg(fps) : QString();
+        return m_mpv->setPropertyString(QStringLiteral("vf"), vf);
+    }
+    return false;
+}
+
+/**
+ * @brief 当前播放位置（秒）；不可用返回 -1
+ */
+double MediaPluginWidget::positionSeconds() const
+{
+    if (m_currentType == Type_Mpv && m_mpv) {
+        bool ok = false;
+        const double pos = m_mpv->doubleProperty(QStringLiteral("time-pos"), &ok);
+        return ok ? pos : -1.0;
+    }
+    return -1.0;
+}
+
+/**
+ * @brief 重新加载当前文件；disableHardwareDecoding=true 时禁用硬解
+ */
+bool MediaPluginWidget::reload(bool disableHardwareDecoding)
+{
+    if (m_currentType != Type_Mpv || !m_mpv || m_currentVideo.isEmpty())
+        return false;
+    if (disableHardwareDecoding)
+        m_mpv->setPropertyString(QStringLiteral("hwdec"), QStringLiteral("no"));
+    return m_mpv->commandChecked(QStringList() << QStringLiteral("loadfile")
+                                                << m_currentVideo
+                                                << QStringLiteral("replace"));
+}
+
+/**
+ * @brief 跳转到指定秒数
+ */
+bool MediaPluginWidget::seek(double seconds)
+{
+    if (m_currentType != Type_Mpv || !m_mpv)
+        return false;
+    return m_mpv->commandChecked(QStringList() << QStringLiteral("seek")
+                                                << QString::number(seconds, 'f', 3)
+                                                << QStringLiteral("absolute"));
 }

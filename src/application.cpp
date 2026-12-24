@@ -21,6 +21,7 @@
 
 
 #include "application.h"
+#include "runtime/presenceservice.h"
 
 #include <QIcon>
 #include <QUrl>
@@ -302,6 +303,8 @@ Application::Application(int &argc, char **argv)
 
     setQuitOnLastWindowClosed(false);
 
+    m_presence = new PresenceService(this);
+    m_presence->start();
 }
 
 Application::~Application()

@@ -395,6 +395,56 @@ QVariant MpvWidget::getProperty(const QString &name) const
 }
 
 /**
+ * @brief 设置字符串属性并返回是否成功（供 vf/fps、hwdec 等需要感知失败的场景使用）
+ */
+bool MpvWidget::setPropertyString(const QString &name, const QString &value)
+{
+    if (!mpv)
+        return false;
+    const QByteArray n = name.toUtf8();
+    const QByteArray v = value.toUtf8();
+    return mpv_set_property_string(mpv, n.constData(), v.constData()) >= 0;
+}
+
+/**
+ * @brief 执行 mpv 命令并返回是否成功
+ */
+bool MpvWidget::commandChecked(const QStringList &args)
+{
+    if (!mpv || args.isEmpty())
+        return false;
+    QVector<QByteArray> utf8;
+    utf8.reserve(args.size());
+    for (const QString &a : args)
+        utf8.append(a.toUtf8());
+    QVector<const char *> argv;
+    argv.reserve(args.size() + 1);
+    for (const QByteArray &b : utf8)
+        argv.append(b.constData());
+    argv.append(nullptr);
+    return mpv_command(mpv, argv.data()) >= 0;
+}
+
+/**
+ * @brief 读取 double 属性；失败时 ok 为 false
+ */
+double MpvWidget::doubleProperty(const QString &name, bool *ok) const
+{
+    if (ok)
+        *ok = false;
+    if (!mpv)
+        return 0.0;
+    double value = 0.0;
+    const QByteArray n = name.toUtf8();
+    if (mpv_get_property(mpv, n.constData(), MPV_FORMAT_DOUBLE, &value) >= 0) {
+        if (ok)
+            *ok = true;
+        return value;
+    }
+    return 0.0;
+}
+
+/**
  * @brief 初始化 OpenGL 上下文和 mpv 渲染
  */
 void MpvWidget::initializeGL()
@@ -533,6 +583,12 @@ void MpvWidget::handle_mpv_event(mpv_event *event)
                                 .arg(QString::fromUtf8(message->prefix),
                                      QString::fromUtf8(message->level))
                           << QString::fromUtf8(message->text).trimmed();
+        break;
+    }
+    case MPV_EVENT_END_FILE: {
+        const mpv_event_end_file *endFile = static_cast<const mpv_event_end_file *>(event->data);
+        if (endFile && endFile->reason == MPV_END_FILE_REASON_ERROR)
+            Q_EMIT decodeFailed();
         break;
     }
     default: ;
