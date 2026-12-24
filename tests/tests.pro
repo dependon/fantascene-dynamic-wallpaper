@@ -17,4 +17,7 @@ SUBDIRS += \
     tst_moresetting \
     tst_playlistsetting \
     tst_settingslogic \
-    tst_settingsui
+    tst_settingsui \
+    tst_layoutgeometry \
+    tst_playbackpolicy \
+    tst_backupcodec
