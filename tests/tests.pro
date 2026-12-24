@@ -23,4 +23,6 @@ SUBDIRS += \
     tst_backupcodec \
     tst_presenceservice \
     tst_playbackcontroller \
-    tst_policystatus
+    tst_policystatus \
+    tst_layoutstore \
+    tst_layouteditor

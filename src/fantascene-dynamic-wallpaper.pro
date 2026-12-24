@@ -132,6 +132,7 @@ SOURCES += main.cpp \
     othertools/memorymonitorwidget.cpp \
     othertools/monitorformat.cpp \
     othertools/networkmonitorwidget.cpp \
+    othertools/layouteditorwidget.cpp \
     othertools/othersetdialog.cpp \
     othertools/playbackpolicypanel.cpp \
     othertools/systemmonitor.cpp \
@@ -169,7 +170,8 @@ SOURCES += main.cpp \
     runtime/presenceservice.cpp \
     runtime/playbacksettings.cpp \
     runtime/playbackcontroller.cpp \
-    runtime/policystatus.cpp
+    runtime/policystatus.cpp \
+    runtime/layoutstore.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -189,6 +191,7 @@ HEADERS += \
     othertools/monitorformat.h \
     othertools/monitorpaint.h \
     othertools/networkmonitorwidget.h \
+    othertools/layouteditorwidget.h \
     othertools/othersetdialog.h \
     othertools/playbackpolicypanel.h \
     othertools/systemmonitor.h \
@@ -228,7 +231,8 @@ HEADERS += \
     runtime/playbacksettings.h \
     runtime/playbackcontroller.h \
     runtime/policystatus.h \
-    runtime/presencestatus.h
+    runtime/presencestatus.h \
+    runtime/layoutstore.h
 
 RESOURCES += \
     qrc.qrc

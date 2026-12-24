@@ -2,7 +2,9 @@
 #include "application.h"
 #include "inimanager.h"
 #include "monitorpaint.h"
+#include "runtime/layoutstore.h"
 #include <QScreen>
+#include <QGuiApplication>
 #include <QPainter>
 #include <QThread>
 #include <QFontDatabase>
@@ -55,10 +57,16 @@ CpuMonitorWidget::CpuMonitorWidget(QWidget *parent) : QWidget(parent)
     const int h = IniManager::instance()->value("CpuDisplay/Height", 0).toInt();
     setSize(w, h);
 
-    const int x = IniManager::instance()->value("CpuDisplay/X", 0).toInt();
-    const int y = IniManager::instance()->value("CpuDisplay/Y", 0).toInt();
-    setMove(x, y);
-}
+    auto applyStoredLayout = [this]() {
+        const QList<QScreen *> screens = QGuiApplication::screens();
+        const QRect screenRect = screens.isEmpty() ? QRect(0, 0, 1920, 1080) : screens.at(0)->geometry();
+        const QRect r = LayoutStore::resolveOnScreen(LayoutGeometry::WidgetKind::Cpu, size(), screenRect);
+        move(r.topLeft());
+    };
+    applyStoredLayout();
+    if (qobject_cast<Application *>(QCoreApplication::instance())) {
+        connect(dApp, &Application::layoutChanged, this, [applyStoredLayout]() { applyStoredLayout(); });
+    }}
 
 void CpuMonitorWidget::updateCpuUsage(const QVector<double> &usage)
 {

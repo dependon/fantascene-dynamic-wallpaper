@@ -17,7 +17,9 @@ SOURCES += \
     ../../src/othertools/networkmonitorwidget.cpp \
     ../../src/othertools/cpumonitorwidget.cpp \
     ../../src/othertools/memorymonitorwidget.cpp \
-    ../../src/ini/inimanager.cpp
+    ../../src/ini/inimanager.cpp \
+    ../../src/runtime/layoutstore.cpp \
+    ../../src/runtime/layoutgeometry.cpp
 
 HEADERS += \
     ../../src/application.h \
@@ -28,4 +30,6 @@ HEADERS += \
     ../../src/othertools/timedisplaywidget.h \
     ../../src/othertools/networkmonitorwidget.h \
     ../../src/othertools/cpumonitorwidget.h \
-    ../../src/othertools/memorymonitorwidget.h
+    ../../src/othertools/memorymonitorwidget.h \
+    ../../src/runtime/layoutstore.h \
+    ../../src/runtime/layoutgeometry.h

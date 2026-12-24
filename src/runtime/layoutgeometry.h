@@ -44,6 +44,12 @@ struct Place {
     Anchor anchor = Anchor::TopLeft;
     int offsetX = 0;
     int offsetY = 0;
+
+    bool operator==(const Place &other) const
+    {
+        return anchor == other.anchor && offsetX == other.offsetX && offsetY == other.offsetY;
+    }
+    bool operator!=(const Place &other) const { return !(*this == other); }
 };
 
 struct LayoutSettings {
@@ -82,6 +88,9 @@ bool isClamped(const Place &place, const QRect &screen, const QSize &widgetSize,
 
 /** 反向：按控件中心落在屏幕九宫格哪个区域判定锚点，并反算偏移，使 resolveTopLeft 还原原左上角。 */
 Place rectToAnchor(const QRect &rect, const QRect &screen);
+
+/** 指定锚点并反算偏移，使控件保持在 rect 的左上角不动（切换锚点不改位置）。 */
+Place placeForAnchor(Anchor anchor, const QRect &rect, const QRect &screen);
 
 /** 旧配置迁移：X/Y 均为 0 时使用默认布局，否则按左上锚点+旧坐标。 */
 Place migrateLegacy(int legacyX, int legacyY, WidgetKind kind);

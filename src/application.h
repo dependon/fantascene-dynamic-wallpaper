@@ -243,6 +243,8 @@ Q_SIGNALS:
     void playbackSettingsChanged();
     // 桌面事实（全屏 / 锁屏 / 休眠 / 电池）发生变化，供设置页刷新状态胶囊
     void presenceChanged();
+    // 控件锚点布局已更新，桌面控件按新布局重新定位
+    void layoutChanged();
 
 public:
 

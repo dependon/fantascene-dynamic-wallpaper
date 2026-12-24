@@ -221,6 +221,29 @@ Place rectToAnchor(const QRect &rect, const QRect &screen)
     return p;
 }
 
+Place placeForAnchor(Anchor anchor, const QRect &rect, const QRect &screen)
+{
+    const int h = horizontalRegion(anchor);
+    const int v = verticalRegion(anchor);
+    Place p;
+    p.anchor = anchor;
+    if (h == 0) {
+        p.offsetX = rect.x() - screen.x();
+    } else if (h == 1) {
+        p.offsetX = rect.x() - (screen.x() + (screen.width() - rect.width()) / 2);
+    } else {
+        p.offsetX = (screen.x() + screen.width() - rect.width()) - rect.x();
+    }
+    if (v == 0) {
+        p.offsetY = rect.y() - screen.y();
+    } else if (v == 1) {
+        p.offsetY = rect.y() - (screen.y() + (screen.height() - rect.height()) / 2);
+    } else {
+        p.offsetY = (screen.y() + screen.height() - rect.height()) - rect.y();
+    }
+    return p;
+}
+
 Place migrateLegacy(int legacyX, int legacyY, WidgetKind kind)
 {
     if (legacyX == 0 && legacyY == 0)

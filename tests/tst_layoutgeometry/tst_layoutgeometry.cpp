@@ -344,6 +344,23 @@ private slots:
         QCOMPARE(r.topLeft(), QPoint(101, 203));
     }
 
+    void placeForAnchorKeepsRect()
+    {
+        const QRect s = screen1080();
+        const QSize sz(460, 108);
+        const QRect rect(500, 400, 460, 108);
+        const Anchor anchors[] = {
+            Anchor::TopLeft, Anchor::TopCenter, Anchor::TopRight,
+            Anchor::MiddleLeft, Anchor::MiddleCenter, Anchor::MiddleRight,
+            Anchor::BottomLeft, Anchor::BottomCenter, Anchor::BottomRight
+        };
+        for (Anchor a : anchors) {
+            const Place p = placeForAnchor(a, rect, s);
+            QCOMPARE(p.anchor, a);
+            QCOMPARE(resolveTopLeft(p, s, sz), rect.topLeft());
+        }
+    }
+
     void describePlaceText()
     {
         QCOMPARE(describePlace(Place{ Anchor::BottomRight, 48, 96 }),

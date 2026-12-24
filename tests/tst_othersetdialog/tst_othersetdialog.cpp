@@ -20,10 +20,24 @@
 #include <QSlider>
 #include <QLabel>
 #include <QSignalSpy>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QFrame>
 
 #include "application.h"
 #include "inimanager.h"
 #include "othersetdialog.h"
+#include "layouteditorwidget.h"
+#include "runtime/layoutstore.h"
+
+static QPoint expectedLegacy(LayoutGeometry::WidgetKind kind, const LayoutGeometry::Place &p)
+{
+    const QRect screen = QGuiApplication::screens().isEmpty()
+            ? QRect(0, 0, 1920, 1080)
+            : QGuiApplication::screens().at(0)->geometry();
+    const int margin = LayoutStore::loadSettings().safeMargin;
+    return LayoutGeometry::resolveRect(p, screen, LayoutStore::storedSize(kind), margin).topLeft();
+}
 
 class TstOtherSetDialog : public QObject
 {
@@ -62,6 +76,8 @@ private Q_SLOTS:
     void memoryPositionSizeColorsAndTransparency();
     void networkPositionSizeColorsAndTransparency();
     void closeAndRejectBehavior();
+    void layoutSummariesAndAdvancedToggle();
+    void layoutEditorEntryCommitAndCancel();
 };
 
 void TstOtherSetDialog::init()
@@ -377,24 +393,34 @@ void TstOtherSetDialog::timeFormatFontAndSizeSignals()
 void TstOtherSetDialog::timePositionColorAndTransparency()
 {
     OtherSetDialog dlg(nullptr, true);
-    QSignalSpy moveSpy(dApp, &Application::setTimeMove);
+    QSignalSpy layoutSpy(dApp, &Application::layoutChanged);
     QSignalSpy colorSpy(dApp, &Application::setTimeFontColor);
 
     QLineEdit *x = child<QLineEdit>(dlg, "x");
     QLineEdit *y = child<QLineEdit>(dlg, "y");
+    // 默认锚点右下，偏移字段回填 50 / 100
+    QCOMPARE(x->text(), QStringLiteral("50"));
+    QCOMPARE(y->text(), QStringLiteral("100"));
+    QCOMPARE(child<QLabel>(dlg, "timeSummary")->text(), QStringLiteral("右下 · 距右 50 · 距底 100"));
+
     x->setText(QStringLiteral("120"));
     emit x->editingFinished();
-    QCOMPARE(IniManager::instance()->value("TimeDisplay/X").toInt(), 120);
-    QCOMPARE(moveSpy.count(), 1);
-    QCOMPARE(moveSpy.value(0).at(0).toInt(), 120);
-    QCOMPARE(moveSpy.value(0).at(1).toInt(), 0);
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/OffsetX").toInt(), 120);
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/Anchor").toString(), QStringLiteral("br"));
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/X").toInt(),
+             expectedLegacy(LayoutGeometry::WidgetKind::Time,
+                            LayoutGeometry::Place{ LayoutGeometry::Anchor::BottomRight, 120, 100 }).x());
+    QCOMPARE(layoutSpy.count(), 1);
+    QCOMPARE(child<QLabel>(dlg, "timeSummary")->text(), QStringLiteral("右下 · 距右 120 · 距底 100"));
 
     y->setText(QStringLiteral("80"));
     emit y->editingFinished();
-    QCOMPARE(IniManager::instance()->value("TimeDisplay/Y").toInt(), 80);
-    QCOMPARE(moveSpy.count(), 2);
-    QCOMPARE(moveSpy.value(1).at(0).toInt(), 120);
-    QCOMPARE(moveSpy.value(1).at(1).toInt(), 80);
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/OffsetY").toInt(), 80);
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/Y").toInt(),
+             expectedLegacy(LayoutGeometry::WidgetKind::Time,
+                            LayoutGeometry::Place{ LayoutGeometry::Anchor::BottomRight, 120, 80 }).y());
+    QCOMPARE(layoutSpy.count(), 2);
+    QCOMPARE(child<QLabel>(dlg, "timeSummary")->text(), QStringLiteral("右下 · 距右 120 · 距底 80"));
 
     QSlider *slider = child<QSlider>(dlg, "trSlider");
     slider->setValue(128);
@@ -417,7 +443,6 @@ void TstOtherSetDialog::timePositionColorAndTransparency()
 void TstOtherSetDialog::cpuPositionSizeColorsAndTransparency()
 {
     OtherSetDialog dlg(nullptr, true);
-    QSignalSpy moveSpy(dApp, &Application::setCpuMove);
     QSignalSpy sizeSpy(dApp, &Application::setCpuSize);
     QSignalSpy accentSpy(dApp, &Application::setCpuColor);
     QSignalSpy fontSpy(dApp, &Application::setCpuFontColor);
@@ -425,15 +450,18 @@ void TstOtherSetDialog::cpuPositionSizeColorsAndTransparency()
 
     QLineEdit *x = child<QLineEdit>(dlg, "x_cpu");
     QLineEdit *y = child<QLineEdit>(dlg, "y_cpu");
-    x->setText(QStringLiteral("300"));
+    // 默认锚点左上，偏移 40 / 40
+    QCOMPARE(x->text(), QStringLiteral("40"));
+    QCOMPARE(y->text(), QStringLiteral("40"));
+    x->setText(QStringLiteral("100"));
     emit x->editingFinished();
-    y->setText(QStringLiteral("160"));
+    y->setText(QStringLiteral("60"));
     emit y->editingFinished();
-    QCOMPARE(IniManager::instance()->value("CpuDisplay/X").toInt(), 300);
-    QCOMPARE(IniManager::instance()->value("CpuDisplay/Y").toInt(), 160);
-    QCOMPARE(moveSpy.count(), 2);
-    QCOMPARE(moveSpy.last().at(0).toInt(), 300);
-    QCOMPARE(moveSpy.last().at(1).toInt(), 160);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/Anchor").toString(), QStringLiteral("tl"));
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/OffsetX").toInt(), 100);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/OffsetY").toInt(), 60);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/X").toInt(), 100);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/Y").toInt(), 60);
 
     QLineEdit *w = child<QLineEdit>(dlg, "width_cpu");
     QLineEdit *h = child<QLineEdit>(dlg, "height_cpu");
@@ -473,7 +501,6 @@ void TstOtherSetDialog::cpuPositionSizeColorsAndTransparency()
 void TstOtherSetDialog::memoryPositionSizeColorsAndTransparency()
 {
     OtherSetDialog dlg(nullptr, true);
-    QSignalSpy moveSpy(dApp, &Application::setMemoryMove);
     QSignalSpy sizeSpy(dApp, &Application::setMemorySize);
     QSignalSpy accentSpy(dApp, &Application::setMemoryColor);
     QSignalSpy fontSpy(dApp, &Application::setMemoryFontColor);
@@ -481,14 +508,18 @@ void TstOtherSetDialog::memoryPositionSizeColorsAndTransparency()
 
     QLineEdit *x = child<QLineEdit>(dlg, "x_memory");
     QLineEdit *y = child<QLineEdit>(dlg, "y_memory");
-    x->setText(QStringLiteral("540"));
+    // 默认锚点左上，偏移 40 / 300
+    QCOMPARE(x->text(), QStringLiteral("40"));
+    QCOMPARE(y->text(), QStringLiteral("300"));
+    x->setText(QStringLiteral("120"));
     emit x->editingFinished();
     y->setText(QStringLiteral("160"));
     emit y->editingFinished();
-    QCOMPARE(IniManager::instance()->value("MemoryDisplay/X").toInt(), 540);
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/Anchor").toString(), QStringLiteral("tl"));
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/OffsetX").toInt(), 120);
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/OffsetY").toInt(), 160);
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/X").toInt(), 120);
     QCOMPARE(IniManager::instance()->value("MemoryDisplay/Y").toInt(), 160);
-    QCOMPARE(moveSpy.count(), 2);
-    QCOMPARE(moveSpy.last().at(0).toInt(), 540);
 
     QLineEdit *w = child<QLineEdit>(dlg, "width_memory");
     QLineEdit *h = child<QLineEdit>(dlg, "height_memory");
@@ -525,21 +556,27 @@ void TstOtherSetDialog::memoryPositionSizeColorsAndTransparency()
 void TstOtherSetDialog::networkPositionSizeColorsAndTransparency()
 {
     OtherSetDialog dlg(nullptr, true);
-    QSignalSpy moveSpy(dApp, &Application::setNetworkMove);
     QSignalSpy sizeSpy(dApp, &Application::setNetworkSize);
     QSignalSpy upSpy(dApp, &Application::setNetworkUpFontColor);
     QSignalSpy downSpy(dApp, &Application::setNetworkDownFontColor);
 
     QLineEdit *x = child<QLineEdit>(dlg, "x_network");
     QLineEdit *y = child<QLineEdit>(dlg, "y_network");
+    // 默认锚点右下，偏移 50 / 220
+    QCOMPARE(x->text(), QStringLiteral("50"));
+    QCOMPARE(y->text(), QStringLiteral("220"));
     x->setText(QStringLiteral("120"));
     emit x->editingFinished();
     y->setText(QStringLiteral("320"));
     emit y->editingFinished();
-    QCOMPARE(IniManager::instance()->value("NetworkDisplay/X").toInt(), 120);
-    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Y").toInt(), 320);
-    QCOMPARE(moveSpy.count(), 2);
-    QCOMPARE(moveSpy.last().at(1).toInt(), 320);
+    const LayoutGeometry::Place np{ LayoutGeometry::Anchor::BottomRight, 120, 320 };
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Anchor").toString(), QStringLiteral("br"));
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/OffsetX").toInt(), 120);
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/OffsetY").toInt(), 320);
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/X").toInt(),
+             expectedLegacy(LayoutGeometry::WidgetKind::Network, np).x());
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Y").toInt(),
+             expectedLegacy(LayoutGeometry::WidgetKind::Network, np).y());
 
     QLineEdit *w = child<QLineEdit>(dlg, "width_network");
     QLineEdit *h = child<QLineEdit>(dlg, "height_network");
@@ -598,6 +635,93 @@ void TstOtherSetDialog::closeAndRejectBehavior()
     QTest::keyClick(&standalone, Qt::Key_Escape);
     QCOMPARE(standaloneBack.count(), 0);
     QVERIFY(!standalone.isVisible());
+}
+
+void TstOtherSetDialog::layoutSummariesAndAdvancedToggle()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QLabel *timeSummary = child<QLabel>(dlg, "timeSummary");
+    QLabel *cpuSummary = child<QLabel>(dlg, "cpuSummary");
+    QLabel *netSummary = child<QLabel>(dlg, "netSummary");
+    QLabel *memSummary = child<QLabel>(dlg, "memSummary");
+    QVERIFY(timeSummary && cpuSummary && netSummary && memSummary);
+    QCOMPARE(timeSummary->text(), QStringLiteral("右下 · 距右 50 · 距底 100"));
+    QCOMPARE(cpuSummary->text(), QStringLiteral("左上 · 距左 40 · 距上 40"));
+    QCOMPARE(netSummary->text(), QStringLiteral("右下 · 距右 50 · 距底 220"));
+    QCOMPARE(memSummary->text(), QStringLiteral("左上 · 距左 40 · 距上 300"));
+
+    // 旧 X/Y 输入框默认收起为"高级：手动输入偏移"
+    QLineEdit *x = child<QLineEdit>(dlg, "x");
+    QLineEdit *y = child<QLineEdit>(dlg, "y");
+    QVERIFY(x->isHidden());
+    QVERIFY(y->isHidden());
+    QPushButton *advTime = child<QPushButton>(dlg, "btnAdvTime");
+    QVERIFY(advTime);
+    QVERIFY(!advTime->isChecked());
+    advTime->click();
+    QVERIFY(!x->isHidden());
+    QVERIFY(!y->isHidden());
+    advTime->click();
+    QVERIFY(x->isHidden());
+
+    // 卡片尺寸字段不属于高级偏移区，始终可见
+    QVERIFY(!child<QLineEdit>(dlg, "width_cpu")->isHidden());
+    QVERIFY(child<QLineEdit>(dlg, "x_cpu")->isHidden());
+
+    // 已保存锚点配置的摘要回填
+    IniManager::instance()->setValue("TimeDisplay/Anchor", "tc");
+    IniManager::instance()->setValue("TimeDisplay/OffsetX", 12);
+    IniManager::instance()->setValue("TimeDisplay/OffsetY", 30);
+    OtherSetDialog dlg2(nullptr, true);
+    QCOMPARE(child<QLabel>(dlg2, "timeSummary")->text(), QStringLiteral("上中 · 水平居中 +12 · 距上 30"));
+    QCOMPARE(child<QLineEdit>(dlg2, "x")->text(), QStringLiteral("12"));
+    QCOMPARE(child<QLineEdit>(dlg2, "y")->text(), QStringLiteral("30"));
+}
+
+void TstOtherSetDialog::layoutEditorEntryCommitAndCancel()
+{
+    OtherSetDialog dlg(nullptr, true);
+    dlg.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+
+    QLabel *timeSummary = child<QLabel>(dlg, "timeSummary");
+    QCheckBox *timeVisible = child<QCheckBox>(dlg, "checkBoxTimeVisible");
+    QVERIFY(timeSummary && timeVisible);
+    QSignalSpy layoutSpy(dApp, &Application::layoutChanged);
+
+    // 从卡片「调整位置」进入：页内替换内容，其他控件隐藏，默认选中该控件
+    child<QPushButton>(dlg, "btnTimeLayout")->click();
+    LayoutEditorWidget *editor = dlg.findChild<LayoutEditorWidget *>("layoutEditorWidget");
+    QVERIFY(editor);
+    QVERIFY(!editor->isHidden());
+    QVERIFY(!timeVisible->isVisible());
+    QCOMPARE(editor->selectedWidget(), LayoutGeometry::WidgetKind::Time);
+
+    // 点九宫格左上锚点：保持当前矩形不动，重算偏移
+    const QRect before = editor->rectFor(LayoutGeometry::WidgetKind::Time);
+    child<QPushButton>(*editor, "layoutAnchorBtn0")->click();
+    QCOMPARE(editor->place(LayoutGeometry::WidgetKind::Time).anchor, LayoutGeometry::Anchor::TopLeft);
+    QCOMPARE(editor->rectFor(LayoutGeometry::WidgetKind::Time), before);
+
+    // 完成：写入配置、隐藏编辑器、恢复内容区并刷新摘要
+    child<QPushButton>(*editor, "layoutOkBtn")->click();
+    QVERIFY(editor->isHidden());
+    QVERIFY(timeVisible->isVisible());
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/Anchor").toString(), QStringLiteral("tl"));
+    QCOMPARE(IniManager::instance()->value("Layout/Version").toInt(), 2);
+    QCOMPARE(layoutSpy.count(), 1);
+    QVERIFY(timeSummary->text().startsWith(QStringLiteral("左上 · 距左")));
+
+    // 从页头「调整桌面布局」再次进入，改锚点后取消：不写配置
+    child<QPushButton>(dlg, "btnLayoutEditor")->click();
+    QVERIFY(!editor->isHidden());
+    child<QPushButton>(*editor, "layoutAnchorBtn8")->click(); // 右下
+    child<QPushButton>(*editor, "layoutCancelBtn")->click();
+    QVERIFY(editor->isHidden());
+    QVERIFY(timeVisible->isVisible());
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/Anchor").toString(), QStringLiteral("tl"));
+    QCOMPARE(layoutSpy.count(), 1);
+    QVERIFY(timeSummary->text().startsWith(QStringLiteral("左上 · 距左")));
 }
 
 int main(int argc, char **argv)

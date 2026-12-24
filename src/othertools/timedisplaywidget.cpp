@@ -2,7 +2,9 @@
 #include "application.h"
 #include "inimanager.h"
 #include "monitorpaint.h"
+#include "runtime/layoutstore.h"
 #include <QScreen>
+#include <QGuiApplication>
 #include <QPainter>
 #include <QPainterPath>
 #include <QFontMetricsF>
@@ -66,10 +68,16 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
     }
     resize(w, h);
 
-    const int FontX = IniManager::instance()->value("TimeDisplay/X", 0).toInt();
-    const int FontY = IniManager::instance()->value("TimeDisplay/Y", 0).toInt();
-    setTimeMove(FontX, FontY);
-
+    auto applyStoredLayout = [this]() {
+        const QList<QScreen *> screens = QGuiApplication::screens();
+        const QRect screenRect = screens.isEmpty() ? QRect(0, 0, 1920, 1080) : screens.at(0)->geometry();
+        const QRect r = LayoutStore::resolveOnScreen(LayoutGeometry::WidgetKind::Time, size(), screenRect);
+        move(r.topLeft());
+    };
+    applyStoredLayout();
+    if (qobject_cast<Application *>(QCoreApplication::instance())) {
+        connect(dApp, &Application::layoutChanged, this, [applyStoredLayout]() { applyStoredLayout(); });
+    }
     updateTime();
 }
 

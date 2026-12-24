@@ -4,10 +4,20 @@
 #include "application.h"
 #include "utils/customtitlebar.h"
 #include "utils/inpageui.h"
+#include "layouteditorwidget.h"
+#include "runtime/layoutstore.h"
 #include <QColorDialog>
 #include <QIcon>
 #include <QLabel>
 #include <QStyle>
+#include <QPushButton>
+#include <QSignalBlocker>
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QResizeEvent>
+#include <QVBoxLayout>
+#include <QVector>
 
 /**
  * @brief 从配置读取颜色值
@@ -34,6 +44,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setFixedSize(1040, 670);
+    setupLayoutUi();
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/sliders.svg").pixmap(18, 18));
@@ -164,9 +175,173 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     connect(ui->trSlider_network, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     refreshColorUi();
     updateTransparencyLabels();
+    refreshLayoutSummary();
     if (!m_embedded) {
         FramelessWindowHelper::install(this, windowTitle());
     }
+}
+
+namespace {
+QRect primaryScreenGeometry()
+{
+    const QList<QScreen *> screens = QGuiApplication::screens();
+    if (screens.isEmpty())
+        return QRect(0, 0, 1920, 1080);
+    return screens.at(0)->geometry();
+}
+} // namespace
+
+void OtherSetDialog::setupLayoutUi()
+{
+    struct CardRef {
+        LayoutGeometry::WidgetKind kind;
+        QVBoxLayout *layout;
+        QLabel *summary;
+        QPushButton *entry;
+        QVector<QWidget *> advanced;
+        const char *advName;
+    };
+
+    const QVector<CardRef> cards = {
+        { LayoutGeometry::WidgetKind::Time, ui->cardTimeLayout, ui->timeSummary, ui->btnTimeLayout,
+          { ui->label_xTime, ui->x, ui->label_yTime, ui->y, ui->label_px }, "btnAdvTime" },
+        { LayoutGeometry::WidgetKind::Cpu, ui->cardCpuLayout, ui->cpuSummary, ui->btnCpuLayout,
+          { ui->label_xCpu, ui->x_cpu, ui->label_yCpu, ui->y_cpu }, "btnAdvCpu" },
+        { LayoutGeometry::WidgetKind::Network, ui->cardNetworkLayout, ui->netSummary, ui->btnNetLayout,
+          { ui->label_xNet, ui->x_network, ui->label_yNet, ui->y_network }, "btnAdvNet" },
+        { LayoutGeometry::WidgetKind::Memory, ui->cardMemoryLayout, ui->memSummary, ui->btnMemLayout,
+          { ui->label_xMem, ui->x_memory, ui->label_yMem, ui->y_memory }, "btnAdvMem" }
+    };
+
+    for (const CardRef &ref : cards) {
+        if (ref.entry) {
+            const LayoutGeometry::WidgetKind kind = ref.kind;
+            connect(ref.entry, &QPushButton::clicked, this, [this, kind]() {
+                openLayoutEditor(kind);
+            });
+        }
+        auto *advBtn = new QPushButton(this);
+        advBtn->setObjectName(QString::fromLatin1(ref.advName));
+        advBtn->setProperty("variant", "link");
+        advBtn->setCheckable(true);
+        advBtn->setText(tr("高级：手动输入偏移"));
+        for (QWidget *w : ref.advanced) {
+            if (w)
+                w->setVisible(false);
+        }
+        connect(advBtn, &QPushButton::toggled, this, [ref](bool checked) {
+            for (QWidget *w : ref.advanced) {
+                if (w)
+                    w->setVisible(checked);
+            }
+        });
+        if (ref.layout)
+            ref.layout->addWidget(advBtn);
+    }
+
+    if (ui->btnLayoutEditor) {
+        connect(ui->btnLayoutEditor, &QPushButton::clicked, this, [this]() {
+            openLayoutEditor(LayoutGeometry::WidgetKind::Time);
+        });
+    }
+}
+
+void OtherSetDialog::refreshLayoutSummary()
+{
+    const QRect screen = primaryScreenGeometry();
+    const LayoutGeometry::LayoutSettings ls = LayoutStore::loadSettings();
+
+    auto update = [&](LayoutGeometry::WidgetKind kind, QLabel *summary,
+                      QLineEdit *offsetX, QLineEdit *offsetY) {
+        const LayoutGeometry::Place p = LayoutStore::loadPlace(kind);
+        const QSize sz = LayoutStore::storedSize(kind);
+        if (summary) {
+            QString text = LayoutGeometry::describePlace(p);
+            if (LayoutGeometry::isClamped(p, screen, sz, ls.safeMargin))
+                text += tr(" · 已贴边");
+            summary->setText(text);
+        }
+        if (offsetX) {
+            const QSignalBlocker blocker(offsetX);
+            offsetX->setText(QString::number(p.offsetX));
+        }
+        if (offsetY) {
+            const QSignalBlocker blocker(offsetY);
+            offsetY->setText(QString::number(p.offsetY));
+        }
+    };
+
+    update(LayoutGeometry::WidgetKind::Time, ui->timeSummary, ui->x, ui->y);
+    update(LayoutGeometry::WidgetKind::Cpu, ui->cpuSummary, ui->x_cpu, ui->y_cpu);
+    update(LayoutGeometry::WidgetKind::Network, ui->netSummary, ui->x_network, ui->y_network);
+    update(LayoutGeometry::WidgetKind::Memory, ui->memSummary, ui->x_memory, ui->y_memory);
+}
+
+void OtherSetDialog::applyOffsetEdit(LayoutGeometry::WidgetKind kind, bool horizontal, int value)
+{
+    const QRect screen = primaryScreenGeometry();
+    const LayoutGeometry::LayoutSettings ls = LayoutStore::loadSettings();
+    LayoutGeometry::Place p = LayoutStore::loadPlace(kind);
+    if (horizontal)
+        p.offsetX = value;
+    else
+        p.offsetY = value;
+    const QSize sz = LayoutStore::storedSize(kind);
+    const QRect resolved = LayoutGeometry::resolveRect(p, screen, sz, ls.safeMargin);
+    LayoutStore::savePlace(kind, p, resolved.topLeft());
+    refreshLayoutSummary();
+    if (qobject_cast<Application *>(QCoreApplication::instance()))
+        Q_EMIT dApp->layoutChanged();
+}
+
+void OtherSetDialog::openLayoutEditor(LayoutGeometry::WidgetKind kind)
+{
+    if (!m_layoutEditor) {
+        m_layoutEditor = new LayoutEditorWidget(this);
+        m_layoutEditor->hide();
+        connect(m_layoutEditor, &LayoutEditorWidget::accepted, this, [this]() {
+            closeLayoutEditor();
+            refreshLayoutSummary();
+        });
+        connect(m_layoutEditor, &LayoutEditorWidget::cancelled, this, [this]() {
+            closeLayoutEditor();
+        });
+    }
+    m_layoutEditor->reloadFromStore();
+    m_layoutEditor->selectWidget(kind);
+    m_layoutEditor->setGeometry(rect());
+
+    m_hiddenForEditor.clear();
+    const QList<QWidget *> children = findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly);
+    for (QWidget *w : children) {
+        if (w == m_layoutEditor)
+            continue;
+        if (w->isVisible()) {
+            m_hiddenForEditor.append(w);
+            w->hide();
+        }
+    }
+    m_layoutEditor->show();
+    m_layoutEditor->raise();
+    m_layoutEditor->setFocus();
+}
+
+void OtherSetDialog::closeLayoutEditor()
+{
+    if (m_layoutEditor)
+        m_layoutEditor->hide();
+    for (QWidget *w : m_hiddenForEditor) {
+        if (w)
+            w->show();
+    }
+    m_hiddenForEditor.clear();
+}
+
+void OtherSetDialog::resizeEvent(QResizeEvent *event)
+{
+    QDialog::resizeEvent(event);
+    if (m_layoutEditor && m_layoutEditor->isVisible())
+        m_layoutEditor->setGeometry(rect());
 }
 
 /**
@@ -257,8 +432,7 @@ void OtherSetDialog::on_comboBoxFormat_currentTextChanged(const QString &arg1)
  */
 void OtherSetDialog::on_x_editingFinished()
 {
-    IniManager::instance()->setValue("TimeDisplay/X",ui->x->text().toInt());
-    Q_EMIT dApp->setTimeMove(ui->x->text().toInt(),ui->y->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Time, true, ui->x->text().toInt());
 }
 
 
@@ -267,8 +441,7 @@ void OtherSetDialog::on_x_editingFinished()
  */
 void OtherSetDialog::on_y_editingFinished()
 {
-    IniManager::instance()->setValue("TimeDisplay/Y",ui->y->text().toInt());
-    Q_EMIT dApp->setTimeMove(ui->x->text().toInt(),ui->y->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Time, false, ui->y->text().toInt());
 }
 
 
@@ -384,8 +557,7 @@ void OtherSetDialog::on_checkBoxCardMode_toggled(bool checked)
  */
 void OtherSetDialog::on_x_memory_editingFinished()
 {
-    IniManager::instance()->setValue("MemoryDisplay/X",ui->x_memory->text().toInt());
-    Q_EMIT dApp->setMemoryMove(ui->x_memory->text().toInt(),ui->y_memory->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Memory, true, ui->x_memory->text().toInt());
 }
 
 /**
@@ -393,8 +565,7 @@ void OtherSetDialog::on_x_memory_editingFinished()
  */
 void OtherSetDialog::on_y_memory_editingFinished()
 {
-    IniManager::instance()->setValue("MemoryDisplay/Y",ui->y_memory->text().toInt());
-    Q_EMIT dApp->setMemoryMove(ui->x_memory->text().toInt(),ui->y_memory->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Memory, false, ui->y_memory->text().toInt());
 }
 
 /**
@@ -441,8 +612,7 @@ void OtherSetDialog::on_trSlider_memory_sliderReleased()
  */
 void OtherSetDialog::on_x_cpu_editingFinished()
 {
-    IniManager::instance()->setValue("CpuDisplay/X",ui->x_cpu->text().toInt());
-    Q_EMIT dApp->setCpuMove(ui->x_cpu->text().toInt(),ui->y_cpu->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Cpu, true, ui->x_cpu->text().toInt());
 }
 
 /**
@@ -450,8 +620,7 @@ void OtherSetDialog::on_x_cpu_editingFinished()
  */
 void OtherSetDialog::on_y_cpu_editingFinished()
 {
-    IniManager::instance()->setValue("CpuDisplay/Y",ui->y_cpu->text().toInt());
-    Q_EMIT dApp->setCpuMove(ui->x_cpu->text().toInt(),ui->y_cpu->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Cpu, false, ui->y_cpu->text().toInt());
 }
 
 /**
@@ -618,8 +787,7 @@ void OtherSetDialog::on_checkBoxNetworkVisible_toggled(bool checked)
  */
 void OtherSetDialog::on_x_network_editingFinished()
 {
-    IniManager::instance()->setValue("NetworkDisplay/X",ui->x_network->text().toInt());
-    Q_EMIT dApp->setNetworkMove(ui->x_network->text().toInt(),ui->y_network->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Network, true, ui->x_network->text().toInt());
 }
 
 /**
@@ -627,8 +795,7 @@ void OtherSetDialog::on_x_network_editingFinished()
  */
 void OtherSetDialog::on_y_network_editingFinished()
 {
-    IniManager::instance()->setValue("NetworkDisplay/Y",ui->y_network->text().toInt());
-    Q_EMIT dApp->setNetworkMove(ui->x_network->text().toInt(),ui->y_network->text().toInt());
+    applyOffsetEdit(LayoutGeometry::WidgetKind::Network, false, ui->y_network->text().toInt());
 }
 
 /**

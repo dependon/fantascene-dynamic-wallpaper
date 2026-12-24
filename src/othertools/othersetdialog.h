@@ -3,8 +3,13 @@
 
 #include <QDialog>
 #include <QColor>
+#include <QList>
+
+#include "runtime/layoutgeometry.h"
 
 class QLabel;
+class QPushButton;
+class LayoutEditorWidget;
 
 namespace Ui {
 class OtherSetDialog;
@@ -25,6 +30,7 @@ Q_SIGNALS:
 protected:
     /** @brief 嵌入模式下按 Esc 返回主页而不是隐藏页面 */
     void reject() override;
+    void resizeEvent(QResizeEvent *event) override;
 
 private Q_SLOTS:
     void on_closeBtn_clicked();
@@ -110,8 +116,16 @@ private:
     void refreshColorUi();
     void updateTransparencyLabels();
 
+    void setupLayoutUi();
+    void refreshLayoutSummary();
+    void applyOffsetEdit(LayoutGeometry::WidgetKind kind, bool horizontal, int value);
+    void openLayoutEditor(LayoutGeometry::WidgetKind kind);
+    void closeLayoutEditor();
+
     Ui::OtherSetDialog *ui;
     bool m_embedded{false};
+    LayoutEditorWidget *m_layoutEditor{nullptr};
+    QList<QWidget *> m_hiddenForEditor;
 };
 
 #endif // OTHERSETDIALOG_H

@@ -112,6 +112,16 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QPushButton" name="btnLayoutEditor">
+       <property name="text">
+        <string>调整桌面布局</string>
+       </property>
+       <property name="variant" stdset="0">
+        <string notr="true">primary</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>
@@ -253,6 +263,46 @@
                 <string notr="true">yyyy-MM-dd</string>
                </property>
               </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="timeSummaryRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="timeSummary">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="timeSummarySpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnTimeLayout">
+              <property name="text">
+               <string>调整位置</string>
+              </property>
+              <property name="variant" stdset="0">
+               <string notr="true">link</string>
+              </property>
              </widget>
             </item>
            </layout>
@@ -641,6 +691,46 @@
              <widget class="QCheckBox" name="checkBoxCpuVisible">
               <property name="text">
                <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="cpuSummaryRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="cpuSummary">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="cpuSummarySpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnCpuLayout">
+              <property name="text">
+               <string>调整位置</string>
+              </property>
+              <property name="variant" stdset="0">
+               <string notr="true">link</string>
               </property>
              </widget>
             </item>
@@ -1192,6 +1282,46 @@
            </layout>
           </item>
           <item>
+           <layout class="QHBoxLayout" name="netSummaryRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="netSummary">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="netSummarySpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnNetLayout">
+              <property name="text">
+               <string>调整位置</string>
+              </property>
+              <property name="variant" stdset="0">
+               <string notr="true">link</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
            <layout class="QHBoxLayout" name="posRowNet">
             <property name="spacing">
              <number>6</number>
@@ -1645,6 +1775,46 @@
              <widget class="QCheckBox" name="checkBoxMemoryVisible">
               <property name="text">
                <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="memSummaryRow">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="memSummary">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="memSummarySpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnMemLayout">
+              <property name="text">
+               <string>调整位置</string>
+              </property>
+              <property name="variant" stdset="0">
+               <string notr="true">link</string>
               </property>
              </widget>
             </item>

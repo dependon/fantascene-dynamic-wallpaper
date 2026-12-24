@@ -17,6 +17,9 @@ SOURCES += \
     application_stub.cpp \
     ../stubs/inpageui_stub.cpp \
     ../../src/othertools/othersetdialog.cpp \
+    ../../src/othertools/layouteditorwidget.cpp \
+    ../../src/runtime/layoutstore.cpp \
+    ../../src/runtime/layoutgeometry.cpp \
     ../../src/utils/customtitlebar.cpp \
     ../../src/ini/inimanager.cpp
 
@@ -24,5 +27,8 @@ HEADERS += \
     ../../src/application.h \
     ../../src/ini/inimanager.h \
     ../../src/othertools/othersetdialog.h \
+    ../../src/othertools/layouteditorwidget.h \
+    ../../src/runtime/layoutstore.h \
+    ../../src/runtime/layoutgeometry.h \
     ../../src/utils/customtitlebar.h \
     ../../src/utils/inpageui.h

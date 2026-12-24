@@ -2,7 +2,9 @@
 #include "application.h"
 #include "inimanager.h"
 #include "monitorpaint.h"
+#include "runtime/layoutstore.h"
 #include <QScreen>
+#include <QGuiApplication>
 #include <QPainter>
 #include <QFontDatabase>
 
@@ -56,10 +58,16 @@ NetworkMonitorWidget::NetworkMonitorWidget(QWidget *parent)
     const int h = IniManager::instance()->value("NetworkDisplay/Height", 0).toInt();
     setSize(w, h);
 
-    const int x = IniManager::instance()->value("NetworkDisplay/X", 0).toInt();
-    const int y = IniManager::instance()->value("NetworkDisplay/Y", 0).toInt();
-    setMove(x, y);
-}
+    auto applyStoredLayout = [this]() {
+        const QList<QScreen *> screens = QGuiApplication::screens();
+        const QRect screenRect = screens.isEmpty() ? QRect(0, 0, 1920, 1080) : screens.at(0)->geometry();
+        const QRect r = LayoutStore::resolveOnScreen(LayoutGeometry::WidgetKind::Network, size(), screenRect);
+        move(r.topLeft());
+    };
+    applyStoredLayout();
+    if (qobject_cast<Application *>(QCoreApplication::instance())) {
+        connect(dApp, &Application::layoutChanged, this, [applyStoredLayout]() { applyStoredLayout(); });
+    }}
 
 void NetworkMonitorWidget::updateUploadSpeed(const QVector<double> &speed)
 {
