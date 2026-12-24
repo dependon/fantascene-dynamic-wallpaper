@@ -27,4 +27,7 @@ SUBDIRS += \
     tst_playbackcontroller \
     tst_policystatus \
     tst_layoutstore \
-    tst_layouteditor
+    tst_layouteditor \
+    tst_rendereffects \
+    tst_imageeffects \
+    tst_slideshow

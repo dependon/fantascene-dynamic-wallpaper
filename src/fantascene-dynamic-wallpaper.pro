@@ -173,7 +173,11 @@ SOURCES += main.cpp \
     runtime/playbackcontroller.cpp \
     runtime/backupio.cpp \
     runtime/policystatus.cpp \
-    runtime/layoutstore.cpp
+    runtime/layoutstore.cpp \
+    runtime/rendereffects.cpp \
+    runtime/imageeffects.cpp \
+    runtime/transitions.cpp \
+    runtime/slideshow.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -236,7 +240,11 @@ HEADERS += \
     runtime/backupio.h \
     runtime/policystatus.h \
     runtime/presencestatus.h \
-    runtime/layoutstore.h
+    runtime/layoutstore.h \
+    runtime/rendereffects.h \
+    runtime/imageeffects.h \
+    runtime/transitions.h \
+    runtime/slideshow.h
 
 RESOURCES += \
     qrc.qrc
