@@ -1,0 +1,28 @@
+QT += core gui widgets testlib dbus
+CONFIG += console testcase c++11
+CONFIG -= app_bundle
+TEMPLATE = app
+TARGET = tst_moresetting
+
+INCLUDEPATH += $$PWD/../../src \
+    $$PWD/../../src/ini \
+    $$PWD/../../src/utils
+
+FORMS += \
+    ../../src/moresetting.ui
+
+SOURCES += \
+    tst_moresetting.cpp \
+    ../stubs/app_opacity_stub.cpp \
+    ../stubs/inpageui_stub.cpp \
+    ../../src/moresetting.cpp \
+    ../../src/utils/customtitlebar.cpp \
+    ../../src/ini/inimanager.cpp
+
+HEADERS += \
+    ../../src/application.h \
+    ../../src/data.h \
+    ../../src/ini/inimanager.h \
+    ../../src/moresetting.h \
+    ../../src/utils/customtitlebar.h \
+    ../../src/utils/inpageui.h

@@ -67,6 +67,7 @@
 #include "listview/onlineclient.h"
 #include "moresetting.h"
 #include "utils/inpageui.h"
+#include "utils/settingslogic.h"
 
 #ifdef Q_OS_LINUX
 #include <X11/Xlib.h>
@@ -364,23 +365,11 @@ void settingWindow::updateSourceInfo()
     };
     const QString paths[2] = { ui->pathEdit->text().trimmed(), ui->pathEdit2->text().trimmed() };
     for (int i = 0; i < 2; ++i) {
-        if (paths[i].isEmpty()) {
-            items[i].first->setText(tr("未选择壁纸"));
-            items[i].second->clear();
-            continue;
-        }
-        QFileInfo fi(paths[i]);
-        QString name = fi.completeBaseName();
-        items[i].first->setText(name.isEmpty() ? paths[i] : name);
-        if (fi.exists() && fi.isFile()) {
-            const double mb = fi.size() / 1048576.0;
-            items[i].second->setText(mb >= 1024.0 ? QString("%1 GB").arg(mb / 1024.0, 0, 'f', 2)
-                                                  : QString("%1 MB").arg(mb, 0, 'f', 1));
-        } else if (paths[i].startsWith("http")) {
-            items[i].second->setText("URL");
-        } else {
-            items[i].second->clear();
-        }
+        const QFileInfo fi(paths[i]);
+        const SettingsLogic::SourceInfo info = SettingsLogic::describeSource(
+            paths[i], fi.exists() && fi.isFile(), fi.size(), tr("未选择壁纸"));
+        items[i].first->setText(info.name);
+        items[i].second->setText(info.meta);
     }
 }
 /**
@@ -431,79 +420,53 @@ settingWindow::~settingWindow()
  */
 void settingWindow::readSettings()
 {
-    dApp->m_currentPath = IniManager::instance()->value("WallPaper/CurrentPath").toString();
-    dApp->m_isPath2 = IniManager::instance()->value("WallPaper/IsPath2").toBool();
-    dApp->m_currentPath2 = IniManager::instance()->value("WallPaper/CurrentPath2").toString();
-    m_crrenNumber = IniManager::instance()->value("WallPaper/ScrrenNumber").toInt(); //1-2
-    m_isAutoStart = IniManager::instance()->value("WallPaper/isAutoStart").toInt();
-    int widthPY = IniManager::instance()->value("WallPaper/widthPY").toInt();
-    int heightPY = IniManager::instance()->value("WallPaper/heightPY").toInt();
-    int width = IniManager::instance()->value("WallPaper/width").toInt();
-    int height = IniManager::instance()->value("WallPaper/height").toInt();
-    m_currentMode = IniManager::instance()->value("WallPaper/Mode").toString();
-    m_voiceVolume = IniManager::instance()->value("WallPaper/voiceVolume").toInt();
-    m_videoAspect = IniManager::instance()->value("WallPaper/videoAspect").toDouble();
-    m_videoASpectStr = IniManager::instance()->value("WallPaper/videoAspectStr").toString();
+    const SettingsLogic::CoreSettings s = SettingsLogic::readCoreSettings();
+    dApp->m_currentPath = s.currentPath;
+    dApp->m_isPath2 = s.isPath2;
+    dApp->m_currentPath2 = s.currentPath2;
+    m_crrenNumber = s.screenNumber;
+    m_isAutoStart = s.autoStart;
+    m_currentMode = s.mode;
+    m_voiceVolume = s.voiceVolume;
+    m_videoAspect = s.videoAspect;
+    m_videoASpectStr = s.videoAspectStr;
 
-    dApp->m_moreData.isAuto = IniManager::instance()->value("WallPaper/videoAutoMode").toInt();
-    dApp->m_moreData.fps = IniManager::instance()->value("WallPaper/fps").toInt();
-    dApp->m_moreData.hwdec = IniManager::instance()->value("WallPaper/hwdec").toString().trimmed();
-    if (dApp->m_moreData.hwdec.isEmpty() || dApp->m_moreData.hwdec == "gpu" ||
-            dApp->m_moreData.hwdec == "gpu-next") {
-        dApp->m_moreData.hwdec = "auto-safe";
-    }
-    dApp->m_moreData.vo = IniManager::instance()->value("WallPaper/vo").toString();
-    dApp->m_wallpaperEnginePath = IniManager::instance()->value("WallPaper/wallpaperEnginePath").toString();
-    if(IniManager::instance()->contains("WallPaper/isPlayList")){
-        dApp->m_isPlayList = IniManager::instance()->value("WallPaper/isPlayList").toBool();
-    }
-    dApp->m_PlaylistTimer = IniManager::instance()->value("WallPaper/playlistTimer").toInt();
-    if(IniManager::instance()->contains("WallPaper/desktopShow")){
-        dApp->m_moreData.isShowDesktopIcon = IniManager::instance()->value("WallPaper/desktopShow").toBool();
-    }
-    if(IniManager::instance()->contains("WallPaper/topDefault")){
-        dApp->m_moreData.isTop = IniManager::instance()->value("WallPaper/topDefault").toBool();
-    }
-    if(IniManager::instance()->contains("Wallpaper/EventPenetration"))
-    {
-        dApp->m_moreData.isEventPenetration = IniManager::instance()->value("Wallpaper/EventPenetration").toBool();
-    }
-    if(IniManager::instance()->contains("Wallpaper/DesktopFontColor"))
-    {
-        dApp->m_moreData.fontColor =IniManager::instance()->value("Wallpaper/DesktopFontColor").toString();
+    dApp->m_moreData.isAuto = s.videoAutoMode;
+    dApp->m_moreData.fps = s.fps;
+    dApp->m_moreData.hwdec = s.hwdec;
+    dApp->m_moreData.vo = s.vo;
+    dApp->m_wallpaperEnginePath = s.wallpaperEnginePath;
+    dApp->m_isPlayList = s.isPlayList;
+    dApp->m_PlaylistTimer = s.playlistTimer;
+    dApp->m_moreData.isShowDesktopIcon = s.isShowDesktopIcon;
+    dApp->m_moreData.isTop = s.isTop;
+    dApp->m_moreData.isEventPenetration = s.isEventPenetration;
+    dApp->m_moreData.fontColor = s.fontColor;
+    if (IniManager::instance()->contains("Wallpaper/DesktopFontColor")) {
         dApp->setAppColor(dApp->m_moreData.fontColor);
     }
-
-    if(IniManager::instance()->contains("Wallpaper/Language"))
-    {
-        dApp->m_moreData.language =IniManager::instance()->value("Wallpaper/Language").toString();
-        dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language), dApp->m_moreData.language);
+    if (IniManager::instance()->contains("Wallpaper/Language")) {
+        dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language),
+                                     dApp->m_moreData.language);
     }
-    dApp->m_moreData.theme = IniManager::instance()->value("WallPaper/theme").toString();
-    dApp->m_moreData.defaultPath1 = IniManager::instance()->value("WallPaper/defaultPath1").toString();
-    dApp->m_moreData.defaultPath2 = IniManager::instance()->value("WallPaper/defaultPath2").toString();
-
+    dApp->m_moreData.theme = s.theme;
+    dApp->m_moreData.defaultPath1 = s.defaultPath1;
+    dApp->m_moreData.defaultPath2 = s.defaultPath2;
 
     dApp->setSpecialDesktop();
-
     dApp->setisPlayList(dApp->m_isPlayList);
     dApp->setPlayListTimer(dApp->m_PlaylistTimer);
 
-    if (dApp->m_moreData.hwdec.isEmpty()) {
-        dApp->m_moreData.hwdec = "auto-safe";
-    }
-    if(IniManager::instance()->contains("WallPaper/DesktopTransparency"))
-    {
-        dApp->m_moreData.m_DesktopTransparency = IniManager::instance()->value("WallPaper/DesktopTransparency").toDouble();
+    dApp->m_moreData.m_DesktopTransparency = s.desktopTransparency;
+    if (IniManager::instance()->contains("WallPaper/DesktopTransparency")) {
         dApp->changePidOpacity(dApp->m_moreData.m_DesktopTransparency);
     }
-    if(IniManager::instance()->contains("WallPaper/WallpaperTransparency"))
-    {
-        dApp->m_moreData.m_WallpaperTransparency = IniManager::instance()->value("WallPaper/WallpaperTransparency").toDouble();
+    dApp->m_moreData.m_WallpaperTransparency = s.wallpaperTransparency;
+    if (IniManager::instance()->contains("WallPaper/WallpaperTransparency")) {
         dApp->changeMeOpacity(dApp->m_moreData.m_WallpaperTransparency);
     }
     {
-        const int transPercent = qBound(1, qRound(dApp->m_moreData.m_WallpaperTransparency * 100.0), 100);
+        const int transPercent = SettingsLogic::percentFromOpacity(dApp->m_moreData.m_WallpaperTransparency);
         QSignalBlocker blocker(ui->tansparency_slider);
         ui->tansparency_slider->setValue(transPercent);
         ui->label_transValue->setText(QString::number(transPercent) + "%");
@@ -535,44 +498,27 @@ void settingWindow::readSettings()
     }
     else
     {
-        //取值本地地址
-        QString strLocalPath;
-        int localIndex = 1;
-        QList <WallpaperData> listData;
-        do {
-            QString key = "Movie/localPath" + QString::number(localIndex++);
-            strLocalPath = IniManager::instance()->value(key).toString();
-
-            if (nullptr != strLocalPath) {
-                if (!dApp->m_allPath.contains(strLocalPath)) {
-                    dApp->m_allPath.push_back(strLocalPath);
-                    Q_EMIT dApp->addPaperView(strLocalPath);
-                    WallpaperData data;
-                    data.path = strLocalPath;
-                    data.name = QFileInfo(strLocalPath).completeBaseName();
-                    listData << data;
-                }
+        // 旧版连续 ini 键迁移到数据库，并删除旧键
+        QStringList localPaths = SettingsLogic::takeLegacyIniPaths("Movie/localPath");
+        QList<WallpaperData> listData;
+        for (const QString &strLocalPath : localPaths) {
+            if (!dApp->m_allPath.contains(strLocalPath)) {
+                dApp->m_allPath.push_back(strLocalPath);
+                Q_EMIT dApp->addPaperView(strLocalPath);
+                WallpaperData data;
+                data.path = strLocalPath;
+                data.name = QFileInfo(strLocalPath).completeBaseName();
+                listData << data;
             }
-            IniManager::instance()->remove(key);
-        } while (nullptr != strLocalPath);
-        //加入数据库
+        }
         DBManager::instance()->addDatas(listData);
-        //取值本地地址
-        QString strPlaylistPath;
-        int playlistIndex = 1;
-        do {
-            QString key = "Movie/playlistPath" + QString::number(playlistIndex++);
-            strPlaylistPath = IniManager::instance()->value(key).toString();
-            if (nullptr != strPlaylistPath) {
-                if (!dApp->m_playlistPath.contains(strPlaylistPath)) {
-                    dApp->m_playlistPath.push_back(strPlaylistPath);
-                    Q_EMIT dApp->addplaylist(strPlaylistPath);
-                }
+        QStringList playlistPaths = SettingsLogic::takeLegacyIniPaths("Movie/playlistPath");
+        for (const QString &strPlaylistPath : playlistPaths) {
+            if (!dApp->m_playlistPath.contains(strPlaylistPath)) {
+                dApp->m_playlistPath.push_back(strPlaylistPath);
+                Q_EMIT dApp->addplaylist(strPlaylistPath);
             }
-            IniManager::instance()->remove(key);
-        } while (nullptr != strPlaylistPath);
-
-        //加入数据库
+        }
         DBManager::instance()->addPlayList(dApp->m_playlistPath);
     }
     if(dApp->m_isPath2 && dApp->m_currentScreenNum > 1)
@@ -592,15 +538,7 @@ void settingWindow::readSettings()
         ui->setBtn2->setVisible(false);
     }
 
-    if(width <= 0)
-    {
-        width = 1;
-    }
-    if(height <= 0)
-    {
-        height = 1;
-    }
-    dApp->m_manual.setRect(widthPY, heightPY, width, height);
+    dApp->m_manual = SettingsLogic::normalizeManualRect(s.widthPY, s.heightPY, s.width, s.height);
 }
 
 /**
@@ -609,12 +547,13 @@ void settingWindow::readSettings()
 void settingWindow::executeSettings()
 {
 
-    if (!m_currentMode.isEmpty()) {
-        int modeIndex = ui->comboBox->findData(m_currentMode);
-        if (modeIndex < 0) {
-            // 兼容旧配置中保存的界面文本（可能是翻译后的文案）
-            modeIndex = ui->comboBox->findText(m_currentMode);
+    {
+        QStringList modeData, modeTexts;
+        for (int i = 0; i < ui->comboBox->count(); ++i) {
+            modeData << ui->comboBox->itemData(i).toString();
+            modeTexts << ui->comboBox->itemText(i);
         }
+        const int modeIndex = SettingsLogic::resolveModeIndex(m_currentMode, modeData, modeTexts);
         if (modeIndex >= 0) {
             ui->comboBox->setCurrentIndex(modeIndex);
             setScreenMode(ui->comboBox->itemData(modeIndex).toString());
@@ -814,8 +753,7 @@ void settingWindow::on_pathBtn_clicked()
 void settingWindow::on_setBtn_clicked()
 {
     if (!ui->pathEdit->text().isEmpty()) {
-        dApp->m_currentPath = ui->pathEdit->text();
-        dApp->m_currentPath = dApp->m_currentPath.replace("file://", "");
+        dApp->m_currentPath = SettingsLogic::cleanWallpaperPath(ui->pathEdit->text());
         Q_EMIT dApp->setPlayPath(ui->pathEdit->text());
         if(QGuiApplication::screens().size() > 1 && !dApp->m_isPath2)
         {
@@ -919,20 +857,6 @@ QString settingWindow::installedDesktopPath() const
     return QStringLiteral("/usr/share/applications/fantascene-dynamic-wallpaper.desktop");
 }
 
-// 系统工具（gnome-tweaks、启动项管理等）通过这些键禁用自启动条目
-static bool autoStartEntryDisabled(const QByteArray &content)
-{
-    const QList<QByteArray> lines = content.split('\n');
-    for (const QByteArray &line : lines) {
-        const QByteArray trimmed = line.trimmed();
-        if (trimmed.compare("Hidden=true", Qt::CaseInsensitive) == 0)
-            return true;
-        if (trimmed.compare("X-GNOME-Autostart-enabled=false", Qt::CaseInsensitive) == 0)
-            return true;
-    }
-    return false;
-}
-
 /**
  * @brief autoStartEntryEnabled：文件操作
  * @return 操作成功返回 true，否则返回 false
@@ -942,7 +866,7 @@ bool settingWindow::autoStartEntryEnabled() const
     QFile entry(autoStartEntryPath());
     if (!entry.open(QIODevice::ReadOnly | QIODevice::Text))
         return false;
-    return !autoStartEntryDisabled(entry.readAll());
+    return !SettingsLogic::autoStartEntryDisabled(entry.readAll());
 }
 
 /**
@@ -956,7 +880,7 @@ void settingWindow::syncAutoStartEntry()
 
     const QByteArray current = entry.readAll();
     entry.close();
-    if (autoStartEntryDisabled(current))
+    if (SettingsLogic::autoStartEntryDisabled(current))
         return; // 副本已被系统工具禁用：尊重用户选择，不刷新也不重新启用
 
     QFile source(installedDesktopPath());
@@ -1098,7 +1022,7 @@ void settingWindow::on_setManual_clicked()
     {
         height = 1;
     }
-    dApp->m_manual.setRect(widthPY, heightPY, width, height);
+    dApp->m_manual = SettingsLogic::normalizeManualRect(widthPY, heightPY, width, height);
     if (ui->comboBox->currentData().toString() == QLatin1String("Manual")) {
         Q_EMIT dApp->sigupdateGeometry();
     }
@@ -1280,26 +1204,10 @@ void settingWindow::slotWallPaper2(const QString &path)
  */
 void settingWindow::on_videoBLCombox_activated(const QString &arg1)
 {
-    ui->videoBLEdit->setVisible(false);
-    ui->videoBZDY->setVisible(false);
-    double value = -1.0;
-    if (arg1 == tr("default")) {
-        value = -1.0;
-    } else if (arg1.contains("4:3")) {
-        value = 1.33333333;
-    } else if (arg1.contains("16:9")) {
-        value = 1.77777777;
-    } else if (arg1.contains("16:10")) {
-        value = 1.6;
-    } else if (arg1.contains("1.85:1")) {
-        value = 1.85;
-    } else if (arg1.contains("2.35:1")) {
-        value = 2.35;
-    } else if (arg1 == tr("custom")) {
-        ui->videoBLEdit->setVisible(true);
-        ui->videoBZDY->setVisible(true);
-        value = ui->videoBLEdit->text().toDouble();
-    }
+    bool isCustom = false;
+    const double value = SettingsLogic::videoAspectFromOption(arg1, ui->videoBLEdit->text(), &isCustom);
+    ui->videoBLEdit->setVisible(isCustom);
+    ui->videoBZDY->setVisible(isCustom);
     ui->videoBLEdit->setText(QString::number(value));
     m_videoAspect = value;
     m_videoASpectStr = arg1;
@@ -1540,7 +1448,7 @@ void settingWindow::activeWindow()
  */
 void settingWindow::on_tansparency_slider_valueChanged(int value)
 {
-    const double opacity = value / 100.0;
+    const double opacity = SettingsLogic::opacityFromPercent(value);
     dApp->changeMeOpacity(opacity);
     dApp->m_moreData.m_WallpaperTransparency = opacity;
     IniManager::instance()->setValue("WallPaper/WallpaperTransparency", QString::number(opacity));
@@ -1563,59 +1471,37 @@ void settingWindow::slotShowDesktopIcon(bool isIcon)
  */
 void settingWindow::slotTimerSaveSettings()
 {
-    int iconSize = 0;
-    int iSort= 0;
+    SettingsLogic::CoreSettings s = SettingsLogic::readCoreSettings();
+    s.screenNumber = m_crrenNumber;
+    s.autoStart = m_isAutoStart;
+    s.currentPath = dApp->m_currentPath;
+    s.isPath2 = dApp->m_isPath2;
+    s.currentPath2 = dApp->m_currentPath2;
+    s.mode = ui->comboBox->currentData().toString();
+    s.widthPY = dApp->m_manual.x();
+    s.heightPY = dApp->m_manual.y();
+    s.width = dApp->m_manual.width();
+    s.height = dApp->m_manual.height();
+    s.voiceVolume = m_voiceVolume;
+    s.videoAspect = m_videoAspect;
+    s.videoAspectStr = m_videoASpectStr;
+    s.videoAutoMode = dApp->m_moreData.isAuto;
+    s.fps = dApp->m_moreData.fps;
+    s.hwdec = dApp->m_moreData.hwdec;
+    s.vo = dApp->m_moreData.vo;
+    s.isShowDesktopIcon = dApp->m_moreData.isShowDesktopIcon;
+    s.isTop = dApp->m_moreData.isTop;
+    s.wallpaperEnginePath = dApp->m_wallpaperEnginePath;
+    s.isPlayList = dApp->m_isPlayList;
+    s.playlistTimer = dApp->m_PlaylistTimer;
+    s.isEventPenetration = dApp->m_moreData.isEventPenetration;
+    s.fontColor = dApp->m_moreData.fontColor;
+    s.language = dApp->m_moreData.language;
+    SettingsLogic::writeCoreSettings(s);
 
-    if(IniManager::instance()->contains("WallPaper/IconSize"))
-    {
-        iconSize = IniManager::instance()->value("WallPaper/IconSize").toInt();
-    }
-    if(IniManager::instance()->contains("WallPaper/SortFilter"))
-    {
-        iSort = IniManager::instance()->value("WallPaper/SortFilter").toInt();
-    }
-
-    IniManager::instance()->setValue("WallPaper/ScrrenNumber", m_crrenNumber);
-    IniManager::instance()->setValue("WallPaper/isAutoStart", m_isAutoStart);
-
-    IniManager::instance()->setValue("WallPaper/CurrentPath", dApp->m_currentPath);
-    IniManager::instance()->setValue("WallPaper/IsPath2", dApp->m_isPath2);
-    IniManager::instance()->setValue("WallPaper/CurrentPath2", dApp->m_currentPath2);
-
-    IniManager::instance()->setValue("WallPaper/Mode", ui->comboBox->currentData().toString());
-    IniManager::instance()->setValue("WallPaper/widthPY", dApp->m_manual.x());
-    IniManager::instance()->setValue("WallPaper/heightPY", dApp->m_manual.y());
-    IniManager::instance()->setValue("WallPaper/width", dApp->m_manual.width());
-    IniManager::instance()->setValue("WallPaper/height", dApp->m_manual.height());
-    IniManager::instance()->setValue("WallPaper/voiceVolume", m_voiceVolume);
-    IniManager::instance()->setValue("WallPaper/videoAspect", m_videoAspect);
-    IniManager::instance()->setValue("WallPaper/videoAspectStr", m_videoASpectStr);
-    IniManager::instance()->setValue("WallPaper/videoAutoMode", dApp->m_moreData.isAuto);
-    IniManager::instance()->setValue("WallPaper/fps", dApp->m_moreData.fps);
-    IniManager::instance()->setValue("WallPaper/hwdec", dApp->m_moreData.hwdec);
-    IniManager::instance()->setValue("WallPaper/vo", dApp->m_moreData.vo);
-    IniManager::instance()->setValue("WallPaper/desktopShow", dApp->m_moreData.isShowDesktopIcon);
-    IniManager::instance()->setValue("WallPaper/topDefault", dApp->m_moreData.isTop);
-    IniManager::instance()->setValue("WallPaper/wallpaperEnginePath", dApp->m_wallpaperEnginePath);
-    IniManager::instance()->setValue("WallPaper/isPlayList", dApp->m_isPlayList);
-    IniManager::instance()->setValue("WallPaper/playlistTimer", dApp->m_PlaylistTimer);
-
-    if(iconSize>0)
-    {
-        IniManager::instance()->setValue("WallPaper/IconSize", iconSize);
-    }
-    if(iSort>=0)
-    {
-        IniManager::instance()->setValue("WallPaper/SortFilter", iSort);
-    }
-
-    IniManager::instance()->setValue("Wallpaper/EventPenetration",dApp->m_moreData.isEventPenetration);
-
-    IniManager::instance()->setValue("Wallpaper/DesktopFontColor",dApp->m_moreData.fontColor);
     dApp->setAppColor(dApp->m_moreData.fontColor);
-
-    IniManager::instance()->setValue("Wallpaper/Language",dApp->m_moreData.language);
-    dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language), dApp->m_moreData.language);
+    dApp->load_translation_files(Application::resolveTranslationPath(dApp->m_moreData.language),
+                                 dApp->m_moreData.language);
     if (m_backBtn) {
         m_backBtn->setText(tr("返回"));
     }
@@ -1976,9 +1862,8 @@ void settingWindow::on_pathEdit2_textChanged(const QString &arg1)
 void settingWindow::on_setBtn2_clicked()
 {
     if (!ui->pathEdit2->text().isEmpty()) {
-        dApp->m_currentPath2 = ui->pathEdit2->text();
-        dApp->m_currentPath2 = dApp->m_currentPath2.replace("file://", "");
-        bool isUrl = dApp->m_currentPath2.startsWith("http://") || dApp->m_currentPath2.startsWith("https://");
+        dApp->m_currentPath2 = SettingsLogic::cleanWallpaperPath(ui->pathEdit2->text());
+        const bool isUrl = SettingsLogic::isWallpaperUrl(dApp->m_currentPath2);
         if (!isUrl && !QFileInfo(dApp->m_currentPath2).exists())
         {
             InPageUi::info(tr("Tips"), tr("File ") + dApp->m_currentPath2 + tr(" does not exist"));

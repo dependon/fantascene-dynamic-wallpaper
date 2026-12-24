@@ -159,7 +159,8 @@ SOURCES += main.cpp \
     utils/customtitlebar.cpp \
     utils/inpageui.cpp \
     utils/inpagefilepicker.cpp \
-    utils/desktoputils.cpp
+    utils/desktoputils.cpp \
+    utils/settingslogic.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -207,7 +208,8 @@ HEADERS += \
     utils/customtitlebar.h \
     utils/inpageui.h \
     utils/inpagefilepicker.h \
-    utils/desktoputils.h
+    utils/desktoputils.h \
+    utils/settingslogic.h
 
 RESOURCES += \
     qrc.qrc

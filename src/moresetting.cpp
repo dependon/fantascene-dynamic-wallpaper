@@ -185,6 +185,8 @@ void MoreSetting::setData(const MoreSetData &data)
             ui->hwdecBox->setCurrentIndex(otherIndex);
         }
         ui->hwdecEdit->setText(data.hwdec);
+        // 自定义参数时确保输入框可见（例如从标准参数重新回填已保存的自定义值）
+        ui->hwdecEdit->show();
     }
 
     if (data.vo == "libmpv"  ||
@@ -201,6 +203,7 @@ void MoreSetting::setData(const MoreSetData &data)
             ui->voBox->setCurrentIndex(otherIndex);
         }
         ui->voEdit->setText(data.vo);
+        ui->voEdit->show();
     }
 
 
@@ -365,10 +368,11 @@ void MoreSetting::on_cancelBtn_clicked()
  * @brief 响应界面元素「hwdecBox」选中的槽函数
  * @param arg1 参数一
  */
-void MoreSetting::on_hwdecBox_activated(const QString &arg1)
+void MoreSetting::on_hwdecBox_activated(int index)
 {
-    Q_UNUSED(arg1);
-    if (ui->hwdecBox->currentData().toString() == QLatin1String("other")) {
+    // Qt6 QComboBox 仅提供 activated(int)，槽函数须用 int 签名才能自动连接
+    const QString data = ui->hwdecBox->itemData(index >= 0 ? index : ui->hwdecBox->currentIndex()).toString();
+    if (data == QLatin1String("other")) {
         ui->hwdecEdit->show();
     } else {
         ui->hwdecEdit->hide();

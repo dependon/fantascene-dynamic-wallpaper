@@ -299,7 +299,7 @@ void OtherSetDialog::on_checkBoxTimeVisible_toggled(bool checked)
  */
 void OtherSetDialog::on_selectBtn_clicked()
 {
-    QColor color = InPageUi::pickColor(otherIniColor("TimeDisplay/Color", QColor(170,255,255)), false);
+    QColor color = InPageUi::pickColor(otherIniColor("TimeDisplay/Color", QColor(243,247,253)), false);
     int sliderValue = ui->trSlider->value();
     if (color.isValid())
     {
@@ -331,7 +331,7 @@ void OtherSetDialog::on_fontSizeEdit_editingFinished()
  */
 void OtherSetDialog::on_trSlider_sliderReleased()
 {
-    QColor color = QColor(170,255,255);
+    QColor color = QColor(243,247,253);
     QVariant variantColor = IniManager::instance()->value("TimeDisplay/Color",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
@@ -402,7 +402,7 @@ void OtherSetDialog::on_y_memory_editingFinished()
  */
 void OtherSetDialog::on_selectBtn_memory_clicked()
 {
-    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color", QColor(170,255,255)), false);
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color", QColor(167,139,250)), false);
     int sliderValue = ui->trSlider_memory->value();
     if (color.isValid())
     {
@@ -418,7 +418,7 @@ void OtherSetDialog::on_selectBtn_memory_clicked()
  */
 void OtherSetDialog::on_trSlider_memory_sliderReleased()
 {
-    QColor color = QColor(170,255,255);
+    QColor color = QColor(167,139,250);
     QVariant variantColor = IniManager::instance()->value("MemoryDisplay/Color",color);
     if (variantColor.canConvert<QColor>()) {
         color = variantColor.value<QColor>();
@@ -460,7 +460,7 @@ void OtherSetDialog::on_y_cpu_editingFinished()
 void OtherSetDialog::on_trSlider_cpu_sliderReleased()
 {
     {
-        QColor color = QColor(170,255,255);
+        QColor color = QColor(56,189,248);
         QVariant variantColor = IniManager::instance()->value("CpuDisplay/Color",color);
         if (variantColor.canConvert<QColor>()) {
             color = variantColor.value<QColor>();
@@ -482,7 +482,7 @@ void OtherSetDialog::on_trSlider_cpu_sliderReleased()
  */
 void OtherSetDialog::on_selectBtn_cpu_clicked()
 {
-    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color", QColor(170,255,255)), false);
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color", QColor(56,189,248)), false);
     int sliderValue = ui->trSlider_cpu->value();
     if (color.isValid())
     {
@@ -543,7 +543,7 @@ void OtherSetDialog::on_height_memory_editingFinished()
 void OtherSetDialog::on_selectBtn_memory_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Font", QColor(Qt::white)), true);
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Font", QColor(243,247,253)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Font",color);
@@ -559,7 +559,7 @@ void OtherSetDialog::on_selectBtn_memory_2_clicked()
 void OtherSetDialog::on_selectBtn_memory_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Background", QColor(Qt::white)), true);
+    QColor color = InPageUi::pickColor(otherIniColor("MemoryDisplay/Color_Background", QColor(15,22,36,170)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("MemoryDisplay/Color_Background",color);
@@ -575,7 +575,7 @@ void OtherSetDialog::on_selectBtn_memory_3_clicked()
 void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Font", QColor(Qt::white)), true);
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Font", QColor(243,247,253)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Font",color);
@@ -591,7 +591,7 @@ void OtherSetDialog::on_selectBtn_cpu_2_clicked()
 void OtherSetDialog::on_selectBtn_cpu_3_clicked()
 {
     // 设置选项，使对话框显示透明度选择
-    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Background", QColor(Qt::white)), true);
+    QColor color = InPageUi::pickColor(otherIniColor("CpuDisplay/Color_Background", QColor(15,22,36,170)), true);
     if (color.isValid())
     {
         IniManager::instance()->setValue("CpuDisplay/Color_Background",color);
@@ -636,7 +636,7 @@ void OtherSetDialog::on_y_network_editingFinished()
  */
 void OtherSetDialog::on_selectBtn_networkUp_clicked()
 {
-    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Up", QColor(170,255,255)), false);
+    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Up", QColor(52,211,153)), false);
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {
@@ -652,7 +652,7 @@ void OtherSetDialog::on_selectBtn_networkUp_clicked()
  */
 void OtherSetDialog::on_selectBtn_networkDown_clicked()
 {
-    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Down", QColor(170,255,255)), false);
+    QColor color = InPageUi::pickColor(otherIniColor("NetworkDisplay/Color_Down", QColor(56,189,248)), false);
     int sliderValue = ui->trSlider_network->value();
     if (color.isValid())
     {
@@ -669,7 +669,7 @@ void OtherSetDialog::on_selectBtn_networkDown_clicked()
 void OtherSetDialog::on_trSlider_network_sliderReleased()
 {
     {
-        QColor color = QColor(170,255,255);
+        QColor color = QColor(52,211,153);
         QVariant variantColor = IniManager::instance()->value("NetworkDisplay/Color_Up",color);
         if (variantColor.canConvert<QColor>()) {
             color = variantColor.value<QColor>();
@@ -687,7 +687,7 @@ void OtherSetDialog::on_trSlider_network_sliderReleased()
     }
 
     {
-        QColor color = QColor(170,255,255);
+        QColor color = QColor(56,189,248);
         QVariant variantColor = IniManager::instance()->value("NetworkDisplay/Color_Down",color);
         if (variantColor.canConvert<QColor>()) {
             color = variantColor.value<QColor>();

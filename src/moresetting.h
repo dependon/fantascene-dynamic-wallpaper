@@ -52,7 +52,7 @@ private Q_SLOTS:
 
     void on_cancelBtn_clicked();
 
-    void on_hwdecBox_activated(const QString &arg1);
+    void on_hwdecBox_activated(int index);
 
     void on_desktop_transparency_valueChanged(int value);
 

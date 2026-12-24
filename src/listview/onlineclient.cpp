@@ -19,6 +19,7 @@ static constexpr quint16 kNetPort = 26667; // TCP 服务端口
 #include "application.h"
 #include "utils/customtitlebar.h"
 #include "utils/inpageui.h"
+#include "utils/settingslogic.h"
 #include "downloadmanager.h"
 #include "inimanager.h"
 #ifdef FANTASCENE_USE_HTTP
@@ -43,22 +44,8 @@ const QString downlog = QDir::homePath() +
  */
 QString replaceIfExists(const QString &input)
 {
-    QString result = input;
-    // 兼容镜像可通过 Download/CompatMirror 配置显式开关；
-    // 未配置时保持旧行为（中文环境使用兼容镜像）。
-    bool useMirror = (QLocale::system().language() == QLocale::Chinese);
-    if (IniManager::instance()->contains("Download/CompatMirror")) {
-        useMirror = IniManager::instance()->value("Download/CompatMirror").toBool();
-    }
-    if (useMirror) {
-        if (result.contains("http://download.fantacy.online/")) {
-            result.replace("http://download.fantacy.online/", "http://server.fantacy.online:26668/");
-        }
-        else if (result.contains("https://download.fantacy.online/")) {
-            result.replace("https://download.fantacy.online/", "http://server.fantacy.online:26668/");
-        }
-    }
-    return result;
+    return SettingsLogic::applyCompatMirror(input,
+                                            QLocale::system().language() == QLocale::Chinese);
 }
 
 OnlineClient::OnlineClient(QWidget *parent, bool embedded) :

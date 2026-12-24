@@ -87,6 +87,7 @@ private Q_SLOTS:
     void networkRenderAndDataUpdate();
     void monitorMemoryAndQueueHygiene();
     void systemMonitorSignalPipeline();
+    void timeIniSizeAndFontScale();
 };
 
 void TstMonitorWidgets::initTestCase()
@@ -280,6 +281,43 @@ void TstMonitorWidgets::systemMonitorSignalPipeline()
     const QVector<double> upArr = spyUp.at(0).at(0).value<QVector<double> >();
     QCOMPARE(upArr.size(), 61);
     QVERIFY(upArr.last() >= 0.0);
+}
+
+void TstMonitorWidgets::timeIniSizeAndFontScale()
+{
+    IniManager *ini = IniManager::instance();
+    ini->clear(); ini->sync();
+
+    {
+        TimeDisplayWidget tim;
+        QCOMPARE(tim.size(), QSize(460, 108));
+    }
+    ini->setValue("TimeDisplay/FontSize", 50);
+    {
+        TimeDisplayWidget tim;
+        QCOMPARE(tim.size(), QSize(920, 216));
+    }
+    ini->setValue("TimeDisplay/Width", 520);
+    ini->setValue("TimeDisplay/Height", 130);
+    ini->setValue("TimeDisplay/X", 111);
+    ini->setValue("TimeDisplay/Y", 222);
+    {
+        TimeDisplayWidget tim;
+        QCOMPARE(tim.size(), QSize(520, 130));
+        QCOMPARE(tim.pos(), QPoint(111, 222));
+        // 已显式配置宽高，改字号不再覆盖尺寸
+        tim.setFontPointSize(40);
+        QCOMPARE(tim.size(), QSize(520, 130));
+    }
+    ini->remove("TimeDisplay/Width");
+    ini->remove("TimeDisplay/Height");
+    {
+        TimeDisplayWidget tim;
+        QCOMPARE(tim.size(), QSize(920, 216));
+        tim.setFontPointSize(40); // scale 1.6
+        QCOMPARE(tim.size(), QSize(736, 173));
+    }
+    ini->clear(); ini->sync();
 }
 
 QTEST_MAIN(TstMonitorWidgets)

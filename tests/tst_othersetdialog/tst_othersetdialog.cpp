@@ -17,6 +17,8 @@
 #include <QComboBox>
 #include <QFontComboBox>
 #include <QPushButton>
+#include <QSlider>
+#include <QLabel>
 #include <QSignalSpy>
 
 #include "application.h"
@@ -39,6 +41,12 @@ private:
         return child<QCheckBox>(w, name);
     }
 
+    static QColor iniColor(const char *key)
+    {
+        const QVariant v = IniManager::instance()->value(key);
+        return v.canConvert<QColor>() ? v.value<QColor>() : QColor();
+    }
+
 private Q_SLOTS:
     void init();
     void cardSwitchDefaultsAndPersistence();
@@ -47,6 +55,13 @@ private Q_SLOTS:
     void mouseClickOnSwitches();
     void defaultUiFieldsAndFallback();
     void existingUserConfigPreserved();
+    void defaultColorSwatchesAndTransparencyLabels();
+    void timeFormatFontAndSizeSignals();
+    void timePositionColorAndTransparency();
+    void cpuPositionSizeColorsAndTransparency();
+    void memoryPositionSizeColorsAndTransparency();
+    void networkPositionSizeColorsAndTransparency();
+    void closeAndRejectBehavior();
 };
 
 void TstOtherSetDialog::init()
@@ -303,6 +318,286 @@ void TstOtherSetDialog::existingUserConfigPreserved()
     QCOMPARE(child<QComboBox>(dlg, "comboBoxFormat")->currentText(), QStringLiteral("yyyy-MM-dd"));
     QCOMPARE(child<QLineEdit>(dlg, "fontSizeEdit")->text(), QStringLiteral("40"));
     QVERIFY(!checkBox(dlg, "checkBoxCardMode")->isChecked());
+}
+
+void TstOtherSetDialog::defaultColorSwatchesAndTransparencyLabels()
+{
+    OtherSetDialog dlg(nullptr, true);
+    const struct { const char *hex; const char *expected; } swatches[] = {
+        { "hex_time",     "#F3F7FD" },
+        { "hex_cpuColor", "#38BDF8" },
+        { "hex_cpuFont",  "#F3F7FD" },
+        { "hex_cpuBg",    "#0F1624" },
+        { "hex_memColor", "#A78BFA" },
+        { "hex_memFont",  "#F3F7FD" },
+        { "hex_memBg",    "#0F1624" },
+        { "hex_netUp",    "#34D399" },
+        { "hex_netDown",  "#38BDF8" },
+    };
+    for (const auto &s : swatches) {
+        QCOMPARE(child<QLabel>(dlg, s.hex)->text(), QString::fromLatin1(s.expected));
+    }
+    // 默认颜色 alpha=255，透明度标签为 100%
+    QCOMPARE(child<QLabel>(dlg, "label_timeValue")->text(), QStringLiteral("100%"));
+    QCOMPARE(child<QLabel>(dlg, "label_cpuValue")->text(), QStringLiteral("100%"));
+    QCOMPARE(child<QLabel>(dlg, "label_memValue")->text(), QStringLiteral("100%"));
+    QCOMPARE(child<QLabel>(dlg, "label_netValue")->text(), QStringLiteral("100%"));
+}
+
+void TstOtherSetDialog::timeFormatFontAndSizeSignals()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy fmtSpy(dApp, &Application::setTimeFormat);
+    QSignalSpy fontSpy(dApp, &Application::setTimeFontFamily);
+    QSignalSpy sizeSpy(dApp, &Application::setTimeFontPointSize);
+
+    QComboBox *fmt = child<QComboBox>(dlg, "comboBoxFormat");
+    QVERIFY(fmt != nullptr);
+    fmt->setCurrentText(QStringLiteral("HH:mm"));
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/TimeFormat").toString(), QStringLiteral("HH:mm"));
+    QCOMPARE(fmtSpy.count(), 1);
+    QCOMPARE(fmtSpy.value(0).at(0).toString(), QStringLiteral("HH:mm"));
+    // 切换格式会顺带刷新字号广播
+    QVERIFY(sizeSpy.count() >= 1);
+
+    QFontComboBox *font = child<QFontComboBox>(dlg, "fontComboBox");
+    QVERIFY(font != nullptr);
+    font->setCurrentText(QStringLiteral("DejaVu Sans"));
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/FontName").toString(), QStringLiteral("DejaVu Sans"));
+    QVERIFY(fontSpy.count() >= 1);
+    QCOMPARE(fontSpy.last().at(0).toString(), QStringLiteral("DejaVu Sans"));
+
+    QLineEdit *fs = child<QLineEdit>(dlg, "fontSizeEdit");
+    fs->setText(QStringLiteral("42"));
+    emit fs->editingFinished();
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/FontSize").toInt(), 42);
+    QCOMPARE(sizeSpy.last().at(0).toInt(), 42);
+}
+
+void TstOtherSetDialog::timePositionColorAndTransparency()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy moveSpy(dApp, &Application::setTimeMove);
+    QSignalSpy colorSpy(dApp, &Application::setTimeFontColor);
+
+    QLineEdit *x = child<QLineEdit>(dlg, "x");
+    QLineEdit *y = child<QLineEdit>(dlg, "y");
+    x->setText(QStringLiteral("120"));
+    emit x->editingFinished();
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/X").toInt(), 120);
+    QCOMPARE(moveSpy.count(), 1);
+    QCOMPARE(moveSpy.value(0).at(0).toInt(), 120);
+    QCOMPARE(moveSpy.value(0).at(1).toInt(), 0);
+
+    y->setText(QStringLiteral("80"));
+    emit y->editingFinished();
+    QCOMPARE(IniManager::instance()->value("TimeDisplay/Y").toInt(), 80);
+    QCOMPARE(moveSpy.count(), 2);
+    QCOMPARE(moveSpy.value(1).at(0).toInt(), 120);
+    QCOMPARE(moveSpy.value(1).at(1).toInt(), 80);
+
+    QSlider *slider = child<QSlider>(dlg, "trSlider");
+    slider->setValue(128);
+    QCOMPARE(child<QLabel>(dlg, "label_timeValue")->text(), QStringLiteral("50%"));
+    emit slider->sliderReleased();
+    QCOMPARE(iniColor("TimeDisplay/Color").alpha(), 128);
+    QCOMPARE(iniColor("TimeDisplay/Color").red(), 243);
+    QCOMPARE(iniColor("TimeDisplay/Color").green(), 247);
+    QCOMPARE(iniColor("TimeDisplay/Color").blue(), 253);
+    QCOMPARE(colorSpy.count(), 1);
+    QCOMPARE(colorSpy.value(0).at(0).value<QColor>().alpha(), 128);
+
+    // 颜色按钮沿用当前 ini 颜色并套用滑块 alpha
+    child<QPushButton>(dlg, "selectBtn")->click();
+    QCOMPARE(colorSpy.count(), 2);
+    QCOMPARE(iniColor("TimeDisplay/Color").alpha(), 128);
+    QCOMPARE(child<QLabel>(dlg, "hex_time")->text(), QStringLiteral("#F3F7FD"));
+}
+
+void TstOtherSetDialog::cpuPositionSizeColorsAndTransparency()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy moveSpy(dApp, &Application::setCpuMove);
+    QSignalSpy sizeSpy(dApp, &Application::setCpuSize);
+    QSignalSpy accentSpy(dApp, &Application::setCpuColor);
+    QSignalSpy fontSpy(dApp, &Application::setCpuFontColor);
+    QSignalSpy bgSpy(dApp, &Application::setCpuBackgroundColor);
+
+    QLineEdit *x = child<QLineEdit>(dlg, "x_cpu");
+    QLineEdit *y = child<QLineEdit>(dlg, "y_cpu");
+    x->setText(QStringLiteral("300"));
+    emit x->editingFinished();
+    y->setText(QStringLiteral("160"));
+    emit y->editingFinished();
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/X").toInt(), 300);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/Y").toInt(), 160);
+    QCOMPARE(moveSpy.count(), 2);
+    QCOMPARE(moveSpy.last().at(0).toInt(), 300);
+    QCOMPARE(moveSpy.last().at(1).toInt(), 160);
+
+    QLineEdit *w = child<QLineEdit>(dlg, "width_cpu");
+    QLineEdit *h = child<QLineEdit>(dlg, "height_cpu");
+    w->setText(QStringLiteral("260"));
+    emit w->editingFinished();
+    h->setText(QStringLiteral("180"));
+    emit h->editingFinished();
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/Width").toInt(), 260);
+    QCOMPARE(IniManager::instance()->value("CpuDisplay/Height").toInt(), 180);
+    QCOMPARE(sizeSpy.count(), 2);
+    QCOMPARE(sizeSpy.last().at(0).toInt(), 260);
+    QCOMPARE(sizeSpy.last().at(1).toInt(), 180);
+
+    QSlider *slider = child<QSlider>(dlg, "trSlider_cpu");
+    slider->setValue(180);
+    QCOMPARE(child<QLabel>(dlg, "label_cpuValue")->text(), QStringLiteral("71%"));
+    emit slider->sliderReleased();
+    QCOMPARE(iniColor("CpuDisplay/Color").alpha(), 180);
+    QCOMPARE(accentSpy.count(), 1);
+
+    child<QPushButton>(dlg, "selectBtn_cpu")->click();
+    QCOMPARE(accentSpy.count(), 2);
+    QCOMPARE(iniColor("CpuDisplay/Color").alpha(), 180);
+    QCOMPARE(child<QLabel>(dlg, "hex_cpuColor")->text(), QStringLiteral("#38BDF8"));
+
+    child<QPushButton>(dlg, "selectBtn_cpu_2")->click();
+    QCOMPARE(fontSpy.count(), 1);
+    QCOMPARE(iniColor("CpuDisplay/Color_Font"), QColor(243, 247, 253));
+    QCOMPARE(child<QLabel>(dlg, "hex_cpuFont")->text(), QStringLiteral("#F3F7FD"));
+
+    child<QPushButton>(dlg, "selectBtn_cpu_3")->click();
+    QCOMPARE(bgSpy.count(), 1);
+    QCOMPARE(iniColor("CpuDisplay/Color_Background"), QColor(15, 22, 36, 170));
+    QCOMPARE(child<QLabel>(dlg, "hex_cpuBg")->text(), QStringLiteral("#0F1624"));
+}
+
+void TstOtherSetDialog::memoryPositionSizeColorsAndTransparency()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy moveSpy(dApp, &Application::setMemoryMove);
+    QSignalSpy sizeSpy(dApp, &Application::setMemorySize);
+    QSignalSpy accentSpy(dApp, &Application::setMemoryColor);
+    QSignalSpy fontSpy(dApp, &Application::setMemoryFontColor);
+    QSignalSpy bgSpy(dApp, &Application::setMemoryBackgroundColor);
+
+    QLineEdit *x = child<QLineEdit>(dlg, "x_memory");
+    QLineEdit *y = child<QLineEdit>(dlg, "y_memory");
+    x->setText(QStringLiteral("540"));
+    emit x->editingFinished();
+    y->setText(QStringLiteral("160"));
+    emit y->editingFinished();
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/X").toInt(), 540);
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/Y").toInt(), 160);
+    QCOMPARE(moveSpy.count(), 2);
+    QCOMPARE(moveSpy.last().at(0).toInt(), 540);
+
+    QLineEdit *w = child<QLineEdit>(dlg, "width_memory");
+    QLineEdit *h = child<QLineEdit>(dlg, "height_memory");
+    w->setText(QStringLiteral("250"));
+    emit w->editingFinished();
+    h->setText(QStringLiteral("150"));
+    emit h->editingFinished();
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/Width").toInt(), 250);
+    QCOMPARE(IniManager::instance()->value("MemoryDisplay/Height").toInt(), 150);
+    QCOMPARE(sizeSpy.count(), 2);
+    QCOMPARE(sizeSpy.last().at(1).toInt(), 150);
+
+    QSlider *slider = child<QSlider>(dlg, "trSlider_memory");
+    slider->setValue(200);
+    QCOMPARE(child<QLabel>(dlg, "label_memValue")->text(), QStringLiteral("78%"));
+    emit slider->sliderReleased();
+    QCOMPARE(iniColor("MemoryDisplay/Color").alpha(), 200);
+    QCOMPARE(accentSpy.count(), 1);
+
+    child<QPushButton>(dlg, "selectBtn_memory")->click();
+    QCOMPARE(accentSpy.count(), 2);
+    QCOMPARE(iniColor("MemoryDisplay/Color").alpha(), 200);
+    QCOMPARE(child<QLabel>(dlg, "hex_memColor")->text(), QStringLiteral("#A78BFA"));
+
+    child<QPushButton>(dlg, "selectBtn_memory_2")->click();
+    QCOMPARE(fontSpy.count(), 1);
+    QCOMPARE(iniColor("MemoryDisplay/Color_Font"), QColor(243, 247, 253));
+
+    child<QPushButton>(dlg, "selectBtn_memory_3")->click();
+    QCOMPARE(bgSpy.count(), 1);
+    QCOMPARE(iniColor("MemoryDisplay/Color_Background"), QColor(15, 22, 36, 170));
+}
+
+void TstOtherSetDialog::networkPositionSizeColorsAndTransparency()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy moveSpy(dApp, &Application::setNetworkMove);
+    QSignalSpy sizeSpy(dApp, &Application::setNetworkSize);
+    QSignalSpy upSpy(dApp, &Application::setNetworkUpFontColor);
+    QSignalSpy downSpy(dApp, &Application::setNetworkDownFontColor);
+
+    QLineEdit *x = child<QLineEdit>(dlg, "x_network");
+    QLineEdit *y = child<QLineEdit>(dlg, "y_network");
+    x->setText(QStringLiteral("120"));
+    emit x->editingFinished();
+    y->setText(QStringLiteral("320"));
+    emit y->editingFinished();
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/X").toInt(), 120);
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Y").toInt(), 320);
+    QCOMPARE(moveSpy.count(), 2);
+    QCOMPARE(moveSpy.last().at(1).toInt(), 320);
+
+    QLineEdit *w = child<QLineEdit>(dlg, "width_network");
+    QLineEdit *h = child<QLineEdit>(dlg, "height_network");
+    w->setText(QStringLiteral("480"));
+    emit w->editingFinished();
+    h->setText(QStringLiteral("120"));
+    emit h->editingFinished();
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Width").toInt(), 480);
+    QCOMPARE(IniManager::instance()->value("NetworkDisplay/Height").toInt(), 120);
+    QCOMPARE(sizeSpy.count(), 2);
+    QCOMPARE(sizeSpy.last().at(0).toInt(), 480);
+
+    QSlider *slider = child<QSlider>(dlg, "trSlider_network");
+    slider->setValue(90);
+    QCOMPARE(child<QLabel>(dlg, "label_netValue")->text(), QStringLiteral("35%"));
+    emit slider->sliderReleased();
+    // 网络滑块同时作用于上行与下行颜色
+    QCOMPARE(iniColor("NetworkDisplay/Color_Up").alpha(), 90);
+    QCOMPARE(iniColor("NetworkDisplay/Color_Down").alpha(), 90);
+    QCOMPARE(upSpy.count(), 1);
+    QCOMPARE(downSpy.count(), 1);
+
+    child<QPushButton>(dlg, "selectBtn_networkUp")->click();
+    QCOMPARE(upSpy.count(), 2);
+    QCOMPARE(downSpy.count(), 1);
+    QCOMPARE(iniColor("NetworkDisplay/Color_Up").alpha(), 90);
+    QCOMPARE(child<QLabel>(dlg, "hex_netUp")->text(), QStringLiteral("#34D399"));
+
+    child<QPushButton>(dlg, "selectBtn_networkDown")->click();
+    QCOMPARE(downSpy.count(), 2);
+    QCOMPARE(iniColor("NetworkDisplay/Color_Down").alpha(), 90);
+    QCOMPARE(child<QLabel>(dlg, "hex_netDown")->text(), QStringLiteral("#38BDF8"));
+}
+
+void TstOtherSetDialog::closeAndRejectBehavior()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QSignalSpy backSpy(&dlg, &OtherSetDialog::backRequested);
+    dlg.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+    child<QPushButton>(dlg, "closeBtn")->click();
+    QCOMPARE(backSpy.count(), 1);
+    QVERIFY(dlg.isVisible()); // 嵌入模式只请求返回，不隐藏自己
+
+    // Esc 触发 QDialog::reject()，嵌入模式应转为 backRequested
+    dlg.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+    QTest::keyClick(&dlg, Qt::Key_Escape);
+    QCOMPARE(backSpy.count(), 2);
+    QVERIFY(dlg.isVisible());
+
+    OtherSetDialog standalone(nullptr, false);
+    QSignalSpy standaloneBack(&standalone, &OtherSetDialog::backRequested);
+    standalone.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&standalone));
+    QTest::keyClick(&standalone, Qt::Key_Escape);
+    QCOMPARE(standaloneBack.count(), 0);
+    QVERIFY(!standalone.isVisible());
 }
 
 int main(int argc, char **argv)

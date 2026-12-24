@@ -1,3 +1,19 @@
+fantascene-dynamic-wallpaper (2.1.7-21) unstable; urgency=medium
+
+  * Add full settings unit test coverage: tst_moresetting, tst_playlistsetting,
+    tst_settingslogic (all 34 main settings ini keys + legacy migration) and
+    expanded tst_othersetdialog (all 31 monitor settings ini keys).
+  * Extract src/utils/settingslogic.* pure settings read/write/normalization
+    layer used by settingWindow (readSettings / slotTimerSaveSettings / slots).
+  * Fix MoreSetting::setData not showing custom hwdec/vo inputs when switching
+    back from standard values, and fix on_hwdecBox_activated slot signature to
+    int so Qt6 activated(int) auto-connects.
+  * Unify OtherSetDialog color picker defaults and transparency slider defaults
+    with swatch defaults; make XDG autostart disabled-entry parsing tolerant of
+    whitespace and case.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Thu, 24 Dec 2026 22:31:30 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-20) unstable; urgency=medium
 
   * Redesign desktop Time/Network/CPU/Memory widgets with QPainter custom

@@ -9,6 +9,8 @@
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QDir>
+#include <QAction>
+#include "inimanager.h"
 
 #include "application.h"
 #include "iconview.h"
@@ -23,6 +25,7 @@ private Q_SLOTS:
     void typeAheadSelects();
     void typeAheadBufferAccumulates();
     void typeAheadResetsAfterTimeout();
+    void iconSizeSortAndTextColorSettings();
 
 private:
     QTemporaryDir *m_home = nullptr;
@@ -101,6 +104,68 @@ void TstIconViewKeys::typeAheadResetsAfterTimeout()
     QTest::keyClick(&view, Qt::Key_R);
     QTest::qWait(100);
     QCOMPARE(view.currentIndex().data(Qt::DisplayRole).toString(), QString("report.pdf"));
+}
+
+void TstIconViewKeys::iconSizeSortAndTextColorSettings()
+{
+    IniManager::instance()->clear();
+    IniManager::instance()->sync();
+
+    IconView view(0, m_desktopDir);
+    view.resize(600, 600);
+    view.show();
+    QTest::qWaitForWindowExposed(&view);
+
+    const auto actionByText = [&view](const QString &text) -> QAction * {
+        for (QAction *a : view.findChildren<QAction *>()) {
+            if (a->text() == text) {
+                return a;
+            }
+        }
+        return nullptr;
+    };
+
+    // 图标大小菜单：小/中/大三个尺寸均持久化到 WallPaper/IconSize
+    QAction *small = actionByText(QStringLiteral("Small Icons"));
+    QAction *medium = actionByText(QStringLiteral("Medium Icons"));
+    QAction *big = actionByText(QStringLiteral("Large Icons"));
+    QVERIFY(small && medium && big);
+    small->trigger();
+    QCOMPARE(IniManager::instance()->value("WallPaper/IconSize").toInt(), 100);
+    QVERIFY(small->isChecked());
+    medium->trigger();
+    QCOMPARE(IniManager::instance()->value("WallPaper/IconSize").toInt(), 140);
+    QVERIFY(medium->isChecked());
+    big->trigger();
+    QCOMPARE(IniManager::instance()->value("WallPaper/IconSize").toInt(), 180);
+    QVERIFY(big->isChecked());
+
+    // 排序菜单：按名称/修改时间/文件大小/文件类型写入 WallPaper/SortFilter
+    const struct { const char *text; int role; } sorts[] = {
+        { "Name", Qt::DisplayRole },
+        { "Change Date", Qt::UserRole + 1 },
+        { "File Size", Qt::UserRole + 2 },
+        { "File Type", Qt::UserRole + 3 },
+    };
+    for (const auto &s : sorts) {
+        QAction *a = actionByText(QString::fromLatin1(s.text));
+        QVERIFY2(a != nullptr, s.text);
+        a->trigger();
+        QCOMPARE(IniManager::instance()->value("WallPaper/SortFilter").toInt(), s.role);
+        QVERIFY(a->isChecked());
+    }
+
+    // 图标文字颜色：自动/常亮浅色/常亮深色写入 WallPaper/IconTextMode
+    const struct { const char *text; int mode; } modes[] = {
+        { "Auto", 0 }, { "Light", 1 }, { "Dark", 2 },
+    };
+    for (const auto &m : modes) {
+        QAction *a = actionByText(QString::fromLatin1(m.text));
+        QVERIFY2(a != nullptr, m.text);
+        a->trigger();
+        QCOMPARE(IniManager::instance()->value("WallPaper/IconTextMode").toInt(), m.mode);
+        QVERIFY(a->isChecked());
+    }
 }
 
 QTEST_MAIN(TstIconViewKeys)

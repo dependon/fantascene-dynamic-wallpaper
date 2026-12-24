@@ -13,4 +13,8 @@ SUBDIRS += \
     tst_downloadmanager \
     tst_monitorformat \
     tst_monitorwidgets \
-    tst_othersetdialog
+    tst_othersetdialog \
+    tst_moresetting \
+    tst_playlistsetting \
+    tst_settingslogic \
+    tst_settingsui
