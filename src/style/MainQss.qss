@@ -455,6 +455,39 @@ QCheckBox::indicator:disabled {
     border-color: #E3E8EF;
 }
 
+/* ---------- QRadioButton（播放策略档位） ---------- */
+QRadioButton { spacing: 8px; font-size: 12px; color: #18212F; }
+QRadioButton:disabled { color: #A9B3C2; }
+QRadioButton::indicator {
+    width: 14px; height: 14px;
+    border-radius: 8px;
+    border: 1px solid #C7D1DE;
+    background-color: #FFFFFF;
+}
+QRadioButton::indicator:hover { border-color: #2E6BFF; }
+QRadioButton::indicator:checked {
+    width: 8px; height: 8px;
+    border: 4px solid #2E6BFF;
+    background-color: #FFFFFF;
+}
+QRadioButton::indicator:disabled { border-color: #E3E8EF; background-color: #F5F7FA; }
+QRadioButton::indicator:checked:disabled { border-color: #C7D1DE; background-color: #FFFFFF; }
+
+/* ---------- QSpinBox（低电量阈值） ---------- */
+QSpinBox {
+    background-color: #FFFFFF;
+    border: 1px solid #D2DAE6;
+    border-radius: 8px;
+    min-height: 28px; max-height: 28px;
+    padding: 0 6px;
+    color: #18212F;
+    selection-background-color: #2E6BFF;
+    selection-color: #FFFFFF;
+}
+QSpinBox:hover, QSpinBox:focus { border-color: #2E6BFF; }
+QSpinBox:disabled { background-color: #F2F4F8; color: #A9B3C2; border-color: #E3E8EF; }
+QSpinBox::up-button, QSpinBox::down-button { width: 16px; border: none; background: transparent; }
+
 /* ---------- QGroupBox（其他显示控件等旧分组框统一成卡片） ---------- */
 QGroupBox {
     background-color: #FFFFFF;
@@ -531,6 +564,16 @@ QLabel[role="chip"] {
 QLabel[role="hint"] { font-size: 12px; color: #7A8597; }
 QLabel[role="fieldLabel"] { font-size: 12px; color: #5C6779; }
 QLabel[role="sub"] { font-size: 11px; color: #909AA9; }
+QLabel[role="groupTitle"] { font-size: 12px; font-weight: 700; color: #5C6779; padding: 4px 2px 0 2px; }
+/* 播放策略卡片的状态胶囊（state: ok / warn / off / muted） */
+QLabel[role="statusPill"] {
+    font-size: 11px; font-weight: 600; color: #5C6779;
+    background-color: #EEF1F6; border-radius: 10px; padding: 3px 10px;
+}
+QLabel[role="statusPill"][state="ok"] { color: #12A150; background-color: #E6F6EE; }
+QLabel[role="statusPill"][state="warn"] { color: #B26A00; background-color: #FFF4E0; }
+QLabel[role="statusPill"][state="off"] { color: #5C6779; background-color: #EEF1F6; }
+QLabel[role="statusPill"][state="muted"] { color: #909AA9; background-color: #F2F4F8; }
 QLabel[role="runState"] {
     font-size: 11px; font-weight: 600; color: #12A150;
     background-color: #E6F6EE; border-radius: 10px; padding: 3px 10px;
@@ -575,6 +618,7 @@ QPushButton[variant="link"] {
 }
 QPushButton[variant="link"]:hover { color: #1E5AF0; text-decoration: underline; }
 QListView, QListWidget, QScrollArea { background: transparent; border: none; }
+QScrollArea#bodyScroll, QWidget#scrollBody { background: transparent; }
 QLabel#label_Count { font-size: 15px; font-weight: 700; color: #2E6BFF; }
 QLabel#label_DTip { font-size: 12px; color: #2E6BFF; }
 QLabel#label_downStatus { font-size: 11px; color: #7A8597; }

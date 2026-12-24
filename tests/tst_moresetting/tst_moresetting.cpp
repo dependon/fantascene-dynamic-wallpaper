@@ -15,11 +15,16 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QLabel>
+#include <QFrame>
+#include <QRadioButton>
+#include <QSpinBox>
 #include <QSignalSpy>
 
 #include "application.h"
 #include "inimanager.h"
 #include "moresetting.h"
+#include "othertools/playbackpolicypanel.h"
+#include "runtime/presencestatus.h"
 
 extern double g_lastPidOpacity;
 extern double g_lastMeOpacity;
@@ -55,6 +60,9 @@ private Q_SLOTS:
     void hwdecAndVoOtherVisibility();
     void videoPluginVisibilityAndSignal();
     void cancelAndCloseBehavior();
+    void playbackPolicyDefaults();
+    void playbackPolicyWritesAndReloads();
+    void playbackPolicyPillsFollowPresence();
 };
 
 void TstMoreSetting::init()
@@ -336,6 +344,222 @@ void TstMoreSetting::cancelAndCloseBehavior()
     child<QPushButton>(standalone, "cancelBtn")->click();
     QCOMPARE(standaloneBack.count(), 0);
     QCOMPARE(saveSpy.count(), 0);
+}
+
+void TstMoreSetting::playbackPolicyDefaults()
+{
+    MoreSetting dlg(nullptr, true);
+    PlaybackPolicyPanel *panel = child<PlaybackPolicyPanel>(dlg, "playbackPolicyPanel");
+    QVERIFY(panel);
+
+    QCheckBox *fs = child<QCheckBox>(*panel, "policyFullscreenCheck");
+    QCheckBox *apps = child<QCheckBox>(*panel, "policyAppsOnlyCheck");
+    QRadioButton *off = child<QRadioButton>(*panel, "policyModeOff");
+    QRadioButton *fps30 = child<QRadioButton>(*panel, "policyModeFps30");
+    QRadioButton *fps15 = child<QRadioButton>(*panel, "policyModeFps15");
+    QRadioButton *pause = child<QRadioButton>(*panel, "policyModePause");
+    QCheckBox *low = child<QCheckBox>(*panel, "policyLowBatteryCheck");
+    QSpinBox *spin = child<QSpinBox>(*panel, "policyLowBatterySpin");
+    QCheckBox *lock = child<QCheckBox>(*panel, "policyLockCheck");
+    QCheckBox *sleep = child<QCheckBox>(*panel, "policySleepCheck");
+    QLabel *pillFs = child<QLabel>(*panel, "policyPillFullscreen");
+    QLabel *pillBat = child<QLabel>(*panel, "policyPillBattery");
+    QLabel *pillLock = child<QLabel>(*panel, "policyPillLock");
+    QFrame *batteryCard = child<QFrame>(*panel, "policyCardBattery");
+    QVERIFY(fs && apps && off && fps30 && fps15 && pause && low && spin
+            && lock && sleep && pillFs && pillBat && pillLock && batteryCard);
+
+    // 默认值：全屏自动暂停开、仅指定应用关、电池 30fps、低电量暂停关(15%)、锁屏/休眠开
+    QVERIFY(fs->isChecked());
+    QVERIFY(!apps->isChecked());
+    QVERIFY(!off->isChecked());
+    QVERIFY(fps30->isChecked());
+    QVERIFY(!fps15->isChecked());
+    QVERIFY(!pause->isChecked());
+    QVERIFY(!low->isChecked());
+    QCOMPARE(spin->value(), 15);
+    QCOMPARE(spin->minimum(), 5);
+    QCOMPARE(spin->maximum(), 50);
+    QVERIFY(!spin->isEnabled());
+    QVERIFY(lock->isChecked());
+    QVERIFY(sleep->isChecked());
+
+    // 测试桩无 PresenceService：全屏后端不支持、无电池 → 卡片置灰并给出原因
+    QVERIFY(!batteryCard->isEnabled());
+    QCOMPARE(pillFs->text(), QStringLiteral("已启用 · 当前会话不支持自动检测"));
+    QCOMPARE(pillFs->property("state").toString(), QStringLiteral("warn"));
+    QCOMPARE(pillBat->text(), QStringLiteral("未检测到电池，此功能不可用"));
+    QCOMPARE(pillBat->property("state").toString(), QStringLiteral("muted"));
+    QCOMPARE(pillLock->text(), QStringLiteral("已启用 · 锁屏时暂停 · 休眠时停止并恢复"));
+    QCOMPARE(pillLock->property("state").toString(), QStringLiteral("ok"));
+}
+
+void TstMoreSetting::playbackPolicyWritesAndReloads()
+{
+    MoreSetting dlg(nullptr, true);
+    PlaybackPolicyPanel *panel = child<PlaybackPolicyPanel>(dlg, "playbackPolicyPanel");
+    QVERIFY(panel);
+    QCheckBox *fs = child<QCheckBox>(*panel, "policyFullscreenCheck");
+    QCheckBox *apps = child<QCheckBox>(*panel, "policyAppsOnlyCheck");
+    QRadioButton *off = child<QRadioButton>(*panel, "policyModeOff");
+    QRadioButton *fps30 = child<QRadioButton>(*panel, "policyModeFps30");
+    QRadioButton *fps15 = child<QRadioButton>(*panel, "policyModeFps15");
+    QRadioButton *pause = child<QRadioButton>(*panel, "policyModePause");
+    QCheckBox *low = child<QCheckBox>(*panel, "policyLowBatteryCheck");
+    QSpinBox *spin = child<QSpinBox>(*panel, "policyLowBatterySpin");
+    QCheckBox *lock = child<QCheckBox>(*panel, "policyLockCheck");
+    QCheckBox *sleep = child<QCheckBox>(*panel, "policySleepCheck");
+    QLabel *pillFs = child<QLabel>(*panel, "policyPillFullscreen");
+    QLabel *pillBat = child<QLabel>(*panel, "policyPillBattery");
+    QLabel *pillLock = child<QLabel>(*panel, "policyPillLock");
+
+    PresenceStatus presence;
+    presence.fullscreenSupported = true;
+    presence.fullscreenBackend = QStringLiteral("X11");
+    presence.batteryDetected = true;
+    presence.onBattery = true;
+    presence.batteryPercent = 38;
+    panel->setPresence(presence);
+    QVERIFY(child<QFrame>(*panel, "policyCardBattery")->isEnabled());
+    QCOMPARE(pillFs->text(), QStringLiteral("已启用 · X11 检测可用"));
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 38% · 已降至 30 fps"));
+    QCOMPARE(pillBat->property("state").toString(), QStringLiteral("warn"));
+
+    QSignalSpy savedSpy(panel, &PlaybackPolicyPanel::settingsSaved);
+    QSignalSpy changedSpy(dApp, &Application::playbackSettingsChanged);
+
+    // 全屏自动暂停开关
+    fs->setChecked(false);
+    QCOMPARE(IniManager::instance()->value("Playback/AutoPauseFullscreen", true).toBool(), false);
+    QCOMPARE(savedSpy.count(), 1);
+    QCOMPARE(changedSpy.count(), 1);
+    QCOMPARE(pillFs->text(), QStringLiteral("已关闭"));
+    QCOMPARE(pillFs->property("state").toString(), QStringLiteral("off"));
+    QVERIFY(!apps->isEnabled());
+    fs->setChecked(true);
+    QVERIFY(apps->isEnabled());
+    QCOMPARE(changedSpy.count(), 2);
+
+    // 仅指定应用生效
+    apps->setChecked(true);
+    QCOMPARE(IniManager::instance()->value("Playback/AutoPauseAppsOnly", false).toBool(), true);
+
+    // 电池档位单选项：15 → 暂停 → 关闭 → 30
+    fps15->click();
+    QVERIFY(fps15->isChecked());
+    QCOMPARE(IniManager::instance()->value("Power/BatteryFpsLimit", 30).toInt(), 15);
+    QCOMPARE(IniManager::instance()->value("Power/PauseOnBattery", false).toBool(), false);
+    pause->click();
+    QVERIFY(pause->isChecked());
+    QCOMPARE(IniManager::instance()->value("Power/PauseOnBattery", false).toBool(), true);
+    QCOMPARE(IniManager::instance()->value("Power/BatteryFpsLimit", 30).toInt(), 0);
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 38% · 已暂停播放"));
+    off->click();
+    QVERIFY(off->isChecked());
+    QCOMPARE(IniManager::instance()->value("Power/PauseOnBattery", true).toBool(), false);
+    QCOMPARE(IniManager::instance()->value("Power/BatteryFpsLimit", 30).toInt(), 0);
+    QCOMPARE(pillBat->text(), QStringLiteral("已关闭"));
+    fps30->click();
+    QVERIFY(fps30->isChecked());
+    QCOMPARE(IniManager::instance()->value("Power/BatteryFpsLimit", 0).toInt(), 30);
+
+    // 低电量暂停 + 阈值步进
+    low->setChecked(true);
+    QCOMPARE(IniManager::instance()->value("Power/LowBatteryPause", false).toBool(), true);
+    QVERIFY(spin->isEnabled());
+    spin->setValue(40);
+    QCOMPARE(IniManager::instance()->value("Power/LowBatteryThreshold", 15).toInt(), 40);
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 38% · 低电量已暂停"));
+    spin->setValue(10);
+    QCOMPARE(IniManager::instance()->value("Power/LowBatteryThreshold", 15).toInt(), 10);
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 38% · 已降至 30 fps"));
+    spin->setValue(99); // 上限钳制 50
+    QCOMPARE(spin->value(), 50);
+    spin->setValue(10);
+    low->setChecked(false);
+    QVERIFY(!spin->isEnabled());
+    QCOMPARE(IniManager::instance()->value("Power/LowBatteryPause", true).toBool(), false);
+
+    // 锁屏与休眠
+    lock->setChecked(false);
+    QCOMPARE(IniManager::instance()->value("Session/PauseOnLock", true).toBool(), false);
+    QCOMPARE(pillLock->text(), QStringLiteral("已启用 · 休眠时停止并恢复"));
+    sleep->setChecked(false);
+    QCOMPARE(IniManager::instance()->value("Session/PauseOnSleep", true).toBool(), false);
+    QCOMPARE(pillLock->text(), QStringLiteral("已关闭"));
+    QCOMPARE(pillLock->property("state").toString(), QStringLiteral("off"));
+
+    // 重新打开页面：从配置文件回填上次保存的结果
+    MoreSetting dlg2(nullptr, true);
+    PlaybackPolicyPanel *panel2 = child<PlaybackPolicyPanel>(dlg2, "playbackPolicyPanel");
+    QVERIFY(child<QCheckBox>(*panel2, "policyFullscreenCheck")->isChecked());
+    QVERIFY(child<QCheckBox>(*panel2, "policyAppsOnlyCheck")->isChecked());
+    QVERIFY(child<QRadioButton>(*panel2, "policyModeFps30")->isChecked());
+    QVERIFY(!child<QCheckBox>(*panel2, "policyLowBatteryCheck")->isChecked());
+    QCOMPARE(child<QSpinBox>(*panel2, "policyLowBatterySpin")->value(), 10);
+    QVERIFY(!child<QCheckBox>(*panel2, "policyLockCheck")->isChecked());
+    QVERIFY(!child<QCheckBox>(*panel2, "policySleepCheck")->isChecked());
+}
+
+void TstMoreSetting::playbackPolicyPillsFollowPresence()
+{
+    MoreSetting dlg(nullptr, true);
+    PlaybackPolicyPanel *panel = child<PlaybackPolicyPanel>(dlg, "playbackPolicyPanel");
+    QVERIFY(panel);
+    QCheckBox *fs = child<QCheckBox>(*panel, "policyFullscreenCheck");
+    QCheckBox *apps = child<QCheckBox>(*panel, "policyAppsOnlyCheck");
+    QCheckBox *low = child<QCheckBox>(*panel, "policyLowBatteryCheck");
+    QLabel *pillFs = child<QLabel>(*panel, "policyPillFullscreen");
+    QLabel *pillBat = child<QLabel>(*panel, "policyPillBattery");
+    QLabel *pillLock = child<QLabel>(*panel, "policyPillLock");
+
+    PresenceStatus p;
+    p.fullscreenSupported = true;
+    p.fullscreenBackend = QStringLiteral("X11");
+    p.fullscreenActive = true;
+    p.fullscreenApp = QStringLiteral("Steam");
+    p.batteryDetected = true;
+    p.onBattery = true;
+    p.batteryPercent = 38;
+    p.locked = true;
+    panel->setPresence(p);
+
+    QCOMPARE(pillFs->text(), QStringLiteral("正在暂停 · 全屏应用：Steam"));
+    QCOMPARE(pillFs->property("state").toString(), QStringLiteral("warn"));
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 38% · 已降至 30 fps"));
+    QCOMPARE(pillLock->text(), QStringLiteral("已暂停 · 屏幕已锁定"));
+    QCOMPARE(pillLock->property("state").toString(), QStringLiteral("warn"));
+
+    // 仅指定应用生效：全屏应用不在名单 → 不暂停
+    apps->setChecked(true);
+    p.fullscreenApp = QStringLiteral("firefox");
+    panel->setPresence(p);
+    QCOMPARE(pillFs->text(), QStringLiteral("已启用 · 检测到全屏应用：firefox（不在名单，未暂停）"));
+    QCOMPARE(pillFs->property("state").toString(), QStringLiteral("ok"));
+
+    // 关闭策略：即使全屏进行中也显示已关闭
+    fs->setChecked(false);
+    QCOMPARE(pillFs->text(), QStringLiteral("已关闭"));
+
+    // 低电量 + 插电恢复
+    low->setChecked(true);
+    p.batteryPercent = 10;
+    panel->setPresence(p);
+    QCOMPARE(pillBat->text(), QStringLiteral("当前：电池供电 10% · 低电量已暂停"));
+    p.onBattery = false;
+    p.batteryPercent = 85;
+    panel->setPresence(p);
+    QCOMPARE(pillBat->text(), QStringLiteral("已启用 · 当前插电中"));
+    QCOMPARE(pillBat->property("state").toString(), QStringLiteral("ok"));
+
+    // 无电池设备：卡片置灰
+    PresenceStatus noBat;
+    noBat.fullscreenSupported = true;
+    noBat.fullscreenBackend = QStringLiteral("X11");
+    panel->setPresence(noBat);
+    QVERIFY(!child<QFrame>(*panel, "policyCardBattery")->isEnabled());
+    QCOMPARE(pillBat->text(), QStringLiteral("未检测到电池，此功能不可用"));
+    QCOMPARE(pillBat->property("state").toString(), QStringLiteral("muted"));
 }
 
 int main(int argc, char **argv)

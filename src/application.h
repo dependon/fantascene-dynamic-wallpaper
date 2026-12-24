@@ -35,6 +35,7 @@
 #include <QDir>
 
 #include "data.h"
+#include "runtime/presencestatus.h"
 
 const QString PIC_DIR_PATH =   QDir::homePath() +
                                "/.config/fantascene-dynamic-wallpaper/.thumbnail";
@@ -128,6 +129,9 @@ public:
     void load_translation_files(const QString path,const QString code);
 
     PresenceService *presenceService() const { return m_presence; }
+
+    /** 汇总桌面事实快照（全屏 / 锁屏 / 电池）供设置页状态胶囊展示；无服务时返回默认值。 */
+    PresenceStatus presenceStatus() const;
 
 Q_SIGNALS:
     void setPlayPath(const QString &PATH);
@@ -237,6 +241,8 @@ Q_SIGNALS:
     void setMonitorCardEnabled(bool enabled);
     // 播放策略/省电/锁屏设置已更新，通知控制器热加载
     void playbackSettingsChanged();
+    // 桌面事实（全屏 / 锁屏 / 休眠 / 电池）发生变化，供设置页刷新状态胶囊
+    void presenceChanged();
 
 public:
 

@@ -22,4 +22,5 @@ SUBDIRS += \
     tst_playbackpolicy \
     tst_backupcodec \
     tst_presenceservice \
-    tst_playbackcontroller
+    tst_playbackcontroller \
+    tst_policystatus

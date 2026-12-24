@@ -23,6 +23,7 @@
 #include "application.h"
 #include "utils/customtitlebar.h"
 #include "utils/inpageui.h"
+#include "othertools/playbackpolicypanel.h"
 
 #include <QTimer>
 #include <QDBusInterface>
@@ -139,6 +140,16 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
     m_languageMap["da"] = u8"Dansk sprog";
     m_languageMap["el"] = u8"Ελληνική γλώσσα";
 
+    // 播放策略分组：三张卡片（全屏自动暂停 / 电池省电 / 锁屏与休眠）
+    m_policyPanel = new PlaybackPolicyPanel(this);
+    ui->policyHostLayout->addWidget(m_policyPanel);
+    if (dApp) {
+        connect(dApp, &Application::presenceChanged, this, [this]() {
+            refreshPolicyPresence();
+        });
+        refreshPolicyPresence();
+    }
+
     setLanguageCombox();
     if (m_embedded) {
         // 嵌入右侧显示区：不再安装独立窗口标题栏，右上角关闭按钮改为返回
@@ -151,6 +162,12 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
 MoreSetting::~MoreSetting()
 {
     delete ui;
+}
+
+void MoreSetting::refreshPolicyPresence()
+{
+    if (m_policyPanel && dApp)
+        m_policyPanel->setPresence(dApp->presenceStatus());
 }
 
 /**

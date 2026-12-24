@@ -34,3 +34,8 @@ void Application::setPlayListTimer(int s)
     m_PlaylistTimer = s;
     ++g_playListTimerCalls;
 }
+
+PresenceStatus Application::presenceStatus() const
+{
+    return PresenceStatus();
+}

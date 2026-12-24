@@ -112,10 +112,24 @@
     </layout>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="bodyLayout">
-     <property name="spacing">
-      <number>14</number>
+    <widget class="QScrollArea" name="bodyScroll">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
      </property>
+     <property name="verticalScrollBarPolicy">
+      <enum>Qt::ScrollBarAsNeeded</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="scrollBody">
+      <layout class="QHBoxLayout" name="bodyLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
      <item>
       <layout class="QVBoxLayout" name="leftColumn">
        <property name="spacing">
@@ -528,6 +542,13 @@
           </item>
          </layout>
         </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="policyHostLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+        </layout>
        </item>
        <item>
         <widget class="QFrame" name="cardLang">
@@ -1341,7 +1362,9 @@
        </item>
       </layout>
      </item>
-    </layout>
+      </layout>
+     </widget>
+    </widget>
    </item>
    <item>
     <layout class="QHBoxLayout" name="footerLayout">

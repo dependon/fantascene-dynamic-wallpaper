@@ -28,6 +28,8 @@ namespace Ui {
 class MoreSetting;
 }
 
+class PlaybackPolicyPanel;
+
 class MoreSetting : public QWidget
 {
     Q_OBJECT
@@ -69,9 +71,12 @@ private Q_SLOTS:
     void on_comboxVideoPlugin_currentIndexChanged(int index);
 
 private:
+    void refreshPolicyPresence();
+
     Ui::MoreSetting *ui;
     QMap<QString, QString> m_languageMap;
     bool m_embedded{false};
+    PlaybackPolicyPanel *m_policyPanel{nullptr};
 };
 
 #endif // MORESETTING_H

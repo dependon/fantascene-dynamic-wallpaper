@@ -16,6 +16,11 @@ SOURCES += \
     ../stubs/app_opacity_stub.cpp \
     ../stubs/inpageui_stub.cpp \
     ../../src/moresetting.cpp \
+    ../../src/othertools/playbackpolicypanel.cpp \
+    ../../src/runtime/policystatus.cpp \
+    ../../src/runtime/playbackpolicy.cpp \
+    ../../src/runtime/playbacksettings.cpp \
+    ../../src/runtime/presenceparse.cpp \
     ../../src/utils/customtitlebar.cpp \
     ../../src/ini/inimanager.cpp
 
@@ -24,5 +29,11 @@ HEADERS += \
     ../../src/data.h \
     ../../src/ini/inimanager.h \
     ../../src/moresetting.h \
+    ../../src/othertools/playbackpolicypanel.h \
+    ../../src/runtime/policystatus.h \
+    ../../src/runtime/playbackpolicy.h \
+    ../../src/runtime/playbacksettings.h \
+    ../../src/runtime/presenceparse.h \
+    ../../src/runtime/presencestatus.h \
     ../../src/utils/customtitlebar.h \
     ../../src/utils/inpageui.h

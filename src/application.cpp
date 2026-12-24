@@ -304,7 +304,39 @@ Application::Application(int &argc, char **argv)
     setQuitOnLastWindowClosed(false);
 
     m_presence = new PresenceService(this);
+    connect(m_presence, &PresenceService::fullscreenChanged, this, [this](bool, const QString &) {
+        Q_EMIT presenceChanged();
+    });
+    connect(m_presence, &PresenceService::lockChanged, this, [this](bool) {
+        Q_EMIT presenceChanged();
+    });
+    connect(m_presence, &PresenceService::sleepChanged, this, [this](bool) {
+        Q_EMIT presenceChanged();
+    });
+    connect(m_presence, &PresenceService::batteryChanged, this, [this](bool, bool, int) {
+        Q_EMIT presenceChanged();
+    });
+    connect(m_presence, &PresenceService::availabilityChanged, this, [this]() {
+        Q_EMIT presenceChanged();
+    });
     m_presence->start();
+}
+
+PresenceStatus Application::presenceStatus() const
+{
+    PresenceStatus status;
+    if (!m_presence)
+        return status;
+    status.fullscreenSupported = m_presence->fullscreenSupported();
+    status.fullscreenBackend = m_presence->fullscreenBackendName();
+    status.fullscreenActive = m_presence->fullscreenActive();
+    status.fullscreenApp = m_presence->fullscreenAppName();
+    status.locked = m_presence->locked();
+    status.sleeping = m_presence->sleeping();
+    status.batteryDetected = m_presence->batteryDetected();
+    status.onBattery = m_presence->onBattery();
+    status.batteryPercent = m_presence->batteryPercent();
+    return status;
 }
 
 Application::~Application()
