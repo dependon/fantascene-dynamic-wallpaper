@@ -332,9 +332,15 @@ void MoreSetting::on_okBtn_clicked()
 
     dApp->setSpecialDesktop();
 
-    IniManager::instance()->setValue("Media/CurrentPlugin",ui->comboxVideoPlugin->currentIndex());
-    VideoWidgetType type = VideoWidgetType(ui->comboxVideoPlugin->currentIndex());
-    dApp->sigSetMeidaType(type);
+    const int pluginIndex = ui->comboxVideoPlugin->currentIndex();
+    const int savedPlugin = IniManager::instance()->value("Media/CurrentPlugin", 0).toInt();
+    IniManager::instance()->setValue("Media/CurrentPlugin", pluginIndex);
+    // 仅在播放器后端真正切换时才重建，否则会销毁正在播放的 MpvWidget
+    // 且在 OpenGL 渲染上下文建立前 loadfile，导致黑屏
+    if (pluginIndex != savedPlugin) {
+        VideoWidgetType type = VideoWidgetType(pluginIndex);
+        dApp->sigSetMeidaType(type);
+    }
 
     if (m_embedded) {
         Q_EMIT backRequested();

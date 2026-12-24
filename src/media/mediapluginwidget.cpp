@@ -1,6 +1,7 @@
 #include "mediapluginwidget.h"
 #include "ui_mediapluginwidget.h"
 #include "ini/inimanager.h"
+#include <QTimer>
 
 MediaPluginWidget::MediaPluginWidget(QWidget *parent)
     : QWidget(parent)
@@ -24,6 +25,12 @@ MediaPluginWidget::~MediaPluginWidget()
  */
 void MediaPluginWidget::setType(VideoWidgetType type)
 {
+    // 已处于目标后端且控件有效时不做重建，避免打断正在播放的壁纸
+    if (type == m_currentType) {
+        if ((type == Type_Mpv && m_mpv) || (type == Type_QMedia && m_qmedia)) {
+            return;
+        }
+    }
     if (type == Type_Mpv)
     {
         if(m_mpv)
@@ -57,7 +64,13 @@ void MediaPluginWidget::setType(VideoWidgetType type)
     m_currentType = type;
     if(!m_currentVideo.isEmpty())
     {
-        setFile(m_currentVideo);
+        // 新建的 MpvWidget 是 QOpenGLWidget，initializeGL 尚未创建 mpv 渲染上下文，
+        // 此时立即 loadfile 会触发 "No render context set" 导致黑屏；延迟到事件循环
+        // 完成首次 GL 初始化后再加载。
+        const QString pendingVideo = m_currentVideo;
+        QTimer::singleShot(0, this, [this, pendingVideo]() {
+            setFile(pendingVideo);
+        });
     }
 }
 

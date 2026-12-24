@@ -26,9 +26,13 @@ private Q_SLOTS:
     void setSize(int width,int height);
 
 private:
+    void applyLabelStyle();
+
     QLabel *uploadLabel;
     QLabel *downloadLabel;
     SystemMonitor *monitor;
+    QColor m_upColor{QColor(170, 255, 255)};
+    QColor m_downColor{QColor(170, 255, 255)};
 };
 
 #endif // NETWORKMONITORWIDGET_H

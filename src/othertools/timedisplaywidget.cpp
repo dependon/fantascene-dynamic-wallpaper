@@ -12,7 +12,14 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
     connect(dApp,&Application::setTimeFormat,this,&TimeDisplayWidget::setTimeFormat);
 
     timeLabel = new QLabel(this);
+    timeLabel->setObjectName(QStringLiteral("timeDisplayLabel"));
     timeLabel->setAlignment(Qt::AlignLeft);
+    // 全局 QSS 的 * / QWidget / QLabel 规则会覆盖 setFont() 与 QPalette，
+    // 这里用具体 objectName 的内联样式保证字体、字号、颜色均生效
+    timeLabel->setStyleSheet(QStringLiteral(
+        "QLabel#timeDisplayLabel { background: transparent; font-family: '%1'; font-size: %2pt; color: rgba(%3,%4,%5,%6); }")
+        .arg(QStringLiteral("Moonstar"), QString::number(25))
+        .arg(170).arg(255).arg(255).arg(255));
 
     // 创建定时器，每1秒触发一次更新时间操作
     timer = new QTimer(this);
@@ -66,30 +73,49 @@ void TimeDisplayWidget::setFont(const QFont &font)
     timeLabel->setFont(font);
 }
 
+/**
+ * @brief 以内联样式表应用字体、字号与颜色（含透明度），优先级高于全局 QSS
+ */
+void TimeDisplayWidget::applyLabelStyle()
+{
+    if (!timeLabel) return;
+    const QString family = m_fontFamily.isEmpty() ? QStringLiteral("Moonstar") : m_fontFamily;
+    timeLabel->setStyleSheet(QStringLiteral(
+        "QLabel#timeDisplayLabel { background: transparent; font-family: '%1'; font-size: %2pt; color: rgba(%3,%4,%5,%6); }")
+        .arg(family, QString::number(m_fontSize))
+        .arg(m_fontColor.red()).arg(m_fontColor.green()).arg(m_fontColor.blue()).arg(m_fontColor.alpha()));
+}
+
 // 设置字体的接口实现
 void TimeDisplayWidget::setFontFamily(const QString &fontFamily)
 {
+    m_fontFamily = fontFamily;
     QFont currentFont = timeLabel->font();
     currentFont.setFamily(fontFamily);
     timeLabel->setFont(currentFont);
+    applyLabelStyle();
 }
 
 // 设置字体大小的接口实现
 void TimeDisplayWidget::setFontPointSize(int size)
 {
+    m_fontSize = size;
     QFont currentFont = timeLabel->font();
     currentFont.setPointSize(size);
     timeLabel->setFont(currentFont);
     this->setMinimumSize(size*17,size*3);
     //timeLabel->setMinimumSize(size*14,size*2);
+    applyLabelStyle();
 }
 
 // 设置字体颜色的接口实现
 void TimeDisplayWidget::setFontColor(const QColor &color)
 {
+    m_fontColor = color;
     QPalette palette = timeLabel->palette();
     palette.setColor(QPalette::WindowText, color);
     timeLabel->setPalette(palette);
+    applyLabelStyle();
 }
 
 /**

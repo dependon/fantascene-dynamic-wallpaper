@@ -30,9 +30,14 @@ public Q_SLOTS:
     void setFont(const QFont & font);
 
 private:
+    void applyLabelStyle();
+
     QLabel *timeLabel{nullptr};
     QTimer *timer{nullptr};
     QString timeFormat;  // 用于定义时间格式
+    QString m_fontFamily;
+    int m_fontSize{25};
+    QColor m_fontColor{QColor(170, 255, 255)};
 
 private Q_SLOTS:
     void updateTime();

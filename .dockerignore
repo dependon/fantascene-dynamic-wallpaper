@@ -1,0 +1,14 @@
+# Docker 构建上下文排除项（.arm64-build 内含 2.6G rootfs，必须排除）
+.arm64-build/
+# x86_64 遗留产物：build/ 内的旧对象文件会让 arm64 增量编译误判为最新，必须排除
+build/
+AppDir/
+# 其他大目录/文件
+.git/
+tools/
+*.AppImage
+.Trash-*
+.workbuddy/
+fedora/
+opensuse/
+md/

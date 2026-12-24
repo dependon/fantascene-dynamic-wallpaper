@@ -17,9 +17,11 @@ NetworkMonitorWidget::NetworkMonitorWidget(QWidget *parent) : QWidget(parent)
     layout->setSpacing(3);
 
     uploadLabel = new QLabel("↑ 0.0 KB/s", this);
-    //uploadLabel->setStyleSheet("color: #00ff00; font: 9pt 'Microsoft YaHei';");
+    uploadLabel->setObjectName(QStringLiteral("netUploadLabel"));
     downloadLabel = new QLabel("↓ 0.0 KB/s", this);
-    //downloadLabel->setStyleSheet("color: #00ffff; font: 9pt 'Microsoft YaHei';");
+    downloadLabel->setObjectName(QStringLiteral("netDownloadLabel"));
+    // 全局 QSS 的 * / QWidget / QLabel 规则会覆盖 QPalette 颜色，
+    // 用带 objectName 的内联样式保证颜色与透明度生效
 
     layout->addWidget(uploadLabel);
     layout->addWidget(downloadLabel);
@@ -88,22 +90,36 @@ void NetworkMonitorWidget::setMove(int x, int y)
 }
 
 /**
+ * @brief 以内联样式表应用上下行颜色（含透明度），优先级高于全局 QSS
+ */
+void NetworkMonitorWidget::applyLabelStyle()
+{
+    if (uploadLabel) {
+        uploadLabel->setStyleSheet(QStringLiteral(
+            "QLabel#netUploadLabel { background: transparent; color: rgba(%1,%2,%3,%4); }")
+            .arg(m_upColor.red()).arg(m_upColor.green()).arg(m_upColor.blue()).arg(m_upColor.alpha()));
+    }
+    if (downloadLabel) {
+        downloadLabel->setStyleSheet(QStringLiteral(
+            "QLabel#netDownloadLabel { background: transparent; color: rgba(%1,%2,%3,%4); }")
+            .arg(m_downColor.red()).arg(m_downColor.green()).arg(m_downColor.blue()).arg(m_downColor.alpha()));
+    }
+}
+
+/**
  * @brief 设置上行速度字体颜色
  * @param color 颜色
  */
 void NetworkMonitorWidget::setFontUpColor(const QColor &color)
 {
+    m_upColor = color;
     if(uploadLabel)
     {
-        // 创建一个 QPalette 对象
         QPalette palette = uploadLabel->palette();
-
-        // 设置文本颜色为绿色
         palette.setColor(QPalette::WindowText, color);
-
-        // 将修改后的调色板应用到标签上
         uploadLabel->setPalette(palette);
     }
+    applyLabelStyle();
 }
 
 /**
@@ -112,17 +128,14 @@ void NetworkMonitorWidget::setFontUpColor(const QColor &color)
  */
 void NetworkMonitorWidget::setFontDownColor(const QColor &color)
 {
+    m_downColor = color;
     if(downloadLabel)
     {
-        // 创建一个 QPalette 对象
         QPalette palette = downloadLabel->palette();
-
-        // 设置文本颜色为绿色
         palette.setColor(QPalette::WindowText, color);
-
-        // 将修改后的调色板应用到标签上
         downloadLabel->setPalette(palette);
     }
+    applyLabelStyle();
 }
 
 /**

@@ -130,50 +130,32 @@ int find_pid_by_name1(char *ProcName, int *foundpid)
 #endif
 
 /**
- * @brief 读取 /etc/os-release 获取发行版 ID
- * @return 字符串结果，失败时返回空字符串
+ * @brief 读取 /etc/os-release 中指定字段的值，并去掉首尾引号
+ * @param key 字段名（如 ID、NAME、PRETTY_NAME、ID_LIKE、VERSION_ID）
+ * @return 字段值，失败或不存在时返回空字符串
  */
-static QString osVersionId()
+static QString osReleaseValue(const QString &key)
 {
-    QFile file("/etc/os-release");
+    QFile file(QStringLiteral("/etc/os-release"));
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return QString();
     }
 
+    const QString prefix = key + QLatin1Char('=');
     QTextStream in(&file);
     while (!in.atEnd()) {
-        QString line = in.readLine();
-        if (line.startsWith("VERSION_ID=")) {
-            file.close();
-            return line.mid(11, line.length() - 12);  // 从 VERSION_ID=" 开始截取到倒数第二个字符
+        const QString line = in.readLine().trimmed();
+        if (line.startsWith(prefix)) {
+            QString value = line.mid(prefix.size()).trimmed();
+            if (value.size() >= 2 &&
+                ((value.startsWith(QLatin1Char('"')) && value.endsWith(QLatin1Char('"'))) ||
+                 (value.startsWith(QLatin1Char('\'')) && value.endsWith(QLatin1Char('\''))))) {
+                value = value.mid(1, value.size() - 2);
+            }
+            return value;
         }
     }
 
-    file.close();
-    return QString();
-}
-
-/**
- * @brief 读取 /etc/os-release 获取发行版pretty名称
- * @return 字符串结果，失败时返回空字符串
- */
-static QString osName()
-{
-    QFile file("/etc/os-release");
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        return QString();
-    }
-
-    QTextStream in(&file);
-    while (!in.atEnd()) {
-        QString line = in.readLine();
-        if (line.startsWith("NAME=")) {
-            file.close();
-            return line.mid(5, line.length() - 6);  // 从 NAME=" 开始截取到倒数第二个字符
-        }
-    }
-
-    file.close();
     return QString();
 }
 
@@ -182,27 +164,55 @@ static QString osName()
 static void detectDesktopEnvironment()
 {
     const QString desktop = qgetenv("XDG_CURRENT_DESKTOP");
-    const QString strOsName = osName();
-    qDebug() << strOsName;
-    if (desktop.contains("GNOME", Qt::CaseInsensitive)) {
-        dApp->m_moreData.isShowDesktopIcon = false;
-        dApp->m_moreData.isTop = false;
-    } else if (strOsName.contains("GXDE", Qt::CaseInsensitive)) {
+    const QString session = qgetenv("DESKTOP_SESSION");
+    const QString osId = osReleaseValue(QStringLiteral("ID"));
+    const QString osIdLike = osReleaseValue(QStringLiteral("ID_LIKE"));
+    const QString osNameStr = osReleaseValue(QStringLiteral("NAME"));
+    const QString osPretty = osReleaseValue(QStringLiteral("PRETTY_NAME"));
+    qDebug() << "Detect desktop:" << desktop << "session:" << session
+             << "OS:" << osId << osNameStr << osPretty;
+
+    // GXDE 基于 Deepin，其 ID_LIKE 可能含 deepin，须优先于 Deepin/UOS 泛化判断
+    if (osNameStr.contains("GXDE", Qt::CaseInsensitive) ||
+            osId.contains("gxde", Qt::CaseInsensitive) ||
+            desktop.contains("GXDE", Qt::CaseInsensitive)) {
         dApp->m_isGXDE = true;
         dApp->m_moreData.isShowDesktopIcon = false;
         dApp->m_moreData.isTop = false;
-    } else if (desktop.contains("DDE", Qt::CaseInsensitive)) {
-        QString versionId = osVersionId();
-        versionId.remove("\"");
-        const QStringList versionParts = versionId.split(".");
-        if (versionParts.size() > 0) {
-            const double version = versionParts.at(0).toDouble();
-            if (version >= 23) {
-                dApp->m_isDDE23 = true;
-                dApp->m_moreData.isShowDesktopIcon = false;
-                dApp->m_moreData.isTop = false;
-            }
-        }
+        return;
+    }
+
+    // Deepin / UOS 系桌面识别：
+    // 不能只依赖 XDG_CURRENT_DESKTOP（开机自启时该环境变量可能尚未就绪），
+    // 也不能只依赖 VERSION_ID >= 23（Deepin 20 与 UOS 的版本号更低，且写法不一）。
+    // 以 /etc/os-release 为可靠依据，结合会话环境变量综合判断。
+    const bool isDeepinUos =
+            osId.contains("deepin", Qt::CaseInsensitive) ||
+            osId.contains("uos", Qt::CaseInsensitive) ||
+            osIdLike.contains("deepin", Qt::CaseInsensitive) ||
+            osIdLike.contains("uos", Qt::CaseInsensitive) ||
+            osNameStr.contains("deepin", Qt::CaseInsensitive) ||
+            osNameStr.contains("uos", Qt::CaseInsensitive) ||
+            osPretty.contains("deepin", Qt::CaseInsensitive) ||
+            osPretty.contains("uos", Qt::CaseInsensitive) ||
+            desktop.contains("DDE", Qt::CaseInsensitive) ||
+            desktop.contains("deepin", Qt::CaseInsensitive) ||
+            desktop.contains("uos", Qt::CaseInsensitive) ||
+            session.contains("deepin", Qt::CaseInsensitive) ||
+            session.contains("uos", Qt::CaseInsensitive);
+
+    // m_isDDE23 复用为「是否 Deepin/UOS 系桌面」标志，供 setSpecialDesktop 等使用
+    if (isDeepinUos) {
+        dApp->m_isDDE23 = true;
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
+        qDebug() << "Detected Deepin/UOS desktop environment";
+        return;
+    }
+
+    if (desktop.contains("GNOME", Qt::CaseInsensitive)) {
+        dApp->m_moreData.isShowDesktopIcon = false;
+        dApp->m_moreData.isTop = false;
     } else if (desktop.contains("UKUI", Qt::CaseInsensitive)) {
         dApp->m_isUKUI = true;
         dApp->m_moreData.isShowDesktopIcon = false;
@@ -595,20 +605,36 @@ void Application::setSpecialDesktop()
                                  "/org/deepin/dde/Appearance1",
                                  "org.deepin.dde.Appearance1",
                                  QDBusConnection::sessionBus());
+            QString toumingPath;
             if(QFile::exists("/usr/share/fantascene-dynamic-wallpaper/normal/touming.png"))
             {
-                iface.asyncCall("SetCurrentWorkspaceBackground", "/usr/share/fantascene-dynamic-wallpaper/normal/touming.png");
-                iface2.asyncCall("SetCurrentWorkspaceBackground", "/usr/share/fantascene-dynamic-wallpaper/normal/touming.png");
+                toumingPath = QStringLiteral("/usr/share/fantascene-dynamic-wallpaper/normal/touming.png");
             }
             else if(QFile::exists("/usr/share/fantascene-dynamic-wallpaper/normal/deepin/touming.png"))
             {
-                iface.asyncCall("SetCurrentWorkspaceBackground", "/usr/share/fantascene-dynamic-wallpaper/normal/deepin/touming.png");
-                iface2.asyncCall("SetCurrentWorkspaceBackground", "/usr/share/fantascene-dynamic-wallpaper/normal/deepin/touming.png");
+                toumingPath = QStringLiteral("/usr/share/fantascene-dynamic-wallpaper/normal/deepin/touming.png");
             }
             else if(QFile::exists(toumingCurr))
             {
-                iface.asyncCall("SetCurrentWorkspaceBackground", toumingCurr);
-                iface2.asyncCall("SetCurrentWorkspaceBackground", toumingCurr);
+                toumingPath = toumingCurr;
+            }
+            if (!toumingPath.isEmpty()) {
+                iface.asyncCall("SetCurrentWorkspaceBackground", toumingPath);
+                iface2.asyncCall("SetCurrentWorkspaceBackground", toumingPath);
+                // 开机自启时 Appearance / dde-desktop 服务可能尚未就绪，
+                // 延迟再设一次，避免首次设置静默失败导致没有壁纸
+                QTimer::singleShot(2000, [toumingPath]() {
+                    QDBusInterface deferredIface("com.deepin.daemon.Appearance",
+                                                 "/com/deepin/daemon/Appearance",
+                                                 "com.deepin.daemon.Appearance",
+                                                 QDBusConnection::sessionBus());
+                    QDBusInterface deferredIface2("org.deepin.dde.Appearance1",
+                                                  "/org/deepin/dde/Appearance1",
+                                                  "org.deepin.dde.Appearance1",
+                                                  QDBusConnection::sessionBus());
+                    deferredIface.asyncCall("SetCurrentWorkspaceBackground", toumingPath);
+                    deferredIface2.asyncCall("SetCurrentWorkspaceBackground", toumingPath);
+                });
             }
 // #if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
 //             dApp->m_startDesktop  = QThread::create([ = ]()
