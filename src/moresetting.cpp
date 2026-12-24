@@ -25,6 +25,8 @@
 #include "utils/inpageui.h"
 #include "othertools/backuppanel.h"
 #include "othertools/playbackpolicypanel.h"
+#include "othertools/rendereffectspanel.h"
+#include "othertools/slideshowpanel.h"
 
 #include <QTimer>
 #include <QDBusInterface>
@@ -157,8 +159,18 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
     connect(m_backupPanel, &BackupPanel::settingsApplied, this, [this]() {
         if (m_policyPanel)
             m_policyPanel->reload();
+        if (m_renderPanel)
+            m_renderPanel->reload();
+        if (m_slideshowPanel)
+            m_slideshowPanel->reload();
         refreshPolicyPresence();
     });
+
+    // 画面增强（填充方式 + 效果滑杆）与图片轮播（素材库）
+    m_renderPanel = new RenderEffectsPanel(this);
+    ui->renderHostLayout->addWidget(m_renderPanel);
+    m_slideshowPanel = new SlideshowPanel(this);
+    ui->slideshowHostLayout->addWidget(m_slideshowPanel);
 
     setLanguageCombox();
     if (m_embedded) {

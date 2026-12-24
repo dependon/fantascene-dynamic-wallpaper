@@ -245,6 +245,10 @@ Q_SIGNALS:
     void presenceChanged();
     // 控件锚点布局已更新，桌面控件按新布局重新定位
     void layoutChanged();
+    // 画面效果/填充模式已更新，壁纸实时重应用
+    void renderEffectsChanged();
+    // 图片轮播或切换过渡设置已更新，壁纸重新加载轮播
+    void slideshowChanged();
 
 public:
 

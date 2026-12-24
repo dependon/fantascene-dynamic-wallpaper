@@ -18,6 +18,12 @@ SOURCES += \
     ../../src/moresetting.cpp \
     ../../src/othertools/backuppanel.cpp \
     ../../src/othertools/playbackpolicypanel.cpp \
+    ../../src/othertools/rendereffectspanel.cpp \
+    ../../src/othertools/slideshowpanel.cpp \
+    ../../src/runtime/rendereffects.cpp \
+    ../../src/runtime/imageeffects.cpp \
+    ../../src/runtime/transitions.cpp \
+    ../../src/runtime/slideshow.cpp \
     ../../src/runtime/backupio.cpp \
     ../../src/runtime/backupcodec.cpp \
     ../../src/runtime/policystatus.cpp \
@@ -34,6 +40,12 @@ HEADERS += \
     ../../src/moresetting.h \
     ../../src/othertools/backuppanel.h \
     ../../src/othertools/playbackpolicypanel.h \
+    ../../src/othertools/rendereffectspanel.h \
+    ../../src/othertools/slideshowpanel.h \
+    ../../src/runtime/rendereffects.h \
+    ../../src/runtime/imageeffects.h \
+    ../../src/runtime/transitions.h \
+    ../../src/runtime/slideshow.h \
     ../../src/runtime/backupio.h \
     ../../src/runtime/backupcodec.h \
     ../../src/runtime/policystatus.h \

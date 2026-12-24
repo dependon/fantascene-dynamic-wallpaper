@@ -136,6 +136,8 @@ SOURCES += main.cpp \
     othertools/othersetdialog.cpp \
     othertools/backuppanel.cpp \
     othertools/playbackpolicypanel.cpp \
+    othertools/rendereffectspanel.cpp \
+    othertools/slideshowpanel.cpp \
     othertools/systemmonitor.cpp \
     othertools/timedisplaywidget.cpp \
     wallpaper.cpp \
@@ -201,6 +203,8 @@ HEADERS += \
     othertools/othersetdialog.h \
     othertools/backuppanel.h \
     othertools/playbackpolicypanel.h \
+    othertools/rendereffectspanel.h \
+    othertools/slideshowpanel.h \
     othertools/systemmonitor.h \
     othertools/timedisplaywidget.h \
     wallpaper.h \

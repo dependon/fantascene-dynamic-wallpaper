@@ -30,6 +30,8 @@ class MoreSetting;
 
 class PlaybackPolicyPanel;
 class BackupPanel;
+class RenderEffectsPanel;
+class SlideshowPanel;
 
 class MoreSetting : public QWidget
 {
@@ -79,6 +81,8 @@ private:
     bool m_embedded{false};
     PlaybackPolicyPanel *m_policyPanel{nullptr};
     BackupPanel *m_backupPanel{nullptr};
+    RenderEffectsPanel *m_renderPanel{nullptr};
+    SlideshowPanel *m_slideshowPanel{nullptr};
 };
 
 #endif // MORESETTING_H

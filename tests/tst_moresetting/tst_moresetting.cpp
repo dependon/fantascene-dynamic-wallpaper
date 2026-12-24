@@ -25,7 +25,10 @@
 #include "moresetting.h"
 #include "othertools/backuppanel.h"
 #include "othertools/playbackpolicypanel.h"
+#include "othertools/rendereffectspanel.h"
+#include "othertools/slideshowpanel.h"
 #include "runtime/backupcodec.h"
+#include "runtime/slideshow.h"
 #include "runtime/presencestatus.h"
 
 #include <QDateTime>
@@ -70,6 +73,8 @@ private Q_SLOTS:
     void playbackPolicyWritesAndReloads();
     void playbackPolicyPillsFollowPresence();
     void backupCardPresentAndReloadsPolicy();
+    void renderEffectsPanelDefaultsAndPersistence();
+    void slideshowPanelDefaultsAndPersistence();
 };
 
 void TstMoreSetting::init()
@@ -603,6 +608,193 @@ void TstMoreSetting::backupCardPresentAndReloadsPolicy()
     QCOMPARE(backup->currentPage(), BackupPanel::Page::Done);
     QCOMPARE(applied.count(), 1);
     QVERIFY(fs->isChecked());
+}
+
+void TstMoreSetting::renderEffectsPanelDefaultsAndPersistence()
+{
+    MoreSetting dlg(nullptr, true);
+    RenderEffectsPanel *panel = dlg.findChild<RenderEffectsPanel *>("renderEffectsPanel");
+    QVERIFY(panel);
+    QSlider *bright = child<QSlider>(*panel, "renderBrightnessSlider");
+    QSlider *contrast = child<QSlider>(*panel, "renderContrastSlider");
+    QSlider *saturation = child<QSlider>(*panel, "renderSaturationSlider");
+    QSlider *gamma = child<QSlider>(*panel, "renderGammaSlider");
+    QSlider *sharpen = child<QSlider>(*panel, "renderSharpenSlider");
+    QSlider *blur = child<QSlider>(*panel, "renderBlurSlider");
+    QSlider *dim = child<QSlider>(*panel, "renderDimSlider");
+    QVERIFY(bright && contrast && saturation && gamma && sharpen && blur && dim);
+    QCOMPARE(bright->minimum(), -100);
+    QCOMPARE(bright->maximum(), 100);
+    QCOMPARE(sharpen->minimum(), 0);
+    QCOMPARE(sharpen->maximum(), 100);
+    QCOMPARE(bright->value(), 0);
+    QCOMPARE(dim->value(), 0);
+    QComboBox *fill = child<QComboBox>(*panel, "renderFillCombo");
+    QVERIFY(fill);
+    QCOMPARE(fill->count(), 4);
+    QCOMPARE(fill->currentData().toInt(), 1);
+    QVERIFY(child<QWidget>(*panel, "renderPreview"));
+    QLabel *brightValue = child<QLabel>(*panel, "renderBrightnessValue");
+    QLabel *contrastValue = child<QLabel>(*panel, "renderContrastValue");
+    QVERIFY(brightValue && contrastValue);
+    QCOMPARE(brightValue->text(), QStringLiteral("0"));
+
+    QSignalSpy changed(panel, &RenderEffectsPanel::settingsChanged);
+    QSignalSpy appSpy(dApp, &Application::renderEffectsChanged);
+
+    bright->setValue(40);
+    contrast->setValue(-20);
+    saturation->setValue(30);
+    gamma->setValue(10);
+    sharpen->setValue(20);
+    blur->setValue(15);
+    dim->setValue(25);
+    QCOMPARE(brightValue->text(), QStringLiteral("+40"));
+    QCOMPARE(contrastValue->text(), QStringLiteral("-20"));
+    // 防抖窗口内尚未落盘
+    QCOMPARE(changed.count(), 0);
+    QCOMPARE(appSpy.count(), 0);
+
+    panel->flushPendingSave();
+    QCOMPARE(changed.count(), 1);
+    QCOMPARE(appSpy.count(), 1);
+    IniManager *ini = IniManager::instance();
+    QCOMPARE(ini->value("Effects/Brightness").toInt(), 40);
+    QCOMPARE(ini->value("Effects/Contrast").toInt(), -20);
+    QCOMPARE(ini->value("Effects/Saturation").toInt(), 30);
+    QCOMPARE(ini->value("Effects/Gamma").toInt(), 10);
+    QCOMPARE(ini->value("Effects/Sharpen").toInt(), 20);
+    QCOMPARE(ini->value("Effects/Blur").toInt(), 15);
+    QCOMPARE(ini->value("Effects/Dim").toInt(), 25);
+
+    // 填充方式切换立即落盘并广播
+    fill->setCurrentIndex(fill->findData(0));
+    QCOMPARE(ini->value("Render/FillMode").toInt(), 0);
+    QCOMPARE(changed.count(), 2);
+    QCOMPARE(appSpy.count(), 2);
+
+    // 再次打开高级设置时回填
+    MoreSetting dlg2(nullptr, true);
+    RenderEffectsPanel *panel2 = dlg2.findChild<RenderEffectsPanel *>("renderEffectsPanel");
+    QVERIFY(panel2);
+    QCOMPARE(child<QSlider>(*panel2, "renderBrightnessSlider")->value(), 40);
+    QCOMPARE(child<QSlider>(*panel2, "renderContrastSlider")->value(), -20);
+    QCOMPARE(child<QSlider>(*panel2, "renderSaturationSlider")->value(), 30);
+    QCOMPARE(child<QSlider>(*panel2, "renderGammaSlider")->value(), 10);
+    QCOMPARE(child<QSlider>(*panel2, "renderSharpenSlider")->value(), 20);
+    QCOMPARE(child<QSlider>(*panel2, "renderBlurSlider")->value(), 15);
+    QCOMPARE(child<QSlider>(*panel2, "renderDimSlider")->value(), 25);
+    QCOMPARE(child<QComboBox>(*panel2, "renderFillCombo")->currentData().toInt(), 0);
+
+    // 恢复默认：效果清零、填充回到「填充（裁切）」
+    QSignalSpy appSpy2(dApp, &Application::renderEffectsChanged);
+    QPushButton *reset = child<QPushButton>(*panel2, "renderResetBtn");
+    QVERIFY(reset);
+    reset->click();
+    for (const char *key : {"Effects/Brightness", "Effects/Contrast", "Effects/Saturation",
+                            "Effects/Gamma", "Effects/Sharpen", "Effects/Blur", "Effects/Dim"})
+        QCOMPARE(ini->value(QString::fromLatin1(key)).toInt(), 0);
+    QCOMPARE(ini->value("Render/FillMode").toInt(), 1);
+    QCOMPARE(child<QSlider>(*panel2, "renderDimSlider")->value(), 0);
+    QCOMPARE(child<QComboBox>(*panel2, "renderFillCombo")->currentData().toInt(), 1);
+    QCOMPARE(appSpy2.count(), 1);
+}
+
+void TstMoreSetting::slideshowPanelDefaultsAndPersistence()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    for (const QString &name : {QStringLiteral("b.png"), QStringLiteral("a.jpg"),
+                                QStringLiteral("note.txt")}) {
+        QFile f(dir.filePath(name));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("x");
+        f.close();
+    }
+
+    MoreSetting dlg(nullptr, true);
+    SlideshowPanel *panel = dlg.findChild<SlideshowPanel *>("slideshowPanel");
+    QVERIFY(panel);
+    QCheckBox *enabled = child<QCheckBox>(*panel, "slideshowEnabledCheck");
+    QLineEdit *folder = child<QLineEdit>(*panel, "slideshowFolderEdit");
+    QPushButton *folderBtn = child<QPushButton>(*panel, "slideshowFolderBtn");
+    QSpinBox *interval = child<QSpinBox>(*panel, "slideshowIntervalSpin");
+    QComboBox *order = child<QComboBox>(*panel, "slideshowOrderCombo");
+    QComboBox *transition = child<QComboBox>(*panel, "slideshowTransitionCombo");
+    QSpinBox *duration = child<QSpinBox>(*panel, "slideshowDurationSpin");
+    QLabel *info = child<QLabel>(*panel, "slideshowInfoLabel");
+    QVERIFY(enabled && folder && folderBtn && interval && order && transition && duration && info);
+
+    QVERIFY(!enabled->isChecked());
+    QCOMPARE(interval->value(), 60);
+    QCOMPARE(interval->minimum(), 5);
+    QCOMPARE(interval->maximum(), 3600);
+    QCOMPARE(order->currentData().toInt(), 0);
+    QCOMPARE(transition->count(), 3);
+    QCOMPARE(transition->currentData().toInt(), 1);
+    QCOMPARE(duration->value(), 300);
+    QCOMPARE(duration->minimum(), 100);
+    QCOMPARE(duration->maximum(), 2000);
+    QVERIFY(!folder->isEnabled());
+    QVERIFY(!folderBtn->isEnabled());
+    QVERIFY(!interval->isEnabled());
+    QVERIFY(!order->isEnabled());
+    QVERIFY(info->text().contains(QStringLiteral("轮播关闭")));
+
+    QSignalSpy changed(panel, &SlideshowPanel::settingsChanged);
+    QSignalSpy appSpy(dApp, &Application::slideshowChanged);
+    IniManager *ini = IniManager::instance();
+
+    enabled->setChecked(true);
+    QVERIFY(folder->isEnabled());
+    QVERIFY(folderBtn->isEnabled());
+    QVERIFY(interval->isEnabled());
+    QVERIFY(order->isEnabled());
+    QVERIFY(ini->value("Slideshow/Enabled").toBool());
+    QCOMPARE(changed.count(), 1);
+    QCOMPARE(appSpy.count(), 1);
+    QVERIFY(info->text().contains(QStringLiteral("尚未选择")));
+
+    folder->setText(dir.path());
+    QMetaObject::invokeMethod(folder, "editingFinished");
+    QCOMPARE(ini->value("Slideshow/Folder").toString(), dir.path());
+    QVERIFY2(info->text().contains(QStringLiteral("2 张图片")), qPrintable(info->text()));
+    QCOMPARE(changed.count(), 2);
+
+    interval->setValue(15);
+    order->setCurrentIndex(1);
+    transition->setCurrentIndex(transition->findData(2));
+    duration->setValue(900);
+    QCOMPARE(ini->value("Slideshow/IntervalSec").toInt(), 15);
+    QCOMPARE(ini->value("Slideshow/Order").toInt(), 1);
+    QCOMPARE(ini->value("Transition/Type").toInt(), 2);
+    QCOMPARE(ini->value("Transition/DurationMs").toInt(), 900);
+    QCOMPARE(changed.count(), 6);
+    QCOMPARE(appSpy.count(), 6);
+    QVERIFY2(info->text().contains(QStringLiteral("已开启")), qPrintable(info->text()));
+
+    // 再次打开高级设置应回填
+    MoreSetting dlg2(nullptr, true);
+    SlideshowPanel *panel2 = dlg2.findChild<SlideshowPanel *>("slideshowPanel");
+    QVERIFY(panel2);
+    QVERIFY(child<QCheckBox>(*panel2, "slideshowEnabledCheck")->isChecked());
+    QCOMPARE(child<QLineEdit>(*panel2, "slideshowFolderEdit")->text(), dir.path());
+    QVERIFY(child<QLineEdit>(*panel2, "slideshowFolderEdit")->isEnabled());
+    QCOMPARE(child<QSpinBox>(*panel2, "slideshowIntervalSpin")->value(), 15);
+    QCOMPARE(child<QComboBox>(*panel2, "slideshowOrderCombo")->currentData().toInt(), 1);
+    QCOMPARE(child<QComboBox>(*panel2, "slideshowTransitionCombo")->currentData().toInt(), 2);
+    QCOMPARE(child<QSpinBox>(*panel2, "slideshowDurationSpin")->value(), 900);
+    QVERIFY2(child<QLabel>(*panel2, "slideshowInfoLabel")->text().contains(QStringLiteral("已开启")),
+             qPrintable(child<QLabel>(*panel2, "slideshowInfoLabel")->text()));
+
+    // 关闭开关：控件置灰、配置落盘、文案回到已关闭
+    child<QCheckBox>(*panel2, "slideshowEnabledCheck")->setChecked(false);
+    QVERIFY(!ini->value("Slideshow/Enabled").toBool());
+    QVERIFY(!child<QLineEdit>(*panel2, "slideshowFolderEdit")->isEnabled());
+    QVERIFY(!child<QSpinBox>(*panel2, "slideshowIntervalSpin")->isEnabled());
+    QVERIFY(child<QComboBox>(*panel2, "slideshowTransitionCombo")->isEnabled());
+    QVERIFY2(child<QLabel>(*panel2, "slideshowInfoLabel")->text().contains(QStringLiteral("已关闭")),
+             qPrintable(child<QLabel>(*panel2, "slideshowInfoLabel")->text()));
 }
 
 int main(int argc, char **argv)
