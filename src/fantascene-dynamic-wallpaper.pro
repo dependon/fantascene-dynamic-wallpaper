@@ -160,7 +160,12 @@ SOURCES += main.cpp \
     utils/inpageui.cpp \
     utils/inpagefilepicker.cpp \
     utils/desktoputils.cpp \
-    utils/settingslogic.cpp
+    utils/settingslogic.cpp \
+    runtime/layoutgeometry.cpp \
+    runtime/playbackpolicy.cpp \
+    runtime/backupcodec.cpp \
+    runtime/presenceparse.cpp \
+    runtime/presenceservice.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -209,7 +214,12 @@ HEADERS += \
     utils/inpageui.h \
     utils/inpagefilepicker.h \
     utils/desktoputils.h \
-    utils/settingslogic.h
+    utils/settingslogic.h \
+    runtime/layoutgeometry.h \
+    runtime/playbackpolicy.h \
+    runtime/backupcodec.h \
+    runtime/presenceparse.h \
+    runtime/presenceservice.h
 
 RESOURCES += \
     qrc.qrc

@@ -20,4 +20,5 @@ SUBDIRS += \
     tst_settingsui \
     tst_layoutgeometry \
     tst_playbackpolicy \
-    tst_backupcodec
+    tst_backupcodec \
+    tst_presenceservice
