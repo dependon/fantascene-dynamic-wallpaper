@@ -1,3 +1,36 @@
+fantascene-dynamic-wallpaper (2.1.7-23) unstable; urgency=medium
+
+  * Phase 2 render enhancements:
+    - Render effects: shared RenderEffects (brightness/contrast/saturation/
+      gamma/sharpen/blur/dim) with LUT-based image pipeline (ImageEffects)
+      and equivalent mpv lavfi chain (eq/gblur/unsharp/drawbox + fps),
+      fallback to fps-only chain on rejection, hot reload via
+      renderEffectsChanged.
+    - Fill modes: Fit / Cover / Stretch / Tile geometry (FillGeometry);
+      mpv mapping to keepaspect/panscan.
+    - Image & animated wallpapers: WallpaperTypes classification (static
+      images, GIF/WebP/MNG via QMovie ImageWallpaperWidget, APNG via mpv,
+      web/video), APNG acTL detection, Wallpaper media routing.
+    - Slideshow: directory scanning, sequential/shuffle controller with
+      Slideshow/* settings and Wallpaper timer integration.
+    - Transitions: Crossfade / FadeBlack TransitionOverlay with
+      Transition/* settings for manual and slideshow switches.
+    - Settings UI: RenderEffectsPanel (live preview, debounced sliders,
+      reset) and SlideshowPanel (folder picker, interval, order,
+      transition) in advanced settings.
+    - Picker & local library: LocalWidget local media scan accepts images
+      and animations; InPageFileCard wallpaper/import presets include
+      image and video filter groups.
+    - Backup: Effects/*, Render/*, Transition/* and Slideshow/* added to
+      whitelist with clamping rules and Slideshow/Enabled boolean.
+  * Tests: 33 targets / 449 cases passing (new tst_rendereffects,
+    tst_imageeffects, tst_slideshow, tst_wallpapertypes, tst_imagewallpaper,
+    tst_filefilters; extended tst_moresetting and tst_backupcodec);
+    documentation updated (doc/代码架构说明.md,
+    doc/设置功能单元测试覆盖矩阵.md).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 08:21:07 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-22) unstable; urgency=medium
 
   * Phase 1 desktop awareness & layout:
