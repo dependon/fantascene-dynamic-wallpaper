@@ -2,6 +2,7 @@
 #include "ui_localwidget.h"
 #include "view.h"
 #include "../application.h"
+#include "runtime/wallpapertypes.h"
 #include "utils/customtitlebar.h"
 #include <QStandardPaths>
 #include <QDirIterator>
@@ -12,18 +13,6 @@
 #include <QPushButton>
 #include <QIcon>
 #include <QFileInfo>
-const QStringList filetypes {
-    "3g2", "3ga", "3gp", "3gp2", "3gpp", "amv", "asf", "asx", "avf", "avi", "bdm", "bdmv",\
-    "bik", "clpi", "cpi", "dat", "divx", "drc", "dv", "dvr-ms", "f4v", "flv", "gvi", "gxf", \
-    "hdmov", "hlv", "iso", "letv", "lrv", "m1v", "m2p", "m2t", "m2ts", "m2v", "m3u", "m3u8",\
-    "m4v", "mkv", "moov", "mov", "mov", "mp2", "mp2v", "mp4", "mp4v", "mpe", "mpeg", "mpeg1",\
-    "mpeg2", "mpeg4", "mpg", "mpl", "mpls", "mpv", "mpv2", "mqv", "mts", "mts", "mtv", "mxf", \
-    "mxg", "nsv", "nuv", "ogg", "ogm", "ogv", "ogx", "ps", "qt", "qtvr", "ram", "rec", "rm", \
-    "rm", "rmj", "rmm", "rms", "rmvb", "rmx", "rp", "rpl", "rv", "rvx", "thp", "tod", "tp",\
-    "trp", "ts", "tts", "txd", "vcd", "vdr", "vob", "vp8", "vro", "webm", "wm", "wmv", "wtv", "xesc", "xspf",\
-    "mp3", "ogg", "wav", "wma", "m4a", "aac", "ac3", "ape", "flac", "ra", "mka", "dts", "opus","html","htm"
-};
-
 LocalWidget::LocalWidget(QWidget *parent, bool embedded) :
     QWidget(parent),
     ui(new Ui::LocalWidget),
@@ -176,10 +165,8 @@ void LocalWidget::searchVideoFiles(const QString& path)
             // 如果是文件夹，则递归调用函数
             searchVideoFiles(fileInfo.absoluteFilePath());
         } else {
-            // 如果是文件，则检查文件是否为视频文件
-            QString extension = fileInfo.suffix().toLower();
-             if (filetypes.contains(extension)) {
-                // 这是一个视频文件，进行相应的操作
+            // 视频、动图与静态图片均纳入本地壁纸库
+            if (WallpaperTypes::isLocalLibraryFile(fileInfo.absoluteFilePath())) {
                 m_allPath << fileInfo.absoluteFilePath();
             }
         }

@@ -15,6 +15,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include "wallpapertypes.h"
+#include "runtime/slideshow.h"
 
 #include <QDir>
 #include <QFile>
@@ -136,6 +137,48 @@ WallpaperMediaKind classifyPath(const QString &path)
 bool isQtImageKind(WallpaperMediaKind kind)
 {
     return kind == WallpaperMediaKind::StaticImage || kind == WallpaperMediaKind::AnimatedImage;
+}
+
+bool isLocalLibraryFile(const QString &path)
+{
+    const QString suffix = QFileInfo(path).suffix().toLower();
+    if (suffix.isEmpty())
+        return false;
+
+    static const QStringList mediaSuffixes = {
+        QStringLiteral("3g2"), QStringLiteral("3ga"), QStringLiteral("3gp"), QStringLiteral("3gp2"),
+        QStringLiteral("3gpp"), QStringLiteral("amv"), QStringLiteral("asf"), QStringLiteral("asx"),
+        QStringLiteral("avf"), QStringLiteral("avi"), QStringLiteral("bdm"), QStringLiteral("bdmv"),
+        QStringLiteral("bik"), QStringLiteral("clpi"), QStringLiteral("cpi"), QStringLiteral("dat"),
+        QStringLiteral("divx"), QStringLiteral("drc"), QStringLiteral("dv"), QStringLiteral("dvr-ms"),
+        QStringLiteral("f4v"), QStringLiteral("flv"), QStringLiteral("gvi"), QStringLiteral("gxf"),
+        QStringLiteral("hdmov"), QStringLiteral("hlv"), QStringLiteral("iso"), QStringLiteral("letv"),
+        QStringLiteral("lrv"), QStringLiteral("m1v"), QStringLiteral("m2p"), QStringLiteral("m2t"),
+        QStringLiteral("m2ts"), QStringLiteral("m2v"), QStringLiteral("m3u"), QStringLiteral("m3u8"),
+        QStringLiteral("m4v"), QStringLiteral("mkv"), QStringLiteral("moov"), QStringLiteral("mov"),
+        QStringLiteral("mp2"), QStringLiteral("mp2v"), QStringLiteral("mp4"), QStringLiteral("mp4v"),
+        QStringLiteral("mpe"), QStringLiteral("mpeg"), QStringLiteral("mpeg1"), QStringLiteral("mpeg2"),
+        QStringLiteral("mpeg4"), QStringLiteral("mpg"), QStringLiteral("mpl"), QStringLiteral("mpls"),
+        QStringLiteral("mpv"), QStringLiteral("mpv2"), QStringLiteral("mqv"), QStringLiteral("mts"),
+        QStringLiteral("mtv"), QStringLiteral("mxf"), QStringLiteral("mxg"), QStringLiteral("nsv"),
+        QStringLiteral("nuv"), QStringLiteral("ogg"), QStringLiteral("ogm"), QStringLiteral("ogv"),
+        QStringLiteral("ogx"), QStringLiteral("ps"), QStringLiteral("qt"), QStringLiteral("qtvr"),
+        QStringLiteral("ram"), QStringLiteral("rec"), QStringLiteral("rm"), QStringLiteral("rmj"),
+        QStringLiteral("rmm"), QStringLiteral("rms"), QStringLiteral("rmvb"), QStringLiteral("rmx"),
+        QStringLiteral("rp"), QStringLiteral("rpl"), QStringLiteral("rv"), QStringLiteral("rvx"),
+        QStringLiteral("thp"), QStringLiteral("tod"), QStringLiteral("tp"), QStringLiteral("trp"),
+        QStringLiteral("ts"), QStringLiteral("tts"), QStringLiteral("txd"), QStringLiteral("vcd"),
+        QStringLiteral("vdr"), QStringLiteral("vob"), QStringLiteral("vp8"), QStringLiteral("vro"),
+        QStringLiteral("webm"), QStringLiteral("wm"), QStringLiteral("wmv"), QStringLiteral("wtv"),
+        QStringLiteral("xesc"), QStringLiteral("xspf"),
+        QStringLiteral("mp3"), QStringLiteral("wav"), QStringLiteral("wma"), QStringLiteral("m4a"),
+        QStringLiteral("aac"), QStringLiteral("ac3"), QStringLiteral("ape"), QStringLiteral("flac"),
+        QStringLiteral("ra"), QStringLiteral("mka"), QStringLiteral("dts"), QStringLiteral("opus"),
+        QStringLiteral("html"), QStringLiteral("htm")
+    };
+    if (mediaSuffixes.contains(suffix))
+        return true;
+    return Slideshow::supportedImageSuffixes().contains(suffix);
 }
 
 QString kindKey(WallpaperMediaKind kind)

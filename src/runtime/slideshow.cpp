@@ -31,8 +31,9 @@ QStringList supportedImageSuffixes()
     static const QStringList suffixes = {
         QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("png"),
         QStringLiteral("apng"), QStringLiteral("bmp"), QStringLiteral("webp"),
-        QStringLiteral("gif"), QStringLiteral("svg"), QStringLiteral("tif"),
-        QStringLiteral("tiff")
+        QStringLiteral("gif"), QStringLiteral("mng"), QStringLiteral("svg"),
+        QStringLiteral("tif"), QStringLiteral("tiff"), QStringLiteral("ico"),
+        QStringLiteral("icns")
     };
     return suffixes;
 }

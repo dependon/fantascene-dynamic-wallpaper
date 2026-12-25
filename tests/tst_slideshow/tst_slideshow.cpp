@@ -55,7 +55,9 @@ void TstSlideshow::supportedSuffixesAndFiles()
     const QStringList suffixes = supportedImageSuffixes();
     const QStringList required = {QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("png"),
                                   QStringLiteral("apng"), QStringLiteral("bmp"), QStringLiteral("webp"),
-                                  QStringLiteral("gif"), QStringLiteral("svg")};
+                                  QStringLiteral("gif"), QStringLiteral("mng"),
+                                  QStringLiteral("svg"), QStringLiteral("ico"),
+                                  QStringLiteral("icns")};
     for (const QString &s : required)
         QVERIFY2(suffixes.contains(s), qPrintable(s));
 

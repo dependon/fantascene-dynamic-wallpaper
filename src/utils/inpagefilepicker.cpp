@@ -19,6 +19,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include "inpagefilepicker.h"
+#include "runtime/slideshow.h"
 
 #include <QComboBox>
 #include <QCoreApplication>
@@ -160,6 +161,22 @@ public:
     }
 };
 
+static QStringList videoFilterPatterns()
+{
+    return QStringList() << QStringLiteral("*.mp4") << QStringLiteral("*.mkv")
+                         << QStringLiteral("*.avi") << QStringLiteral("*.mov")
+                         << QStringLiteral("*.webm");
+}
+
+static QStringList imageFilterPatterns()
+{
+    QStringList patterns;
+    const QStringList suffixes = Slideshow::supportedImageSuffixes();
+    for (const QString &suffix : suffixes)
+        patterns << QStringLiteral("*.") + suffix;
+    return patterns;
+}
+
 QString InPageFileCard::presetTitle(InPageUi::FileRequest::Preset preset)
 {
     switch (preset) {
@@ -187,19 +204,23 @@ QList<InPageUi::FileRequest::FilterGroup> InPageFileCard::presetFilters(InPageUi
     const InPageUi::FileRequest::FilterGroup allFiles(pickerTr("All files"), QStringList() << QStringLiteral("*"));
     switch (preset) {
     case InPageUi::FileRequest::Preset::WallpaperVideo:
-    case InPageUi::FileRequest::Preset::ImportVideos:
+    case InPageUi::FileRequest::Preset::ImportVideos: {
+        // 壁纸选择与本地导入同时支持视频与图片/动图；默认分组展示全部壁纸文件，
+        // 需要缩小范围时可在下拉框切到「视频」或「图片」。
+        QStringList combined = videoFilterPatterns();
+        combined += imageFilterPatterns();
+        groups.append(InPageUi::FileRequest::FilterGroup(pickerTr("Wallpapers"), combined));
+        groups.append(InPageUi::FileRequest::FilterGroup(pickerTr("Videos"), videoFilterPatterns()));
+        groups.append(InPageUi::FileRequest::FilterGroup(pickerTr("Images"), imageFilterPatterns()));
+        groups.append(allFiles);
+        break;
+    }
     case InPageUi::FileRequest::Preset::UploadVideo:
-        groups.append(InPageUi::FileRequest::FilterGroup(
-            pickerTr("Videos"),
-            QStringList() << QStringLiteral("*.mp4") << QStringLiteral("*.mkv") << QStringLiteral("*.avi")
-                          << QStringLiteral("*.mov") << QStringLiteral("*.webm")));
+        groups.append(InPageUi::FileRequest::FilterGroup(pickerTr("Videos"), videoFilterPatterns()));
         groups.append(allFiles);
         break;
     case InPageUi::FileRequest::Preset::ThumbnailImage:
-        groups.append(InPageUi::FileRequest::FilterGroup(
-            pickerTr("Images"),
-            QStringList() << QStringLiteral("*.png") << QStringLiteral("*.jpg") << QStringLiteral("*.jpeg")
-                          << QStringLiteral("*.bmp") << QStringLiteral("*.webp") << QStringLiteral("*.gif")));
+        groups.append(InPageUi::FileRequest::FilterGroup(pickerTr("Images"), imageFilterPatterns()));
         groups.append(allFiles);
         break;
     case InPageUi::FileRequest::Preset::ApplicationFile:

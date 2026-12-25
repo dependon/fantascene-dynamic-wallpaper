@@ -28,7 +28,9 @@ const QStringList &displayPrefixes()
     static const QStringList p = {
         QStringLiteral("TimeDisplay/"), QStringLiteral("CpuDisplay/"),
         QStringLiteral("MemoryDisplay/"), QStringLiteral("NetworkDisplay/"),
-        QStringLiteral("MonitorStyle/"), QStringLiteral("Layout/")
+        QStringLiteral("MonitorStyle/"), QStringLiteral("Layout/"),
+        QStringLiteral("Effects/"), QStringLiteral("Render/"),
+        QStringLiteral("Transition/")
     };
     return p;
 }
@@ -46,7 +48,8 @@ const QStringList &generalPrefixes()
     static const QStringList p = {
         QStringLiteral("MoreSetting/"), QStringLiteral("Theme/"),
         QStringLiteral("WallPaper/"), QStringLiteral("Wallpaper/"),
-        QStringLiteral("Media/"), QStringLiteral("Download/"), QStringLiteral("App/")
+        QStringLiteral("Media/"), QStringLiteral("Download/"), QStringLiteral("App/"),
+        QStringLiteral("Slideshow/")
     };
     return p;
 }
@@ -178,12 +181,14 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
         QStringLiteral("Session/PauseOnSleep"),
         QStringLiteral("Session/ResumeFadeIn"),
         QStringLiteral("Layout/SnapToGrid"),
-        QStringLiteral("MonitorStyle/CardEnabled")
+        QStringLiteral("MonitorStyle/CardEnabled"),
+        QStringLiteral("Slideshow/Enabled")
     };
     if (boolKeys.contains(key)) {
         const bool fallback = key != QLatin1String("Playback/AutoPauseAppsOnly")
                 && key != QLatin1String("Power/LowBatteryPause")
-                && key != QLatin1String("Power/PauseOnBattery");
+                && key != QLatin1String("Power/PauseOnBattery")
+                && key != QLatin1String("Slideshow/Enabled");
         const QString lv = value.trimmed().toLower();
         const bool v = parseBoolStrict(value, fallback, clamped);
         return v ? QStringLiteral("true") : QStringLiteral("false");
@@ -206,7 +211,19 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
         { "Playback/ResumeWatchdogMs", 200, 30000, 3000 },
         { "Power/LowBatteryThreshold", 5, 50, 15 },
         { "Layout/Version", 1, 2, 2 },
-        { "Layout/SafeMargin", 0, 200, 24 }
+        { "Layout/SafeMargin", 0, 200, 24 },
+        { "Effects/Brightness", -100, 100, 0 },
+        { "Effects/Contrast", -100, 100, 0 },
+        { "Effects/Saturation", -100, 100, 0 },
+        { "Effects/Gamma", -100, 100, 0 },
+        { "Effects/Sharpen", 0, 100, 0 },
+        { "Effects/Blur", 0, 100, 0 },
+        { "Effects/Dim", 0, 100, 0 },
+        { "Render/FillMode", 0, 3, 1 },
+        { "Transition/Type", 0, 2, 1 },
+        { "Transition/DurationMs", 100, 2000, 300 },
+        { "Slideshow/IntervalSec", 5, 3600, 60 },
+        { "Slideshow/Order", 0, 1, 0 }
     };
     for (const IntRule &rule : intRules) {
         if (key == QLatin1String(rule.key)) {

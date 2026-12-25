@@ -99,6 +99,20 @@ private slots:
         QCOMPARE(groupForKey("Power/BatteryFpsLimit"), int(GroupPlayback));
         QCOMPARE(groupForKey("Movie/localPath"), int(GroupPaths));
         QCOMPARE(groupForKey("Nope"), 0);
+
+        // 阶段二：画面效果 / 填充模式 / 转场归显示组，图片轮播归通用组
+        QVERIFY(isWhitelistedKey("Effects/Brightness", GroupDisplay));
+        QVERIFY(isWhitelistedKey("Render/FillMode", GroupDisplay));
+        QVERIFY(isWhitelistedKey("Transition/Type", GroupDisplay));
+        QVERIFY(isWhitelistedKey("Transition/DurationMs", GroupDisplay));
+        QVERIFY(!isWhitelistedKey("Effects/Brightness", GroupGeneral));
+        QVERIFY(isWhitelistedKey("Slideshow/Enabled", GroupGeneral));
+        QVERIFY(isWhitelistedKey("Slideshow/Folder", GroupGeneral));
+        QVERIFY(isWhitelistedKey("Slideshow/IntervalSec", GroupGeneral));
+        QVERIFY(isWhitelistedKey("Slideshow/Order", GroupGeneral));
+        QVERIFY(!isWhitelistedKey("Slideshow/Enabled", GroupDisplay));
+        QCOMPARE(groupForKey("Effects/Dim"), int(GroupDisplay));
+        QCOMPARE(groupForKey("Slideshow/Order"), int(GroupGeneral));
     }
 
     void exportFiltersSensitiveAndUnknown()
@@ -377,6 +391,146 @@ private slots:
         QCOMPARE(sanitizeValue("WallPaper/theme", " dark ", &clamped), QStringLiteral(" dark "));
         QVERIFY(!clamped);
         QCOMPARE(sanitizeValue("TimeDisplay/TimeFormat", "HH:mm", &clamped), QStringLiteral("HH:mm"));
+    }
+
+    void sanitizeStageTwoRenderAndSlideshowKeys()
+    {
+        bool clamped = false;
+
+        // 布尔：Slideshow/Enabled 非法值回退 false 并标记修正
+        QCOMPARE(sanitizeValue("Slideshow/Enabled", "yes", &clamped), QStringLiteral("true"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Slideshow/Enabled", "off", &clamped), QStringLiteral("false"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Slideshow/Enabled", "maybe", &clamped), QStringLiteral("false"));
+        QVERIFY(clamped);
+
+        // 画面效果范围：四个色调通道 -100..100，其余 0..100
+        QCOMPARE(sanitizeValue("Effects/Brightness", "150", &clamped), QStringLiteral("100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Brightness", "-150", &clamped), QStringLiteral("-100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Brightness", "-40", &clamped), QStringLiteral("-40"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Effects/Brightness", "abc", &clamped), QStringLiteral("0"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Contrast", "101", &clamped), QStringLiteral("100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Saturation", "-101", &clamped), QStringLiteral("-100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Gamma", "25", &clamped), QStringLiteral("25"));
+        QVERIFY(!clamped);
+
+        QCOMPARE(sanitizeValue("Effects/Sharpen", "120", &clamped), QStringLiteral("100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Blur", "-1", &clamped), QStringLiteral("0"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Effects/Dim", "35", &clamped), QStringLiteral("35"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Effects/Dim", "999", &clamped), QStringLiteral("100"));
+        QVERIFY(clamped);
+
+        // 填充模式 0..3
+        QCOMPARE(sanitizeValue("Render/FillMode", "0", &clamped), QStringLiteral("0"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Render/FillMode", "3", &clamped), QStringLiteral("3"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Render/FillMode", "9", &clamped), QStringLiteral("3"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Render/FillMode", "bad", &clamped), QStringLiteral("1"));
+        QVERIFY(clamped);
+
+        // 转场类型 0..2、时长 100..2000
+        QCOMPARE(sanitizeValue("Transition/Type", "2", &clamped), QStringLiteral("2"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Transition/Type", "5", &clamped), QStringLiteral("2"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Transition/Type", "x", &clamped), QStringLiteral("1"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Transition/DurationMs", "40", &clamped), QStringLiteral("100"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Transition/DurationMs", "9999", &clamped), QStringLiteral("2000"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Transition/DurationMs", "450", &clamped), QStringLiteral("450"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Transition/DurationMs", "nan", &clamped), QStringLiteral("300"));
+        QVERIFY(clamped);
+
+        // 轮播：间隔 5..3600、顺序 0/1
+        QCOMPARE(sanitizeValue("Slideshow/IntervalSec", "1", &clamped), QStringLiteral("5"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Slideshow/IntervalSec", "99999", &clamped), QStringLiteral("3600"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Slideshow/IntervalSec", "15", &clamped), QStringLiteral("15"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Slideshow/IntervalSec", "x", &clamped), QStringLiteral("60"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Slideshow/Order", "1", &clamped), QStringLiteral("1"));
+        QVERIFY(!clamped);
+        QCOMPARE(sanitizeValue("Slideshow/Order", "8", &clamped), QStringLiteral("1"));
+        QVERIFY(clamped);
+        QCOMPARE(sanitizeValue("Slideshow/Order", "x", &clamped), QStringLiteral("0"));
+        QVERIFY(clamped);
+    }
+
+    void stageTwoSettingsExportImport()
+    {
+        QMap<QString, QString> all;
+        all.insert("Effects/Brightness", "40");
+        all.insert("Effects/Contrast", "-20");
+        all.insert("Effects/Saturation", "25");
+        all.insert("Effects/Gamma", "10");
+        all.insert("Effects/Sharpen", "30");
+        all.insert("Effects/Blur", "15");
+        all.insert("Effects/Dim", "35");
+        all.insert("Render/FillMode", "2");
+        all.insert("Transition/Type", "2");
+        all.insert("Transition/DurationMs", "600");
+        all.insert("Slideshow/Enabled", "true");
+        all.insert("Slideshow/Folder", "/home/user/Pictures/wallpapers");
+        all.insert("Slideshow/IntervalSec", "15");
+        all.insert("Slideshow/Order", "1");
+        all.insert("Online/Password", "secret");
+
+        const QByteArray bytes = buildBackup(all, GroupDisplay | GroupGeneral,
+                                             "2026-12-25T08:00:00+08:00", "2.1.7-23");
+        const ParsedBackup parsed = parseBackup(bytes);
+        QVERIFY2(parsed.ok, qPrintable(parseErrorText(parsed.error)));
+        QCOMPARE(parsed.settings.value("Effects/Brightness"), QStringLiteral("40"));
+        QCOMPARE(parsed.settings.value("Render/FillMode"), QStringLiteral("2"));
+        QCOMPARE(parsed.settings.value("Transition/Type"), QStringLiteral("2"));
+        QCOMPARE(parsed.settings.value("Transition/DurationMs"), QStringLiteral("600"));
+        QCOMPARE(parsed.settings.value("Slideshow/Enabled"), QStringLiteral("true"));
+        QCOMPARE(parsed.settings.value("Slideshow/Folder"), QStringLiteral("/home/user/Pictures/wallpapers"));
+        QCOMPARE(parsed.settings.value("Slideshow/IntervalSec"), QStringLiteral("15"));
+        QCOMPARE(parsed.settings.value("Slideshow/Order"), QStringLiteral("1"));
+        QVERIFY(!parsed.settings.contains("Online/Password"));
+
+        // 越界导入值按各键规则钳制
+        QMap<QString, QString> incoming;
+        incoming.insert("Effects/Brightness", "999");
+        incoming.insert("Effects/Dim", "-20");
+        incoming.insert("Render/FillMode", "7");
+        incoming.insert("Transition/DurationMs", "10");
+        incoming.insert("Slideshow/IntervalSec", "99999");
+        incoming.insert("Slideshow/Enabled", "bogus");
+        const ApplyResult res = applyIncoming(QMap<QString, QString>(), incoming,
+                                              GroupAll, false);
+        QCOMPARE(res.settings.value("Effects/Brightness"), QStringLiteral("100"));
+        QCOMPARE(res.settings.value("Effects/Dim"), QStringLiteral("0"));
+        QCOMPARE(res.settings.value("Render/FillMode"), QStringLiteral("3"));
+        QCOMPARE(res.settings.value("Transition/DurationMs"), QStringLiteral("100"));
+        QCOMPARE(res.settings.value("Slideshow/IntervalSec"), QStringLiteral("3600"));
+        QCOMPARE(res.settings.value("Slideshow/Enabled"), QStringLiteral("false"));
+
+        // 只勾选通用组时不导入显示类效果键
+        QMap<QString, QString> generalOnly;
+        generalOnly.insert("Effects/Brightness", "20");
+        generalOnly.insert("Slideshow/Order", "1");
+        const ApplyResult res2 = applyIncoming(QMap<QString, QString>(), generalOnly,
+                                               GroupGeneral, false);
+        QVERIFY(!res2.settings.contains("Effects/Brightness"));
+        QCOMPARE(res2.settings.value("Slideshow/Order"), QStringLiteral("1"));
     }
 
     void applyMergeOnlyTouchesIncomingKeys()

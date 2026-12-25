@@ -44,6 +44,12 @@ WallpaperMediaKind classifyPath(const QString &path);
 /** 静态图片与 GIF/WebP 等 Qt 图片控件可渲染的类型。 */
 bool isQtImageKind(WallpaperMediaKind kind);
 
+/**
+ * 本地壁纸库收录判定：常见视频/音频/网页后缀，或受支持的图片/动图后缀。
+ * 仅按扩展名判断，不检查文件是否存在。
+ */
+bool isLocalLibraryFile(const QString &path);
+
 QString kindKey(WallpaperMediaKind kind);
 
 } // namespace WallpaperTypes

@@ -58,6 +58,7 @@ private Q_SLOTS:
     void classifyDirectories();
     void apngChunkDetection();
     void kindHelpers();
+    void localLibraryFileDetection();
 };
 
 void TstWallpaperTypes::classifyExistingFiles()
@@ -179,6 +180,46 @@ void TstWallpaperTypes::kindHelpers()
     QCOMPARE(kindKey(WallpaperMediaKind::Apng), QStringLiteral("apng"));
     QCOMPARE(kindKey(WallpaperMediaKind::Web), QStringLiteral("web"));
     QCOMPARE(kindKey(WallpaperMediaKind::Unknown), QStringLiteral("unknown"));
+}
+
+void TstWallpaperTypes::localLibraryFileDetection()
+{
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+
+    // 视频、音频、网页仍被本地壁纸库收录
+    const QStringList media = {
+        "movie.mp4", "clip.MKV", "stream.webm", "index.html", "page.HTM",
+        "sound.mp3", "music.flac", "legacy.wmv", "old.rmvb"
+    };
+    for (const QString &name : media) {
+        const QString path = tmp.filePath(name);
+        QVERIFY2(isLocalLibraryFile(path), qPrintable(name));
+        // 判定只看扩展名，不要求文件存在
+        QVERIFY2(isLocalLibraryFile(path), qPrintable(name));
+    }
+
+    // 图片与动图纳入本地壁纸库（不区分大小写）
+    const QStringList images = {
+        "a.jpg", "b.JPEG", "c.png", "d.apng", "e.bmp", "f.webp",
+        "g.gif", "h.mng", "i.svg", "j.tif", "k.tiff", "l.ico", "m.icns"
+    };
+    for (const QString &name : images) {
+        const QString path = tmp.filePath(name);
+        QVERIFY2(isLocalLibraryFile(path), qPrintable(name));
+    }
+
+    // 非媒体文件不收录
+    const QStringList others = {
+        "notes.txt", "readme.md", "archive.zip", "app.deb", "noext",
+        "config.ini", "font.ttf", "image.png.bak", "picture"
+    };
+    for (const QString &name : others) {
+        const QString path = tmp.filePath(name);
+        QVERIFY2(!isLocalLibraryFile(path), qPrintable(name));
+    }
+    QVERIFY(!isLocalLibraryFile(QString()));
+    QVERIFY(!isLocalLibraryFile(tmp.path()));
 }
 
 QTEST_GUILESS_MAIN(TstWallpaperTypes)
