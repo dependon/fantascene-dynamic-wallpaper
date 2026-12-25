@@ -1185,6 +1185,19 @@
          </layout>
         </widget>
        </item>
+       <item>
+        <spacer name="leftColumnSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
       </layout>
      </item>
      <item>
@@ -1666,19 +1679,6 @@
              <string notr="true">hint</string>
             </property>
            </widget>
-          </item>
-          <item>
-           <spacer name="netBottomSpacer">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>10</height>
-             </size>
-            </property>
-           </spacer>
           </item>
          </layout>
         </widget>
@@ -2252,6 +2252,19 @@
           </item>
          </layout>
         </widget>
+       </item>
+       <item>
+        <spacer name="rightColumnSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
        </item>
       </layout>
      </item>

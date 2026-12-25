@@ -1,3 +1,18 @@
+fantascene-dynamic-wallpaper (2.1.7-28) unstable; urgency=medium
+
+  * Optimize spacing and adaptive layout of embedded OtherSetDialog page
+    ("其他显示控件"):
+    - Remove the in-card netBottomSpacer that stretched the network card
+      and pushed its hint line to the bottom edge.
+    - Add vertical expanding spacers at the end of both columns so all
+      four cards (time / CPU / network / memory) keep natural height and
+      align at the top instead of distributing extra row gaps.
+    - Verified via compiled GUI test on 114 Xvfb :98 (screenshot before
+      and after, app closed cleanly), full unit tests (34 targets / 457
+      cases) and package install.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 21:53:11 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-27) unstable; urgency=medium
 
   * Optimize spacing and adaptive layout of embedded MoreSetting page:
