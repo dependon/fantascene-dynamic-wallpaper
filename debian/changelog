@@ -1,3 +1,18 @@
+fantascene-dynamic-wallpaper (2.1.7-26) unstable; urgency=medium
+
+  * Fix SIGSEGV when opening the online wallpaper hub ("星火仓库"):
+    OnlineClient called m_viewDowload->setSizePolicy() before the view
+    was constructed (embedded mode), crashing on first click; move the
+    call after "m_viewDowload = new view(this)".
+  * Add doc/构建测试与发布流程.md defining the mandatory Agent workflow:
+    compiled GUI test on the real X11 desktop (and close the app after
+    testing) -> full unit tests -> package build & dpkg verification.
+  * Verified on 114 Xvfb :98: home, advanced settings (legacy combo
+    removed, window expanded to 1840x1008), online hub (8 columns),
+    three title bar buttons, and clean shutdown.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 20:41:24 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-25) unstable; urgency=medium
 
   * Phase 3 UI cleanup and space redesign:

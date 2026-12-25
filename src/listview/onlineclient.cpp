@@ -92,7 +92,6 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
         // 网格列随窗口宽度自动扩展，右侧详情栏保持 300 px
         if (QHBoxLayout *body = qobject_cast<QHBoxLayout *>(ui->bodyLayout))
             body->setStretch(0, 1);
-        m_viewDowload->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
         // 嵌入右侧显示区：设置面板改为页内浮层，不再使用 Qt::Popup 独立弹窗
         if (QVBoxLayout *rootLayout = qobject_cast<QVBoxLayout *>(layout())) {
             rootLayout->removeWidget(ui->hubSettings);
@@ -127,6 +126,8 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
     m_viewDowload = new view(this);
     m_viewDowload->m_delegate->setCardSize(136, 162);
     ui->verticalLayout->addWidget(m_viewDowload);
+    if (m_embedded)
+        m_viewDowload->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     // 下载工具选项使用 itemData 做逻辑判断，不依赖界面文本
     ui->com_tool->setItemData(0, QStringLiteral("builtin"));
