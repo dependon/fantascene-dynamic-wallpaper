@@ -23,6 +23,9 @@
 #include <QGuiApplication>
 #include <QScreen>
 #include <QFrame>
+#include <QFile>
+#include <QStyle>
+#include <QStyleOptionFrame>
 
 #include "application.h"
 #include "inimanager.h"
@@ -78,6 +81,7 @@ private Q_SLOTS:
     void closeAndRejectBehavior();
     void layoutSummariesAndAdvancedToggle();
     void layoutEditorEntryCommitAndCancel();
+    void compactNumericFieldsFitDigits();
 };
 
 void TstOtherSetDialog::init()
@@ -722,6 +726,44 @@ void TstOtherSetDialog::layoutEditorEntryCommitAndCancel()
     QCOMPARE(IniManager::instance()->value("TimeDisplay/Anchor").toString(), QStringLiteral("tl"));
     QCOMPARE(layoutSpy.count(), 1);
     QVERIFY(timeSummary->text().startsWith(QStringLiteral("左上 · 距左")));
+}
+
+
+void TstOtherSetDialog::compactNumericFieldsFitDigits()
+{
+    // 复现真实主题样式（全局 QLineEdit padding 较大，紧凑框需 role="compact" 收紧）
+    QFile qss(QStringLiteral(OTHERSET_QSS_PATH));
+    QVERIFY2(qss.open(QIODevice::ReadOnly), qPrintable(qss.errorString()));
+    const QString oldSheet = qApp->styleSheet();
+    qApp->setStyleSheet(QString::fromUtf8(qss.readAll()));
+
+    OtherSetDialog dlg(nullptr, true);
+    const QStringList names = {
+        QStringLiteral("x"), QStringLiteral("y"), QStringLiteral("fontSizeEdit"),
+        QStringLiteral("x_cpu"), QStringLiteral("y_cpu"),
+        QStringLiteral("width_cpu"), QStringLiteral("height_cpu"),
+        QStringLiteral("x_network"), QStringLiteral("y_network"),
+        QStringLiteral("width_network"), QStringLiteral("height_network"),
+        QStringLiteral("x_memory"), QStringLiteral("y_memory"),
+        QStringLiteral("width_memory"), QStringLiteral("height_memory")
+    };
+    for (const QString &name : names) {
+        QLineEdit *edit = child<QLineEdit>(dlg, name.toUtf8().constData());
+        QVERIFY2(edit != nullptr, qPrintable(name));
+        QCOMPARE(edit->property("role").toString(), QStringLiteral("compact"));
+        QVERIFY2(edit->width() >= 68, qPrintable(name));
+        QVERIFY2(edit->height() <= 36, qPrintable(name));
+
+        // 4~5 位数字（如 1920、-1000）在真实文本区内应完整可见
+        QStyleOptionFrame opt;
+        opt.initFrom(edit);
+        const int textWidth = edit->style()->subElementRect(QStyle::SE_LineEditContents, &opt, edit).width();
+        const int needed = edit->fontMetrics().horizontalAdvance(QStringLiteral("1920"));
+        QVERIFY2(textWidth >= needed + 2, qPrintable(name + QStringLiteral(" textWidth=%1 needed=%2")
+                                                     .arg(textWidth).arg(needed)));
+    }
+
+    qApp->setStyleSheet(oldSheet);
 }
 
 int main(int argc, char **argv)

@@ -342,14 +342,12 @@
              <widget class="QLineEdit" name="x">
               <property name="minimumSize">
                <size>
-                <width>64</width>
-                <height>30</height>
+                <width>72</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>64</width>
-                <height>30</height>
+                <width>72</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -368,14 +366,12 @@
              <widget class="QLineEdit" name="y">
               <property name="minimumSize">
                <size>
-                <width>64</width>
-                <height>30</height>
+                <width>72</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>64</width>
-                <height>30</height>
+                <width>72</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -450,14 +446,12 @@
              <widget class="QLineEdit" name="fontSizeEdit">
               <property name="minimumSize">
                <size>
-                <width>54</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>54</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -771,14 +765,12 @@
              <widget class="QLineEdit" name="x_cpu">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -797,14 +789,12 @@
              <widget class="QLineEdit" name="y_cpu">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -823,14 +813,12 @@
              <widget class="QLineEdit" name="width_cpu">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -849,14 +837,12 @@
              <widget class="QLineEdit" name="height_cpu">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1356,14 +1342,12 @@
              <widget class="QLineEdit" name="x_network">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1382,14 +1366,12 @@
              <widget class="QLineEdit" name="y_network">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1408,14 +1390,12 @@
              <widget class="QLineEdit" name="width_network">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1434,14 +1414,12 @@
              <widget class="QLineEdit" name="height_network">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1855,14 +1833,12 @@
              <widget class="QLineEdit" name="x_memory">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1881,14 +1857,12 @@
              <widget class="QLineEdit" name="y_memory">
               <property name="minimumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>52</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1907,14 +1881,12 @@
              <widget class="QLineEdit" name="width_memory">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>
@@ -1933,14 +1905,12 @@
              <widget class="QLineEdit" name="height_memory">
               <property name="minimumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>48</width>
-                <height>30</height>
+                <width>68</width><height>30</height>
                </size>
               </property>
              </widget>

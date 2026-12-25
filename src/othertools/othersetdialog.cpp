@@ -9,6 +9,7 @@
 #include <QColorDialog>
 #include <QIcon>
 #include <QLabel>
+#include <QLineEdit>
 #include <QStyle>
 #include <QPushButton>
 #include <QSignalBlocker>
@@ -193,6 +194,21 @@ QRect primaryScreenGeometry()
 
 void OtherSetDialog::setupLayoutUi()
 {
+    // 紧凑数值输入框：配合 QSS 减小左右内边距，保证 4~5 位数字完整可见
+    const QStringList compactEdits = {
+        QStringLiteral("x"), QStringLiteral("y"), QStringLiteral("fontSizeEdit"),
+        QStringLiteral("x_cpu"), QStringLiteral("y_cpu"),
+        QStringLiteral("width_cpu"), QStringLiteral("height_cpu"),
+        QStringLiteral("x_network"), QStringLiteral("y_network"),
+        QStringLiteral("width_network"), QStringLiteral("height_network"),
+        QStringLiteral("x_memory"), QStringLiteral("y_memory"),
+        QStringLiteral("width_memory"), QStringLiteral("height_memory")
+    };
+    for (const QString &name : compactEdits) {
+        if (QLineEdit *edit = findChild<QLineEdit *>(name))
+            edit->setProperty("role", "compact");
+    }
+
     struct CardRef {
         LayoutGeometry::WidgetKind kind;
         QVBoxLayout *layout;

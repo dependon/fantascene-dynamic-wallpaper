@@ -138,6 +138,13 @@ QLineEdit#edit_currentPage {
     qproperty-alignment: AlignCenter;
 }
 
+QLineEdit[role="compact"] {
+    padding: 0 6px;
+    min-height: 30px;
+    max-height: 30px;
+    qproperty-alignment: AlignCenter;
+}
+
 /* ---------- 按钮 ---------- */
 QPushButton {
     background-color: #151A22;

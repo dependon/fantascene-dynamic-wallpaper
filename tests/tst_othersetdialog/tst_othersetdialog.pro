@@ -3,6 +3,7 @@ CONFIG += console testcase c++11
 CONFIG -= app_bundle
 TEMPLATE = app
 TARGET = tst_othersetdialog
+DEFINES += OTHERSET_QSS_PATH=\\\"$$PWD/../../src/style/MainQss.qss\\\"
 
 INCLUDEPATH += $$PWD/../../src \
     $$PWD/../../src/ini \

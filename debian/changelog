@@ -1,3 +1,17 @@
+fantascene-dynamic-wallpaper (2.1.7-24) unstable; urgency=medium
+
+  * Fix clipped numeric fields in "其他显示控件" (OtherSetDialog):
+    - Widen the 15 compact position/size/font-size QLineEdit widgets from
+      48..64 px to 68..72 px and tag them role="compact".
+    - Add QLineEdit[role="compact"] rules (padding 0 6px, min/max height
+      30px, centered text) to both light and dark QSS themes so 4~5 digit
+      values such as 124 / 144 / 460 / 1920 are fully visible.
+    - Add tst_othersetdialog::compactNumericFieldsFitDigits loading the
+      real QSS and verifying text contents rectangle width against "1920".
+  * Tests: 33 targets / 450 cases passing.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 19:51:46 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-23) unstable; urgency=medium
 
   * Phase 2 render enhancements:
