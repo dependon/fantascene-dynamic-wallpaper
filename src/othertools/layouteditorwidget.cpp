@@ -63,6 +63,7 @@ int indexOf(LayoutGeometry::WidgetKind kind)
     case LayoutGeometry::WidgetKind::Cpu: return 1;
     case LayoutGeometry::WidgetKind::Memory: return 2;
     case LayoutGeometry::WidgetKind::Network: return 3;
+    case LayoutGeometry::WidgetKind::AudioVisualizer: return 4;
     }
     return 0;
 }
@@ -73,6 +74,7 @@ LayoutGeometry::WidgetKind widgetKindAt(int index)
     case 1: return LayoutGeometry::WidgetKind::Cpu;
     case 2: return LayoutGeometry::WidgetKind::Memory;
     case 3: return LayoutGeometry::WidgetKind::Network;
+    case 4: return LayoutGeometry::WidgetKind::AudioVisualizer;
     default: return LayoutGeometry::WidgetKind::Time;
     }
 }
@@ -91,7 +93,7 @@ LayoutCanvas::LayoutCanvas(QWidget *parent)
     setMinimumSize(480, 270);
     setMouseTracking(true);
     setFocusPolicy(Qt::NoFocus);
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 5; ++i)
         m_names[i] = LayoutStore::displayName(widgetKindAt(i));
 }
 
@@ -238,7 +240,7 @@ void LayoutCanvas::paintEvent(QPaintEvent *event)
     }
 
     // 四个控件占位框
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         const LayoutGeometry::WidgetKind kind = widgetKindAt(i);
         const QRect r = mapRectFromLogical(m_rects[i]);
         const bool selected = (kind == m_selected);
@@ -304,7 +306,7 @@ void LayoutCanvas::mousePressEvent(QMouseEvent *event)
         return;
     }
     const QPoint logical = mapToLogical(event->position().toPoint());
-    for (int i = 3; i >= 0; --i) {
+    for (int i = 4; i >= 0; --i) {
         const LayoutGeometry::WidgetKind kind = widgetKindAt(i);
         if (!m_rects[i].contains(logical))
             continue;
@@ -579,7 +581,7 @@ void LayoutEditorWidget::reloadFromStore()
     m_loading = true;
     m_screen = primaryScreenGeometry();
     m_settings = LayoutStore::loadSettings();
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         const LayoutGeometry::WidgetKind kind = kindAt(i);
         m_places[i] = LayoutStore::loadPlace(kind);
         m_sizes[i] = LayoutStore::storedSize(kind);
@@ -634,7 +636,7 @@ void LayoutEditorWidget::selectWidget(LayoutGeometry::WidgetKind kind)
 
 void LayoutEditorWidget::syncCanvasFromState()
 {
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         const LayoutGeometry::WidgetKind kind = kindAt(i);
         m_canvas->setWidgetRect(kind, rectFor(kind));
         m_canvas->setWidgetVisible(kind, m_visible[i]);
@@ -710,14 +712,14 @@ void LayoutEditorWidget::moveSelectedBy(int dx, int dy)
 void LayoutEditorWidget::selectRelative(int delta)
 {
     int idx = kindIndex(m_selected);
-    idx = (idx + delta + 4) % 4;
+    idx = (idx + delta + 5) % 5;
     selectWidget(kindAt(idx));
 }
 
 LayoutEditorWidget::Snapshot LayoutEditorWidget::makeSnapshot() const
 {
     Snapshot s;
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 5; ++i)
         s.places[i] = m_places[i];
     return s;
 }
@@ -733,7 +735,7 @@ void LayoutEditorWidget::pushUndo(const Snapshot &snapshot)
 
 void LayoutEditorWidget::applySnapshot(const Snapshot &snapshot)
 {
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 5; ++i)
         m_places[i] = snapshot.places[i];
     syncCanvasFromState();
     refreshUi();
@@ -764,7 +766,7 @@ void LayoutEditorWidget::redo()
 void LayoutEditorWidget::restoreDefaults()
 {
     pushUndo(makeSnapshot());
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 5; ++i)
         m_places[i] = LayoutGeometry::defaultPlace(kindAt(i));
     m_arrowRun = false;
     syncCanvasFromState();
@@ -774,7 +776,7 @@ void LayoutEditorWidget::restoreDefaults()
 void LayoutEditorWidget::commit()
 {
     LayoutStore::saveSettings(m_settings);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         const QRect resolved = rectFor(kindAt(i));
         LayoutStore::savePlace(kindAt(i), m_places[i], resolved.topLeft());
     }
@@ -807,7 +809,7 @@ void LayoutEditorWidget::onCanvasDragged(LayoutGeometry::WidgetKind kind, const 
     opt.magnetToOtherWidgets = true;
 
     QVector<QRect> others;
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         if (kindAt(i) != kind)
             others.append(rectFor(kindAt(i)));
     }

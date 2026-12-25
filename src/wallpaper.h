@@ -44,6 +44,7 @@ class TimeDisplayWidget;
 class MemoryMonitorWidget;
 class CpuMonitorWidget;
 class NetworkMonitorWidget;
+class AudioVisualizerWidget;
 
 class QLabel;
 class QScreen;
@@ -106,6 +107,7 @@ public Q_SLOTS:
     void setCpuVisible (bool bVisible );
     void setMemoryVisible (bool bVisible );
     void setNetworkVisible(bool bVisible );
+    void setAudioVisible(bool bVisible );
 
 private:
     friend class WallpaperRenderer;
@@ -176,6 +178,8 @@ private:
     bool m_MemoryVisible{false};
     NetworkMonitorWidget * m_networkMonitorWidget{nullptr};
     bool m_NetworkVisible{false};
+    AudioVisualizerWidget * m_audioVisualizerWidget{nullptr};
+    bool m_AudioVisible{false};
 
     QVBoxLayout *m_leftLayout{nullptr};
     QVBoxLayout *m_rightLayout{nullptr};

@@ -37,10 +37,12 @@ void TstLayoutStore::prefixAndDisplayName()
     QCOMPARE(LayoutStore::prefixFor(WidgetKind::Cpu), QStringLiteral("CpuDisplay"));
     QCOMPARE(LayoutStore::prefixFor(WidgetKind::Memory), QStringLiteral("MemoryDisplay"));
     QCOMPARE(LayoutStore::prefixFor(WidgetKind::Network), QStringLiteral("NetworkDisplay"));
+    QCOMPARE(LayoutStore::prefixFor(WidgetKind::AudioVisualizer), QStringLiteral("AudioDisplay"));
     QCOMPARE(LayoutStore::displayName(WidgetKind::Time), QStringLiteral("时间"));
     QCOMPARE(LayoutStore::displayName(WidgetKind::Cpu), QStringLiteral("CPU"));
     QCOMPARE(LayoutStore::displayName(WidgetKind::Memory), QStringLiteral("内存"));
     QCOMPARE(LayoutStore::displayName(WidgetKind::Network), QStringLiteral("网速"));
+    QCOMPARE(LayoutStore::displayName(WidgetKind::AudioVisualizer), QStringLiteral("音频"));
 }
 
 void TstLayoutStore::defaultSettingsAndRoundTrip()
@@ -161,6 +163,13 @@ void TstLayoutStore::storedSizeDefaultsAndOverrides()
     QCOMPARE(LayoutStore::storedSize(WidgetKind::Cpu), QSize(224, 144));
     QCOMPARE(LayoutStore::storedSize(WidgetKind::Memory), QSize(224, 144));
     QCOMPARE(LayoutStore::storedSize(WidgetKind::Network), QSize(460, 112));
+    QCOMPARE(LayoutStore::storedSize(WidgetKind::AudioVisualizer), QSize(560, 160));
+    QCOMPARE(LayoutStore::storedSize(WidgetKind::AudioVisualizer), LayoutStore::defaultSize(WidgetKind::AudioVisualizer));
+
+    // 音频控件显式宽高覆盖默认
+    ini->setValue("AudioDisplay/Width", 640);
+    ini->setValue("AudioDisplay/Height", 180);
+    QCOMPARE(LayoutStore::storedSize(WidgetKind::AudioVisualizer), QSize(640, 180));
 
     // 时间卡按字号缩放
     ini->setValue("TimeDisplay/FontSize", 50);

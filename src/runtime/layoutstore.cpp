@@ -33,6 +33,8 @@ QString prefixFor(LayoutGeometry::WidgetKind kind)
         return QStringLiteral("MemoryDisplay");
     case LayoutGeometry::WidgetKind::Network:
         return QStringLiteral("NetworkDisplay");
+    case LayoutGeometry::WidgetKind::AudioVisualizer:
+        return QStringLiteral("AudioDisplay");
     }
     return QStringLiteral("TimeDisplay");
 }
@@ -48,6 +50,8 @@ QString displayName(LayoutGeometry::WidgetKind kind)
         return QCoreApplication::translate("LayoutStore", "内存");
     case LayoutGeometry::WidgetKind::Network:
         return QCoreApplication::translate("LayoutStore", "网速");
+    case LayoutGeometry::WidgetKind::AudioVisualizer:
+        return QCoreApplication::translate("LayoutStore", "音频");
     }
     return QString();
 }
@@ -124,6 +128,8 @@ QSize defaultSize(LayoutGeometry::WidgetKind kind)
         return QSize(224, 144);
     case LayoutGeometry::WidgetKind::Network:
         return QSize(460, 112);
+    case LayoutGeometry::WidgetKind::AudioVisualizer:
+        return QSize(560, 160);
     }
     return QSize(224, 144);
 }

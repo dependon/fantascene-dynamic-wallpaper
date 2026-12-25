@@ -117,6 +117,9 @@ private:
     void updateTransparencyLabels();
 
     void setupLayoutUi();
+    void setupAudioUi();
+    void refreshAudioUi();
+    void refreshAudioInfoLabel();
     void refreshLayoutSummary();
     void applyOffsetEdit(LayoutGeometry::WidgetKind kind, bool horizontal, int value);
     void openLayoutEditor(LayoutGeometry::WidgetKind kind);

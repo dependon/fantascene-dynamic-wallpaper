@@ -105,6 +105,7 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #include "othertools/cpumonitorwidget.h"
 #include "othertools/systemmonitor.h"
 #include "othertools/networkmonitorwidget.h"
+#include "othertools/audiovisualizerwidget.h"
 #include "utils/inpageui.h"
 
 /**
@@ -216,6 +217,7 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
     connect(dApp, &Application::setCpuVisible, this, &Wallpaper::setCpuVisible, Qt::DirectConnection);
     connect(dApp, &Application::setMemoryVisible, this, &Wallpaper::setMemoryVisible, Qt::DirectConnection);
     connect(dApp, &Application::setNetworkVisible, this, &Wallpaper::setNetworkVisible, Qt::DirectConnection);
+    connect(dApp, &Application::setAudioVisible, this, &Wallpaper::setAudioVisible, Qt::DirectConnection);
 
 
     QScreen *primaryScreen = QGuiApplication::primaryScreen();
@@ -332,6 +334,7 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
     m_CpuVisible = IniManager::instance()->value("CpuDisplay/Visible", false).toBool();
     m_MemoryVisible = IniManager::instance()->value("MemoryDisplay/Visible", false).toBool();
     m_NetworkVisible = IniManager::instance()->value("NetworkDisplay/Visible", false).toBool();
+    m_AudioVisible = IniManager::instance()->value("AudioDisplay/Visible", false).toBool();
 
 }
 
@@ -1499,6 +1502,7 @@ void Wallpaper::slotActiveWallpaper(bool bRet) {
     setCpuVisible(m_CpuVisible);
     setMemoryVisible(m_MemoryVisible);
     setNetworkVisible(m_NetworkVisible);
+    setAudioVisible(m_AudioVisible);
 }
 
 // 根据桌面图标显示状态动态设置窗口类型
@@ -1690,6 +1694,21 @@ void Wallpaper::setMemoryVisible(bool bVisible) {
         }
     }
 }
+void Wallpaper::setAudioVisible(bool bVisible) {
+    m_AudioVisible = bVisible;
+    if (m_AudioVisible) {
+        if (!m_audioVisualizerWidget) {
+            m_audioVisualizerWidget = new AudioVisualizerWidget(this);
+        }
+        m_audioVisualizerWidget->show();
+    } else {
+        if (m_audioVisualizerWidget) {
+            delete m_audioVisualizerWidget;
+            m_audioVisualizerWidget = nullptr;
+        }
+    }
+}
+
 /**
  * @brief 显示/隐藏桌面网速组件
  * @param bVisible 是否可见

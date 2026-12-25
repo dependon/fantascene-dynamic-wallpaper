@@ -239,6 +239,19 @@ Q_SIGNALS:
     void setNetworkTransparent(int value);
     // 桌面四控件卡片 / 无卡片模式切换
     void setMonitorCardEnabled(bool enabled);
+
+    // 音频可视化控件
+    void setAudioVisible(bool bVisible);
+    void setAudioStyle(int style);
+    void setAudioPalette(int palette);
+    void setAudioCustomColors(const QColor &colorA, const QColor &colorB);
+    void setAudioColumns(int columns);
+    void setAudioSensitivity(double percent);
+    void setAudioSmooth(int level);
+    void setAudioOpacity(int percent);
+    void setAudioSize(int width, int height);
+    // 采集状态提示（空串表示正常，隐藏提示）
+    void audioStatusChanged(const QString &message);
     // 播放策略/省电/锁屏设置已更新，通知控制器热加载
     void playbackSettingsChanged();
     // 桌面事实（全屏 / 锁屏 / 休眠 / 电池）发生变化，供设置页刷新状态胶囊

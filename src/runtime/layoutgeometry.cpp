@@ -128,6 +128,8 @@ Place defaultPlace(WidgetKind kind)
         return { Anchor::TopLeft, 40, 40 };
     case WidgetKind::Memory:
         return { Anchor::TopLeft, 40, 300 };
+    case WidgetKind::AudioVisualizer:
+        return { Anchor::BottomCenter, 0, 48 };
     }
     return { Anchor::TopLeft, 40, 40 };
 }

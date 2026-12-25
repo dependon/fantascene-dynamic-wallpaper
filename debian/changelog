@@ -1,3 +1,24 @@
+fantascene-dynamic-wallpaper (2.1.7-29) unstable; urgency=medium
+
+  * Add audio visualizer widget to Other Display Widgets ("其他显示控件"):
+    - New AudioAnalyzer (Hann window + radix-2 FFT + 20Hz~16kHz log bands,
+      dB [-70,-10] normalization with PCM /32768 scaling, smooth presets)
+      and PcmChunker frame slicing.
+    - New AudioCapture (QProcess based parec / pw-cat fallback, default
+      sink monitor auto-detect, retry timer and clean shutdown).
+    - New AudioVisualizerWidget with 4 styles (bars / mirror / wave / ring),
+      5 palettes (neon / rainbow / ice / sunset / custom), 16-96 bands,
+      sensitivity / smooth / opacity / size; all bar widths and stroke
+      widths are derived from band count and widget size (no fixed px key).
+    - Setting card with read-only adaptive hint, live audio status line,
+      inline layout editor entry and backup whitelist AudioDisplay/*;
+      wallpaper layout editor supports AudioVisualizer as fifth widget.
+    - Unit tests: new tst_audioanalyzer plus extended othersetdialog /
+      layoutgeometry / layoutstore / layouteditor: 35 targets / 469 cases
+      all pass; compiled GUI verified on 114 Xvfb :98 and package tested.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 00:09:37 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-28) unstable; urgency=medium
 
   * Optimize spacing and adaptive layout of embedded OtherSetDialog page

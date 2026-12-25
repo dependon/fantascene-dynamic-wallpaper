@@ -28,6 +28,7 @@ const QStringList &displayPrefixes()
     static const QStringList p = {
         QStringLiteral("TimeDisplay/"), QStringLiteral("CpuDisplay/"),
         QStringLiteral("MemoryDisplay/"), QStringLiteral("NetworkDisplay/"),
+        QStringLiteral("AudioDisplay/"),
         QStringLiteral("MonitorStyle/"), QStringLiteral("Layout/"),
         QStringLiteral("Effects/"), QStringLiteral("Render/"),
         QStringLiteral("Transition/")
@@ -182,6 +183,7 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
         QStringLiteral("Session/ResumeFadeIn"),
         QStringLiteral("Layout/SnapToGrid"),
         QStringLiteral("MonitorStyle/CardEnabled"),
+        QStringLiteral("AudioDisplay/Visible"),
         QStringLiteral("Slideshow/Enabled")
     };
     if (boolKeys.contains(key)) {
@@ -257,7 +259,8 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
     if (key.startsWith(QLatin1String("TimeDisplay/"))
             || key.startsWith(QLatin1String("CpuDisplay/"))
             || key.startsWith(QLatin1String("MemoryDisplay/"))
-            || key.startsWith(QLatin1String("NetworkDisplay/"))) {
+            || key.startsWith(QLatin1String("NetworkDisplay/"))
+            || key.startsWith(QLatin1String("AudioDisplay/"))) {
         if (key.endsWith(QLatin1String("/OffsetX")) || key.endsWith(QLatin1String("/OffsetY"))) {
             bool ok = false;
             const int raw = value.trimmed().toInt(&ok);

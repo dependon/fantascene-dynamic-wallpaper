@@ -18,6 +18,7 @@
 #include <QFontComboBox>
 #include <QPushButton>
 #include <QSlider>
+#include <QSpinBox>
 #include <QLabel>
 #include <QSignalSpy>
 #include <QGuiApplication>
@@ -82,6 +83,8 @@ private Q_SLOTS:
     void layoutSummariesAndAdvancedToggle();
     void layoutEditorEntryCommitAndCancel();
     void compactNumericFieldsFitDigits();
+    void audioCardDefaultsComputedAndSignals();
+    void audioLayoutEntrySingleOpenAndRestore();
 };
 
 void TstOtherSetDialog::init()
@@ -745,7 +748,9 @@ void TstOtherSetDialog::compactNumericFieldsFitDigits()
         QStringLiteral("x_network"), QStringLiteral("y_network"),
         QStringLiteral("width_network"), QStringLiteral("height_network"),
         QStringLiteral("x_memory"), QStringLiteral("y_memory"),
-        QStringLiteral("width_memory"), QStringLiteral("height_memory")
+        QStringLiteral("width_memory"), QStringLiteral("height_memory"),
+        QStringLiteral("x_audio"), QStringLiteral("y_audio"),
+        QStringLiteral("width_audio"), QStringLiteral("height_audio")
     };
     for (const QString &name : names) {
         QLineEdit *edit = child<QLineEdit>(dlg, name.toUtf8().constData());
@@ -764,6 +769,233 @@ void TstOtherSetDialog::compactNumericFieldsFitDigits()
     }
 
     qApp->setStyleSheet(oldSheet);
+}
+
+void TstOtherSetDialog::audioCardDefaultsComputedAndSignals()
+{
+    OtherSetDialog dlg(nullptr, true);
+    QVERIFY(child<QFrame>(dlg, "cardAudio") != nullptr);
+    QCheckBox *vis = child<QCheckBox>(dlg, "checkBoxAudioVisible");
+    QComboBox *style = child<QComboBox>(dlg, "comboBoxAudioStyle");
+    QComboBox *palette = child<QComboBox>(dlg, "comboBoxAudioPalette");
+    QComboBox *smooth = child<QComboBox>(dlg, "comboBoxAudioSmooth");
+    QSpinBox *cols = child<QSpinBox>(dlg, "spinAudioColumns");
+    QSlider *sens = child<QSlider>(dlg, "trSlider_audioSensitivity");
+    QSlider *opacity = child<QSlider>(dlg, "trSlider_audio");
+    QLabel *barInfo = child<QLabel>(dlg, "label_audioBarInfo");
+    QVERIFY(vis && style && palette && smooth && cols && sens && opacity && barInfo);
+
+    // 默认值：样式频谱柱 / 霓虹 / 标准 / 48 段 / 150% / 100% / 560×160 / 下中距底 48
+    QVERIFY(!vis->isChecked());
+    QCOMPARE(style->count(), 4);
+    QCOMPARE(style->currentIndex(), 0);
+    QCOMPARE(palette->count(), 5);
+    QCOMPARE(palette->currentIndex(), 0);
+    QCOMPARE(smooth->count(), 3);
+    QCOMPARE(smooth->currentIndex(), 1);
+    QCOMPARE(cols->minimum(), 16);
+    QCOMPARE(cols->maximum(), 96);
+    QCOMPARE(cols->value(), 48);
+    QCOMPARE(sens->minimum(), 50);
+    QCOMPARE(sens->maximum(), 300);
+    QCOMPARE(sens->value(), 150);
+    QCOMPARE(child<QLabel>(dlg, "label_audioSensValue")->text(), QStringLiteral("150%"));
+    QCOMPARE(opacity->value(), 100);
+    QCOMPARE(child<QLabel>(dlg, "label_audioValue")->text(), QStringLiteral("100%"));
+    QCOMPARE(child<QLineEdit>(dlg, "width_audio")->text(), QStringLiteral("560"));
+    QCOMPARE(child<QLineEdit>(dlg, "height_audio")->text(), QStringLiteral("160"));
+    QCOMPARE(child<QLabel>(dlg, "audioSummary")->text(),
+             QStringLiteral("下中 · 水平居中 · 距底 48"));
+    // 不存在固定柱宽输入控件
+    QVERIFY(child<QSpinBox>(dlg, "spinAudioBarWidth") == nullptr);
+    // 516 / 48 → 单柱约 7.74px
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 7.7px"));
+    QVERIFY(child<QWidget>(dlg, "audioCustomBox")->isHidden());
+    QVERIFY(child<QWidget>(dlg, "audioAdvPos")->isHidden());
+    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->isHidden());
+
+    QSignalSpy visSpy(dApp, &Application::setAudioVisible);
+    QSignalSpy styleSpy(dApp, &Application::setAudioStyle);
+    QSignalSpy paletteSpy(dApp, &Application::setAudioPalette);
+    QSignalSpy colsSpy(dApp, &Application::setAudioColumns);
+    QSignalSpy sensSpy(dApp, &Application::setAudioSensitivity);
+    QSignalSpy smoothSpy(dApp, &Application::setAudioSmooth);
+    QSignalSpy opacitySpy(dApp, &Application::setAudioOpacity);
+    QSignalSpy sizeSpy(dApp, &Application::setAudioSize);
+    QSignalSpy colorSpy(dApp, &Application::setAudioCustomColors);
+
+    vis->click();
+    QVERIFY(vis->isChecked());
+    QCOMPARE(visSpy.count(), 1);
+    QCOMPARE(visSpy.last().at(0).toBool(), true);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Visible").toBool(), true);
+
+    // 样式切换：波浪 / 环形 / 镜像 的只读提示按样式自适应
+    style->setCurrentIndex(2);
+    QCOMPARE(styleSpy.count(), 1);
+    QCOMPARE(styleSpy.last().at(0).toInt(), 2);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Style").toString(), QStringLiteral("wave"));
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 线宽约 3.5px"));
+
+    style->setCurrentIndex(3);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Style").toString(), QStringLiteral("ring"));
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 径向线宽约 1.8px · 方形尺寸更佳"));
+
+    // 方形尺寸不再追加「方形尺寸更佳」提示
+    QLineEdit *wEdit = child<QLineEdit>(dlg, "width_audio");
+    QLineEdit *hEdit = child<QLineEdit>(dlg, "height_audio");
+    wEdit->setText(QStringLiteral("200"));
+    emit wEdit->editingFinished();
+    hEdit->setText(QStringLiteral("200"));
+    emit hEdit->editingFinished();
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 径向线宽约 2.2px"));
+    wEdit->setText(QStringLiteral("560"));
+    emit wEdit->editingFinished();
+    hEdit->setText(QStringLiteral("160"));
+    emit hEdit->editingFinished();
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 径向线宽约 1.8px · 方形尺寸更佳"));
+
+    style->setCurrentIndex(1);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Style").toString(), QStringLiteral("mirror"));
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 7.7px"));
+
+    // 频段变化即时重排：24 段 → 21.5 槽宽，间距钳到 4，单柱 17.5px
+    cols->setValue(24);
+    QCOMPARE(colsSpy.count(), 1);
+    QCOMPARE(colsSpy.last().at(0).toInt(), 24);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Columns").toInt(), 24);
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 17.5px"));
+    cols->setValue(48);
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 7.7px"));
+
+    // 灵敏度 / 平滑 / 透明度
+    sens->setValue(220);
+    QCOMPARE(sensSpy.count(), 1);
+    QCOMPARE(sensSpy.last().at(0).toDouble(), 220.0);
+    QCOMPARE(child<QLabel>(dlg, "label_audioSensValue")->text(), QStringLiteral("220%"));
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Sensitivity").toInt(), 220);
+
+    smooth->setCurrentIndex(2);
+    QCOMPARE(smoothSpy.count(), 1);
+    QCOMPARE(smoothSpy.last().at(0).toInt(), 2);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Smooth").toString(), QStringLiteral("sharp"));
+
+    opacity->setValue(60);
+    QCOMPARE(opacitySpy.count(), 1);
+    QCOMPARE(opacitySpy.last().at(0).toInt(), 60);
+    QCOMPARE(child<QLabel>(dlg, "label_audioValue")->text(), QStringLiteral("60%"));
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Opacity").toInt(), 60);
+
+    // 尺寸：合法值写入并重算提示；过小值钳制到 200
+    // 上方环形样式校验阶段已改过尺寸，先清空计数再核对本次两次广播
+    sizeSpy.clear();
+    QLineEdit *w = child<QLineEdit>(dlg, "width_audio");
+    QLineEdit *h = child<QLineEdit>(dlg, "height_audio");
+    w->setText(QStringLiteral("800"));
+    emit w->editingFinished();
+    h->setText(QStringLiteral("200"));
+    emit h->editingFinished();
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Width").toInt(), 800);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Height").toInt(), 200);
+    QCOMPARE(sizeSpy.count(), 2);
+    QCOMPARE(sizeSpy.last().at(0).toInt(), 800);
+    QCOMPARE(sizeSpy.last().at(1).toInt(), 200);
+    // 800-44=756 / 48 → 槽 15.75，间距钳 4 → 单柱 11.75 → 11.8px
+    QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 11.8px"));
+
+    w->setText(QStringLiteral("50"));
+    emit w->editingFinished();
+    QCOMPARE(w->text(), QStringLiteral("200"));
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Width").toInt(), 200);
+    h->setText(QStringLiteral("99999"));
+    emit h->editingFinished();
+    QCOMPARE(h->text(), QStringLiteral("600"));
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Height").toInt(), 600);
+
+    // 配色自定义：显示自定义色块行，选色广播两项颜色
+    palette->setCurrentIndex(4);
+    QCOMPARE(paletteSpy.count(), 1);
+    QCOMPARE(paletteSpy.last().at(0).toInt(), 4);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Palette").toString(), QStringLiteral("custom"));
+    QVERIFY(!child<QWidget>(dlg, "audioCustomBox")->isHidden());
+    QVERIFY(child<QLabel>(dlg, "sw_audio")->styleSheet().contains(QStringLiteral("qlineargradient")));
+
+    child<QPushButton>(dlg, "selectBtn_audioA")->click();
+    QCOMPARE(colorSpy.count(), 1);
+    child<QPushButton>(dlg, "selectBtn_audioB")->click();
+    QCOMPARE(colorSpy.count(), 2);
+    QCOMPARE(colorSpy.last().at(0).value<QColor>(), QColor(0x22, 0xd3, 0xee));
+    QCOMPARE(colorSpy.last().at(1).value<QColor>(), QColor(0xf4, 0x72, 0xb6));
+
+    // 高级偏移入口
+    child<QPushButton>(dlg, "btnAdvAudio")->click();
+    QVERIFY(!child<QWidget>(dlg, "audioAdvPos")->isHidden());
+    QLineEdit *ax = child<QLineEdit>(dlg, "x_audio");
+    QLineEdit *ay = child<QLineEdit>(dlg, "y_audio");
+    QCOMPARE(ax->text(), QStringLiteral("0"));
+    QCOMPARE(ay->text(), QStringLiteral("48"));
+    ax->setText(QStringLiteral("60"));
+    emit ax->editingFinished();
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/OffsetX").toInt(), 60);
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Anchor").toString(), QStringLiteral("bc"));
+
+    // 采集状态提示：非空显示、空串隐藏
+    Q_EMIT dApp->audioStatusChanged(QStringLiteral("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
+    QVERIFY(!child<QLabel>(dlg, "audioStatusHint")->isHidden());
+    QCOMPARE(child<QLabel>(dlg, "audioStatusHint")->text(),
+             QStringLiteral("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
+    Q_EMIT dApp->audioStatusChanged(QString());
+    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->isHidden());
+
+    // 重新打开：从 ini 回填已保存配置
+    OtherSetDialog dlg2(nullptr, true);
+    QVERIFY(child<QCheckBox>(dlg2, "checkBoxAudioVisible")->isChecked());
+    QCOMPARE(child<QComboBox>(dlg2, "comboBoxAudioStyle")->currentIndex(), 1);
+    QCOMPARE(child<QComboBox>(dlg2, "comboBoxAudioPalette")->currentIndex(), 4);
+    QCOMPARE(child<QComboBox>(dlg2, "comboBoxAudioSmooth")->currentIndex(), 2);
+    QCOMPARE(child<QSpinBox>(dlg2, "spinAudioColumns")->value(), 48);
+    QCOMPARE(child<QSlider>(dlg2, "trSlider_audioSensitivity")->value(), 220);
+    QCOMPARE(child<QSlider>(dlg2, "trSlider_audio")->value(), 60);
+    QCOMPARE(child<QLineEdit>(dlg2, "width_audio")->text(), QStringLiteral("200"));
+    QCOMPARE(child<QLineEdit>(dlg2, "height_audio")->text(), QStringLiteral("600"));
+    QVERIFY(!child<QWidget>(dlg2, "audioCustomBox")->isHidden());
+}
+
+void TstOtherSetDialog::audioLayoutEntrySingleOpenAndRestore()
+{
+    OtherSetDialog dlg(nullptr, true);
+    dlg.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+
+    QCheckBox *audioVisible = child<QCheckBox>(dlg, "checkBoxAudioVisible");
+    QLabel *audioSummary = child<QLabel>(dlg, "audioSummary");
+    QPushButton *entry = child<QPushButton>(dlg, "btnAudioLayout");
+    QVERIFY(audioVisible && audioSummary && entry);
+
+    // 音频卡片「调整位置」只接一次：进入后内容区隐藏、编辑器显示并选中音频
+    entry->click();
+    LayoutEditorWidget *editor = dlg.findChild<LayoutEditorWidget *>("layoutEditorWidget");
+    QVERIFY(editor);
+    QVERIFY(!editor->isHidden());
+    QVERIFY(!audioVisible->isVisible());
+    QCOMPARE(editor->selectedWidget(), LayoutGeometry::WidgetKind::AudioVisualizer);
+
+    // 编辑器已显示时再次触发入口：不应清空待恢复列表
+    entry->click();
+    QVERIFY(!editor->isHidden());
+    QCOMPARE(editor->selectedWidget(), LayoutGeometry::WidgetKind::AudioVisualizer);
+
+    // 保存后内容区与摘要必须恢复可见（回归：重复进入导致返回后整页空白）
+    child<QPushButton>(*editor, "layoutOkBtn")->click();
+    QVERIFY(editor->isHidden());
+    QVERIFY(audioVisible->isVisible());
+    QVERIFY(audioSummary->isVisible());
+    const QRect placed = editor->rectFor(LayoutGeometry::WidgetKind::AudioVisualizer);
+    QVERIFY(placed.isValid());
+    QVERIFY(placed.size() == LayoutStore::storedSize(LayoutGeometry::WidgetKind::AudioVisualizer));
+    QCOMPARE(IniManager::instance()->value("AudioDisplay/Anchor").toString(),
+             QStringLiteral("bc"));
+    QVERIFY(IniManager::instance()->value("AudioDisplay/OffsetY").isValid());
 }
 
 int main(int argc, char **argv)

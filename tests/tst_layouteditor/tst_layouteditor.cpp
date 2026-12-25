@@ -59,11 +59,18 @@ void TstLayoutEditor::defaultsAndSummary()
     QCOMPARE(editor.place(WidgetKind::Cpu), defaultPlace(WidgetKind::Cpu));
     QCOMPARE(editor.place(WidgetKind::Memory), defaultPlace(WidgetKind::Memory));
     QCOMPARE(editor.place(WidgetKind::Network), defaultPlace(WidgetKind::Network));
+    QCOMPARE(editor.place(WidgetKind::AudioVisualizer), defaultPlace(WidgetKind::AudioVisualizer));
 
     QCOMPARE(editor.rectFor(WidgetKind::Time), QRect(1410, 872, 460, 108));
     QCOMPARE(editor.rectFor(WidgetKind::Cpu), QRect(40, 40, 224, 144));
     QCOMPARE(editor.rectFor(WidgetKind::Memory), QRect(40, 300, 224, 144));
     QCOMPARE(editor.rectFor(WidgetKind::Network), QRect(1410, 748, 460, 112));
+    QCOMPARE(editor.rectFor(WidgetKind::AudioVisualizer), QRect(680, 872, 560, 160));
+
+    editor.selectWidget(WidgetKind::AudioVisualizer);
+    QCOMPARE(child<QLabel>(editor, "layoutSummary")->text(),
+             QStringLiteral("当前位置：下中 · 水平居中 · 距底 48"));
+    editor.selectWidget(WidgetKind::Time);
 
     QCOMPARE(editor.selectedWidget(), WidgetKind::Time);
     QCOMPARE(child<QLabel>(editor, "layoutSummary")->text(),
@@ -131,13 +138,15 @@ void TstLayoutEditor::keyboardNudgeMergesUndoAndTabSelects()
     QCOMPARE(editor.rectFor(WidgetKind::Time), start);
     QVERIFY(!child<QPushButton>(editor, "layoutUndoBtn")->isEnabled());
 
-    // Tab 在四个控件间循环选中
+    // Tab 在五个控件间循环选中
     QTest::keyClick(&editor, Qt::Key_Tab);
     QCOMPARE(editor.selectedWidget(), WidgetKind::Cpu);
     QTest::keyClick(&editor, Qt::Key_Tab);
     QCOMPARE(editor.selectedWidget(), WidgetKind::Memory);
     QTest::keyClick(&editor, Qt::Key_Tab);
     QCOMPARE(editor.selectedWidget(), WidgetKind::Network);
+    QTest::keyClick(&editor, Qt::Key_Tab);
+    QCOMPARE(editor.selectedWidget(), WidgetKind::AudioVisualizer);
     QTest::keyClick(&editor, Qt::Key_Tab);
     QCOMPARE(editor.selectedWidget(), WidgetKind::Time);
 }

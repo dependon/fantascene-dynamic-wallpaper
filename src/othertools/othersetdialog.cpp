@@ -1,6 +1,7 @@
 #include "othersetdialog.h"
 #include <QHBoxLayout>
 #include "ui_othersetdialog.h"
+#include "audioanalyzer.h"
 #include "ini/inimanager.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
@@ -11,6 +12,7 @@
 #include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
+#include <QSpinBox>
 #include <QStyle>
 #include <QPushButton>
 #include <QSignalBlocker>
@@ -20,6 +22,52 @@
 #include <QResizeEvent>
 #include <QVBoxLayout>
 #include <QVector>
+
+namespace {
+
+const char *const kAudioStyleKeys[] = { "bars", "mirror", "wave", "ring" };
+const char *const kAudioPaletteKeys[] = { "neon", "rainbow", "ice", "sunset", "custom" };
+const char *const kAudioSmoothKeys[] = { "soft", "standard", "sharp" };
+
+int keyIndexFor(const QString &key, const char *const *keys, int count, int fallback = 0)
+{
+    const QString k = key.trimmed().toLower();
+    for (int i = 0; i < count; ++i) {
+        if (k == QLatin1String(keys[i]))
+            return i;
+    }
+    return fallback;
+}
+
+QString formatPx(double value)
+{
+    QString s = QString::number(value, 'f', 1);
+    if (s.endsWith(QLatin1String(".0")))
+        s.chop(2);
+    return s;
+}
+
+QString paletteGradientStyle(const QVector<QColor> &colors)
+{
+    QStringList stops;
+    const int n = colors.size();
+    if (n <= 0)
+        return QString();
+    if (n == 1) {
+        stops << QStringLiteral("stop:0 %1").arg(colors.first().name(QColor::HexRgb));
+    } else {
+        for (int i = 0; i < n; ++i) {
+            const double pos = static_cast<double>(i) / (n - 1);
+            stops << QStringLiteral("stop:%1 %2")
+                         .arg(QString::number(pos, 'f', 2), colors.at(i).name(QColor::HexRgb));
+        }
+    }
+    return QStringLiteral("background: qlineargradient(x1:0, y1:0, x2:1, y2:0, %1); "
+                          "border: 1px solid #D2DAE6; border-radius: 5px;")
+            .arg(stops.join(QStringLiteral(", ")));
+}
+
+} // namespace
 
 /**
  * @brief 从配置读取颜色值
@@ -178,13 +226,17 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
 
     ui->checkBoxNetworkVisible->setChecked(bNetworkVisible);
 
+    setupAudioUi();
+
     this->setWindowTitle(tr("其他显示控件"));
 
     connect(ui->trSlider, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     connect(ui->trSlider_cpu, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     connect(ui->trSlider_memory, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     connect(ui->trSlider_network, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
+    connect(ui->trSlider_audio, &QSlider::valueChanged, this, &OtherSetDialog::updateTransparencyLabels);
     refreshColorUi();
+    refreshAudioUi();
     updateTransparencyLabels();
     refreshLayoutSummary();
     if (!m_embedded) {
@@ -212,7 +264,9 @@ void OtherSetDialog::setupLayoutUi()
         QStringLiteral("x_network"), QStringLiteral("y_network"),
         QStringLiteral("width_network"), QStringLiteral("height_network"),
         QStringLiteral("x_memory"), QStringLiteral("y_memory"),
-        QStringLiteral("width_memory"), QStringLiteral("height_memory")
+        QStringLiteral("width_memory"), QStringLiteral("height_memory"),
+        QStringLiteral("x_audio"), QStringLiteral("y_audio"),
+        QStringLiteral("width_audio"), QStringLiteral("height_audio")
     };
     for (const QString &name : compactEdits) {
         if (QLineEdit *edit = findChild<QLineEdit *>(name))
@@ -236,7 +290,9 @@ void OtherSetDialog::setupLayoutUi()
         { LayoutGeometry::WidgetKind::Network, ui->cardNetworkLayout, ui->netSummary, ui->btnNetLayout,
           { ui->label_xNet, ui->x_network, ui->label_yNet, ui->y_network }, "btnAdvNet" },
         { LayoutGeometry::WidgetKind::Memory, ui->cardMemoryLayout, ui->memSummary, ui->btnMemLayout,
-          { ui->label_xMem, ui->x_memory, ui->label_yMem, ui->y_memory }, "btnAdvMem" }
+          { ui->label_xMem, ui->x_memory, ui->label_yMem, ui->y_memory }, "btnAdvMem" },
+        { LayoutGeometry::WidgetKind::AudioVisualizer, ui->cardAudioLayout, ui->audioSummary, ui->btnAudioLayout,
+          { ui->audioAdvPos }, "btnAdvAudio" }
     };
 
     for (const CardRef &ref : cards) {
@@ -301,6 +357,7 @@ void OtherSetDialog::refreshLayoutSummary()
     update(LayoutGeometry::WidgetKind::Cpu, ui->cpuSummary, ui->x_cpu, ui->y_cpu);
     update(LayoutGeometry::WidgetKind::Network, ui->netSummary, ui->x_network, ui->y_network);
     update(LayoutGeometry::WidgetKind::Memory, ui->memSummary, ui->x_memory, ui->y_memory);
+    update(LayoutGeometry::WidgetKind::AudioVisualizer, ui->audioSummary, ui->x_audio, ui->y_audio);
 }
 
 void OtherSetDialog::applyOffsetEdit(LayoutGeometry::WidgetKind kind, bool horizontal, int value)
@@ -333,10 +390,16 @@ void OtherSetDialog::openLayoutEditor(LayoutGeometry::WidgetKind kind)
             closeLayoutEditor();
         });
     }
+    // 已在编辑中时只切换选中控件，避免重复进入清空待恢复列表导致返回后整页空白
+    if (m_layoutEditor->isVisible()) {
+        m_layoutEditor->selectWidget(kind);
+        m_layoutEditor->raise();
+        m_layoutEditor->setFocus();
+        return;
+    }
     m_layoutEditor->reloadFromStore();
     m_layoutEditor->selectWidget(kind);
     m_layoutEditor->setGeometry(rect());
-
     m_hiddenForEditor.clear();
     const QList<QWidget *> children = findChildren<QWidget *>(QString(), Qt::FindDirectChildrenOnly);
     for (QWidget *w : children) {
@@ -421,6 +484,214 @@ void OtherSetDialog::updateTransparencyLabels()
     ui->label_cpuValue->setText(percent(ui->trSlider_cpu->value()));
     ui->label_memValue->setText(percent(ui->trSlider_memory->value()));
     ui->label_netValue->setText(percent(ui->trSlider_network->value()));
+    ui->label_audioValue->setText(QString::number(ui->trSlider_audio->value()) + QStringLiteral("%"));
+}
+
+void OtherSetDialog::setupAudioUi()
+{
+    IniManager *ini = IniManager::instance();
+    ui->icon_audio->setPixmap(QIcon(":/icons/equalizer.svg").pixmap(16, 16));
+
+    ui->comboBoxAudioStyle->clear();
+    ui->comboBoxAudioStyle->addItem(tr("频谱柱"), QStringLiteral("bars"));
+    ui->comboBoxAudioStyle->addItem(tr("镜像柱"), QStringLiteral("mirror"));
+    ui->comboBoxAudioStyle->addItem(tr("律动波浪"), QStringLiteral("wave"));
+    ui->comboBoxAudioStyle->addItem(tr("环形律动"), QStringLiteral("ring"));
+
+    ui->comboBoxAudioPalette->clear();
+    ui->comboBoxAudioPalette->addItem(tr("霓虹渐变"), QStringLiteral("neon"));
+    ui->comboBoxAudioPalette->addItem(tr("彩虹"), QStringLiteral("rainbow"));
+    ui->comboBoxAudioPalette->addItem(tr("冰蓝"), QStringLiteral("ice"));
+    ui->comboBoxAudioPalette->addItem(tr("暖橙"), QStringLiteral("sunset"));
+    ui->comboBoxAudioPalette->addItem(tr("自定义"), QStringLiteral("custom"));
+
+    ui->comboBoxAudioSmooth->clear();
+    ui->comboBoxAudioSmooth->addItem(tr("柔和"), QStringLiteral("soft"));
+    ui->comboBoxAudioSmooth->addItem(tr("标准"), QStringLiteral("standard"));
+    ui->comboBoxAudioSmooth->addItem(tr("灵敏"), QStringLiteral("sharp"));
+
+    const int styleIdx = keyIndexFor(ini->value("AudioDisplay/Style", "bars").toString(),
+                                     kAudioStyleKeys, 4, 0);
+    const int paletteIdx = keyIndexFor(ini->value("AudioDisplay/Palette", "neon").toString(),
+                                       kAudioPaletteKeys, 5, 0);
+    const int smoothIdx = keyIndexFor(ini->value("AudioDisplay/Smooth", "standard").toString(),
+                                      kAudioSmoothKeys, 3, 1);
+    const int columns = qBound(16, ini->value("AudioDisplay/Columns", 48).toInt(), 96);
+    const int sensitivity = qRound(qBound(50.0, ini->value("AudioDisplay/Sensitivity", 150).toDouble(), 300.0));
+    const int opacity = qBound(0, ini->value("AudioDisplay/Opacity", 100).toInt(), 100);
+    const int width = qBound(200, ini->value("AudioDisplay/Width", 560).toInt(), 1600);
+    const int height = qBound(60, ini->value("AudioDisplay/Height", 160).toInt(), 600);
+    const bool visible = ini->value("AudioDisplay/Visible", false).toBool();
+
+    ui->comboBoxAudioStyle->setCurrentIndex(styleIdx);
+    ui->comboBoxAudioPalette->setCurrentIndex(paletteIdx);
+    ui->comboBoxAudioSmooth->setCurrentIndex(smoothIdx);
+    ui->spinAudioColumns->setValue(columns);
+    ui->trSlider_audioSensitivity->setValue(sensitivity);
+    ui->trSlider_audio->setValue(opacity);
+    ui->width_audio->setText(QString::number(width));
+    ui->height_audio->setText(QString::number(height));
+    ui->checkBoxAudioVisible->setChecked(visible);
+    ui->label_audioSensValue->setText(QString::number(sensitivity) + QStringLiteral("%"));
+    ui->audioStatusHint->clear();
+    ui->audioStatusHint->setVisible(false);
+
+    connect(ui->checkBoxAudioVisible, &QCheckBox::toggled, this, [this](bool checked) {
+        IniManager::instance()->setValue("AudioDisplay/Visible", checked);
+        Q_EMIT dApp->setAudioVisible(checked);
+    });
+
+    connect(ui->comboBoxAudioStyle, &QComboBox::currentIndexChanged, this, [this](int idx) {
+        const int i = qBound(0, idx, 3);
+        IniManager::instance()->setValue("AudioDisplay/Style", QString::fromLatin1(kAudioStyleKeys[i]));
+        refreshAudioInfoLabel();
+        Q_EMIT dApp->setAudioStyle(i);
+    });
+
+    connect(ui->comboBoxAudioPalette, &QComboBox::currentIndexChanged, this, [this](int idx) {
+        const int i = qBound(0, idx, 4);
+        IniManager::instance()->setValue("AudioDisplay/Palette", QString::fromLatin1(kAudioPaletteKeys[i]));
+        refreshAudioUi();
+        Q_EMIT dApp->setAudioPalette(i);
+    });
+
+    connect(ui->comboBoxAudioSmooth, &QComboBox::currentIndexChanged, this, [this](int idx) {
+        const int i = qBound(0, idx, 2);
+        IniManager::instance()->setValue("AudioDisplay/Smooth", QString::fromLatin1(kAudioSmoothKeys[i]));
+        Q_EMIT dApp->setAudioSmooth(i);
+    });
+
+    connect(ui->spinAudioColumns, &QSpinBox::valueChanged, this, [this](int v) {
+        const int c = qBound(16, v, 96);
+        if (v != c) {
+            const QSignalBlocker blocker(ui->spinAudioColumns);
+            ui->spinAudioColumns->setValue(c);
+        }
+        IniManager::instance()->setValue("AudioDisplay/Columns", c);
+        refreshAudioInfoLabel();
+        Q_EMIT dApp->setAudioColumns(c);
+    });
+
+    connect(ui->trSlider_audioSensitivity, &QSlider::valueChanged, this, [this](int v) {
+        const int s = qBound(50, v, 300);
+        IniManager::instance()->setValue("AudioDisplay/Sensitivity", s);
+        ui->label_audioSensValue->setText(QString::number(s) + QStringLiteral("%"));
+        Q_EMIT dApp->setAudioSensitivity(static_cast<double>(s));
+    });
+
+    connect(ui->trSlider_audio, &QSlider::valueChanged, this, [this](int v) {
+        const int o = qBound(0, v, 100);
+        IniManager::instance()->setValue("AudioDisplay/Opacity", o);
+        Q_EMIT dApp->setAudioOpacity(o);
+    });
+
+    auto applyAudioSize = [this]() {
+        int w = ui->width_audio->text().toInt();
+        int h = ui->height_audio->text().toInt();
+        if (w <= 0) w = 560;
+        if (h <= 0) h = 160;
+        w = qBound(200, w, 1600);
+        h = qBound(60, h, 600);
+        const QSignalBlocker bw(ui->width_audio);
+        const QSignalBlocker bh(ui->height_audio);
+        ui->width_audio->setText(QString::number(w));
+        ui->height_audio->setText(QString::number(h));
+        IniManager::instance()->setValue("AudioDisplay/Width", w);
+        IniManager::instance()->setValue("AudioDisplay/Height", h);
+        refreshAudioInfoLabel();
+        Q_EMIT dApp->setAudioSize(w, h);
+    };
+    connect(ui->width_audio, &QLineEdit::editingFinished, this, applyAudioSize);
+    connect(ui->height_audio, &QLineEdit::editingFinished, this, applyAudioSize);
+
+    connect(ui->x_audio, &QLineEdit::editingFinished, this, [this]() {
+        applyOffsetEdit(LayoutGeometry::WidgetKind::AudioVisualizer, true, ui->x_audio->text().toInt());
+    });
+    connect(ui->y_audio, &QLineEdit::editingFinished, this, [this]() {
+        applyOffsetEdit(LayoutGeometry::WidgetKind::AudioVisualizer, false, ui->y_audio->text().toInt());
+    });
+
+    const auto emitCustomColors = [this]() {
+        const QColor a = otherIniColor("AudioDisplay/Color_A", QColor(0x22, 0xd3, 0xee));
+        const QColor b = otherIniColor("AudioDisplay/Color_B", QColor(0xf4, 0x72, 0xb6));
+        Q_EMIT dApp->setAudioCustomColors(a, b);
+    };
+    connect(ui->selectBtn_audioA, &QPushButton::clicked, this, [this, emitCustomColors]() {
+        QColor color = InPageUi::pickColor(otherIniColor("AudioDisplay/Color_A", QColor(0x22, 0xd3, 0xee)), false);
+        if (color.isValid()) {
+            color.setAlpha(255);
+            IniManager::instance()->setValue("AudioDisplay/Color_A", color);
+            refreshAudioUi();
+            emitCustomColors();
+        }
+    });
+    connect(ui->selectBtn_audioB, &QPushButton::clicked, this, [this, emitCustomColors]() {
+        QColor color = InPageUi::pickColor(otherIniColor("AudioDisplay/Color_B", QColor(0xf4, 0x72, 0xb6)), false);
+        if (color.isValid()) {
+            color.setAlpha(255);
+            IniManager::instance()->setValue("AudioDisplay/Color_B", color);
+            refreshAudioUi();
+            emitCustomColors();
+        }
+    });
+
+    connect(dApp, &Application::audioStatusChanged, this, [this](const QString &message) {
+        ui->audioStatusHint->setText(message);
+        ui->audioStatusHint->setVisible(!message.isEmpty());
+    });
+}
+
+void OtherSetDialog::refreshAudioUi()
+{
+    const int paletteIdx = qBound(0, ui->comboBoxAudioPalette->currentIndex(), 4);
+    const QColor a = otherIniColor("AudioDisplay/Color_A", QColor(0x22, 0xd3, 0xee));
+    const QColor b = otherIniColor("AudioDisplay/Color_B", QColor(0xf4, 0x72, 0xb6));
+
+    const QVector<QColor> colors = AudioAnalyzer::paletteColors(
+            static_cast<AudioAnalyzer::Palette>(paletteIdx), a, b);
+    ui->sw_audio->setStyleSheet(paletteGradientStyle(colors));
+
+    applySwatch(ui->sw_audioA, ui->hex_audioA, a);
+    applySwatch(ui->sw_audioB, ui->hex_audioB, b);
+    ui->audioCustomBox->setVisible(paletteIdx == 4);
+
+    refreshAudioInfoLabel();
+}
+
+void OtherSetDialog::refreshAudioInfoLabel()
+{
+    const int style = qBound(0, ui->comboBoxAudioStyle->currentIndex(), 3);
+    const int columns = qBound(16, ui->spinAudioColumns->value(), 96);
+    int w = ui->width_audio->text().toInt();
+    int h = ui->height_audio->text().toInt();
+    if (w <= 0) w = 560;
+    if (h <= 0) h = 160;
+    w = qBound(200, w, 1600);
+    h = qBound(60, h, 600);
+
+    const double padX = qMin(22.0, w * 0.08);
+    const double padTop = qMin(15.0, h * 0.12);
+    const double padBottom = qMin(13.0, h * 0.10);
+    const double plotW = qMax(1.0, w - 2.0 * padX);
+    const double plotH = qMax(1.0, h - padTop - padBottom);
+
+    if (style <= 1) {
+        const AudioAnalyzer::BarMetrics m = AudioAnalyzer::barMetrics(plotW, columns);
+        ui->label_audioBarInfo->setText(tr("自适应 · 单柱约 %1px").arg(formatPx(m.barWidth)));
+    } else if (style == 2) {
+        const double slot = plotW / qMax(2, columns);
+        ui->label_audioBarInfo->setText(tr("自适应 · 线宽约 %1px")
+                                                .arg(formatPx(AudioAnalyzer::waveStrokeWidth(slot))));
+    } else {
+        const double radius = qMin(w, h) * 0.20;
+        QString info = tr("自适应 · 径向线宽约 %1px")
+                               .arg(formatPx(AudioAnalyzer::ringStrokeWidth(radius, columns)));
+        // 环形律动按短边取半径：长宽接近正方形时观感最佳，非方形尺寸给一行提示
+        if (qAbs(w - h) > qMin(w, h) * 0.25)
+            info += tr(" · 方形尺寸更佳");
+        ui->label_audioBarInfo->setText(info);
+    }
+    Q_UNUSED(plotH);
 }
 
 OtherSetDialog::~OtherSetDialog()

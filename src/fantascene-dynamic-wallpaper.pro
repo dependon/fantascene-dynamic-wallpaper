@@ -134,6 +134,9 @@ SOURCES += main.cpp \
     othertools/memorymonitorwidget.cpp \
     othertools/monitorformat.cpp \
     othertools/networkmonitorwidget.cpp \
+    othertools/audioanalyzer.cpp \
+    othertools/audiocapture.cpp \
+    othertools/audiovisualizerwidget.cpp \
     othertools/layouteditorwidget.cpp \
     othertools/othersetdialog.cpp \
     othertools/backuppanel.cpp \
@@ -204,6 +207,9 @@ HEADERS += \
     othertools/monitorformat.h \
     othertools/monitorpaint.h \
     othertools/networkmonitorwidget.h \
+    othertools/audioanalyzer.h \
+    othertools/audiocapture.h \
+    othertools/audiovisualizerwidget.h \
     othertools/layouteditorwidget.h \
     othertools/othersetdialog.h \
     othertools/backuppanel.h \

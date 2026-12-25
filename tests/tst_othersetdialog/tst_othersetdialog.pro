@@ -18,6 +18,7 @@ SOURCES += \
     application_stub.cpp \
     ../stubs/inpageui_stub.cpp \
     ../../src/othertools/othersetdialog.cpp \
+    ../../src/othertools/audioanalyzer.cpp \
     ../../src/othertools/layouteditorwidget.cpp \
     ../../src/runtime/layoutstore.cpp \
     ../../src/runtime/layoutgeometry.cpp \

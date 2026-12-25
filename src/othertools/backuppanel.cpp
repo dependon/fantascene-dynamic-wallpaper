@@ -904,4 +904,25 @@ void BackupPanel::applyHotSettings()
     Q_EMIT dApp->setCpuVisible(ini->value("CpuDisplay/Visible", false).toBool());
     Q_EMIT dApp->setMemoryVisible(ini->value("MemoryDisplay/Visible", false).toBool());
     Q_EMIT dApp->setNetworkVisible(ini->value("NetworkDisplay/Visible", false).toBool());
+    Q_EMIT dApp->setAudioVisible(ini->value("AudioDisplay/Visible", false).toBool());
+    const QString audioStyle = ini->value("AudioDisplay/Style", "bars").toString();
+    Q_EMIT dApp->setAudioStyle(audioStyle == QLatin1String("mirror") ? 1
+                               : audioStyle == QLatin1String("wave") ? 2
+                               : audioStyle == QLatin1String("ring") ? 3 : 0);
+    const QString audioPalette = ini->value("AudioDisplay/Palette", "neon").toString();
+    Q_EMIT dApp->setAudioPalette(audioPalette == QLatin1String("rainbow") ? 1
+                                 : audioPalette == QLatin1String("ice") ? 2
+                                 : audioPalette == QLatin1String("sunset") ? 3
+                                 : audioPalette == QLatin1String("custom") ? 4 : 0);
+    Q_EMIT dApp->setAudioCustomColors(
+            ini->value("AudioDisplay/Color_A", QColor(0x22, 0xd3, 0xee)).value<QColor>(),
+            ini->value("AudioDisplay/Color_B", QColor(0xf4, 0x72, 0xb6)).value<QColor>());
+    Q_EMIT dApp->setAudioColumns(qBound(16, ini->value("AudioDisplay/Columns", 48).toInt(), 96));
+    Q_EMIT dApp->setAudioSensitivity(qBound(50.0, ini->value("AudioDisplay/Sensitivity", 150).toDouble(), 300.0));
+    const QString audioSmooth = ini->value("AudioDisplay/Smooth", "standard").toString();
+    Q_EMIT dApp->setAudioSmooth(audioSmooth == QLatin1String("soft") ? 0
+                                : audioSmooth == QLatin1String("sharp") ? 2 : 1);
+    Q_EMIT dApp->setAudioOpacity(qBound(0, ini->value("AudioDisplay/Opacity", 100).toInt(), 100));
+    Q_EMIT dApp->setAudioSize(qBound(200, ini->value("AudioDisplay/Width", 560).toInt(), 1600),
+                              qBound(60, ini->value("AudioDisplay/Height", 160).toInt(), 600));
 }

@@ -76,9 +76,9 @@ private:
     QRectF screenViewRect() const;
 
     QRect m_screen{0, 0, 1920, 1080};
-    QRect m_rects[4];
-    bool m_visible[4] = {false, false, false, false};
-    QString m_names[4];
+    QRect m_rects[5];
+    bool m_visible[5] = {false, false, false, false, false};
+    QString m_names[5];
     LayoutGeometry::WidgetKind m_selected = LayoutGeometry::WidgetKind::Time;
 
     bool m_showSafe = true;
@@ -145,7 +145,7 @@ protected:
 
 private:
     struct Snapshot {
-        LayoutGeometry::Place places[4];
+        LayoutGeometry::Place places[5];
     };
 
     static int kindIndex(LayoutGeometry::WidgetKind kind);
@@ -168,9 +168,9 @@ private:
     void onCanvasDragFinished(LayoutGeometry::WidgetKind kind, const QRect &finalRect);
 
     QRect m_screen{0, 0, 1920, 1080};
-    LayoutGeometry::Place m_places[4];
-    QSize m_sizes[4];
-    bool m_visible[4] = {false, false, false, false};
+    LayoutGeometry::Place m_places[5];
+    QSize m_sizes[5];
+    bool m_visible[5] = {false, false, false, false, false};
     LayoutGeometry::LayoutSettings m_settings;
     LayoutGeometry::WidgetKind m_selected = LayoutGeometry::WidgetKind::Time;
 

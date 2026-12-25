@@ -209,6 +209,11 @@ private slots:
         QCOMPARE(m.anchor, Anchor::TopLeft);
         QCOMPARE(m.offsetX, 40);
         QCOMPARE(m.offsetY, 300);
+
+        const Place a = defaultPlace(WidgetKind::AudioVisualizer);
+        QCOMPARE(a.anchor, Anchor::BottomCenter);
+        QCOMPARE(a.offsetX, 0);
+        QCOMPARE(a.offsetY, 48);
     }
 
     void migrateLegacyZeroToDefault()

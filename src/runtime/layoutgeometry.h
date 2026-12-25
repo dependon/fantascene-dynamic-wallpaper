@@ -37,7 +37,8 @@ enum class WidgetKind {
     Time,
     Cpu,
     Memory,
-    Network
+    Network,
+    AudioVisualizer
 };
 
 struct Place {
