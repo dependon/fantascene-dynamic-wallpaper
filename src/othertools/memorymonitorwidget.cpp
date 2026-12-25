@@ -40,7 +40,7 @@ MemoryMonitorWidget::MemoryMonitorWidget(QWidget *parent) : QWidget(parent)
     connect(dApp, &Application::setMemoryBackgroundColor, this, &MemoryMonitorWidget::setBackgroundColor);
     connect(dApp, &Application::setMemoryMove, this, &MemoryMonitorWidget::setMove);
     connect(dApp, &Application::setMemorySize, this, &MemoryMonitorWidget::setSize);
-    connect(dApp, &Application::setMonitorCardEnabled, this, &MemoryMonitorWidget::setCardEnabled);
+    connect(dApp, &Application::setMemoryCardEnabled, this, &MemoryMonitorWidget::setCardEnabled);
 
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -49,7 +49,7 @@ MemoryMonitorWidget::MemoryMonitorWidget(QWidget *parent) : QWidget(parent)
     m_color = readIniColor("MemoryDisplay/Color", QColor(167, 139, 250));
     m_fontColor = readIniColor("MemoryDisplay/Color_Font", QColor(243, 247, 253));
     m_bgColor = readIniColor("MemoryDisplay/Color_Background", QColor(15, 22, 36, 170));
-    m_cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
+    m_cardEnabled = IniManager::instance()->value("MemoryDisplay/CardEnabled", false).toBool();
     m_opacity = qBound(0.0, m_color.alpha() / 255.0, 1.0);
 
     const int w = IniManager::instance()->value("MemoryDisplay/Width", 0).toInt();
@@ -137,15 +137,16 @@ void MemoryMonitorWidget::paintEvent(QPaintEvent *event)
     p.setRenderHint(QPainter::TextAntialiasing, true);
     p.setOpacity(m_opacity);
 
-    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, m_cardEnabled);
+    const bool card = MonitorPaint::effectiveCardEnabled(m_cardEnabled, m_bgColor);
+    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, card);
 
-    const bool darkBg = m_cardEnabled ? MonitorPaint::isDarkBg(m_bgColor) : true;
+    const bool darkBg = card ? MonitorPaint::isDarkBg(m_bgColor) : true;
     const QColor accent = MonitorPaint::accentForBg(QColor(m_color.red(), m_color.green(), m_color.blue()), darkBg);
-    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, m_cardEnabled);
+    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, card);
     tc.setAlpha(255);
     QColor muted = tc;
     muted.setAlpha(165);
-    const bool halo = !m_cardEnabled;
+    const bool halo = !card;
     const qreal w = width(), h = height();
     const qreal padX = qMax(12.0, w * 0.068);
 
@@ -170,8 +171,8 @@ void MemoryMonitorWidget::paintEvent(QPaintEvent *event)
     const QRectF ringRect(ringX, ringY, side, side);
     const qreal sw = qBound<qreal>(4.0, side * 0.092, 9.0);
 
-    QColor trackColor = darkBg ? QColor(255, 255, 255, m_cardEnabled ? 32 : 72)
-                               : QColor(15, 23, 42, m_cardEnabled ? 24 : 70);
+    QColor trackColor = darkBg ? QColor(255, 255, 255, card ? 32 : 72)
+                               : QColor(15, 23, 42, card ? 24 : 70);
     p.setBrush(Qt::NoBrush);
     p.setPen(QPen(trackColor, sw));
     const QRectF innerRing = ringRect.adjusted(sw / 2, sw / 2, -sw / 2, -sw / 2);

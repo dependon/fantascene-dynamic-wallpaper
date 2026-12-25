@@ -41,7 +41,7 @@ CpuMonitorWidget::CpuMonitorWidget(QWidget *parent) : QWidget(parent)
     connect(dApp, &Application::setCpuBackgroundColor, this, &CpuMonitorWidget::setBackgroundColor);
     connect(dApp, &Application::setCpuMove, this, &CpuMonitorWidget::setMove);
     connect(dApp, &Application::setCpuSize, this, &CpuMonitorWidget::setSize);
-    connect(dApp, &Application::setMonitorCardEnabled, this, &CpuMonitorWidget::setCardEnabled);
+    connect(dApp, &Application::setCpuCardEnabled, this, &CpuMonitorWidget::setCardEnabled);
 
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -50,7 +50,7 @@ CpuMonitorWidget::CpuMonitorWidget(QWidget *parent) : QWidget(parent)
     m_color = readIniColor("CpuDisplay/Color", QColor(56, 189, 248));
     m_fontColor = readIniColor("CpuDisplay/Color_Font", QColor(243, 247, 253));
     m_bgColor = readIniColor("CpuDisplay/Color_Background", QColor(15, 22, 36, 170));
-    m_cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
+    m_cardEnabled = IniManager::instance()->value("CpuDisplay/CardEnabled", false).toBool();
     m_opacity = qBound(0.0, m_color.alpha() / 255.0, 1.0);
 
     const int w = IniManager::instance()->value("CpuDisplay/Width", 0).toInt();
@@ -132,15 +132,16 @@ void CpuMonitorWidget::paintEvent(QPaintEvent *event)
     p.setRenderHint(QPainter::TextAntialiasing, true);
     p.setOpacity(m_opacity);
 
-    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, m_cardEnabled);
+    const bool card = MonitorPaint::effectiveCardEnabled(m_cardEnabled, m_bgColor);
+    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, card);
 
-    const bool darkBg = m_cardEnabled ? MonitorPaint::isDarkBg(m_bgColor) : true;
+    const bool darkBg = card ? MonitorPaint::isDarkBg(m_bgColor) : true;
     const QColor accent = MonitorPaint::accentForBg(QColor(m_color.red(), m_color.green(), m_color.blue()), darkBg);
-    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, m_cardEnabled);
+    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, card);
     tc.setAlpha(255);
     QColor muted = tc;
     muted.setAlpha(165);
-    const bool halo = !m_cardEnabled;
+    const bool halo = !card;
     const qreal w = width(), h = height();
     const qreal padX = qMax(12.0, w * 0.068);
 
@@ -178,5 +179,5 @@ void CpuMonitorWidget::paintEvent(QPaintEvent *event)
 
     // 底部 60 秒渐变曲线
     const QRectF sparkRect(padX, h * 0.55, w - 2 * padX, h * 0.34);
-    MonitorPaint::drawSparkArea(p, sparkRect, m_history, accent, m_cardEnabled, darkBg, 25.0, true);
+    MonitorPaint::drawSparkArea(p, sparkRect, m_history, accent, card, darkBg, 25.0, true);
 }

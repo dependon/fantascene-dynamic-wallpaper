@@ -8,6 +8,7 @@
 #include "utils/inpageui.h"
 #include "layouteditorwidget.h"
 #include "runtime/layoutstore.h"
+#include <QCheckBox>
 #include <QColorDialog>
 #include <QIcon>
 #include <QLabel>
@@ -67,6 +68,48 @@ QString paletteGradientStyle(const QVector<QColor> &colors)
             .arg(stops.join(QStringLiteral(", ")));
 }
 
+void emitWidgetCardEnabled(LayoutGeometry::WidgetKind kind, bool enabled)
+{
+    switch (kind) {
+    case LayoutGeometry::WidgetKind::Time:
+        Q_EMIT dApp->setTimeCardEnabled(enabled);
+        break;
+    case LayoutGeometry::WidgetKind::Cpu:
+        Q_EMIT dApp->setCpuCardEnabled(enabled);
+        break;
+    case LayoutGeometry::WidgetKind::Memory:
+        Q_EMIT dApp->setMemoryCardEnabled(enabled);
+        break;
+    case LayoutGeometry::WidgetKind::Network:
+        Q_EMIT dApp->setNetworkCardEnabled(enabled);
+        break;
+    case LayoutGeometry::WidgetKind::AudioVisualizer:
+        Q_EMIT dApp->setAudioCardEnabled(enabled);
+        break;
+    }
+}
+
+void emitWidgetBackgroundColor(LayoutGeometry::WidgetKind kind, const QColor &color)
+{
+    switch (kind) {
+    case LayoutGeometry::WidgetKind::Time:
+        Q_EMIT dApp->setTimeBackgroundColor(color);
+        break;
+    case LayoutGeometry::WidgetKind::Cpu:
+        Q_EMIT dApp->setCpuBackgroundColor(color);
+        break;
+    case LayoutGeometry::WidgetKind::Memory:
+        Q_EMIT dApp->setMemoryBackgroundColor(color);
+        break;
+    case LayoutGeometry::WidgetKind::Network:
+        Q_EMIT dApp->setNetworkBackgroundColor(color);
+        break;
+    case LayoutGeometry::WidgetKind::AudioVisualizer:
+        Q_EMIT dApp->setAudioBackgroundColor(color);
+        break;
+    }
+}
+
 } // namespace
 
 /**
@@ -121,16 +164,6 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     int FontY = IniManager::instance()->value("TimeDisplay/Y",0).toInt();
 
     QString timeFormat = IniManager::instance()->value("TimeDisplay/TimeFormat","HH:mm:ss").toString();
-
-    // 卡片 / 无卡片开关（先阻断信号再回填，避免打开页面时误触发保存与广播）
-    const bool cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
-    if (ui->checkBoxCardMode) {
-        ui->checkBoxCardMode->blockSignals(true);
-        ui->checkBoxCardMode->setChecked(cardEnabled);
-        ui->checkBoxCardMode->blockSignals(false);
-    }
-    ui->selectBtn_cpu_3->setEnabled(cardEnabled);
-    ui->selectBtn_memory_3->setEnabled(cardEnabled);
 
     QColor color = QColor(243,247,253);
     QVariant variantColor = IniManager::instance()->value("TimeDisplay/Color",color);
@@ -227,6 +260,7 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
     ui->checkBoxNetworkVisible->setChecked(bNetworkVisible);
 
     setupAudioUi();
+    setupCardBackgroundUi();
 
     this->setWindowTitle(tr("其他显示控件"));
 
@@ -459,6 +493,68 @@ void OtherSetDialog::applySwatch(QLabel *swatch, QLabel *hexLabel, const QColor 
 }
 
 /**
+ * @brief 五张卡片各自独立的「卡片背景」开关与背景色入口（默认关闭，互不影响）
+ */
+void OtherSetDialog::setupCardBackgroundUi()
+{
+    struct Entry {
+        LayoutGeometry::WidgetKind kind;
+        const char *prefix;
+        QCheckBox *check;
+        QWidget *row;
+        QLabel *swatch;
+        QLabel *hex;
+    };
+    const QVector<Entry> entries = {
+        { LayoutGeometry::WidgetKind::Time, "TimeDisplay", ui->checkBoxCardTime, ui->bgRowTime, ui->sw_timeBg, ui->hex_timeBg },
+        { LayoutGeometry::WidgetKind::Cpu, "CpuDisplay", ui->checkBoxCardCpu, ui->bgRowCpu, ui->sw_cpuBg, ui->hex_cpuBg },
+        { LayoutGeometry::WidgetKind::Memory, "MemoryDisplay", ui->checkBoxCardMemory, ui->bgRowMemory, ui->sw_memBg, ui->hex_memBg },
+        { LayoutGeometry::WidgetKind::Network, "NetworkDisplay", ui->checkBoxCardNetwork, ui->bgRowNetwork, ui->sw_netBg, ui->hex_netBg },
+        { LayoutGeometry::WidgetKind::AudioVisualizer, "AudioDisplay", ui->checkBoxCardAudio, ui->bgRowAudio, ui->sw_audioBg, ui->hex_audioBg }
+    };
+
+    for (const Entry &e : entries) {
+        if (!e.check || !e.row)
+            continue;
+        if (e.row->layout())
+            e.row->layout()->setContentsMargins(0, 0, 0, 0);
+        const QString enabledKey = QString::fromLatin1(e.prefix) + QStringLiteral("/CardEnabled");
+        const bool enabled = IniManager::instance()->value(enabledKey, false).toBool();
+        {
+            const QSignalBlocker blocker(e.check);
+            e.check->setChecked(enabled);
+        }
+        e.row->setVisible(enabled);
+
+        connect(e.check, &QCheckBox::toggled, this, [e, enabledKey](bool checked) {
+            IniManager::instance()->setValue(enabledKey, checked);
+            if (e.row)
+                e.row->setVisible(checked);
+            emitWidgetCardEnabled(e.kind, checked);
+        });
+    }
+
+    const auto bindPicker = [this](QPushButton *btn, LayoutGeometry::WidgetKind kind,
+                                   const char *prefix, QLabel *swatch, QLabel *hex) {
+        if (!btn || !swatch || !hex)
+            return;
+        const QString key = QString::fromLatin1(prefix) + QStringLiteral("/Color_Background");
+        connect(btn, &QPushButton::clicked, this, [this, kind, key, swatch, hex]() {
+            const QColor def(15, 22, 36, 170);
+            const QColor color = InPageUi::pickColor(otherIniColor(key, def), true);
+            if (!color.isValid())
+                return;
+            IniManager::instance()->setValue(key, color);
+            applySwatch(swatch, hex, color);
+            emitWidgetBackgroundColor(kind, color);
+        });
+    };
+    bindPicker(ui->selectBtn_timeBg, LayoutGeometry::WidgetKind::Time, "TimeDisplay", ui->sw_timeBg, ui->hex_timeBg);
+    bindPicker(ui->selectBtn_netBg, LayoutGeometry::WidgetKind::Network, "NetworkDisplay", ui->sw_netBg, ui->hex_netBg);
+    bindPicker(ui->selectBtn_audioBg, LayoutGeometry::WidgetKind::AudioVisualizer, "AudioDisplay", ui->sw_audioBg, ui->hex_audioBg);
+}
+
+/**
  * @brief 刷新颜色选择界面
  */
 void OtherSetDialog::refreshColorUi()
@@ -472,6 +568,10 @@ void OtherSetDialog::refreshColorUi()
     applySwatch(ui->sw_memBg, ui->hex_memBg, otherIniColor("MemoryDisplay/Color_Background", QColor(15, 22, 36, 170)));
     applySwatch(ui->sw_netUp, ui->hex_netUp, otherIniColor("NetworkDisplay/Color_Up", QColor(52, 211, 153)));
     applySwatch(ui->sw_netDown, ui->hex_netDown, otherIniColor("NetworkDisplay/Color_Down", QColor(56, 189, 248)));
+    const QColor defBg(15, 22, 36, 170);
+    applySwatch(ui->sw_timeBg, ui->hex_timeBg, otherIniColor("TimeDisplay/Color_Background", defBg));
+    applySwatch(ui->sw_netBg, ui->hex_netBg, otherIniColor("NetworkDisplay/Color_Background", defBg));
+    applySwatch(ui->sw_audioBg, ui->hex_audioBg, otherIniColor("AudioDisplay/Color_Background", defBg));
 }
 
 /**
@@ -839,16 +939,6 @@ void OtherSetDialog::on_checkBoxMemoryVisible_toggled(bool checked)
     Q_EMIT dApp->setMemoryVisible(checked);
 }
 
-/**
- * @brief 响应界面元素「checkBoxCardMode」开关：卡片背景 / 无卡片纯字切换（四个控件共用）
- */
-void OtherSetDialog::on_checkBoxCardMode_toggled(bool checked)
-{
-    IniManager::instance()->setValue("MonitorStyle/CardEnabled", checked);
-    Q_EMIT dApp->setMonitorCardEnabled(checked);
-    if (ui->selectBtn_cpu_3) ui->selectBtn_cpu_3->setEnabled(checked);
-    if (ui->selectBtn_memory_3) ui->selectBtn_memory_3->setEnabled(checked);
-}
 /**
  * @brief 响应界面元素「x memory」编辑完成的槽函数：持久化配置
  */

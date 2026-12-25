@@ -32,9 +32,15 @@ inline QColor accentForBg(const QColor &accent, bool darkBg)
     return lum > 0.45 ? c.darker(155) : c;
 }
 
+// 有效卡片状态：组件开关开启且背景色非全透明时才绘制/按卡片模式着色
+inline bool effectiveCardEnabled(bool cardEnabled, const QColor &bgColor)
+{
+    return cardEnabled && bgColor.isValid() && bgColor.alpha() > 0;
+}
+
 inline void drawCardBackground(QPainter &p, const QRectF &r, const QColor &bgColor, bool cardEnabled)
 {
-    if (!cardEnabled) {
+    if (!effectiveCardEnabled(cardEnabled, bgColor)) {
         return;
     }
     const bool dark = isDarkBg(bgColor);

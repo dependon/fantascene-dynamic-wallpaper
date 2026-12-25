@@ -77,7 +77,7 @@
        <item>
         <widget class="QLabel" name="label_subtitle">
          <property name="text">
-          <string>桌面上叠加的时间、网络、CPU 与内存监控小组件</string>
+          <string>桌面上叠加的时间、网络、CPU、内存与音频可视化小组件</string>
          </property>
          <property name="role" stdset="0">
           <string notr="true">pageSub</string>
@@ -98,19 +98,6 @@
         </size>
        </property>
       </spacer>
-     </item>
-     <item>
-      <widget class="QCheckBox" name="checkBoxCardMode">
-       <property name="toolTip">
-        <string>开启为暗夜磨砂卡片，关闭为无卡片纯字模式（时间、网速、CPU、内存共用）</string>
-       </property>
-       <property name="text">
-        <string>卡片背景</string>
-       </property>
-       <property name="checked">
-        <bool>true</bool>
-       </property>
-      </widget>
      </item>
      <item>
       <widget class="QPushButton" name="btnLayoutEditor">
@@ -189,6 +176,26 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cardTime">
+              <property name="text">
+               <string>卡片背景</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="checkBoxCardTime">
+              <property name="toolTip">
+               <string>开启后为时间控件绘制卡片底框与背景色（仅作用于本组件）</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_2">
@@ -555,6 +562,116 @@
            </layout>
           </item>
           <item>
+           <widget class="QWidget" name="bgRowTime">
+            <layout class="QHBoxLayout" name="bgRowTimeLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_timeBg">
+               <property name="minimumSize">
+                <size>
+                 <width>76</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>背景颜色</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">fieldLabel</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="sw_timeBg">
+               <property name="minimumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #0F1624; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="hex_timeBg">
+               <property name="minimumSize">
+                <size>
+                 <width>74</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="text">
+                <string notr="true">#0F1624</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">sub</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="selectBtn_timeBg">
+               <property name="minimumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>选择</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">colorBtn</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="bgRowTimeSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
            <layout class="QHBoxLayout" name="transRowTime">
             <property name="spacing">
              <number>8</number>
@@ -670,6 +787,26 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cardCpu">
+              <property name="text">
+               <string>卡片背景</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="checkBoxCardCpu">
+              <property name="toolTip">
+               <string>开启后为CPU 控件绘制卡片底框与背景色（仅作用于本组件）</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_9">
@@ -1029,7 +1166,8 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="cpuColorRow2">
+           <widget class="QWidget" name="bgRowCpu">
+            <layout class="QHBoxLayout" name="cpuColorRow2">
             <property name="spacing">
              <number>8</number>
             </property>
@@ -1123,6 +1261,7 @@
              </spacer>
             </item>
            </layout>
+           </widget>
           </item>
           <item>
            <layout class="QHBoxLayout" name="transRowCpu">
@@ -1260,6 +1399,26 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cardNetwork">
+              <property name="text">
+               <string>卡片背景</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="checkBoxCardNetwork">
+              <property name="toolTip">
+               <string>开启后为网速插件绘制卡片底框与背景色（仅作用于本组件）</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_15">
@@ -1613,6 +1772,116 @@
            </layout>
           </item>
           <item>
+           <widget class="QWidget" name="bgRowNetwork">
+            <layout class="QHBoxLayout" name="bgRowNetworkLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_netBg">
+               <property name="minimumSize">
+                <size>
+                 <width>76</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>背景颜色</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">fieldLabel</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="sw_netBg">
+               <property name="minimumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #0F1624; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="hex_netBg">
+               <property name="minimumSize">
+                <size>
+                 <width>74</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="text">
+                <string notr="true">#0F1624</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">sub</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="selectBtn_netBg">
+               <property name="minimumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>选择</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">colorBtn</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="bgRowNetworkSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
            <layout class="QHBoxLayout" name="transRowNet">
             <property name="spacing">
              <number>8</number>
@@ -1738,6 +2007,26 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cardMemory">
+              <property name="text">
+               <string>卡片背景</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="checkBoxCardMemory">
+              <property name="toolTip">
+               <string>开启后为内存工具绘制卡片底框与背景色（仅作用于本组件）</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_20">
@@ -2097,7 +2386,8 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="memColorRow2">
+           <widget class="QWidget" name="bgRowMemory">
+            <layout class="QHBoxLayout" name="memColorRow2">
             <property name="spacing">
              <number>8</number>
             </property>
@@ -2191,6 +2481,7 @@
              </spacer>
             </item>
            </layout>
+           </widget>
           </item>
           <item>
            <layout class="QHBoxLayout" name="transRowMem">
@@ -2308,6 +2599,26 @@
                </size>
               </property>
              </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_cardAudio">
+              <property name="text">
+               <string>卡片背景</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">fieldLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="checkBoxCardAudio">
+              <property name="toolTip">
+               <string>开启后为音频可视化绘制卡片底框与背景色（仅作用于本组件）</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_audioVisible">
@@ -3000,6 +3311,116 @@
              </spacer>
             </item>
            </layout>
+          </item>
+          <item>
+           <widget class="QWidget" name="bgRowAudio">
+            <layout class="QHBoxLayout" name="bgRowAudioLayout">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_audioBg">
+               <property name="minimumSize">
+                <size>
+                 <width>72</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>背景颜色</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">fieldLabel</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="sw_audioBg">
+               <property name="minimumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>22</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: #0F1624; border: 1px solid #D2DAE6; border-radius: 5px;</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="hex_audioBg">
+               <property name="minimumSize">
+                <size>
+                 <width>74</width>
+                 <height>20</height>
+                </size>
+               </property>
+               <property name="text">
+                <string notr="true">#0F1624</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">sub</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="selectBtn_audioBg">
+               <property name="minimumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>54</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>选择</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">colorBtn</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="bgRowAudioSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
           </item>
           <item>
            <layout class="QHBoxLayout" name="transRowAudio">

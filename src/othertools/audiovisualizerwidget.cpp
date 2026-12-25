@@ -95,7 +95,8 @@ AudioVisualizerWidget::AudioVisualizerWidget(QWidget *parent)
         connect(dApp, &Application::setAudioSmooth, this, &AudioVisualizerWidget::setSmooth);
         connect(dApp, &Application::setAudioOpacity, this, &AudioVisualizerWidget::setOpacityPercent);
         connect(dApp, &Application::setAudioSize, this, &AudioVisualizerWidget::setSize);
-        connect(dApp, &Application::setMonitorCardEnabled, this, &AudioVisualizerWidget::setCardEnabled);
+        connect(dApp, &Application::setAudioCardEnabled, this, &AudioVisualizerWidget::setCardEnabled);
+        connect(dApp, &Application::setAudioBackgroundColor, this, &AudioVisualizerWidget::setBackgroundColor);
         connect(dApp, &Application::layoutChanged, this, &AudioVisualizerWidget::onLayoutChanged);
     }
 }
@@ -119,7 +120,8 @@ void AudioVisualizerWidget::reloadFromIni()
     m_sensitivity = qBound(50.0, ini->value("AudioDisplay/Sensitivity", 150).toDouble(), 300.0);
     m_smooth = qBound(0, smoothFromKey(ini->value("AudioDisplay/Smooth", "standard").toString()), 2);
     m_opacityPercent = qBound(0, ini->value("AudioDisplay/Opacity", 100).toInt(), 100);
-    m_cardEnabled = ini->value("MonitorStyle/CardEnabled", true).toBool();
+    m_cardEnabled = ini->value("AudioDisplay/CardEnabled", false).toBool();
+    m_bgColor = readColor("AudioDisplay/Color_Background", QColor(15, 22, 36, 170));
 
     const int w = qBound(kMinWidth, ini->value("AudioDisplay/Width", kDefaultWidth).toInt(), kMaxWidth);
     const int h = qBound(kMinHeight, ini->value("AudioDisplay/Height", kDefaultHeight).toInt(), kMaxHeight);
@@ -209,6 +211,14 @@ void AudioVisualizerWidget::setSize(int width, int height)
     if (size() != QSize(w, h))
         resize(w, h);
     applyStoredLayout();
+    update();
+}
+
+void AudioVisualizerWidget::setBackgroundColor(const QColor &color)
+{
+    if (!color.isValid())
+        return;
+    m_bgColor = color;
     update();
 }
 
@@ -342,7 +352,8 @@ void AudioVisualizerWidget::paintEvent(QPaintEvent *event)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
 
-    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, m_cardEnabled);
+    const bool card = MonitorPaint::effectiveCardEnabled(m_cardEnabled, m_bgColor);
+    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, card);
     p.setOpacity(qBound(0, m_opacityPercent, 100) / 100.0);
 
     switch (static_cast<AudioAnalyzer::VisualStyle>(m_style)) {

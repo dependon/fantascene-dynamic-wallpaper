@@ -36,7 +36,8 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
     connect(dApp, &Application::setTimeFontColor, this, &TimeDisplayWidget::setFontColor);
     connect(dApp, &Application::setTimeMove, this, &TimeDisplayWidget::setTimeMove);
     connect(dApp, &Application::setTimeFormat, this, &TimeDisplayWidget::setTimeFormat);
-    connect(dApp, &Application::setMonitorCardEnabled, this, &TimeDisplayWidget::setCardEnabled);
+    connect(dApp, &Application::setTimeCardEnabled, this, &TimeDisplayWidget::setCardEnabled);
+    connect(dApp, &Application::setTimeBackgroundColor, this, &TimeDisplayWidget::setBackgroundColor);
 
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -55,7 +56,7 @@ TimeDisplayWidget::TimeDisplayWidget(QWidget *parent)
 
     m_fontColor = readIniColor("TimeDisplay/Color", QColor(243, 247, 253));
     m_bgColor = readIniColor("TimeDisplay/Color_Background", QColor(15, 22, 36, 170));
-    m_cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
+    m_cardEnabled = IniManager::instance()->value("TimeDisplay/CardEnabled", false).toBool();
     m_opacity = qBound(0.0, m_fontColor.alpha() / 255.0, 1.0);
 
     // 尺寸：未显式配置时用 460×108 基准按字号缩放
@@ -113,6 +114,13 @@ void TimeDisplayWidget::setFontColor(const QColor &color)
     update();
 }
 
+void TimeDisplayWidget::setBackgroundColor(const QColor &color)
+{
+    if (!color.isValid()) return;
+    m_bgColor = color;
+    update();
+}
+
 void TimeDisplayWidget::setTimeMove(int x, int y)
 {
     if (x <= 0 && y <= 0) {
@@ -151,14 +159,15 @@ void TimeDisplayWidget::paintEvent(QPaintEvent *event)
     p.setRenderHint(QPainter::TextAntialiasing, true);
     p.setOpacity(m_opacity);
 
-    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, m_cardEnabled);
+    const bool card = MonitorPaint::effectiveCardEnabled(m_cardEnabled, m_bgColor);
+    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, card);
 
-    const bool darkBg = m_cardEnabled ? MonitorPaint::isDarkBg(m_bgColor) : true;
-    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, m_cardEnabled);
+    const bool darkBg = card ? MonitorPaint::isDarkBg(m_bgColor) : true;
+    QColor tc = MonitorFormat::readableTextColor(m_fontColor, m_bgColor, card);
     tc.setAlpha(255);
     QColor muted = tc;
     muted.setAlpha(170);
-    const bool halo = !m_cardEnabled;
+    const bool halo = !card;
     const QString family = m_fontFamily.isEmpty() ? QFont().defaultFamily() : m_fontFamily;
     const double w = width(), h = height();
 
@@ -229,9 +238,9 @@ void TimeDisplayWidget::paintEvent(QPaintEvent *event)
     const QRectF pillRect(rightEdge - pillW, blockTop + dateH + 6, pillW, pillH);
     pill.addRoundedRect(pillRect, pillH / 2.0, pillH / 2.0);
     QColor pillBg(56, 189, 248, darkBg ? 44 : 30);
-    if (!m_cardEnabled) pillBg = QColor(8, 14, 24, 105);
+    if (!card) pillBg = QColor(8, 14, 24, 105);
     p.fillPath(pill, pillBg);
     QColor pillFg = darkBg ? QColor(125, 211, 252) : QColor(2, 132, 199);
-    if (!m_cardEnabled) pillFg = QColor(165, 243, 252);
+    if (!card) pillFg = QColor(165, 243, 252);
     MonitorPaint::drawText(p, pillRect, Qt::AlignCenter, m_timeText.weekday, weekFont, pillFg, false);
 }

@@ -899,7 +899,16 @@ void BackupPanel::applyHotSettings()
     IniManager *ini = IniManager::instance();
     Q_EMIT dApp->layoutChanged();
     Q_EMIT dApp->playbackSettingsChanged();
-    Q_EMIT dApp->setMonitorCardEnabled(ini->value("MonitorStyle/CardEnabled", true).toBool());
+    Q_EMIT dApp->setTimeCardEnabled(ini->value("TimeDisplay/CardEnabled", false).toBool());
+    Q_EMIT dApp->setCpuCardEnabled(ini->value("CpuDisplay/CardEnabled", false).toBool());
+    Q_EMIT dApp->setMemoryCardEnabled(ini->value("MemoryDisplay/CardEnabled", false).toBool());
+    Q_EMIT dApp->setNetworkCardEnabled(ini->value("NetworkDisplay/CardEnabled", false).toBool());
+    Q_EMIT dApp->setAudioCardEnabled(ini->value("AudioDisplay/CardEnabled", false).toBool());
+    Q_EMIT dApp->setTimeBackgroundColor(ini->value("TimeDisplay/Color_Background", QColor(15, 22, 36, 170)).value<QColor>());
+    Q_EMIT dApp->setCpuBackgroundColor(ini->value("CpuDisplay/Color_Background", QColor(15, 22, 36, 170)).value<QColor>());
+    Q_EMIT dApp->setMemoryBackgroundColor(ini->value("MemoryDisplay/Color_Background", QColor(15, 22, 36, 170)).value<QColor>());
+    Q_EMIT dApp->setNetworkBackgroundColor(ini->value("NetworkDisplay/Color_Background", QColor(15, 22, 36, 170)).value<QColor>());
+    Q_EMIT dApp->setAudioBackgroundColor(ini->value("AudioDisplay/Color_Background", QColor(15, 22, 36, 170)).value<QColor>());
     Q_EMIT dApp->setTimeVisible(ini->value("TimeDisplay/Visible", false).toBool());
     Q_EMIT dApp->setCpuVisible(ini->value("CpuDisplay/Visible", false).toBool());
     Q_EMIT dApp->setMemoryVisible(ini->value("MemoryDisplay/Visible", false).toBool());

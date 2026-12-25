@@ -183,11 +183,17 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
         QStringLiteral("Session/ResumeFadeIn"),
         QStringLiteral("Layout/SnapToGrid"),
         QStringLiteral("MonitorStyle/CardEnabled"),
+        QStringLiteral("TimeDisplay/CardEnabled"),
+        QStringLiteral("CpuDisplay/CardEnabled"),
+        QStringLiteral("MemoryDisplay/CardEnabled"),
+        QStringLiteral("NetworkDisplay/CardEnabled"),
+        QStringLiteral("AudioDisplay/CardEnabled"),
         QStringLiteral("AudioDisplay/Visible"),
         QStringLiteral("Slideshow/Enabled")
     };
     if (boolKeys.contains(key)) {
-        const bool fallback = key != QLatin1String("Playback/AutoPauseAppsOnly")
+        const bool fallback = !key.endsWith(QLatin1String("/CardEnabled"))
+                && key != QLatin1String("Playback/AutoPauseAppsOnly")
                 && key != QLatin1String("Power/LowBatteryPause")
                 && key != QLatin1String("Power/PauseOnBattery")
                 && key != QLatin1String("Slideshow/Enabled");

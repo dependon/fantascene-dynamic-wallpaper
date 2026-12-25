@@ -46,6 +46,7 @@ public Q_SLOTS:
     void setSmooth(int level);
     void setOpacityPercent(int percent);
     void setSize(int width, int height);
+    void setBackgroundColor(const QColor &color);
     void setCardEnabled(bool enabled);
     void onPcmFrame(const QVector<qint16> &samples);
 
@@ -85,7 +86,7 @@ private:
     double m_sensitivity{150.0};
     int m_smooth{1};
     int m_opacityPercent{100};
-    bool m_cardEnabled{true};
+    bool m_cardEnabled{false};
     QColor m_bgColor{15, 22, 36, 170};
 };
 

@@ -1,3 +1,24 @@
+fantascene-dynamic-wallpaper (2.1.7-30) unstable; urgency=medium
+
+  * Per-component card background for desktop widgets ("其他显示控件"):
+    - Replace the global MonitorStyle/CardEnabled and header "卡片背景"
+      checkbox with five independent <Prefix>/CardEnabled keys (default
+      false / off) for time, network, CPU, memory and audio visualizer.
+    - Remove global Application::setMonitorCardEnabled(bool); add per-widget
+      card signals and background-color signals (time/network/audio new),
+      with AudioDisplay/Color_Background read by AudioVisualizerWidget.
+    - Add background color rows (swatch / hex / picker) for time, network
+      and audio; CPU/memory rows show only when that card background is on;
+      alpha=0 or switch off skips card drawing and keeps text halo/readability.
+    - Legacy MonitorStyle/CardEnabled is no longer read/written or migrated;
+      backup codec validates five new bool keys and restore hot-applies
+      per-widget card/background settings.
+    - Unit tests: tst_othersetdialog 21, tst_monitorwidgets 11,
+      tst_backupcodec 28 (35 targets / 472 cases pass); compiled GUI verified
+      on 114 Xvfb :98 and package tested.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 00:51:46 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-29) unstable; urgency=medium
 
   * Add audio visualizer widget to Other Display Widgets ("其他显示控件"):

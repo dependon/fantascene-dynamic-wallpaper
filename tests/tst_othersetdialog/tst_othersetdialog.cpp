@@ -2,11 +2,11 @@
  * tst_othersetdialog - 「其他显示控件」设置页开关与默认值规则 UI 层单元测试
  *
  * 覆盖：
- *   1. 卡片背景开关默认值、勾选状态持久化、背景颜色按钮联动置灰；
- *   2. 四个控件 Visible 开关与卡片背景开关的真实 dApp 信号广播（QSignalSpy）与无串扰；
+ *   1. 五个组件各自的卡片背景开关默认关闭、持久化、背景色行随开关显隐；
+ *   2. 四个控件 Visible 开关与五路卡片背景开关的 dApp 信号广播与互不串扰；
  *   3. 真实鼠标事件（QTest::mouseClick）点按开关后的状态、ini 与信号一致性；
- *   4. 重新打开设置页时从 ini 恢复勾选状态且不误触发卡片模式广播；
- *   5. 卡片开关与 Visible 开关互不干扰；
+ *   4. 重新打开设置页时从 ini 恢复各组件状态且不误触发广播，旧全局键被忽略；
+ *   5. 各组件背景色独立读写、取色信号互不串扰；
  *   6. 默认尺寸/默认格式回填、非法尺寸/字号回退、老用户已保存配置不被覆盖。
  */
 
@@ -85,6 +85,7 @@ private Q_SLOTS:
     void compactNumericFieldsFitDigits();
     void audioCardDefaultsComputedAndSignals();
     void audioLayoutEntrySingleOpenAndRestore();
+    void componentCardColorsAndSignals();
 };
 
 void TstOtherSetDialog::init()
@@ -96,39 +97,65 @@ void TstOtherSetDialog::init()
 void TstOtherSetDialog::cardSwitchDefaultsAndPersistence()
 {
     OtherSetDialog dlg(nullptr, true);
-    QCheckBox *cb = checkBox(dlg, "checkBoxCardMode");
-    QPushButton *cpuBgBtn = child<QPushButton>(dlg, "selectBtn_cpu_3");
-    QPushButton *memBgBtn = child<QPushButton>(dlg, "selectBtn_memory_3");
-    QVERIFY(cb != nullptr && cpuBgBtn != nullptr && memBgBtn != nullptr);
+    QVERIFY(checkBox(dlg, "checkBoxCardMode") == nullptr);
 
-    // 默认开启卡片背景，背景颜色按钮可用
-    QVERIFY(cb->isChecked());
-    QVERIFY(cpuBgBtn->isEnabled());
-    QVERIFY(memBgBtn->isEnabled());
+    struct Spec {
+        const char *check;
+        const char *row;
+        const char *key;
+    };
+    const Spec specs[] = {
+        { "checkBoxCardTime",    "bgRowTime",    "TimeDisplay/CardEnabled" },
+        { "checkBoxCardCpu",     "bgRowCpu",     "CpuDisplay/CardEnabled" },
+        { "checkBoxCardMemory",  "bgRowMemory",  "MemoryDisplay/CardEnabled" },
+        { "checkBoxCardNetwork", "bgRowNetwork", "NetworkDisplay/CardEnabled" },
+        { "checkBoxCardAudio",   "bgRowAudio",   "AudioDisplay/CardEnabled" },
+    };
 
-    // 点击关闭：写 ini + 背景颜色按钮置灰
-    cb->click();
-    QVERIFY(!cb->isChecked());
-    QVERIFY(!IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool());
-    QVERIFY(!cpuBgBtn->isEnabled());
-    QVERIFY(!memBgBtn->isEnabled());
-
-    // 重新打开设置页：从 ini 恢复无卡片状态，且构造函数回填不误触发信号覆盖
-    {
-        OtherSetDialog dlg2(nullptr, true);
-        QCheckBox *cb2 = checkBox(dlg2, "checkBoxCardMode");
-        QVERIFY(cb2 != nullptr);
-        QVERIFY(!cb2->isChecked());
-        QVERIFY(!child<QPushButton>(dlg2, "selectBtn_cpu_3")->isEnabled());
-        QVERIFY(!IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool());
+    // 默认全部关闭：五卡开关未勾选、五条背景色行隐藏、五键未写入
+    for (const Spec &sp : specs) {
+        QCheckBox *cb = checkBox(dlg, sp.check);
+        QWidget *row = child<QWidget>(dlg, sp.row);
+        QVERIFY2(cb != nullptr, sp.check);
+        QVERIFY2(row != nullptr, sp.row);
+        QVERIFY2(!cb->isChecked(), sp.check);
+        QVERIFY2(row->isHidden(), sp.row);
+        QVERIFY2(!IniManager::instance()->value(sp.key, false).toBool(), sp.key);
     }
 
-    // 再点回开启：恢复 ini=true 与按钮可用
-    cb->click();
-    QVERIFY(cb->isChecked());
-    QVERIFY(IniManager::instance()->value("MonitorStyle/CardEnabled", false).toBool());
-    QVERIFY(cpuBgBtn->isEnabled());
-    QVERIFY(memBgBtn->isEnabled());
+    // 逐个开启：只写自己的键、只显示自己的背景色行，其余四卡保持关闭
+    for (int i = 0; i < 5; ++i) {
+        checkBox(dlg, specs[i].check)->click();
+        QVERIFY(IniManager::instance()->value(specs[i].key, false).toBool());
+        QVERIFY(!child<QWidget>(dlg, specs[i].row)->isHidden());
+        for (int j = 0; j < 5; ++j) {
+            if (i == j) continue;
+            const bool earlier = j < i;
+            QCOMPARE(checkBox(dlg, specs[j].check)->isChecked(), earlier);
+            QCOMPARE(child<QWidget>(dlg, specs[j].row)->isHidden(), !earlier);
+            QCOMPARE(IniManager::instance()->value(specs[j].key, false).toBool(), earlier);
+        }
+    }
+
+    // 逐个关闭：只影响自己
+    for (int i = 0; i < 5; ++i) {
+        checkBox(dlg, specs[i].check)->click();
+        QVERIFY(!IniManager::instance()->value(specs[i].key, true).toBool());
+        QVERIFY(child<QWidget>(dlg, specs[i].row)->isHidden());
+    }
+
+    // 重开设置页回填：勾选与背景色行显隐保持，旧全局键不参与
+    IniManager::instance()->setValue("TimeDisplay/CardEnabled", true);
+    IniManager::instance()->setValue("AudioDisplay/CardEnabled", true);
+    IniManager::instance()->setValue("MonitorStyle/CardEnabled", true);
+    OtherSetDialog dlg2(nullptr, true);
+    QVERIFY(checkBox(dlg2, "checkBoxCardTime")->isChecked());
+    QVERIFY(checkBox(dlg2, "checkBoxCardAudio")->isChecked());
+    QVERIFY(!child<QWidget>(dlg2, "bgRowTime")->isHidden());
+    QVERIFY(!child<QWidget>(dlg2, "bgRowAudio")->isHidden());
+    QVERIFY(!checkBox(dlg2, "checkBoxCardCpu")->isChecked());
+    QVERIFY(child<QWidget>(dlg2, "bgRowCpu")->isHidden());
+    QVERIFY(!IniManager::instance()->value("CpuDisplay/CardEnabled", false).toBool());
 }
 
 void TstOtherSetDialog::switchesBroadcastSignalsAndPersist()
@@ -137,13 +164,13 @@ void TstOtherSetDialog::switchesBroadcastSignalsAndPersist()
     QVERIFY(qobject_cast<Application *>(QCoreApplication::instance()) != nullptr);
 
     OtherSetDialog dlg(nullptr, true);
-    QSignalSpy cardSpy(dApp, &Application::setMonitorCardEnabled);
     QSignalSpy timeSpy(dApp, &Application::setTimeVisible);
     QSignalSpy cpuSpy(dApp, &Application::setCpuVisible);
     QSignalSpy memSpy(dApp, &Application::setMemoryVisible);
     QSignalSpy netSpy(dApp, &Application::setNetworkVisible);
-    QVERIFY(cardSpy.isValid() && timeSpy.isValid() && cpuSpy.isValid()
-            && memSpy.isValid() && netSpy.isValid());
+    QSignalSpy audioSpy(dApp, &Application::setAudioVisible);
+    QVERIFY(timeSpy.isValid() && cpuSpy.isValid() && memSpy.isValid()
+            && netSpy.isValid() && audioSpy.isValid());
 
     struct SwitchSpec {
         const char *widgetName;
@@ -151,103 +178,113 @@ void TstOtherSetDialog::switchesBroadcastSignalsAndPersist()
         QSignalSpy *spy;
     };
     const SwitchSpec specs[] = {
-        { "checkBoxTimeVisible",   "TimeDisplay/Visible",    &timeSpy },
-        { "checkBoxCpuVisible",    "CpuDisplay/Visible",     &cpuSpy },
-        { "checkBoxMemoryVisible", "MemoryDisplay/Visible",  &memSpy },
-        { "checkBoxNetworkVisible","NetworkDisplay/Visible", &netSpy },
+        { "checkBoxTimeVisible",    "TimeDisplay/Visible",    &timeSpy },
+        { "checkBoxCpuVisible",     "CpuDisplay/Visible",     &cpuSpy },
+        { "checkBoxMemoryVisible",  "MemoryDisplay/Visible",  &memSpy },
+        { "checkBoxNetworkVisible", "NetworkDisplay/Visible", &netSpy },
+        { "checkBoxAudioVisible",   "AudioDisplay/Visible",   &audioSpy },
     };
 
     const auto totalSignals = [&]() {
-        return cardSpy.count() + timeSpy.count() + cpuSpy.count() + memSpy.count() + netSpy.count();
+        return timeSpy.count() + cpuSpy.count() + memSpy.count() + netSpy.count() + audioSpy.count();
     };
 
-    for (const SwitchSpec &s : specs) {
-        QCheckBox *cb = checkBox(dlg, s.widgetName);
-        QVERIFY2(cb != nullptr, s.widgetName);
-        QVERIFY2(!cb->isChecked(), s.widgetName);
+    for (const SwitchSpec &sp : specs) {
+        QCheckBox *cb = checkBox(dlg, sp.widgetName);
+        QVERIFY2(cb != nullptr, sp.widgetName);
+        QVERIFY2(!cb->isChecked(), sp.widgetName);
         QCOMPARE(totalSignals(), 0);
 
-        // 打开：ini 与对应 dApp 信号同步为 true，其他三路 + 卡片开关不误触发
+        // 打开：ini 与对应 dApp 信号同步为 true，其他四路不误触发
         cb->click();
-        QVERIFY2(cb->isChecked(), s.widgetName);
-        QVERIFY2(IniManager::instance()->value(s.iniKey, false).toBool(), s.iniKey);
-        QCOMPARE(s.spy->count(), 1);
-        QCOMPARE(s.spy->value(0).at(0).toBool(), true);
+        QVERIFY2(cb->isChecked(), sp.widgetName);
+        QVERIFY2(IniManager::instance()->value(sp.iniKey, false).toBool(), sp.iniKey);
+        QCOMPARE(sp.spy->count(), 1);
+        QCOMPARE(sp.spy->value(0).at(0).toBool(), true);
         QCOMPARE(totalSignals(), 1);
-        s.spy->clear();
+        sp.spy->clear();
 
         // 关闭：ini 与对应 dApp 信号同步为 false
         cb->click();
-        QVERIFY2(!cb->isChecked(), s.widgetName);
-        QVERIFY2(!IniManager::instance()->value(s.iniKey, true).toBool(), s.iniKey);
-        QCOMPARE(s.spy->count(), 1);
-        QCOMPARE(s.spy->value(0).at(0).toBool(), false);
+        QVERIFY2(!cb->isChecked(), sp.widgetName);
+        QVERIFY2(!IniManager::instance()->value(sp.iniKey, true).toBool(), sp.iniKey);
+        QCOMPARE(sp.spy->count(), 1);
+        QCOMPARE(sp.spy->value(0).at(0).toBool(), false);
         QCOMPARE(totalSignals(), 1);
-        s.spy->clear();
+        sp.spy->clear();
     }
-
-    // 卡片背景开关同样广播 false / true，且不影响四个 Visible 信号
-    QCheckBox *card = checkBox(dlg, "checkBoxCardMode");
-    QVERIFY(card != nullptr && card->isChecked());
-    card->click();
-    QCOMPARE(cardSpy.count(), 1);
-    QCOMPARE(cardSpy.value(0).at(0).toBool(), false);
-    QVERIFY(!IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool());
-    QVERIFY(!child<QPushButton>(dlg, "selectBtn_cpu_3")->isEnabled());
-    QCOMPARE(totalSignals(), 1);
-    cardSpy.clear();
-
-    card->click();
-    QCOMPARE(cardSpy.count(), 1);
-    QCOMPARE(cardSpy.value(0).at(0).toBool(), true);
-    QVERIFY(IniManager::instance()->value("MonitorStyle/CardEnabled", false).toBool());
-    QVERIFY(child<QPushButton>(dlg, "selectBtn_cpu_3")->isEnabled());
-    QCOMPARE(totalSignals(), 1);
 }
 
 void TstOtherSetDialog::switchesRestoreFromIniWithoutCrossTalk()
 {
-    // 预置混合状态：时间/内存可见，CPU/网速隐藏，卡片关闭
-    IniManager::instance()->setValue("TimeDisplay/Visible", true);
-    IniManager::instance()->setValue("CpuDisplay/Visible", false);
-    IniManager::instance()->setValue("MemoryDisplay/Visible", true);
-    IniManager::instance()->setValue("NetworkDisplay/Visible", false);
-    IniManager::instance()->setValue("MonitorStyle/CardEnabled", false);
-    IniManager::instance()->sync();
+    // 预置：时间/内存可见，CPU/网速隐藏；时间与音频开启卡片，其余关闭；旧全局键=true 应被忽略
+    IniManager *ini = IniManager::instance();
+    ini->setValue("TimeDisplay/Visible", true);
+    ini->setValue("CpuDisplay/Visible", false);
+    ini->setValue("MemoryDisplay/Visible", true);
+    ini->setValue("NetworkDisplay/Visible", false);
+    ini->setValue("TimeDisplay/CardEnabled", true);
+    ini->setValue("AudioDisplay/CardEnabled", true);
+    ini->setValue("MonitorStyle/CardEnabled", true);
+    ini->sync();
 
-    QSignalSpy cardSpy(dApp, &Application::setMonitorCardEnabled);
+    QSignalSpy timeCardSpy(dApp, &Application::setTimeCardEnabled);
+    QSignalSpy cpuCardSpy(dApp, &Application::setCpuCardEnabled);
+    QSignalSpy memCardSpy(dApp, &Application::setMemoryCardEnabled);
+    QSignalSpy netCardSpy(dApp, &Application::setNetworkCardEnabled);
+    QSignalSpy audioCardSpy(dApp, &Application::setAudioCardEnabled);
+
     OtherSetDialog dlg(nullptr, true);
-    // 卡片开关构造回填时主动阻断信号，不得广播，也不得把 ini 改写
-    QCOMPARE(cardSpy.count(), 0);
-    QVERIFY(!IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool());
-    QVERIFY(checkBox(dlg, "checkBoxCardMode") != nullptr
-            && !checkBox(dlg, "checkBoxCardMode")->isChecked());
+    // 构造回填不得广播任何卡片开关信号，也不得改写 ini
+    QCOMPARE(timeCardSpy.count(), 0);
+    QCOMPARE(cpuCardSpy.count(), 0);
+    QCOMPARE(memCardSpy.count(), 0);
+    QCOMPARE(netCardSpy.count(), 0);
+    QCOMPARE(audioCardSpy.count(), 0);
+    QVERIFY(IniManager::instance()->value("TimeDisplay/CardEnabled", false).toBool());
+    QVERIFY(IniManager::instance()->value("AudioDisplay/CardEnabled", false).toBool());
+    QVERIFY(checkBox(dlg, "checkBoxCardTime")->isChecked());
+    QVERIFY(!child<QWidget>(dlg, "bgRowTime")->isHidden());
+    QVERIFY(checkBox(dlg, "checkBoxCardAudio")->isChecked());
+    QVERIFY(!child<QWidget>(dlg, "bgRowAudio")->isHidden());
+    QVERIFY(!checkBox(dlg, "checkBoxCardCpu")->isChecked());
+    QVERIFY(child<QWidget>(dlg, "bgRowCpu")->isHidden());
+    QVERIFY(!checkBox(dlg, "checkBoxCardMemory")->isChecked());
+    QVERIFY(child<QWidget>(dlg, "bgRowMemory")->isHidden());
+    QVERIFY(!checkBox(dlg, "checkBoxCardNetwork")->isChecked());
+    QVERIFY(child<QWidget>(dlg, "bgRowNetwork")->isHidden());
+    // 旧全局键不迁移：即使其为 true，其余三卡仍默认关闭
+    QVERIFY(!IniManager::instance()->value("CpuDisplay/CardEnabled", false).toBool());
 
     QVERIFY(checkBox(dlg, "checkBoxTimeVisible")->isChecked());
     QVERIFY(!checkBox(dlg, "checkBoxCpuVisible")->isChecked());
     QVERIFY(checkBox(dlg, "checkBoxMemoryVisible")->isChecked());
     QVERIFY(!checkBox(dlg, "checkBoxNetworkVisible")->isChecked());
-    QVERIFY(IniManager::instance()->value("TimeDisplay/Visible", false).toBool());
-    QVERIFY(IniManager::instance()->value("MemoryDisplay/Visible", false).toBool());
 
-    // 从无卡片切回卡片，四个 Visible 开关与 ini 均不受影响
-    QSignalSpy timeSpy(dApp, &Application::setTimeVisible);
-    QSignalSpy memSpy(dApp, &Application::setMemoryVisible);
-    checkBox(dlg, "checkBoxCardMode")->click();
-    QVERIFY(IniManager::instance()->value("MonitorStyle/CardEnabled", false).toBool());
-    QVERIFY(checkBox(dlg, "checkBoxTimeVisible")->isChecked());
-    QVERIFY(checkBox(dlg, "checkBoxMemoryVisible")->isChecked());
-    QVERIFY(!checkBox(dlg, "checkBoxCpuVisible")->isChecked());
-    QVERIFY(!checkBox(dlg, "checkBoxNetworkVisible")->isChecked());
-    QCOMPARE(timeSpy.count(), 0);
-    QCOMPARE(memSpy.count(), 0);
+    // 切换 CPU 卡片开关：只广播 cpuCardSpy，只改 CPU 键与行，不动 Visible / 其它卡片
+    QSignalSpy timeVisSpy(dApp, &Application::setTimeVisible);
+    QSignalSpy memVisSpy(dApp, &Application::setMemoryVisible);
+    checkBox(dlg, "checkBoxCardCpu")->click();
+    QCOMPARE(cpuCardSpy.count(), 1);
+    QCOMPARE(cpuCardSpy.value(0).at(0).toBool(), true);
+    QCOMPARE(timeCardSpy.count(), 0);
+    QCOMPARE(memCardSpy.count(), 0);
+    QCOMPARE(netCardSpy.count(), 0);
+    QCOMPARE(audioCardSpy.count(), 0);
+    QCOMPARE(timeVisSpy.count(), 0);
+    QCOMPARE(memVisSpy.count(), 0);
+    QVERIFY(IniManager::instance()->value("CpuDisplay/CardEnabled", false).toBool());
+    QVERIFY(!child<QWidget>(dlg, "bgRowCpu")->isHidden());
+    QVERIFY(checkBox(dlg, "checkBoxCardTime")->isChecked());
+    QVERIFY(checkBox(dlg, "checkBoxCardAudio")->isChecked());
+    QVERIFY(!checkBox(dlg, "checkBoxCardMemory")->isChecked());
 
-    // Visible 开关变化也不影响卡片模式与背景颜色按钮（此时卡片模式已切回开启）
+    // 切换 Visible 不影响卡片状态与开关
     checkBox(dlg, "checkBoxCpuVisible")->click();
     QVERIFY(IniManager::instance()->value("CpuDisplay/Visible", false).toBool());
-    QVERIFY(IniManager::instance()->value("MonitorStyle/CardEnabled", false).toBool());
-    QVERIFY(child<QPushButton>(dlg, "selectBtn_cpu_3")->isEnabled());
-    QVERIFY(checkBox(dlg, "checkBoxCardMode")->isChecked());
+    QVERIFY(checkBox(dlg, "checkBoxCardCpu")->isChecked());
+    QVERIFY(IniManager::instance()->value("CpuDisplay/CardEnabled", false).toBool());
+    QCOMPARE(cpuCardSpy.count(), 1);
 }
 
 void TstOtherSetDialog::mouseClickOnSwitches()
@@ -257,27 +294,34 @@ void TstOtherSetDialog::mouseClickOnSwitches()
     dlg.show();
     QVERIFY(QTest::qWaitForWindowExposed(&dlg));
 
-    QSignalSpy cardSpy(dApp, &Application::setMonitorCardEnabled);
+    QSignalSpy timeCardSpy(dApp, &Application::setTimeCardEnabled);
     QSignalSpy timeSpy(dApp, &Application::setTimeVisible);
-    QCheckBox *card = checkBox(dlg, "checkBoxCardMode");
+    QCheckBox *card = checkBox(dlg, "checkBoxCardTime");
     QCheckBox *time = checkBox(dlg, "checkBoxTimeVisible");
     QVERIFY(card != nullptr && time != nullptr);
     QVERIFY(card->isVisible() && card->isEnabled());
     QVERIFY(time->isVisible() && time->isEnabled());
+    QVERIFY(child<QWidget>(dlg, "bgRowTime")->isHidden());
+
+    QTest::mouseClick(card, Qt::LeftButton);
+    QVERIFY(card->isChecked());
+    QVERIFY(IniManager::instance()->value("TimeDisplay/CardEnabled", false).toBool());
+    QVERIFY(!child<QWidget>(dlg, "bgRowTime")->isHidden());
+    QCOMPARE(timeCardSpy.count(), 1);
+    QCOMPARE(timeCardSpy.value(0).at(0).toBool(), true);
 
     QTest::mouseClick(card, Qt::LeftButton);
     QVERIFY(!card->isChecked());
-    QVERIFY(!IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool());
-    QCOMPARE(cardSpy.count(), 1);
-    QCOMPARE(cardSpy.value(0).at(0).toBool(), false);
-    QVERIFY(!child<QPushButton>(dlg, "selectBtn_cpu_3")->isEnabled());
+    QVERIFY(!IniManager::instance()->value("TimeDisplay/CardEnabled", true).toBool());
+    QVERIFY(child<QWidget>(dlg, "bgRowTime")->isHidden());
+    QCOMPARE(timeCardSpy.count(), 2);
 
     QTest::mouseClick(time, Qt::LeftButton);
     QVERIFY(time->isChecked());
     QVERIFY(IniManager::instance()->value("TimeDisplay/Visible", false).toBool());
     QCOMPARE(timeSpy.count(), 1);
     QCOMPARE(timeSpy.value(0).at(0).toBool(), true);
-    QCOMPARE(cardSpy.count(), 1);
+    QCOMPARE(timeCardSpy.count(), 2);
 }
 
 void TstOtherSetDialog::defaultUiFieldsAndFallback()
@@ -332,7 +376,8 @@ void TstOtherSetDialog::existingUserConfigPreserved()
     IniManager::instance()->setValue("CpuDisplay/Height", 200);
     IniManager::instance()->setValue("TimeDisplay/TimeFormat", "yyyy-MM-dd");
     IniManager::instance()->setValue("TimeDisplay/FontSize", 40);
-    IniManager::instance()->setValue("MonitorStyle/CardEnabled", false);
+    IniManager::instance()->setValue("MonitorStyle/CardEnabled", true); // 旧全局键应被忽略
+    IniManager::instance()->setValue("TimeDisplay/CardEnabled", true);
     IniManager::instance()->sync();
 
     OtherSetDialog dlg(nullptr, true);
@@ -340,7 +385,9 @@ void TstOtherSetDialog::existingUserConfigPreserved()
     QCOMPARE(child<QLineEdit>(dlg, "height_cpu")->text(), QStringLiteral("200"));
     QCOMPARE(child<QComboBox>(dlg, "comboBoxFormat")->currentText(), QStringLiteral("yyyy-MM-dd"));
     QCOMPARE(child<QLineEdit>(dlg, "fontSizeEdit")->text(), QStringLiteral("40"));
-    QVERIFY(!checkBox(dlg, "checkBoxCardMode")->isChecked());
+    QVERIFY(checkBox(dlg, "checkBoxCardTime")->isChecked());
+    QVERIFY(!checkBox(dlg, "checkBoxCardCpu")->isChecked());
+    QVERIFY(checkBox(dlg, "checkBoxCardMode") == nullptr);
 }
 
 void TstOtherSetDialog::defaultColorSwatchesAndTransparencyLabels()
@@ -356,6 +403,9 @@ void TstOtherSetDialog::defaultColorSwatchesAndTransparencyLabels()
         { "hex_memBg",    "#0F1624" },
         { "hex_netUp",    "#34D399" },
         { "hex_netDown",  "#38BDF8" },
+        { "hex_timeBg",   "#0F1624" },
+        { "hex_netBg",    "#0F1624" },
+        { "hex_audioBg",  "#0F1624" },
     };
     for (const auto &s : swatches) {
         QCOMPARE(child<QLabel>(dlg, s.hex)->text(), QString::fromLatin1(s.expected));
@@ -996,6 +1046,58 @@ void TstOtherSetDialog::audioLayoutEntrySingleOpenAndRestore()
     QCOMPARE(IniManager::instance()->value("AudioDisplay/Anchor").toString(),
              QStringLiteral("bc"));
     QVERIFY(IniManager::instance()->value("AudioDisplay/OffsetY").isValid());
+}
+
+
+void TstOtherSetDialog::componentCardColorsAndSignals()
+{
+    // 预置三组件各自不同的背景色（含透明度），验证回填、取色广播与互不串扰
+    IniManager::instance()->setValue("TimeDisplay/Color_Background", QColor(20, 40, 60, 128));
+    IniManager::instance()->setValue("NetworkDisplay/Color_Background", QColor(30, 50, 70, 200));
+    IniManager::instance()->setValue("AudioDisplay/Color_Background", QColor(40, 60, 80, 90));
+
+    OtherSetDialog dlg(nullptr, true);
+    QCOMPARE(child<QLabel>(dlg, "hex_timeBg")->text(), QStringLiteral("#14283C"));
+    QCOMPARE(child<QLabel>(dlg, "hex_netBg")->text(), QStringLiteral("#1E3246"));
+    QCOMPARE(child<QLabel>(dlg, "hex_audioBg")->text(), QStringLiteral("#283C50"));
+
+    QSignalSpy timeBgSpy(dApp, &Application::setTimeBackgroundColor);
+    QSignalSpy netBgSpy(dApp, &Application::setNetworkBackgroundColor);
+    QSignalSpy audioBgSpy(dApp, &Application::setAudioBackgroundColor);
+    QSignalSpy cpuBgSpy(dApp, &Application::setCpuBackgroundColor);
+
+    child<QPushButton>(dlg, "selectBtn_timeBg")->click();
+    QCOMPARE(timeBgSpy.count(), 1);
+    QCOMPARE(timeBgSpy.value(0).at(0).value<QColor>(), QColor(20, 40, 60, 128));
+    QCOMPARE(iniColor("TimeDisplay/Color_Background"), QColor(20, 40, 60, 128));
+    QCOMPARE(netBgSpy.count(), 0);
+    QCOMPARE(audioBgSpy.count(), 0);
+    QCOMPARE(cpuBgSpy.count(), 0);
+
+    child<QPushButton>(dlg, "selectBtn_netBg")->click();
+    QCOMPARE(netBgSpy.count(), 1);
+    QCOMPARE(netBgSpy.value(0).at(0).value<QColor>(), QColor(30, 50, 70, 200));
+    QCOMPARE(iniColor("NetworkDisplay/Color_Background"), QColor(30, 50, 70, 200));
+    QCOMPARE(timeBgSpy.count(), 1);
+
+    child<QPushButton>(dlg, "selectBtn_audioBg")->click();
+    QCOMPARE(audioBgSpy.count(), 1);
+    QCOMPARE(audioBgSpy.value(0).at(0).value<QColor>(), QColor(40, 60, 80, 90));
+    QCOMPARE(iniColor("AudioDisplay/Color_Background"), QColor(40, 60, 80, 90));
+    QCOMPARE(netBgSpy.count(), 1);
+    QCOMPARE(timeBgSpy.count(), 1);
+
+    // 关闭卡片后背景色保留；再开启不丢失
+    IniManager::instance()->setValue("AudioDisplay/CardEnabled", true);
+    OtherSetDialog dlg2(nullptr, true);
+    QVERIFY(checkBox(dlg2, "checkBoxCardAudio")->isChecked());
+    QCOMPARE(iniColor("AudioDisplay/Color_Background"), QColor(40, 60, 80, 90));
+    checkBox(dlg2, "checkBoxCardAudio")->click();
+    QVERIFY(!IniManager::instance()->value("AudioDisplay/CardEnabled", true).toBool());
+    QCOMPARE(iniColor("AudioDisplay/Color_Background"), QColor(40, 60, 80, 90));
+    checkBox(dlg2, "checkBoxCardAudio")->click();
+    QVERIFY(IniManager::instance()->value("AudioDisplay/CardEnabled", false).toBool());
+    QCOMPARE(iniColor("AudioDisplay/Color_Background"), QColor(40, 60, 80, 90));
 }
 
 int main(int argc, char **argv)

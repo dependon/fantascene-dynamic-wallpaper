@@ -22,6 +22,8 @@ public Q_SLOTS:
     void setFontPointSize(int size);
     // 设置字体颜色的接口（颜色 alpha 同时承载「透明度」滑块的控件整体不透明度）
     void setFontColor(const QColor &color);
+    // 设置卡片背景色（含 alpha；alpha=0 等同不绘制卡片）
+    void setBackgroundColor(const QColor &color);
     // 设置时间控件位置
     void setTimeMove(int x, int y);
     // 设置时间显示格式
@@ -41,7 +43,7 @@ private:
     int m_fontSize{25};
     QColor m_fontColor{QColor(243, 247, 253)};
     QColor m_bgColor{QColor(15, 22, 36, 170)};
-    bool m_cardEnabled{true};
+    bool m_cardEnabled{false};
     double m_opacity{1.0};
     MonitorFormat::TimeText m_timeText;
 

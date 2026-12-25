@@ -257,7 +257,7 @@ void TstBackupPanel::importPreviewMergeHotApplyAndUndo()
     QSignalSpy playbackSpy(dApp, &Application::playbackSettingsChanged);
     QSignalSpy appliedSpy(&panel, &BackupPanel::settingsApplied);
     QSignalSpy timeVisSpy(dApp, &Application::setTimeVisible);
-    QSignalSpy cardSpy(dApp, &Application::setMonitorCardEnabled);
+    QSignalSpy cardSpy(dApp, &Application::setTimeCardEnabled);
 
     QVERIFY(panel.beginImportFromFile(path));
     QCOMPARE(panel.currentPage(), BackupPanel::Page::Import);
@@ -326,6 +326,7 @@ void TstBackupPanel::importPreviewMergeHotApplyAndUndo()
     QCOMPARE(timeVisSpy.count(), 1);
     QCOMPARE(timeVisSpy.at(0).at(0).toBool(), false);
     QCOMPARE(cardSpy.count(), 1);
+    QCOMPARE(cardSpy.value(0).at(0).toBool(), false); // 新组件键缺省关闭
 
     const QString doneText = child<QLabel>(panel, "backupDoneLabel")->text();
     QVERIFY(doneText.contains(QStringLiteral("已导入 3 项")));

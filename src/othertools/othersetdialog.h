@@ -91,7 +91,6 @@ private Q_SLOTS:
     void on_selectBtn_memory_2_clicked();
 
     void on_selectBtn_memory_3_clicked();
-    void on_checkBoxCardMode_toggled(bool checked);
 
 
     //NetWork tool
@@ -118,6 +117,7 @@ private:
 
     void setupLayoutUi();
     void setupAudioUi();
+    void setupCardBackgroundUi();
     void refreshAudioUi();
     void refreshAudioInfoLabel();
     void refreshLayoutSummary();

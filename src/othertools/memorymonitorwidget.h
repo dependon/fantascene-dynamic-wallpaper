@@ -33,7 +33,7 @@ private:
     QColor m_fontColor{QColor(243, 247, 253)};
     QColor m_bgColor{QColor(15, 22, 36, 170)};
     double m_opacity{1.0};
-    bool m_cardEnabled{true};
+    bool m_cardEnabled{false};
 };
 
 #endif // MEMORYMONITORWIDGET_H

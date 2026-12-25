@@ -40,9 +40,10 @@ NetworkMonitorWidget::NetworkMonitorWidget(QWidget *parent)
     connect(monitor, &SystemMonitor::downloadSpeedChanged, this, &NetworkMonitorWidget::updateDownloadSpeed);
     connect(dApp, &Application::setNetworkUpFontColor, this, &NetworkMonitorWidget::setFontUpColor);
     connect(dApp, &Application::setNetworkDownFontColor, this, &NetworkMonitorWidget::setFontDownColor);
+    connect(dApp, &Application::setNetworkBackgroundColor, this, &NetworkMonitorWidget::setBackgroundColor);
     connect(dApp, &Application::setNetworkMove, this, &NetworkMonitorWidget::setMove);
     connect(dApp, &Application::setNetworkSize, this, &NetworkMonitorWidget::setSize);
-    connect(dApp, &Application::setMonitorCardEnabled, this, &NetworkMonitorWidget::setCardEnabled);
+    connect(dApp, &Application::setNetworkCardEnabled, this, &NetworkMonitorWidget::setCardEnabled);
 
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -51,7 +52,7 @@ NetworkMonitorWidget::NetworkMonitorWidget(QWidget *parent)
     m_upColor = readIniColor("NetworkDisplay/Color_Up", QColor(52, 211, 153));
     m_downColor = readIniColor("NetworkDisplay/Color_Down", QColor(56, 189, 248));
     m_bgColor = readIniColor("NetworkDisplay/Color_Background", QColor(15, 22, 36, 170));
-    m_cardEnabled = IniManager::instance()->value("MonitorStyle/CardEnabled", true).toBool();
+    m_cardEnabled = IniManager::instance()->value("NetworkDisplay/CardEnabled", false).toBool();
     m_opacity = qBound(0.0, m_upColor.alpha() / 255.0, 1.0);
 
     const int w = IniManager::instance()->value("NetworkDisplay/Width", 0).toInt();
@@ -97,6 +98,13 @@ void NetworkMonitorWidget::setFontDownColor(const QColor &color)
     update();
 }
 
+void NetworkMonitorWidget::setBackgroundColor(const QColor &color)
+{
+    if (!color.isValid()) return;
+    m_bgColor = color;
+    update();
+}
+
 void NetworkMonitorWidget::setCardEnabled(bool enabled)
 {
     m_cardEnabled = enabled;
@@ -132,17 +140,18 @@ void NetworkMonitorWidget::paintEvent(QPaintEvent *event)
     p.setRenderHint(QPainter::TextAntialiasing, true);
     p.setOpacity(m_opacity);
 
-    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, m_cardEnabled);
+    const bool card = MonitorPaint::effectiveCardEnabled(m_cardEnabled, m_bgColor);
+    MonitorPaint::drawCardBackground(p, QRectF(0, 0, width(), height()), m_bgColor, card);
 
-    const bool darkBg = m_cardEnabled ? MonitorPaint::isDarkBg(m_bgColor) : true;
+    const bool darkBg = card ? MonitorPaint::isDarkBg(m_bgColor) : true;
     const QColor dcol = MonitorPaint::accentForBg(QColor(m_downColor.red(), m_downColor.green(), m_downColor.blue()), darkBg);
     const QColor ucol = MonitorPaint::accentForBg(QColor(m_upColor.red(), m_upColor.green(), m_upColor.blue()), darkBg);
     QColor tc = darkBg ? QColor(243, 247, 253) : QColor(15, 23, 42);
-    tc = MonitorFormat::readableTextColor(tc, m_bgColor, m_cardEnabled);
+    tc = MonitorFormat::readableTextColor(tc, m_bgColor, card);
     tc.setAlpha(255);
     QColor muted = tc;
     muted.setAlpha(165);
-    const bool halo = !m_cardEnabled;
+    const bool halo = !card;
 
     const qreal w = width(), h = height();
     const qreal padX = qMax(14.0, w * 0.044);
@@ -185,6 +194,6 @@ void NetworkMonitorWidget::paintEvent(QPaintEvent *event)
 
         const QRectF sparkRect(curveX, cy - rowH * 0.33, curveW, rowH * 0.66);
         MonitorPaint::drawSparkArea(p, sparkRect, isDown ? m_downHistory : m_upHistory,
-                                    col, m_cardEnabled, darkBg, 30.0, false);
+                                    col, card, darkBg, 30.0, false);
     }
 }

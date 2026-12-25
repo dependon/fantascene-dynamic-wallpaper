@@ -3,6 +3,7 @@
  *
  * 验证：
  *  - 四个控件卡片模式绘制圆角半透明背景，切换无卡片后背景像素透明、文字仍有像素；
+ *  - 卡片背景默认关闭、按组件独立配置，alpha=0 等同不绘制，信号互不串扰；
  *  - setSize / setMove / setCardEnabled 槽函数生效且默认尺寸回退正确；
  *  - CPU / 内存 / 网速数据槽更新后曲线渲染确实变化，背景颜色真正作用于卡片底色；
  *  - SystemMonitor 内存口径统一、getMemoryInfo 不再污染历史数组、队列长度固定为 61。
@@ -17,6 +18,8 @@
 #include "inimanager.h"
 #include "systemmonitor.h"
 #include "monitorformat.h"
+#include "application.h"
+#include "monitorpaint.h"
 #include "timedisplaywidget.h"
 #include "networkmonitorwidget.h"
 #include "cpumonitorwidget.h"
@@ -88,6 +91,7 @@ private Q_SLOTS:
     void monitorMemoryAndQueueHygiene();
     void systemMonitorSignalPipeline();
     void timeIniSizeAndFontScale();
+    void componentCardDefaultsAndAlphaRule();
 };
 
 void TstMonitorWidgets::initTestCase()
@@ -320,5 +324,98 @@ void TstMonitorWidgets::timeIniSizeAndFontScale()
     ini->clear(); ini->sync();
 }
 
-QTEST_MAIN(TstMonitorWidgets)
+void TstMonitorWidgets::componentCardDefaultsAndAlphaRule()
+{
+    IniManager *ini = IniManager::instance();
+    ini->clear();
+    ini->sync();
+
+    // 纯逻辑：开关关闭或背景 alpha=0 均视为不绘制卡片
+    QVERIFY(!MonitorPaint::effectiveCardEnabled(false, QColor(15, 22, 36, 170)));
+    QVERIFY(!MonitorPaint::effectiveCardEnabled(true, QColor(15, 22, 36, 0)));
+    QVERIFY(!MonitorPaint::effectiveCardEnabled(true, QColor()));
+    QVERIFY(MonitorPaint::effectiveCardEnabled(true, QColor(15, 22, 36, 170)));
+
+    const auto bgAlpha = [](QWidget &w, const QPoint &pt) {
+        return w.grab().toImage().convertToFormat(QImage::Format_ARGB32).pixelColor(pt).alpha();
+    };
+    const auto inkCount = [](QWidget &w) {
+        return nonTransparentPixels(w.grab().toImage().convertToFormat(QImage::Format_ARGB32));
+    };
+
+    // 默认（无任何 CardEnabled 键）：四控件全部无卡片，仅剩文字/图形
+    {
+        TimeDisplayWidget tim;
+        CpuMonitorWidget cpu;
+        MemoryMonitorWidget mem;
+        NetworkMonitorWidget net;
+        QVERIFY2(bgAlpha(tim, QPoint(4, 40)) < 10, "time default card should be off");
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) < 10, "cpu default card should be off");
+        QVERIFY2(bgAlpha(mem, QPoint(4, 40)) < 10, "memory default card should be off");
+        QVERIFY2(bgAlpha(net, QPoint(4, 56)) < 10, "network default card should be off");
+        QVERIFY2(inkCount(tim) > 80, "time pure text should still render");
+        QVERIFY2(inkCount(cpu) > 80, "cpu pure graphic should still render");
+        QVERIFY2(inkCount(mem) > 80, "memory pure graphic should still render");
+        QVERIFY2(inkCount(net) > 80, "network pure text should still render");
+    }
+
+    // 只给 CPU 写 CardEnabled=true：仅 CPU 出现卡片，其余三控件仍纯文字/图形
+    ini->setValue("CpuDisplay/CardEnabled", true);
+    ini->sync();
+    {
+        TimeDisplayWidget tim;
+        CpuMonitorWidget cpu;
+        MemoryMonitorWidget mem;
+        NetworkMonitorWidget net;
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) > 100, "cpu key should enable its own card");
+        QVERIFY2(bgAlpha(tim, QPoint(4, 40)) < 10, "time must not follow cpu key");
+        QVERIFY2(bgAlpha(mem, QPoint(4, 40)) < 10, "memory must not follow cpu key");
+        QVERIFY2(bgAlpha(net, QPoint(4, 56)) < 10, "network must not follow cpu key");
+    }
+    ini->clear();
+    ini->sync();
+
+    // 运行期按组件信号广播：只切自己，不串扰其它控件
+    if (qobject_cast<Application *>(QCoreApplication::instance())) {
+        TimeDisplayWidget tim;
+        CpuMonitorWidget cpu;
+        QVERIFY(bgAlpha(tim, QPoint(4, 40)) < 10);
+        QVERIFY(bgAlpha(cpu, QPoint(4, 40)) < 10);
+        dApp->setTimeCardEnabled(true);
+        QTest::qWait(20);
+        QVERIFY2(bgAlpha(tim, QPoint(4, 40)) > 100, "time signal should enable time card");
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) < 10, "time signal must not enable cpu card");
+        dApp->setCpuCardEnabled(true);
+        QTest::qWait(20);
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) > 100, "cpu signal should enable cpu card");
+        dApp->setTimeCardEnabled(false);
+        QTest::qWait(20);
+        QVERIFY2(bgAlpha(tim, QPoint(4, 40)) < 10, "time signal off should remove time card");
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) > 100, "time off must not affect cpu card");
+    }
+
+    // 开关开启但背景 alpha=0：等同不绘制；恢复 alpha 后卡片出现
+    ini->clear();
+    ini->setValue("CpuDisplay/CardEnabled", true);
+    ini->setValue("CpuDisplay/Color_Background", QColor(15, 22, 36, 0));
+    ini->sync();
+    {
+        CpuMonitorWidget cpu;
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) < 10, "alpha 0 card should not be painted");
+        QVERIFY2(inkCount(cpu) > 80, "alpha 0 card should still render text/graphic");
+        cpu.setBackgroundColor(QColor(15, 22, 36, 170));
+        QTest::qWait(20);
+        QVERIFY2(bgAlpha(cpu, QPoint(4, 40)) > 100, "non-zero alpha should paint card");
+    }
+
+    ini->clear();
+    ini->sync();
+}
+
+int main(int argc, char **argv)
+{
+    Application app(argc, argv);
+    TstMonitorWidgets tc;
+    return QTest::qExec(&tc, argc, argv);
+}
 #include "tst_monitorwidgets.moc"

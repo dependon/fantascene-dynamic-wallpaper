@@ -196,6 +196,9 @@ Q_SIGNALS:
     void setTimeVisible(bool bVisble);
     // 设置时间控件透明度
     void setTimeTransparent(int value);
+    // 时间控件卡片背景独立开关与背景色
+    void setTimeCardEnabled(bool enabled);
+    void setTimeBackgroundColor(const QColor &color);
     // 设置视频播放插件
     void sigSetMeidaType(VideoWidgetType type);
 
@@ -211,6 +214,8 @@ Q_SIGNALS:
     void setCpuBackgroundColor(const QColor &color);
     // 设置控件透明度
     void setCpuTransparent(int value);
+    // CPU 控件卡片背景独立开关
+    void setCpuCardEnabled(bool enabled);
 
     // 设置内存控件显示
     void setMemoryVisible(bool bVisble);
@@ -224,6 +229,8 @@ Q_SIGNALS:
     void setMemoryBackgroundColor(const QColor &color);
     // 设置控件透明度
     void setMemoryTransparent(int value);
+    // 内存控件卡片背景独立开关
+    void setMemoryCardEnabled(bool enabled);
 
     //设置网速控件显示
     void setNetworkVisible(bool bVisble);
@@ -237,8 +244,9 @@ Q_SIGNALS:
     void setNetworkDownFontColor(const QColor &color);
     // 设置控件透明度
     void setNetworkTransparent(int value);
-    // 桌面四控件卡片 / 无卡片模式切换
-    void setMonitorCardEnabled(bool enabled);
+    // 网速控件卡片背景独立开关与背景色
+    void setNetworkCardEnabled(bool enabled);
+    void setNetworkBackgroundColor(const QColor &color);
 
     // 音频可视化控件
     void setAudioVisible(bool bVisible);
@@ -250,6 +258,9 @@ Q_SIGNALS:
     void setAudioSmooth(int level);
     void setAudioOpacity(int percent);
     void setAudioSize(int width, int height);
+    // 音频控件卡片背景独立开关与背景色
+    void setAudioCardEnabled(bool enabled);
+    void setAudioBackgroundColor(const QColor &color);
     // 采集状态提示（空串表示正常，隐藏提示）
     void audioStatusChanged(const QString &message);
     // 播放策略/省电/锁屏设置已更新，通知控制器热加载

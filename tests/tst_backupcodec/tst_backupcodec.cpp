@@ -113,6 +113,18 @@ private slots:
         QVERIFY(!isWhitelistedKey("Slideshow/Enabled", GroupDisplay));
         QCOMPARE(groupForKey("Effects/Dim"), int(GroupDisplay));
         QCOMPARE(groupForKey("Slideshow/Order"), int(GroupGeneral));
+
+        // 组件级卡片背景键：五个前缀均归显示组，旧全局键仍保留兼容
+        for (const char *k : { "TimeDisplay/CardEnabled", "CpuDisplay/CardEnabled",
+                               "MemoryDisplay/CardEnabled", "NetworkDisplay/CardEnabled",
+                               "AudioDisplay/CardEnabled" }) {
+            QVERIFY2(isWhitelistedKey(k, GroupDisplay), k);
+            QVERIFY2(!isWhitelistedKey(k, GroupGeneral), k);
+        }
+        QVERIFY(isWhitelistedKey("TimeDisplay/Color_Background", GroupDisplay));
+        QVERIFY(isWhitelistedKey("NetworkDisplay/Color_Background", GroupDisplay));
+        QVERIFY(isWhitelistedKey("AudioDisplay/Color_Background", GroupDisplay));
+        QVERIFY(isWhitelistedKey("MonitorStyle/CardEnabled", GroupDisplay));
     }
 
     void exportFiltersSensitiveAndUnknown()
@@ -471,6 +483,51 @@ private slots:
         QVERIFY(clamped);
         QCOMPARE(sanitizeValue("Slideshow/Order", "x", &clamped), QStringLiteral("0"));
         QVERIFY(clamped);
+    }
+
+    void componentCardKeysSanitizedAndExported()
+    {
+        bool clamped = false;
+        // 五个组件键均为严格布尔：缺失/非法回退 false（不能误继承旧全局默认 true）
+        for (const char *k : { "TimeDisplay/CardEnabled", "CpuDisplay/CardEnabled",
+                               "MemoryDisplay/CardEnabled", "NetworkDisplay/CardEnabled",
+                               "AudioDisplay/CardEnabled" }) {
+            QCOMPARE(sanitizeValue(k, "true", &clamped), QStringLiteral("true"));
+            QVERIFY(!clamped);
+            QCOMPARE(sanitizeValue(k, "yes", &clamped), QStringLiteral("true"));
+            QVERIFY(!clamped);
+            QCOMPARE(sanitizeValue(k, "off", &clamped), QStringLiteral("false"));
+            QVERIFY(clamped);
+            QCOMPARE(sanitizeValue(k, "bogus", &clamped), QStringLiteral("false"));
+            QVERIFY(clamped);
+        }
+        // 旧全局键保持兼容归一化，但不再决定任何组件状态
+        QCOMPARE(sanitizeValue("MonitorStyle/CardEnabled", "true", &clamped), QStringLiteral("true"));
+        QVERIFY(!clamped);
+
+        QMap<QString, QString> all;
+        all.insert("TimeDisplay/CardEnabled", "true");
+        all.insert("CpuDisplay/CardEnabled", "false");
+        all.insert("MemoryDisplay/CardEnabled", "false");
+        all.insert("NetworkDisplay/CardEnabled", "true");
+        all.insert("AudioDisplay/CardEnabled", "true");
+        all.insert("AudioDisplay/Color_Background", "#14283c");
+        const QByteArray bytes = buildBackup(all, GroupDisplay, "2026-12-26T00:00:00+08:00", "2.1.7-29");
+        const ParsedBackup parsed = parseBackup(bytes);
+        QVERIFY2(parsed.ok, qPrintable(parseErrorText(parsed.error)));
+        QCOMPARE(parsed.settings.value("TimeDisplay/CardEnabled"), QStringLiteral("true"));
+        QCOMPARE(parsed.settings.value("CpuDisplay/CardEnabled"), QStringLiteral("false"));
+        QCOMPARE(parsed.settings.value("MemoryDisplay/CardEnabled"), QStringLiteral("false"));
+        QCOMPARE(parsed.settings.value("NetworkDisplay/CardEnabled"), QStringLiteral("true"));
+        QCOMPARE(parsed.settings.value("AudioDisplay/CardEnabled"), QStringLiteral("true"));
+        QCOMPARE(parsed.settings.value("AudioDisplay/Color_Background"), QStringLiteral("#14283c"));
+
+        QMap<QString, QString> incoming;
+        incoming.insert("TimeDisplay/CardEnabled", "bogus");
+        incoming.insert("AudioDisplay/CardEnabled", "yes");
+        const ApplyResult res = applyIncoming(QMap<QString, QString>(), incoming, GroupDisplay, false);
+        QCOMPARE(res.settings.value("TimeDisplay/CardEnabled"), QStringLiteral("false"));
+        QCOMPARE(res.settings.value("AudioDisplay/CardEnabled"), QStringLiteral("true"));
     }
 
     void stageTwoSettingsExportImport()
