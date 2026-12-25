@@ -127,6 +127,8 @@ SOURCES += main.cpp \
     help/tipdeepindialog.cpp \
     listview/onlineclient.cpp \
     media/mediapluginwidget.cpp \
+    media/imagewallpaperwidget.cpp \
+    media/transitionoverlay.cpp \
     media/qmediawid.cpp \
     othertools/cpumonitorwidget.cpp \
     othertools/memorymonitorwidget.cpp \
@@ -179,7 +181,8 @@ SOURCES += main.cpp \
     runtime/rendereffects.cpp \
     runtime/imageeffects.cpp \
     runtime/transitions.cpp \
-    runtime/slideshow.cpp
+    runtime/slideshow.cpp \
+    runtime/wallpapertypes.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -193,6 +196,8 @@ HEADERS += \
     help/tipdeepindialog.h \
     listview/onlineclient.h \
     media/mediapluginwidget.h \
+    media/imagewallpaperwidget.h \
+    media/transitionoverlay.h \
     media/qmediawid.h \
     othertools/cpumonitorwidget.h \
     othertools/memorymonitorwidget.h \
@@ -248,7 +253,8 @@ HEADERS += \
     runtime/rendereffects.h \
     runtime/imageeffects.h \
     runtime/transitions.h \
-    runtime/slideshow.h
+    runtime/slideshow.h \
+    runtime/wallpapertypes.h
 
 RESOURCES += \
     qrc.qrc

@@ -21,7 +21,7 @@
 
 /** 壁纸切换（手动切换与轮播换图）的转场方式。 */
 enum class TransitionType {
-    None = 0,      ///< 直接切换
+    Disabled = 0,      ///< 直接切换
     Crossfade = 1, ///< 旧画面淡出露出新画面
     FadeBlack = 2  ///< 旧画面经黑场过渡到新画面
 };

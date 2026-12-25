@@ -227,15 +227,15 @@ void TstRenderEffects::transitionNormalizeAndKeys()
     longOne.durationMs = 99999;
     QCOMPARE(normalizeTransitionSettings(longOne).durationMs, 2000);
 
-    QCOMPARE(transitionTypeKey(TransitionType::None), QStringLiteral("none"));
+    QCOMPARE(transitionTypeKey(TransitionType::Disabled), QStringLiteral("none"));
     QCOMPARE(transitionTypeKey(TransitionType::Crossfade), QStringLiteral("crossfade"));
     QCOMPARE(transitionTypeKey(TransitionType::FadeBlack), QStringLiteral("fade_black"));
-    QCOMPARE(transitionTypeFromKey(QStringLiteral("none")), TransitionType::None);
+    QCOMPARE(transitionTypeFromKey(QStringLiteral("none")), TransitionType::Disabled);
     QCOMPARE(transitionTypeFromKey(QStringLiteral("fade_black")), TransitionType::FadeBlack);
     QCOMPARE(transitionTypeFromKey(QStringLiteral("fadeblack")), TransitionType::FadeBlack);
     QCOMPARE(transitionTypeFromKey(QStringLiteral("bogus")), TransitionType::Crossfade);
-    QCOMPARE(transitionTypeFromKey(QStringLiteral("bogus"), TransitionType::None), TransitionType::None);
-    QVERIFY(!transitionTypeDisplayName(TransitionType::None).isEmpty());
+    QCOMPARE(transitionTypeFromKey(QStringLiteral("bogus"), TransitionType::Disabled), TransitionType::Disabled);
+    QVERIFY(!transitionTypeDisplayName(TransitionType::Disabled).isEmpty());
     QVERIFY(!transitionTypeDisplayName(TransitionType::Crossfade).isEmpty());
     QVERIFY(!transitionTypeDisplayName(TransitionType::FadeBlack).isEmpty());
 }
@@ -263,7 +263,7 @@ void TstRenderEffects::transitionStoreRoundTrip()
 
     // 保存越界时长同样钳制
     TransitionSettings tooLong;
-    tooLong.type = TransitionType::None;
+    tooLong.type = TransitionType::Disabled;
     tooLong.durationMs = 5000;
     TransitionStore::save(tooLong);
     QCOMPARE(ini->value("Transition/Type").toInt(), 0);

@@ -32,7 +32,7 @@ TransitionSettings normalizeTransitionSettings(TransitionSettings settings)
 QString transitionTypeKey(TransitionType type)
 {
     switch (type) {
-    case TransitionType::None:
+    case TransitionType::Disabled:
         return QStringLiteral("none");
     case TransitionType::Crossfade:
         return QStringLiteral("crossfade");
@@ -46,7 +46,7 @@ TransitionType transitionTypeFromKey(const QString &key, TransitionType fallback
 {
     const QString k = key.trimmed().toLower();
     if (k == QLatin1String("none"))
-        return TransitionType::None;
+        return TransitionType::Disabled;
     if (k == QLatin1String("crossfade"))
         return TransitionType::Crossfade;
     if (k == QLatin1String("fade_black") || k == QLatin1String("fadeblack"))
@@ -57,7 +57,7 @@ TransitionType transitionTypeFromKey(const QString &key, TransitionType fallback
 QString transitionTypeDisplayName(TransitionType type)
 {
     switch (type) {
-    case TransitionType::None:
+    case TransitionType::Disabled:
         return QCoreApplication::translate("Transitions", "不启用");
     case TransitionType::Crossfade:
         return QCoreApplication::translate("Transitions", "淡入淡出");

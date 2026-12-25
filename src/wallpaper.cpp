@@ -88,6 +88,12 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #include "runtime/playbackcontroller.h"
 #include "runtime/playbacksettings.h"
 #include "runtime/presenceservice.h"
+#include "runtime/rendereffects.h"
+#include "runtime/slideshow.h"
+#include "runtime/transitions.h"
+#include "runtime/wallpapertypes.h"
+#include "media/imagewallpaperwidget.h"
+#include "media/transitionoverlay.h"
 #include <QPropertyAnimation>
 #include <QResizeEvent>
 #include <QTimer>
@@ -191,6 +197,16 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
     connect(dApp, &Application::setScreen, this, &Wallpaper::setScreen);
     connect(dApp, &Application::sigupdateGeometry, this, &Wallpaper::updateGeometry);
     connect(dApp, &Application::setMpvValue, this, &Wallpaper::slotSetMpvValue);
+    connect(dApp, &Application::renderEffectsChanged, this, [this]() {
+        applyStoredRenderSettings();
+    });
+    connect(dApp, &Application::slideshowChanged, this, [this]() {
+        applySlideshowOrUserPath(true);
+    });
+
+    m_slideshowTimer = new QTimer(this);
+    m_slideshowTimer->setSingleShot(false);
+    connect(m_slideshowTimer, &QTimer::timeout, this, &Wallpaper::onSlideshowTick);
 
     connect(dApp, &Application::sigSetTransparency, this, &Wallpaper::slotSetTransparency);
     connect(dApp, &Application::sigWallpaperTopChanged, this, &Wallpaper::slotActiveWallpaper);
@@ -532,6 +548,7 @@ static bool isWebWallpaper(const QString &path)
  * @param path 路径
  */
 void Wallpaper::setFile(const QString &path) {
+    m_userPath = path;
     dApp->m_currentPath = path;
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
@@ -551,53 +568,14 @@ void Wallpaper::setFile(const QString &path) {
 #ifdef Q_OS_LINUX
     malloc_trim(0);
 #endif
-    if (isWebWallpaper(path)) {
-        if (m_media) {
-            m_leftLayout->removeWidget(m_media);
-            m_media->pause();
-            delete m_media;
-            m_media = nullptr;
+    // 轮播进行中时，主界面切换壁纸只更新“关闭轮播后恢复”的壁纸，不打断轮播
+    const Slideshow::Settings slide = Slideshow::SlideshowStore::load();
+    const bool slideshowActiveNow = m_slideshowActive && slide.enabled
+            && !Slideshow::collectFiles(slide.folder).isEmpty();
+    if (!slideshowActiveNow)
+        applySlideshowOrUserPath(!m_activePath.isEmpty() && m_activePath != path);
 
-        }
-        if (!m_webView) {
-            m_webView = new webWidget(this);
-            m_webView->setContextMenuPolicy(Qt::NoContextMenu);
-        }
-        if (QFileInfo(path).isFile()) {
-            m_webView->load(QUrl::fromLocalFile(path));
-        } else {
-            m_webView->load(QUrl(path));
-        }
-
-        m_webView->show();
-        if (m_playbackController)
-            m_playbackController->requestStop();
-        if (m_media2)
-            m_media2->pause();
-        dApp->m_currentIsPlay = false;
-    } else {
-        if (m_webView) {
-            m_leftLayout->removeWidget(m_webView);
-            delete m_webView;
-            m_webView = nullptr;
-        }
-        if (!m_media) {
-            m_media = new MediaPluginWidget(this);
-            connect(m_media, &MediaPluginWidget::decodeFailed, this, [this]() {
-                if (m_playbackController)
-                    m_playbackController->onDecodeError();
-            });
-            m_media->setGeometry(geometry());
-            m_media->show();
-        }
-
-        m_media->setFile(path);
-        m_media->pause();
-        rendererClearStaticFallback();
-        if (m_playbackController)
-            m_playbackController->setFilePath(path);
-    }
-    //        //发送读取配置文件
+    // 发送读取配置文件
     Q_EMIT dApp->sigReadPlayerConfig();
 
     updateGeometry();
@@ -1260,6 +1238,14 @@ void Wallpaper::updateGeometry() {
                 //           << ", priScreen: " << priScreen->name().toStdString()
                 //           << std::endl;
 
+                if (screen->name() == priScreen->name() && m_usingImageMedia && m_imageWidget) {
+                    m_imageWidget->setGeometry(screen->geometry());
+                    m_imageWidget->setMinimumWidth(screen->geometry().width());
+                    m_imageWidget->setFixedSize(screen->size().width(), screen->size().height() + screen->geometry().y());
+                    iX = screen->geometry().width();
+                    i++;
+                    break;
+                }
                 if (screen->name() == priScreen->name() && m_media) {
                     m_media->setGeometry(screen->geometry());
                     m_media->setMinimumWidth(screen->geometry().width());
@@ -1316,6 +1302,10 @@ void Wallpaper::updateGeometry() {
                 m_webView->setGeometry(totalGeometry);
                 m_webView->setFixedSize(totalGeometry.size());
             }
+            if (m_imageWidget) {
+                m_imageWidget->setGeometry(totalGeometry);
+                m_imageWidget->setFixedSize(totalGeometry.size());
+            }
 
             if (m_media2) {
                 m_rightLayout->removeWidget(m_media2);
@@ -1346,6 +1336,10 @@ void Wallpaper::updateGeometry() {
                 m_webView->setGeometry(rec);
                 m_webView->setFixedSize(size1);
             }
+            if (m_imageWidget) {
+                m_imageWidget->setGeometry(rec);
+                m_imageWidget->setFixedSize(size1);
+            }
             if (m_webView2) {
                 m_rightLayout->removeWidget(m_webView2);
                 m_webView2->deleteLater();
@@ -1354,7 +1348,11 @@ void Wallpaper::updateGeometry() {
         }
         setIconVisble(dApp->m_moreData.isShowDesktopIcon);
         if (m_iconView && m_iconView->isVisible()) {
-            if (m_media) {
+            if (m_usingImageMedia && m_imageWidget) {
+                m_iconView->setGeometry(deskRect);
+                m_iconView->setFixedSize(deskRect.width(), deskRect.height());
+                m_iconView->setParent(m_imageWidget);
+            } else if (m_media) {
                 m_iconView->setGeometry(deskRect);
                 m_iconView->setFixedSize(deskRect.width(), deskRect.height());
                 m_iconView->setParent(m_media);
@@ -1804,7 +1802,14 @@ void Wallpaper::setupPlaybackController()
     m_frameWatcher = new QTimer(this);
     m_frameWatcher->setInterval(150);
     connect(m_frameWatcher, &QTimer::timeout, this, [this]() {
-        if (!m_playbackController || !m_media)
+        if (!m_playbackController)
+            return;
+        if (m_usingImageMedia && m_imageWidget) {
+            if (m_imageWidget->hasContent())
+                m_playbackController->onFrameRendered();
+            return;
+        }
+        if (!m_media)
             return;
         if (m_media->positionSeconds() > 0.05)
             m_playbackController->onFrameRendered();
@@ -1843,12 +1848,204 @@ void Wallpaper::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
     updateStaticFallbackGeometry();
+    if (m_imageWidget)
+        m_imageWidget->setGeometry(rect());
+    if (m_transitionOverlay && m_transitionOverlay->isRunning())
+        m_transitionOverlay->setGeometry(rect());
 }
 
 void Wallpaper::updateStaticFallbackGeometry()
 {
     if (m_staticLabel && m_staticLabel->isVisible())
         m_staticLabel->setGeometry(rect());
+}
+
+// ---------------------------------------------------------------------------
+// 阶段二：图片/动图路由、轮播与切换转场
+// ---------------------------------------------------------------------------
+void Wallpaper::applyStoredRenderSettings()
+{
+    const RenderEffects effects = RenderEffectsStore::loadEffects();
+    const FillMode mode = RenderEffectsStore::loadFillMode();
+    if (m_imageWidget) {
+        m_imageWidget->setFillMode(mode);
+        m_imageWidget->setRenderEffects(effects);
+    }
+    if (m_media) {
+        m_media->setFillMode(mode);
+        m_media->setRenderEffects(effects);
+    }
+    if (m_media2) {
+        m_media2->setFillMode(mode);
+        m_media2->setRenderEffects(effects);
+    }
+}
+
+void Wallpaper::stopSlideshowTimer()
+{
+    if (m_slideshowTimer)
+        m_slideshowTimer->stop();
+}
+
+void Wallpaper::onSlideshowTick()
+{
+    if (!m_slideshowActive || m_slideshowController.isEmpty())
+        return;
+    const QString next = m_slideshowController.advance();
+    if (next.isEmpty())
+        return;
+    displayPath(next, true, true);
+}
+
+void Wallpaper::applySlideshowOrUserPath(bool animate)
+{
+    const Slideshow::Settings settings = Slideshow::SlideshowStore::load();
+    QStringList files;
+    if (settings.enabled)
+        files = Slideshow::collectFiles(settings.folder);
+
+    if (settings.enabled && !files.isEmpty()) {
+        m_slideshowActive = true;
+        m_slideshowController.setFiles(files);
+        m_slideshowController.setOrder(settings.order);
+        const QString first = m_slideshowController.start();
+        if (m_slideshowTimer)
+            m_slideshowTimer->start(qMax(1, settings.intervalSec) * 1000);
+        if (!first.isEmpty()) {
+            const bool doAnimate = animate && !m_activePath.isEmpty() && first != m_activePath;
+            displayPath(first, doAnimate, true);
+        }
+        return;
+    }
+
+    m_slideshowActive = false;
+    stopSlideshowTimer();
+    if (m_userPath.isEmpty())
+        return;
+    const bool doAnimate = animate && !m_activePath.isEmpty() && m_userPath != m_activePath;
+    displayPath(m_userPath, doAnimate, false);
+}
+
+void Wallpaper::displayPath(const QString &path, bool animate, bool fromSlideshow)
+{
+    const TransitionSettings transition = TransitionStore::load();
+    if (animate && transition.type != TransitionType::Disabled && transition.durationMs > 0
+            && isVisible() && !size().isEmpty()) {
+        if (!m_transitionOverlay)
+            m_transitionOverlay = new TransitionOverlay(this);
+        if (m_transitionOverlay->isRunning())
+            m_transitionOverlay->cancel();
+        const QPixmap oldFrame = grab();
+        m_transitionOverlay->setGeometry(rect());
+        m_transitionOverlay->start(transition, oldFrame, [this, path, fromSlideshow]() {
+            performDisplayPath(path, fromSlideshow);
+            if (m_transitionOverlay)
+                m_transitionOverlay->raise();
+        });
+        return;
+    }
+    if (m_transitionOverlay && m_transitionOverlay->isRunning())
+        m_transitionOverlay->cancel();
+    performDisplayPath(path, fromSlideshow);
+}
+
+void Wallpaper::performDisplayPath(const QString &path, bool fromSlideshow)
+{
+    Q_UNUSED(fromSlideshow);
+    m_activePath = path;
+
+    if (isWebWallpaper(path)) {
+        m_usingImageMedia = false;
+        if (m_imageWidget) {
+            m_imageWidget->stop();
+            m_imageWidget->hide();
+        }
+        if (m_media) {
+            m_leftLayout->removeWidget(m_media);
+            m_media->pause();
+            delete m_media;
+            m_media = nullptr;
+        }
+        if (!m_webView) {
+            m_webView = new webWidget(this);
+            m_webView->setContextMenuPolicy(Qt::NoContextMenu);
+        }
+        if (QFileInfo(path).isFile())
+            m_webView->load(QUrl::fromLocalFile(path));
+        else
+            m_webView->load(QUrl(path));
+        m_webView->show();
+        if (m_playbackController)
+            m_playbackController->requestStop();
+        if (m_media2)
+            m_media2->pause();
+        dApp->m_currentIsPlay = false;
+        return;
+    }
+
+    if (m_webView) {
+        m_leftLayout->removeWidget(m_webView);
+        delete m_webView;
+        m_webView = nullptr;
+    }
+
+    const WallpaperMediaKind kind = WallpaperTypes::classifyPath(path);
+    if (WallpaperTypes::isQtImageKind(kind)) {
+        if (!m_imageWidget) {
+            m_imageWidget = new ImageWallpaperWidget(this);
+            m_imageWidget->setGeometry(rect());
+        }
+        if (m_media) {
+            m_media->stop();
+            m_media->hide();
+        }
+        if (m_media2)
+            m_media2->hide();
+        m_usingImageMedia = true;
+        m_imageWidget->setGeometry(rect());
+        m_imageWidget->setFillMode(RenderEffectsStore::loadFillMode());
+        m_imageWidget->setRenderEffects(RenderEffectsStore::loadEffects());
+        m_imageWidget->show();
+        const bool ok = m_imageWidget->setFile(path);
+        if (ok) {
+            if (m_iconView)
+                m_iconView->raise();
+            rendererClearStaticFallback();
+            if (m_playbackController)
+                m_playbackController->setFilePath(path);
+            return;
+        }
+        // Qt 解码失败：退回 mpv 再尝试一次（如部分不常见的图片/动图格式）
+        m_imageWidget->hide();
+        m_usingImageMedia = false;
+    } else {
+        if (m_imageWidget) {
+            m_imageWidget->stop();
+            m_imageWidget->hide();
+        }
+        m_usingImageMedia = false;
+    }
+
+    // 视频 / APNG：现有 mpv 路径
+    if (!m_media) {
+        m_media = new MediaPluginWidget(this);
+        connect(m_media, &MediaPluginWidget::decodeFailed, this, [this]() {
+            if (m_playbackController)
+                m_playbackController->onDecodeError();
+        });
+        m_media->setGeometry(rect());
+        m_media->show();
+    }
+    m_media->show();
+    m_media->setFillMode(RenderEffectsStore::loadFillMode());
+    m_media->setRenderEffects(RenderEffectsStore::loadEffects());
+    m_media->setFile(path);
+    m_media->pause();
+    rendererClearStaticFallback();
+    if (m_playbackController)
+        m_playbackController->setFilePath(path);
+    if (m_iconView)
+        m_iconView->raise();
 }
 
 QString Wallpaper::playbackState() const
@@ -1869,6 +2066,16 @@ void Wallpaper::rendererPlay()
 {
     if (m_webView)
         return;
+    if (m_usingImageMedia && m_imageWidget) {
+        m_imageWidget->show();
+        m_imageWidget->play();
+        if (m_media2) {
+            m_media2->show();
+            m_media2->play();
+        }
+        dApp->m_currentIsPlay = true;
+        return;
+    }
     if (m_media) {
         m_media->show();
         m_media->play();
@@ -1883,6 +2090,8 @@ void Wallpaper::rendererPlay()
 void Wallpaper::rendererPause()
 {
     dApp->m_currentIsPlay = false;
+    if (m_usingImageMedia && m_imageWidget)
+        m_imageWidget->pause();
     if (m_media)
         m_media->pause();
     if (m_media2)
@@ -1892,6 +2101,8 @@ void Wallpaper::rendererPause()
 void Wallpaper::rendererStop()
 {
     dApp->m_currentIsPlay = false;
+    if (m_usingImageMedia && m_imageWidget)
+        m_imageWidget->stop();
     if (m_media)
         m_media->stop();
     if (m_media2)
@@ -1900,6 +2111,8 @@ void Wallpaper::rendererStop()
 
 bool Wallpaper::rendererSetFpsLimit(int fps)
 {
+    if (m_usingImageMedia)
+        return true; // 图片/动图无帧率滤镜，不算不支持
     if (!m_media)
         return true; // 尚未加载视频时不报"不支持"
     const bool ok = m_media->setFpsLimit(fps);
@@ -1910,6 +2123,8 @@ bool Wallpaper::rendererSetFpsLimit(int fps)
 
 double Wallpaper::rendererPosition() const
 {
+    if (m_usingImageMedia)
+        return -1.0;
     if (m_media)
         return m_media->positionSeconds();
     return -1.0;
@@ -1917,6 +2132,12 @@ double Wallpaper::rendererPosition() const
 
 bool Wallpaper::rendererReload(bool disableHardwareDecoding)
 {
+    if (m_usingImageMedia && m_imageWidget && !m_activePath.isEmpty()) {
+        const bool ok = m_imageWidget->setFile(m_activePath);
+        if (ok)
+            m_imageWidget->play();
+        return ok;
+    }
     if (!m_media)
         return false;
     const bool ok = m_media->reload(disableHardwareDecoding);
@@ -1927,6 +2148,8 @@ bool Wallpaper::rendererReload(bool disableHardwareDecoding)
 
 bool Wallpaper::rendererSeek(double seconds)
 {
+    if (m_usingImageMedia)
+        return false;
     if (!m_media)
         return false;
     return m_media->seek(seconds);

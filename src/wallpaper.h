@@ -34,6 +34,8 @@
 
 #include "webwidget.h"
 #include "desktop/iconview.h"
+#include "runtime/slideshow.h"
+#include "runtime/rendereffects.h"
 
 #ifdef Q_OS_WINDOWS
 #include <Windows.h>
@@ -48,6 +50,8 @@ class QScreen;
 class QResizeEvent;
 class PlaybackController;
 class WallpaperRenderer;
+class ImageWallpaperWidget;
+class TransitionOverlay;
 #ifdef HAVE_LAYER_SHELL_QT
 namespace Utils {
 namespace LayerShell {
@@ -108,6 +112,14 @@ private:
     void setupPlaybackController();
     void fadeInMonitorWidgets();
     void updateStaticFallbackGeometry();
+
+    // 阶段二：图片/动图路由、轮播与切换转场
+    void displayPath(const QString &path, bool animate, bool fromSlideshow);
+    void performDisplayPath(const QString &path, bool fromSlideshow);
+    void applySlideshowOrUserPath(bool animate);
+    void stopSlideshowTimer();
+    void onSlideshowTick();
+    void applyStoredRenderSettings();
 
     // 渲染器适配器回调（PlaybackRenderer 实现调用，不对外暴露）
     void rendererPlay();
@@ -175,6 +187,15 @@ private:
     WallpaperRenderer *m_renderer{nullptr};
     QLabel *m_staticLabel{nullptr};
     QTimer *m_frameWatcher{nullptr};
+
+    ImageWallpaperWidget *m_imageWidget{nullptr};
+    TransitionOverlay *m_transitionOverlay{nullptr};
+    QTimer *m_slideshowTimer{nullptr};
+    Slideshow::Controller m_slideshowController;
+    QString m_userPath;
+    QString m_activePath;
+    bool m_usingImageMedia{false};
+    bool m_slideshowActive{false};
 
 #ifdef HAVE_LAYER_SHELL_QT
     QHash<QScreen *, Utils::LayerShell::WaylandWallpaperSurface *> m_waylandSurfaces;

@@ -30,4 +30,6 @@ SUBDIRS += \
     tst_layouteditor \
     tst_rendereffects \
     tst_imageeffects \
-    tst_slideshow
+    tst_slideshow \
+    tst_wallpapertypes \
+    tst_imagewallpaper

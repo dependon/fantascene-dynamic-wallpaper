@@ -5,6 +5,7 @@
 #include "qmediawid.h"
 #include "mpvwidget.h"
 #include "application.h"
+#include "runtime/rendereffects.h"
 
 namespace Ui {
 class MediaPluginWidget;
@@ -25,6 +26,11 @@ public:
 
     // mpv特有
     void setAspect(double value); //设置比例
+    // 阶段二：画面效果与填充模式（mpv 路径）
+    void setRenderEffects(const RenderEffects &effects);
+    void setFillMode(FillMode mode);
+    RenderEffects renderEffects() const { return m_renderEffects; }
+    FillMode fillMode() const { return m_fillMode; }
     void setProperty(const QString &name, const QVariant &value);
     QVariant getProperty(const QString &name) const;
     // 播放策略控制接口（阶段一）
@@ -39,13 +45,18 @@ Q_SIGNALS:
 private Q_SLOTS:
     void setType(VideoWidgetType type);
 private:
+    bool applyVideoFilters();
+    void applyFillMode();
     Ui::MediaPluginWidget *ui;
     VideoWidgetType m_currentType{Type_Mpv};
     MpvWidget * m_mpv{nullptr};
     QMediaWid * m_qmedia{nullptr};
 
     QString m_currentVideo;
-
+    RenderEffects m_renderEffects;
+    FillMode m_fillMode = FillMode::Cover;
+    int m_fpsLimit = 0;
+    bool m_filterWarned = false;
 };
 
 #endif // MEDIAPLUGINWIDGET_H

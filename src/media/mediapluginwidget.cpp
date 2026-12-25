@@ -1,6 +1,7 @@
 #include "mediapluginwidget.h"
 #include "ui_mediapluginwidget.h"
 #include "ini/inimanager.h"
+#include <QDebug>
 #include <QTimer>
 
 MediaPluginWidget::MediaPluginWidget(QWidget *parent)
@@ -9,6 +10,8 @@ MediaPluginWidget::MediaPluginWidget(QWidget *parent)
 {
     ui->setupUi(this);
     qRegisterMetaType<VideoWidgetType>("VideoWidgetType");
+    m_renderEffects = RenderEffectsStore::loadEffects();
+    m_fillMode = RenderEffectsStore::loadFillMode();
     VideoWidgetType type = VideoWidgetType(IniManager::instance()->value("Media/CurrentPlugin",0).toInt());
     setType(type);
     connect(dApp,&Application::sigSetMeidaType,this,&MediaPluginWidget::setType);
@@ -63,6 +66,10 @@ void MediaPluginWidget::setType(VideoWidgetType type)
         ui->layout->addWidget(m_qmedia);
     }
     m_currentType = type;
+    if (m_currentType == Type_Mpv) {
+        applyVideoFilters();
+        applyFillMode();
+    }
     if(!m_currentVideo.isEmpty())
     {
         // 新建的 MpvWidget 是 QOpenGLWidget，initializeGL 尚未创建 mpv 渲染上下文，
@@ -218,11 +225,90 @@ QVariant MediaPluginWidget::getProperty(const QString &name) const
  */
 bool MediaPluginWidget::setFpsLimit(int fps)
 {
-    if (m_currentType == Type_Mpv && m_mpv) {
-        const QString vf = fps > 0 ? QStringLiteral("fps=%1").arg(fps) : QString();
-        return m_mpv->setPropertyString(QStringLiteral("vf"), vf);
+    m_fpsLimit = qMax(0, fps);
+    if (m_currentType == Type_Mpv && m_mpv)
+        return applyVideoFilters();
+    return false;
+}
+
+/**
+ * @brief 设置画面效果（与阶段二图片路径同一套 RenderEffects 语义）
+ */
+void MediaPluginWidget::setRenderEffects(const RenderEffects &effects)
+{
+    const RenderEffects normalized = normalizeRenderEffects(effects);
+    if (normalized == m_renderEffects)
+        return;
+    m_renderEffects = normalized;
+    if (m_currentType == Type_Mpv && m_mpv)
+        applyVideoFilters();
+}
+
+/**
+ * @brief 设置填充模式（mpv: keepaspect / panscan；平铺对视频回退为适应）
+ */
+void MediaPluginWidget::setFillMode(FillMode mode)
+{
+    if (m_fillMode == mode)
+        return;
+    m_fillMode = mode;
+    if (m_currentType == Type_Mpv && m_mpv)
+        applyFillMode();
+}
+
+/**
+ * @brief 重建 mpv 的 vf 滤镜链：效果 + 帧率限制；被拒绝时退回仅帧率限制并只提示一次
+ */
+bool MediaPluginWidget::applyVideoFilters()
+{
+    if (m_currentType != Type_Mpv || !m_mpv)
+        return false;
+    const QString vf = mpvVideoFilterString(m_renderEffects, m_fpsLimit);
+    if (m_mpv->setPropertyString(QStringLiteral("vf"), vf))
+        return true;
+
+    const QString fpsOnly = mpvVideoFilterString(RenderEffects(), m_fpsLimit);
+    if (fpsOnly != vf && m_mpv->setPropertyString(QStringLiteral("vf"), fpsOnly)) {
+        if (!m_filterWarned) {
+            m_filterWarned = true;
+            qWarning().noquote() << "mpv rejected effect filters, fallback to fps-only:" << vf;
+        }
+        return true;
+    }
+    if (!vf.isEmpty() && !m_filterWarned) {
+        m_filterWarned = true;
+        qWarning().noquote() << "mpv rejected video filter chain:" << vf;
     }
     return false;
+}
+
+void MediaPluginWidget::applyFillMode()
+{
+    if (m_currentType != Type_Mpv || !m_mpv)
+        return;
+    bool keepAspect = true;
+    double panscan = 0.0;
+    switch (m_fillMode) {
+    case FillMode::Fit:
+        keepAspect = true;
+        panscan = 0.0;
+        break;
+    case FillMode::Cover:
+        keepAspect = true;
+        panscan = 1.0;
+        break;
+    case FillMode::Stretch:
+        keepAspect = false;
+        panscan = 0.0;
+        break;
+    case FillMode::Tile:
+        // 视频不支持平铺，按「适应」显示
+        keepAspect = true;
+        panscan = 0.0;
+        break;
+    }
+    m_mpv->setProperty(QStringLiteral("keepaspect"), keepAspect);
+    m_mpv->setProperty(QStringLiteral("panscan"), panscan);
 }
 
 /**
