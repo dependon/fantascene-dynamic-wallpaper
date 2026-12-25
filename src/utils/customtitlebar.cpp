@@ -375,6 +375,12 @@ void CustomTitleBar::mousePressEvent(QMouseEvent *event)
 
 void CustomTitleBar::mouseMoveEvent(QMouseEvent *event)
 {
+    // 最大化/全屏时禁止拖动标题栏移动窗口
+    if (m_host && (m_host->isMaximized() || m_host->isFullScreen())) {
+        m_dragging = false;
+        QWidget::mouseMoveEvent(event);
+        return;
+    }
     if (m_dragging && !m_systemMoveStarted && m_host) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         m_host->move(event->globalPosition().toPoint() - m_dragOffset);
@@ -493,7 +499,7 @@ CustomTitleBar *FramelessWindowHelper::installOnMainWindow(QMainWindow *window, 
 
     CustomTitleBar *bar = new CustomTitleBar(window, host);
     bar->setTitle(title.isEmpty() ? window->windowTitle() : title);
-    bar->setMaximizeVisible(false);
+    bar->setMaximizeVisible(true);
     hostLayout->addWidget(bar);
 
     if (content) {
@@ -504,10 +510,10 @@ CustomTitleBar *FramelessWindowHelper::installOnMainWindow(QMainWindow *window, 
     window->setCentralWidget(host);
 
     Qt::WindowFlags flags = window->windowFlags();
-    flags |= Qt::FramelessWindowHint | Qt::WindowSystemMenuHint;
+    flags |= Qt::FramelessWindowHint | Qt::WindowSystemMenuHint | Qt::WindowMinMaxButtonsHint;
     window->setWindowFlags(flags);
 
-    // 主窗口不再固定大小：按默认尺寸打开，允许用户拖拽边缘自由缩放
+    // 主窗口不再固定大小：按默认尺寸打开，允许用户拖拽边缘自由缩放与最大化/还原
     window->resize(contentSize.width(), contentSize.height() + TITLEBAR_HEIGHT);
     // 无边框窗口没有系统缩放边框，补充八个方向的边缘缩放热区
     FramelessWindowHelper::enableResize(window);

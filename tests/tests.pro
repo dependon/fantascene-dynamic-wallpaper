@@ -33,4 +33,5 @@ SUBDIRS += \
     tst_slideshow \
     tst_wallpapertypes \
     tst_imagewallpaper \
-    tst_filefilters
+    tst_filefilters \
+    tst_customtitlebar

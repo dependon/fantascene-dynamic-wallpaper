@@ -111,6 +111,9 @@ QRect snapRect(const QRect &rect, const QRect &screen, const SnapOptions &option
 /** 位置摘要：「右下 · 距右 48 · 距底 96」「居中 · 水平居中 · 垂直居中」。 */
 QString describePlace(const Place &place);
 
+/** 内嵌页面大区域窗口尺寸：按屏幕可用区域约 90% 扩展，不小于 minimum。 */
+QSize largeWindowSize(const QRect &available, const QSize &minimum);
+
 } // namespace LayoutGeometry
 
 #endif // LAYOUTGEOMETRY_H

@@ -21,7 +21,12 @@ LocalWidget::LocalWidget(QWidget *parent, bool embedded) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setWindowTitle(tr("本地壁纸"));
-    resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
+    if (m_embedded) {
+        setMinimumSize(760, 480);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        resize(LOCALWINDOWWIDTH, LOCALWINDOWHEIGHT);
+    }
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/nav-local.svg").pixmap(24, 24));
@@ -37,6 +42,8 @@ LocalWidget::LocalWidget(QWidget *parent, bool embedded) :
 
     m_viewLocal = new view(this);
     ui->verticalLayout->addWidget(m_viewLocal);
+    if (m_embedded)
+        m_viewLocal->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 #ifdef Q_OS_WIN
     m_strLocalPATH = QApplication::applicationDirPath()+"/fantascene";
 #else

@@ -56,7 +56,6 @@ void TstSettingsLogic::defaultsAndHwdecNormalization()
     QCOMPARE(s.voiceVolume, 0);
     QCOMPARE(s.videoAspect, 0.0);
     QVERIFY(s.videoAspectStr.isEmpty());
-    QCOMPARE(s.videoAutoMode, 0);
     QCOMPARE(s.fps, 0);
     QCOMPARE(s.hwdec, QStringLiteral("auto-safe"));
     QVERIFY(s.vo.isEmpty());
@@ -100,7 +99,6 @@ void TstSettingsLogic::readAllIniKeys()
     ini->setValue("WallPaper/voiceVolume", 65);
     ini->setValue("WallPaper/videoAspect", 1.78);
     ini->setValue("WallPaper/videoAspectStr", "16:9");
-    ini->setValue("WallPaper/videoAutoMode", 1);
     ini->setValue("WallPaper/fps", 30);
     ini->setValue("WallPaper/hwdec", "vaapi");
     ini->setValue("WallPaper/vo", "gpu");
@@ -135,7 +133,6 @@ void TstSettingsLogic::readAllIniKeys()
     QCOMPARE(s.voiceVolume, 65);
     QCOMPARE(s.videoAspect, 1.78);
     QCOMPARE(s.videoAspectStr, QStringLiteral("16:9"));
-    QCOMPARE(s.videoAutoMode, 1);
     QCOMPARE(s.fps, 30);
     QCOMPARE(s.hwdec, QStringLiteral("vaapi"));
     QCOMPARE(s.vo, QStringLiteral("gpu"));
@@ -172,7 +169,6 @@ void TstSettingsLogic::writeAllIniKeysRoundTrip()
     s.voiceVolume = 88;
     s.videoAspect = 1.85;
     s.videoAspectStr = "1.85:1";
-    s.videoAutoMode = 1;
     s.fps = 60;
     s.hwdec = "auto-safe";
     s.vo = "libmpv";
@@ -209,7 +205,6 @@ void TstSettingsLogic::writeAllIniKeysRoundTrip()
     QCOMPARE(r.voiceVolume, s.voiceVolume);
     QCOMPARE(r.videoAspect, s.videoAspect);
     QCOMPARE(r.videoAspectStr, s.videoAspectStr);
-    QCOMPARE(r.videoAutoMode, s.videoAutoMode);
     QCOMPARE(r.fps, s.fps);
     QCOMPARE(r.hwdec, s.hwdec);
     QCOMPARE(r.vo, s.vo);

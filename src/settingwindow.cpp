@@ -53,8 +53,8 @@
 #include <QDebug>
 #include <QScreen>
 #include "inimanager.h"
+#include "runtime/layoutgeometry.h"
 
-#include <QMutexLocker>
 #include <QPair>
 
 #include "listview/historywidget.h"
@@ -72,9 +72,6 @@
 #ifdef Q_OS_LINUX
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
-#include <xcb/shape.h>
-#include <xcb/xcb.h>
-#include <xcb/xproto.h>
 
 /**
  * @brief 调用 gsettings 设置 MATE 桌面壁纸路径（参数列表方式，避免 shell 拼接）
@@ -132,9 +129,6 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui->comboBox->setItemData(2, QStringLiteral("Manual"));
 
     // 自动暂停轮询：在 GUI 线程定时检查前台窗口状态（保留原有 2000ms 间隔）
-    m_autoCheckTimer = new QTimer(this);
-    m_autoCheckTimer->setInterval(2000);
-    connect(m_autoCheckTimer, &QTimer::timeout, this, &settingWindow::checkAutoPlayState);
 
     // ---- QSS v2：变体属性 / 图标 ----
     m_navButtons = { ui->localBtn, ui->history, ui->downBtn, ui->liveBtn,
@@ -343,9 +337,6 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
         m_aboutMenu->addAction(aboutMe);
 
     }
-#ifdef Q_OS_LINUX
-    initAtom();
-#endif
     initWallpaperWidget();
     executeSettings();
 
@@ -431,7 +422,6 @@ void settingWindow::readSettings()
     m_videoAspect = s.videoAspect;
     m_videoASpectStr = s.videoAspectStr;
 
-    dApp->m_moreData.isAuto = s.videoAutoMode;
     dApp->m_moreData.fps = s.fps;
     dApp->m_moreData.hwdec = s.hwdec;
     dApp->m_moreData.vo = s.vo;
@@ -611,13 +601,9 @@ void settingWindow::executeSettings()
 
 
 
-    if (dApp->m_moreData.isAuto == 1) {
-
-    }
     if (!dApp->m_moreData.hwdec.isEmpty()) {
         dApp->setMpvValue("hwdec", dApp->m_moreData.hwdec);
     }
-    on_checkBox_stateChanged(dApp->m_moreData.isAuto);
 
     if (m_wallpaper) {
         m_wallpaper->setIconVisble(dApp->m_moreData.isShowDesktopIcon);
@@ -666,36 +652,6 @@ int settingWindow::isAutoStart()
 {
     return m_isAutoStart;
 }
-#ifdef Q_OS_LINUX
-/**
- * @brief 返回当前工作区的窗口 ID 列表（X11）
- * @return 结果列表
- */
-QVector <WId> settingWindow::currentWorkWindow()
-{
-    QList<WId> currentApplicationList;
-    const QWindowList &list = qApp->allWindows();
-    currentApplicationList.reserve(list.size());
-    for (auto window : list) {
-        if (window->property("_q_foreignWinId").isValid()) continue;
-
-        currentApplicationList.append(window->winId());
-    }
-    QVector<quint32> winList;
-    winList = getCurrentWorkspaceWindows();
-
-    for (WId wid : winList) {
-        if (currentApplicationList.contains(wid)) {
-            continue;
-        }
-        if (m_windowList.contains(wid)) {
-            continue;
-        }
-        m_windowList.push_back(wid);
-    }
-    return m_windowList;
-}
-#endif
 
 /**
  * @brief 设置壁纸显示模式（填充/拉伸/适应等）
@@ -1052,7 +1008,6 @@ void settingWindow::quitApp()
     //dbus关闭壁纸透明
 
     //    system("qdbus --literal com.deepin.dde.desktop /com/deepin/dde/desktop com.deepin.dde.desktop.EnableBackground true");
-    m_autoCheckTimer->stop();
 
     if(!dApp->m_moreData.isShowDesktopIcon && !dApp->m_moreData.isTop )
     {
@@ -1323,8 +1278,6 @@ void settingWindow::showEvent(QShowEvent *event)
  */
 void settingWindow::slotMoreSettingSave()
 {
-    on_checkBox_stateChanged(dApp->m_moreData.isAuto);
-
     dApp->setMpvValue("hwdec", dApp->m_moreData.hwdec);
     slotShowDesktopIcon(dApp->m_moreData.isShowDesktopIcon);
     on_setBtn_clicked();
@@ -1346,70 +1299,6 @@ void settingWindow::on_pathEdit_textChanged(const QString &arg1)
     updateSourceInfo();
 }
 
-/**
- * @brief 响应界面元素「checkBox」状态变化的槽函数
- * @param arg1 参数一
- */
-void settingWindow::on_checkBox_stateChanged(int arg1)
-{
-
-    // 如果平台不是x11,则退出
-    if ( QGuiApplication::platformName() != QLatin1String("xcb")) {
-        return ;
-    }
-#ifdef Q_OS_LINUX
-    if (arg1 == 0) {
-        dApp->m_moreData.isAuto = 0;
-        m_autoCheckTimer->stop();
-        if (dApp->m_isNoMpvPause) {
-            dApp->setMpvPlay();
-        }
-    } else {
-        dApp->m_moreData.isAuto = 1;
-        if (!m_autoCheckTimer->isActive()) {
-            // 保留原有延时语义：启动后立即检测一次，之后每 2000ms 检测一次
-            m_autoCheckTimer->start();
-            checkAutoPlayState();
-        }
-    }
-    saveSettings();
-#endif
-}
-
-/**
- * @brief 定时检测前台全屏/最大化窗口，自动暂停或恢复动态壁纸播放
- * 由 m_autoCheckTimer 在主线程中每 2000ms 触发一次
- */
-void settingWindow::checkAutoPlayState()
-{
-    if (!dApp->m_isNoMpvPause) {
-        return;
-    }
-
-    const int screenwidth = QGuiApplication::primaryScreen()->geometry().width() - 150;
-    const int screenheight = QGuiApplication::primaryScreen()->geometry().height() - 150;
-    int index = 0;
-
-    for (auto wid : currentWorkWindow()) {
-        QRect rect = geometry(wid);
-        Qt::WindowState state = getWindowState(wid);
-
-        if (state == Qt::WindowState::WindowMaximized || state == Qt::WindowState::WindowFullScreen) {
-            int wwidth = rect.width();
-            int wheight = rect.height();
-
-            if (wwidth > screenwidth && wheight > screenheight) {
-                index++;
-            }
-        }
-    }
-
-    if (0 == index && !dApp->m_currentIsPlay && dApp->m_isNoMpvPause) {
-        dApp->setMpvPlay();
-    } else if (0 != index && dApp->m_currentIsPlay) {
-        dApp->setMpvpause();
-    }
-}
 
 
 #include "moresetting.h"
@@ -1485,7 +1374,6 @@ void settingWindow::slotTimerSaveSettings()
     s.voiceVolume = m_voiceVolume;
     s.videoAspect = m_videoAspect;
     s.videoAspectStr = m_videoASpectStr;
-    s.videoAutoMode = dApp->m_moreData.isAuto;
     s.fps = dApp->m_moreData.fps;
     s.hwdec = dApp->m_moreData.hwdec;
     s.vo = dApp->m_moreData.vo;
@@ -1521,243 +1409,6 @@ void settingWindow::slotTimerSaveSettings()
 //    }
 }
 
-#ifdef Q_OS_LINUX
-/**
- * @brief 获取或创建 X11 原子
- * @param connection X11 连接句柄
- * @param name 名称
- * @param only_if_exists 是否仅查询已有原子
- * @return 处理结果
- */
-xcb_atom_t settingWindow::internAtom(xcb_connection_t *connection, const char *name, bool only_if_exists)
-{
-    if (!name || *name == 0)
-        return XCB_NONE;
-
-    xcb_intern_atom_cookie_t cookie = xcb_intern_atom(connection, only_if_exists, strlen(name), name);
-    xcb_intern_atom_reply_t *reply = xcb_intern_atom_reply(connection, cookie, 0);
-
-    if (!reply)
-        return XCB_NONE;
-
-    xcb_atom_t atom = reply->atom;
-    free(reply);
-
-    return atom;
-}
-
-/**
- * @brief 返回当前桌面上的窗口列表
- * @return 结果列表
- */
-QVector<xcb_window_t> settingWindow::getWindows() const
-{
-    QVector<xcb_window_t> window_list_stacking;
-    XDefaultRootWindow(static_cast<Display *>(dApp->getDisplay()));
-
-    xcb_window_t root /*= XDefaultRootWindow(display)->primaryScreen()->root()*/;
-    int offset = 0;
-    int remaining = 0;
-
-    do {
-        xcb_atom_t atomtt = internAtom(dApp->getXcb_connection_t(), "_NET_CLIENT_LIST_STACKING");
-        xcb_get_property_cookie_t cookie = xcb_get_property(dApp->getXcb_connection_t(), false,  XDefaultRootWindow(static_cast<Display *>(dApp->getDisplay())),
-                                                            atomtt,
-                                                            XCB_ATOM_WINDOW, offset, 1024);
-        xcb_get_property_reply_t *reply = xcb_get_property_reply(dApp->getXcb_connection_t(), cookie, NULL);
-        if (!reply)
-            break;
-
-        remaining = 0;
-
-        if (reply->type == XCB_ATOM_WINDOW && reply->format == 32) {
-            int len = xcb_get_property_value_length(reply) / sizeof(xcb_window_t);
-            xcb_window_t *windows = (xcb_window_t *)xcb_get_property_value(reply);
-            int s = window_list_stacking.size();
-            window_list_stacking.resize(s + len);
-            memcpy(window_list_stacking.data() + s, windows, len * sizeof(xcb_window_t));
-
-            remaining = reply->bytes_after;
-            offset += len;
-        }
-
-        free(reply);
-    } while (remaining > 0);
-
-    return window_list_stacking;
-}
-/**
- * @brief 返回指定窗口所在的工作区编号
- * @param WId 窗口 ID
- * @param connection X11 连接句柄
- * @return 整数结果
- */
-qint32 settingWindow::getWorkspaceForWindow(quint32 WId, xcb_connection_t *connection)
-{
-    xcb_get_property_cookie_t cookie = xcb_get_property(connection, false, WId,
-                                                        internAtom(connection, "_NET_WM_DESKTOP"), XCB_ATOM_CARDINAL, 0, 1);
-    QScopedPointer<xcb_get_property_reply_t, QScopedPointerPodDeleter> reply(
-                xcb_get_property_reply(connection, cookie, NULL));
-    if (reply && reply->type == XCB_ATOM_CARDINAL && reply->format == 32 && reply->value_len == 1) {
-        return *(qint32 *)xcb_get_property_value(reply.data());
-    }
-
-    return 0;
-}
-
-/**
- * @brief 返回当前工作区的所有窗口
- * @return 结果列表
- */
-QVector<uint> settingWindow::getCurrentWorkspaceWindows()
-{
-
-    qint32 current_workspace = 0;
-
-    xcb_get_property_cookie_t cookie = xcb_get_property(dApp->getXcb_connection_t(), false,
-                                                        winId(),
-                                                        internAtom(dApp->getXcb_connection_t(), "_NET_CURRENT_DESKTOP"), XCB_ATOM_CARDINAL, 0, 1);
-    QScopedPointer<xcb_get_property_reply_t, QScopedPointerPodDeleter> reply(
-                xcb_get_property_reply(dApp->getXcb_connection_t(), cookie, NULL));
-    if (reply && reply->type == XCB_ATOM_CARDINAL && reply->format == 32 && reply->value_len == 1) {
-        current_workspace = *(qint32 *)xcb_get_property_value(reply.data());
-    }
-
-    QVector<uint> windows;
-
-    for (uint32_t WId : getWindows()) {
-        qint32 ws = getWorkspaceForWindow(WId,dApp->getXcb_connection_t());
-
-        if (ws < 0 || ws == current_workspace) {
-            windows << WId;
-        }
-    }
-
-    return windows;
-}
-
-/**
- * @brief 返回指定窗口的几何区域
- * @param id 标识符
- * @return 处理结果
- */
-QRect settingWindow::geometry(WId id) const
-{
-    QRect rect;
-    Display *display = static_cast<Display *>(dApp->getDisplay());
-    if (!display) {
-        return rect;
-    }
-    XWindowAttributes bute;
-    memset(&bute, 0, sizeof(bute));
-    if (XGetWindowAttributes(display, id, &bute)) {
-        rect.setX(bute.x);
-        rect.setY(bute.y);
-        rect.setWidth(bute.width);
-        rect.setHeight(bute.height);
-    }
-    return rect;
-}
-
-/**
- * @brief 返回指定窗口的状态（最大化/最小化/正常）
- * @param id 标识符
- * @return 处理结果
- */
-Qt::WindowState settingWindow::getWindowState(WId id)
-{
-    if (!dApp->getXcb_connection_t()) {
-        return Qt::WindowNoState;
-    }
-
-    xcb_window_t window = id;
-    Qt::WindowState newState = Qt::WindowNoState;
-    const xcb_get_property_cookie_t get_cookie =
-            xcb_get_property(dApp->getXcb_connection_t(), 0, window, m_ewmh_connection._NET_WM_STATE,
-                             XCB_ATOM_ATOM, 0, 1024);
-
-    xcb_get_property_reply_t *reply =
-            xcb_get_property_reply(dApp->getXcb_connection_t(), get_cookie, NULL);
-
-    if (reply) {
-        const int len = xcb_get_property_value_length(reply) / static_cast<int>(sizeof(quint32));
-        if (len > 0 && reply->format == 32) {
-            const quint32 *data = static_cast<const quint32 *>(xcb_get_property_value(reply));
-            bool fullscreen = false;
-            bool maximized = false;
-            bool hidden = false;
-            for (int i = 0; i < len; ++i) {
-                if (data[i] == m_ewmh_connection._NET_WM_STATE_FULLSCREEN) {
-                    fullscreen = true;
-                } else if (data[i] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_VERT
-                           || data[i] == m_ewmh_connection._NET_WM_STATE_MAXIMIZED_HORZ) {
-                    maximized = true;
-                } else if (data[i] == m_ewmh_connection._NET_WM_STATE_HIDDEN) {
-                    hidden = true;
-                }
-            }
-            if (fullscreen) {
-                newState = Qt::WindowFullScreen;
-            } else if (maximized) {
-                newState = hidden ? Qt::WindowMinimized : Qt::WindowMaximized;
-            } else if (hidden) {
-                newState = Qt::WindowMinimized;
-            }
-        }
-        free(reply);
-    }
-
-    return newState;
-}
-
-/**
- * @brief 初始化 X11 EWMH 原子
- */
-void settingWindow::initAtom()
-{
-    if(QGuiApplication::platformName() == "xcb") {
-        xcb_intern_atom_cookie_t *cookie = xcb_ewmh_init_atoms(dApp->getXcb_connection_t(), &m_ewmh_connection);
-        xcb_ewmh_init_atoms_replies(&m_ewmh_connection, cookie, NULL);
-    }
-    else
-    {
-
-    }
-}
-
-
-/**
- * @brief 查询窗口的 _NET_WM_WINDOW_TYPE 类型
- * @param wid 窗口 ID
- * @return 整数结果
- */
-uint32_t settingWindow::searchWindowType(int wid)
-{
-    uint32_t reId = 0;
-    QMutexLocker locker(&m_mutex);
-    //    if (m_cookie) {
-
-    xcb_get_property_cookie_t cooke = xcb_ewmh_get_wm_window_type(&m_ewmh_connection, wid);
-
-    xcb_ewmh_get_atoms_reply_t name;
-    xcb_generic_error_t *error_t = new xcb_generic_error_t;
-
-    xcb_ewmh_get_wm_window_type_reply(&m_ewmh_connection, cooke, &name, &error_t);
-
-    if (error_t) {
-        delete error_t;
-        error_t = NULL;
-        return 381;
-    } else {
-
-    }
-    if (name.atoms && name.atoms_len <= 10) {
-        reId = name.atoms[0];
-    }
-
-    return reId;
-}
-#endif
 /**
  * @brief 初始化壁纸显示组件
  */
@@ -2088,21 +1739,23 @@ QWidget *settingWindow::ensurePage(Page page)
 /**
  * @brief 给嵌入的页面套上无边框滚动容器（小屏幕时出现滚动条，不挤压原版式）
  * @param content 页面内容控件
- * @param naturalSize 页面设计尺寸
+ * @param minSize 页面最小尺寸（内容区可随窗口继续放大）
  * @return 放入页面栈的包装控件
  */
-QWidget *settingWindow::wrapPage(QWidget *content, const QSize &naturalSize)
+QWidget *settingWindow::wrapPage(QWidget *content, const QSize &minSize)
 {
-    content->setFixedSize(naturalSize);
+    // 内容区随主窗口弹性伸缩，原设计尺寸仅作为最小尺寸，避免固定小块与四周留白
+    content->setMinimumSize(minSize);
+    content->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     QScrollArea *scroll = new QScrollArea();
     scroll->setObjectName("pageScroll");
     scroll->setFrameShape(QFrame::NoFrame);
-    scroll->setWidgetResizable(false);
+    scroll->setWidgetResizable(true);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scroll->setWidget(content);
-    scroll->setAlignment(Qt::AlignCenter);
+    scroll->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     scroll->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     scroll->setMinimumSize(0, 0);
     scroll->setStyleSheet(QStringLiteral("QScrollArea { background: transparent; border: none; }"));
@@ -2113,8 +1766,8 @@ QWidget *settingWindow::wrapPage(QWidget *content, const QSize &naturalSize)
     QGridLayout *grid = new QGridLayout(wrap);
     grid->setContentsMargins(0, 0, 0, 0);
     grid->setSpacing(0);
-    // 滚动区域铺满整个包装层，内容由 QScrollArea::setAlignment 居中；
-    // 屏幕不足时才会出现滚动条（AlignedCenter 仅取 sizeHint 会导致内容被裁切）
+    // 滚动区域铺满整个包装层，内容区随视口弹性伸缩；
+    // 屏幕不足最小尺寸时才出现滚动条。
     grid->addWidget(scroll, 0, 0);
     return wrap;
 }
@@ -2216,17 +1869,22 @@ void settingWindow::applyPageWindowSize(bool expandToPage)
         return;
     }
 
+    // 已最大化时由窗口管理器控制几何，不再主动 resize
+    if (m_parentMainWindow->isMaximized()) {
+        return;
+    }
+
     const QSize oldSize = m_parentMainWindow->size();
     QSize target = oldSize;
 
     if (expandToPage) {
         const int sideW = ui->sideNav->maximumWidth();
         const QMargins cm = ui->contentLayout->contentsMargins();
-        QSize natural;
+        QSize required;
 
         if (wrap == m_homePage) {
-            natural = QSize(MAINWINDOWWIDTH - sideW - cm.left() - cm.right(),
-                            MAINWINDOWHEIGHT - cm.top() - cm.bottom());
+            required = QSize(MAINWINDOWWIDTH - sideW - cm.left() - cm.right(),
+                             MAINWINDOWHEIGHT - cm.top() - cm.bottom());
         } else {
             QWidget *content = nullptr;
             for (auto it = m_pageWraps.constBegin(); it != m_pageWraps.constEnd(); ++it) {
@@ -2235,7 +1893,7 @@ void settingWindow::applyPageWindowSize(bool expandToPage)
                     break;
                 }
             }
-            natural = content ? content->size() : wrap->sizeHint();
+            required = content ? content->minimumSize() : wrap->minimumSizeHint();
         }
 
         int barH = 0;
@@ -2244,20 +1902,18 @@ void settingWindow::applyPageWindowSize(bool expandToPage)
             barH = m_backBar->sizeHint().height() + ui->contentLayout->spacing();
         }
 
-        const int width = sideW + cm.left() + cm.right() + natural.width();
-        const int height = TITLEBAR_HEIGHT + cm.top() + cm.bottom() + barH + natural.height();
-        const int needW = qMax(MAINWINDOWWIDTH, width);
-        const int needH = qMax(MAINWINDOWHEIGHT + TITLEBAR_HEIGHT, height);
+        const int needW = sideW + cm.left() + cm.right() + required.width();
+        const int needH = TITLEBAR_HEIGHT + cm.top() + cm.bottom() + barH + required.height();
 
         // 只在当前窗口小于页面需求时放大，绝不缩小用户已经调整好的窗口
         target.setWidth(qMax(target.width(), needW));
         target.setHeight(qMax(target.height(), needH));
 
-        // 自动适配尺寸不超过屏幕可用区域（用户手动拖拽不受此限制）
+        // 默认扩展至屏幕可用区域约 90%，让内嵌内容区撑满大区域
         if (QScreen *screen = QGuiApplication::primaryScreen()) {
-            const QRect avail = screen->availableGeometry();
-            target.setWidth(qMin(target.width(), qMax(800, avail.width() - 16)));
-            target.setHeight(qMin(target.height(), qMax(600, avail.height() - 72)));
+            const QSize large = LayoutGeometry::largeWindowSize(
+                screen->availableGeometry(), m_parentMainWindow->minimumSize());
+            target = target.expandedTo(large);
         }
     }
 

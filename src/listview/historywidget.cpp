@@ -20,7 +20,12 @@ historyWidget::historyWidget(QWidget *parent, bool embedded) :
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
+    if (m_embedded) {
+        setMinimumSize(760, 480);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        resize(HISTORYWINDOWWIDTH, HISTORYWINDOWHEIGHT);
+    }
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/nav-history.svg").pixmap(24, 24));
@@ -51,6 +56,8 @@ historyWidget::historyWidget(QWidget *parent, bool embedded) :
 
     m_viewHistory = new view(this);
     ui->verticalLayout->addWidget(m_viewHistory);
+    if (m_embedded)
+        m_viewHistory->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     setWindowTitle(tr("历史壁纸"));
 
     connect(dApp, &Application::addPaperView, m_viewHistory, &view::addPath);

@@ -520,24 +520,6 @@
 <context>
     <name>MoreSetting</name>
     <message>
-        <location filename="../moresetting.ui" line="193"/>
-        <source>When desktop is hidden</source>
-        <translation>Khi màn hình nền bị ẩn</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="210"/>
-        <location filename="../moresetting.cpp" line="132"/>
-        <location filename="../moresetting.cpp" line="219"/>
-        <source>continue playing</source>
-        <translation>Tiếp tục phát</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="215"/>
-        <location filename="../moresetting.cpp" line="134"/>
-        <source>pause</source>
-        <translation>Tạm dừng</translation>
-    </message>
-    <message>
         <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
         <translation>Tốc độ khung hình</translation>

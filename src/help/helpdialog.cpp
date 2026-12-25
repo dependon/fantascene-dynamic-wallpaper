@@ -61,7 +61,12 @@ HelpDialog::HelpDialog(QWidget *parent, bool embedded) :
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedSize(600, 640);
+    if (m_embedded) {
+        setMinimumSize(580, 560);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        setFixedSize(600, 640);
+    }
     this->setWindowTitle(tr("帮助"));
 
     // ---- QSS v2：图标与变体 ----

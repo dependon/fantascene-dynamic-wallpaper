@@ -13,7 +13,12 @@ DownloadWidget::DownloadWidget(QWidget *parent, bool embedded) :
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedSize(760, 340);
+    if (m_embedded) {
+        setMinimumSize(720, 320);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        setFixedSize(760, 340);
+    }
 
     // ---- QSS v2：图标与变体 ----
     ui->label_headerIcon->setPixmap(QIcon(":/icons/download.svg").pixmap(16, 16));

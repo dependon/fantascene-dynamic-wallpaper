@@ -372,6 +372,22 @@ private slots:
         QCOMPARE(describePlace(Place{ Anchor::TopLeft, 40, 40 }),
                  QStringLiteral("左上 · 距左 40 · 距上 40"));
     }
+
+    void largeWindowSizeForExpandedContent()
+    {
+        // 1080p 可用区域：横向留 80、纵向留 60（约 90%），保证内嵌内容区撑满大区域
+        QCOMPARE(LayoutGeometry::largeWindowSize(QRect(0, 0, 1920, 1040), QSize(880, 640)),
+                 QSize(1840, 968));
+        // 小屏：不小于 800×600 的最小窗口，且不超过可用区域上限
+        QCOMPARE(LayoutGeometry::largeWindowSize(QRect(0, 0, 1280, 720), QSize(880, 640)),
+                 QSize(1200, 648));
+        // 页面最小需求更大时不得被压缩
+        QCOMPARE(LayoutGeometry::largeWindowSize(QRect(0, 0, 1366, 768), QSize(1500, 900)),
+                 QSize(1500, 900));
+        // 极小可用区域仍保证最小窗口尺寸
+        QCOMPARE(LayoutGeometry::largeWindowSize(QRect(0, 0, 640, 480), QSize(880, 640)),
+                 QSize(880, 640));
+    }
 };
 
 int main(int argc, char **argv)

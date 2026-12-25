@@ -1,4 +1,5 @@
 #include "onlineclient.h"
+#include <QHBoxLayout>
 #include "ui_onlineclient.h"
 #include "view.h"
 #ifdef FANTASCENE_USE_HTTP
@@ -56,7 +57,12 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
     ui->setupUi(this);
     setWindowTitle(tr("星火仓库"));
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedSize(1090, 700);
+    if (m_embedded) {
+        setMinimumSize(940, 520);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        setFixedSize(1090, 700);
+    }
 
     // ---- QSS v2：图标与变体 ----
     ui->label_brandIcon->setPixmap(QIcon(":/icons/spark.svg").pixmap(32, 32));
@@ -83,6 +89,10 @@ OnlineClient::OnlineClient(QWidget *parent, bool embedded) :
 
     // 设置弹层：收纳 推荐 / 尝试连接 / 下载工具
     if (m_embedded) {
+        // 网格列随窗口宽度自动扩展，右侧详情栏保持 300 px
+        if (QHBoxLayout *body = qobject_cast<QHBoxLayout *>(ui->bodyLayout))
+            body->setStretch(0, 1);
+        m_viewDowload->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
         // 嵌入右侧显示区：设置面板改为页内浮层，不再使用 Qt::Popup 独立弹窗
         if (QVBoxLayout *rootLayout = qobject_cast<QVBoxLayout *>(layout())) {
             rootLayout->removeWidget(ui->hubSettings);

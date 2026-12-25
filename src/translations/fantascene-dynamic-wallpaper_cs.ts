@@ -520,24 +520,6 @@
 <context>
     <name>MoreSetting</name>
     <message>
-        <location filename="../moresetting.ui" line="193"/>
-        <source>When desktop is hidden</source>
-        <translation>Když je plocha skrytá</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="210"/>
-        <location filename="../moresetting.cpp" line="132"/>
-        <location filename="../moresetting.cpp" line="219"/>
-        <source>continue playing</source>
-        <translation>Pokračovat v přehrávání</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="215"/>
-        <location filename="../moresetting.cpp" line="134"/>
-        <source>pause</source>
-        <translation>Pozastavit</translation>
-    </message>
-    <message>
         <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
         <translation>Snímkování</translation>

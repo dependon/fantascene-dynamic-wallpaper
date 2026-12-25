@@ -35,7 +35,6 @@
 #include "dbuswallpaperservice.h"
 
 #ifdef Q_OS_LINUX
-#include <xcb/xcb_ewmh.h>
 #endif
 
 
@@ -100,24 +99,6 @@ public:
 
     void showMe();
 
-#ifdef Q_OS_LINUX
-
-    QVector<WId> currentWorkWindow();
-    //获取当前工作的窗口wid
-    QVector<uint> getCurrentWorkspaceWindows();
-    static xcb_atom_t internAtom(xcb_connection_t *connection, const char *name, bool only_if_exists = true);
-    QVector<xcb_window_t> getWindows() const;
-    qint32 getWorkspaceForWindow(quint32 WId,xcb_connection_t *connection);
-
-    //通过wid获取窗口尺寸
-    QRect geometry(WId id) const;
-    //通过wid获取桌面状态
-    Qt::WindowState getWindowState(WId id) ;
-    //初始化atom
-    void initAtom();
-    //获得窗口属性,桌面，普通窗口等
-    uint32_t searchWindowType(int wid);
-#endif
 
     void initWallpaperWidget();
 protected:
@@ -177,8 +158,6 @@ private Q_SLOTS:
 
     void on_pathEdit_textChanged(const QString &arg1);
 
-    void on_checkBox_stateChanged(int arg1);
-
 
     void on_moreSettingBtn_clicked();
 
@@ -235,25 +214,18 @@ private:
     QMenu *m_aboutMenu{nullptr};
     MoreSetting *m_moreSetting{nullptr};
 
-    QVector<WId> m_windowList;
-#ifdef Q_OS_LINUX
-    xcb_ewmh_connection_t m_ewmh_connection;
-#endif
-    QMutex m_mutex;
 
     Wallpaper *m_wallpaper{nullptr};
     QTimer *m_timerSave{nullptr};
-    QTimer *m_autoCheckTimer{nullptr};
-    void checkAutoPlayState();
 
     void updateSourceInfo();
 
     // ---- 右侧显示区页面栈 ----
     void setupPageContainer();                                   // 构建返回栏 + 页面栈
     QWidget *ensurePage(Page page);                              // 懒加载页面并加入栈
-    QWidget *wrapPage(QWidget *content, const QSize &naturalSize); // 页面外包裹滚动容器
+    QWidget *wrapPage(QWidget *content, const QSize &minSize);     // 页面外包裹弹性滚动容器
     QPushButton *navButtonForPage(Page page) const;              // 页面 -> 侧栏按钮
-    void applyPageWindowSize(bool expandToPage = false);          // 按当前页面适配主窗口尺寸（仅放大，不固定）
+    void applyPageWindowSize(bool expandToPage = false);          // 按页面与大区域适配主窗口（仅放大）
 
     // ---- 开机自启动条目管理（XDG autostart）----
     QString autoStartEntryPath() const;      // ~/.config/autostart/ 下的副本

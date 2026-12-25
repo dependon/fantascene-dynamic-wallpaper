@@ -1,7 +1,7 @@
 /*
  * tst_moresetting - 「高级设置」页面全部设置项 UI 层单元测试
  *
- * 覆盖：setData 回填、autoBox/fpsbox 稳定 itemData、hwdec/vo 的 other 自定义输入显隐、
+ * 覆盖：setData 回填、fpsbox 稳定 itemData（旧 autoBox 已移除）、hwdec/vo 的 other 自定义输入显隐、
  *       桌面图标/置顶/事件穿透开关与信号、桌面/壁纸透明度滑块与 ini、
  *       字体/语言/主题/默认路径/Deepin23 检测、播放器后端切换与控件显隐、
  *       okBtn 持久化与取消/返回行为。
@@ -87,16 +87,15 @@ void TstMoreSetting::init()
 void TstMoreSetting::itemDataAndLanguageList()
 {
     MoreSetting dlg(nullptr, true);
-    QComboBox *autoBox = child<QComboBox>(dlg, "autoBox");
     QComboBox *fpsbox = child<QComboBox>(dlg, "fpsbox");
     QComboBox *hwdecBox = child<QComboBox>(dlg, "hwdecBox");
     QComboBox *voBox = child<QComboBox>(dlg, "voBox");
     QComboBox *langbox = child<QComboBox>(dlg, "langbox");
-    QVERIFY(autoBox && fpsbox && hwdecBox && voBox && langbox);
+    QVERIFY(fpsbox && hwdecBox && voBox && langbox);
+    // 旧「当桌面被隐藏」下拉框已由「全屏时自动暂停」策略卡片取代
+    QVERIFY(!child<QComboBox>(dlg, "autoBox"));
 
     // 逻辑判断依赖 itemData 而非翻译后的文本
-    QCOMPARE(autoBox->itemData(0).toString(), QStringLiteral("continue"));
-    QCOMPARE(autoBox->itemData(1).toString(), QStringLiteral("pause"));
     QCOMPARE(fpsbox->itemData(0).toString(), QStringLiteral("default"));
     QCOMPARE(hwdecBox->itemData(hwdecBox->findText(QStringLiteral("other"))).toString(),
              QStringLiteral("other"));
@@ -110,7 +109,6 @@ void TstMoreSetting::itemDataAndLanguageList()
 void TstMoreSetting::setDataFillsAllControls()
 {
     MoreSetData data;
-    data.isAuto = 1;
     data.fps = 30;
     data.hwdec = "custom-hwdec";
     data.vo = "custom-vo";
@@ -131,7 +129,6 @@ void TstMoreSetting::setDataFillsAllControls()
     MoreSetting dlg(nullptr, true);
     dlg.setData(data);
 
-    QCOMPARE(child<QComboBox>(dlg, "autoBox")->currentData().toString(), QStringLiteral("pause"));
     QCOMPARE(child<QComboBox>(dlg, "fpsbox")->currentText(), QStringLiteral("30"));
     QCOMPARE(child<QComboBox>(dlg, "hwdecBox")->currentData().toString(), QStringLiteral("other"));
     QCOMPARE(child<QLineEdit>(dlg, "hwdecEdit")->text(), QStringLiteral("custom-hwdec"));
@@ -190,7 +187,6 @@ void TstMoreSetting::okButtonPersistsAllSettings()
     QSignalSpy fpsSpy(dApp, &Application::setMpvValue);
     QSignalSpy backSpy(&dlg, &MoreSetting::backRequested);
 
-    child<QComboBox>(dlg, "autoBox")->setCurrentIndex(1); // pause
     child<QComboBox>(dlg, "fpsbox")->setCurrentText(QStringLiteral("30"));
     child<QComboBox>(dlg, "hwdecBox")->setCurrentText(QStringLiteral("other"));
     child<QLineEdit>(dlg, "hwdecEdit")->setText(QStringLiteral("my-hwdec"));
@@ -209,7 +205,6 @@ void TstMoreSetting::okButtonPersistsAllSettings()
 
     child<QPushButton>(dlg, "okBtn")->click();
 
-    QCOMPARE(dApp->m_moreData.isAuto, 1);
     QCOMPARE(dApp->m_moreData.fps, 30);
     QCOMPARE(dApp->m_moreData.hwdec, QStringLiteral("my-hwdec"));
     QCOMPARE(dApp->m_moreData.vo, QStringLiteral("my-vo"));

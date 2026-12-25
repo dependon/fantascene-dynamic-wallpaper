@@ -356,4 +356,12 @@ QString describePlace(const Place &place)
     return parts.join(QStringLiteral(" · "));
 }
 
+QSize largeWindowSize(const QRect &available, const QSize &minimum)
+{
+    QSize target(qMax(800, available.width() - 80), qMax(600, available.height() - 60));
+    target.setWidth(qMin(target.width(), qMax(800, available.width() - 16)));
+    target.setHeight(qMin(target.height(), qMax(600, available.height() - 72)));
+    return target.expandedTo(minimum);
+}
+
 } // namespace LayoutGeometry

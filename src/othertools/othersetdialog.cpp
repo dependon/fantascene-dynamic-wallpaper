@@ -1,4 +1,5 @@
 #include "othersetdialog.h"
+#include <QHBoxLayout>
 #include "ui_othersetdialog.h"
 #include "ini/inimanager.h"
 #include "application.h"
@@ -44,7 +45,16 @@ OtherSetDialog::OtherSetDialog(QWidget *parent, bool embedded)
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedSize(1040, 670);
+    if (m_embedded) {
+        setMinimumSize(1000, 640);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        if (QHBoxLayout *body = qobject_cast<QHBoxLayout *>(ui->bodyLayout)) {
+            body->setStretch(0, 1);
+            body->setStretch(1, 1);
+        }
+    } else {
+        setFixedSize(1040, 670);
+    }
     setupLayoutUi();
 
     // ---- QSS v2：图标与变体 ----

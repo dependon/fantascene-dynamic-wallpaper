@@ -1,3 +1,28 @@
+fantascene-dynamic-wallpaper (2.1.7-25) unstable; urgency=medium
+
+  * Phase 3 UI cleanup and space redesign:
+    - Remove the legacy "When desktop is hidden" (continue playing / pause)
+      combo box from MoreSetting and its entire execution chain
+      (MoreSetData::isAuto, SettingsLogic::videoAutoMode, X11 polling
+      timer checkAutoPlayState / on_checkBox_stateChanged). The new
+      "Auto-pause on fullscreen" playback policy is now the sole arbiter;
+      legacy WallPaper/videoAutoMode ini keys stay untouched.
+    - Expand embedded page content area: wrapPage uses minimum size +
+      QScrollArea::setWidgetResizable(true) + Expanding policies instead
+      of fixed design size; all embedded pages keep their standalone
+      dimensions while stretching to fill the right content area;
+      applyPageWindowSize expands to ~90% of available screen via
+      LayoutGeometry::largeWindowSize(); grid views auto-add columns.
+    - Enable maximize/restore button on the main window title bar
+      (WindowMinMaxButtonsHint), suppress title bar dragging while
+      maximized; resize grippers already hide when maximized.
+    - Widen English "Graphic Color" field labels from 72 to 88 px.
+    - Clean up legacy MoreSetting translation entries in 29 .ts files.
+  * Tests: 34 targets / 457 cases passing (new tst_customtitlebar,
+    extended tst_layoutgeometry, tst_moresetting, tst_settingslogic).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 20:23:57 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-24) unstable; urgency=medium
 
   * Fix clipped numeric fields in "其他显示控件" (OtherSetDialog):

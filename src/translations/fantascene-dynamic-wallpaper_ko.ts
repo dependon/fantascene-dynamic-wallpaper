@@ -520,24 +520,6 @@
 <context>
     <name>MoreSetting</name>
     <message>
-        <location filename="../moresetting.ui" line="193"/>
-        <source>When desktop is hidden</source>
-        <translation>바탕 화면이 숨겨져 있을 때</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="210"/>
-        <location filename="../moresetting.cpp" line="132"/>
-        <location filename="../moresetting.cpp" line="219"/>
-        <source>continue playing</source>
-        <translation>계속 재생</translation>
-    </message>
-    <message>
-        <location filename="../moresetting.ui" line="215"/>
-        <location filename="../moresetting.cpp" line="134"/>
-        <source>pause</source>
-        <translation>일시 정지</translation>
-    </message>
-    <message>
         <location filename="../moresetting.ui" line="233"/>
         <source>Video FPS</source>
         <translation>프레임 속도</translation>

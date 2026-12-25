@@ -28,7 +28,6 @@ CoreSettings readCoreSettings()
     s.videoAspect       = ini->value("WallPaper/videoAspect").toDouble();
     s.videoAspectStr    = ini->value("WallPaper/videoAspectStr").toString();
 
-    s.videoAutoMode     = ini->value("WallPaper/videoAutoMode").toInt();
     s.fps               = ini->value("WallPaper/fps").toInt();
     s.hwdec             = normalizeHwdec(ini->value("WallPaper/hwdec").toString());
     s.vo                = ini->value("WallPaper/vo").toString();
@@ -86,7 +85,6 @@ void writeCoreSettings(const CoreSettings &s)
     ini->setValue("WallPaper/voiceVolume", s.voiceVolume);
     ini->setValue("WallPaper/videoAspect", s.videoAspect);
     ini->setValue("WallPaper/videoAspectStr", s.videoAspectStr);
-    ini->setValue("WallPaper/videoAutoMode", s.videoAutoMode);
     ini->setValue("WallPaper/fps", s.fps);
     ini->setValue("WallPaper/hwdec", s.hwdec);
     ini->setValue("WallPaper/vo", s.vo);

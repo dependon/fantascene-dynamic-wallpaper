@@ -194,46 +194,6 @@
            </layout>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="autoRow">
-            <item>
-             <widget class="QLabel" name="label">
-              <property name="minimumSize">
-               <size>
-                <width>130</width>
-                <height>0</height>
-               </size>
-              </property>
-              <property name="text">
-               <string>When desktop is hidden</string>
-              </property>
-              <property name="role" stdset="0">
-               <string notr="true">fieldLabel</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QComboBox" name="autoBox">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>32</height>
-               </size>
-              </property>
-              <item>
-               <property name="text">
-                <string>continue playing</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>pause</string>
-               </property>
-              </item>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
            <layout class="QHBoxLayout" name="fpsRow">
             <item>
              <widget class="QLabel" name="label_FPS">

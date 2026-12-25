@@ -24,7 +24,12 @@ wallpaperEnginePlugin::wallpaperEnginePlugin(QWidget *parent, bool embedded) :
 {
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
-    setFixedSize(680, 380);
+    if (m_embedded) {
+        setMinimumSize(660, 360);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    } else {
+        setFixedSize(680, 380);
+    }
     setWindowTitle(tr("壁纸引擎插件"));
 
     // ---- QSS v2：图标与变体 ----
@@ -189,12 +194,14 @@ void wallpaperEnginePlugin::showView()
     m_view->setFiles(list);
     if (list.isEmpty()) {
         ui->viewContainer->hide();
-        setFixedSize(680, 380 + TITLEBAR_HEIGHT);
+        if (!m_embedded)
+            setFixedSize(680, 380 + TITLEBAR_HEIGHT);
         return;
     }
     ui->viewContainer->show();
     m_view->refresh();
-    setFixedSize(680, 640 + TITLEBAR_HEIGHT);
+    if (!m_embedded)
+        setFixedSize(680, 640 + TITLEBAR_HEIGHT);
 }
 
 /**

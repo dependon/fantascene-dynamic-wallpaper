@@ -28,7 +28,6 @@ struct CoreSettings {
     int voiceVolume = 0;
     double videoAspect = 0.0;
     QString videoAspectStr;
-    int videoAutoMode = 0;
     int fps = 0;
     QString hwdec = "auto-safe";
     QString vo;

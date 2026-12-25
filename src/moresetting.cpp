@@ -19,6 +19,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include "moresetting.h"
+#include <QHBoxLayout>
 #include "ui_moresetting.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
@@ -41,9 +42,6 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
     m_embedded(embedded)
 {
     ui->setupUi(this);
-    // 为下拉框选项绑定稳定的 itemData，界面文本被翻译时不影响逻辑判断
-    ui->autoBox->setItemData(0, QStringLiteral("continue"));
-    ui->autoBox->setItemData(1, QStringLiteral("pause"));
     ui->fpsbox->setItemData(0, QStringLiteral("default"));
     for (int i = 0; i < ui->hwdecBox->count(); ++i) {
         if (ui->hwdecBox->itemText(i) == QLatin1String("other")) {
@@ -56,7 +54,16 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
         }
     }
     setAttribute(Qt::WA_StyledBackground, true);
-    resize(1000, 640);
+    if (m_embedded) {
+        setMinimumSize(960, 600);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+        if (QHBoxLayout *body = qobject_cast<QHBoxLayout *>(ui->bodyLayout)) {
+            body->setStretch(0, 1);
+            body->setStretch(1, 1);
+        }
+    } else {
+        resize(1000, 640);
+    }
     this->setWindowTitle(tr("高级设置"));
 
     // ---- QSS v2：图标与变体 ----
@@ -198,10 +205,6 @@ void MoreSetting::refreshPolicyPresence()
  */
 void MoreSetting::setData(const MoreSetData &data)
 {
-    int autoIndex = ui->autoBox->findData(data.isAuto == 0 ? QStringLiteral("continue") : QStringLiteral("pause"));
-    if (autoIndex >= 0) {
-        ui->autoBox->setCurrentIndex(autoIndex);
-    }
     if (data.fps != 0) {
         ui->fpsbox->setCurrentText(QString::number(data.fps));
     } else {
@@ -297,11 +300,6 @@ void MoreSetting::changeEvent(QEvent *event)
 void MoreSetting::on_okBtn_clicked()
 {
     dApp->m_moreData.fps = ui->fpsbox->currentText().toInt();
-    if (ui->autoBox->currentData().toString() == QLatin1String("continue")) {
-        dApp->m_moreData.isAuto = 0;
-    } else {
-        dApp->m_moreData.isAuto = 1;
-    }
     //    dApp->setMpvValue("correct-pts", "no");
     dApp->m_moreData.fps = ui->fpsbox->currentText().toInt();
     if (ui->fpsbox->currentData().toString() != QLatin1String("default")) {
