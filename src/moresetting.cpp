@@ -20,6 +20,9 @@
  */
 #include "moresetting.h"
 #include <QHBoxLayout>
+#include <QFrame>
+#include <QLineEdit>
+#include <QComboBox>
 #include "ui_moresetting.h"
 #include "application.h"
 #include "utils/customtitlebar.h"
@@ -61,6 +64,36 @@ MoreSetting::MoreSetting(QWidget *parent, bool embedded) :
             body->setStretch(0, 1);
             body->setStretch(1, 1);
         }
+        // 行内标签与控件紧凑相邻，控件宽度随列宽自适应但有上限；多余空间由行尾吸收
+        auto tightenRows = [](QWidget *card) {
+            QLayout *root = card ? card->layout() : nullptr;
+            if (!root)
+                return;
+            for (int i = 0; i < root->count(); ++i) {
+                QHBoxLayout *row = qobject_cast<QHBoxLayout *>(root->itemAt(i)->layout());
+                if (!row)
+                    continue;
+                bool hasControl = false;
+                for (int j = 0; j < row->count(); ++j) {
+                    if (QWidget *w = row->itemAt(j)->widget()) {
+                        if (QComboBox *combo = qobject_cast<QComboBox *>(w)) {
+                            combo->setMinimumWidth(220);
+                            combo->setMaximumWidth(280);
+                            hasControl = true;
+                        } else if (QLineEdit *edit = qobject_cast<QLineEdit *>(w)) {
+                            edit->setMaximumWidth(280);
+                            hasControl = true;
+                        }
+                    }
+                }
+                if (hasControl)
+                    row->addStretch(1);
+            }
+        };
+        tightenRows(ui->cardPlay);
+        tightenRows(ui->cardDesktop);
+        tightenRows(ui->cardLang);
+        tightenRows(ui->cardPaths);
     } else {
         resize(1000, 640);
     }

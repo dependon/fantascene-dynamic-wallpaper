@@ -199,7 +199,7 @@
              <widget class="QLabel" name="label_FPS">
               <property name="minimumSize">
                <size>
-                <width>130</width>
+                <width>100</width>
                 <height>0</height>
                </size>
               </property>
@@ -269,7 +269,7 @@
              <widget class="QLabel" name="label_plugin">
               <property name="minimumSize">
                <size>
-                <width>130</width>
+                <width>100</width>
                 <height>0</height>
                </size>
               </property>
@@ -312,7 +312,7 @@
              <widget class="QLabel" name="label_Decoder">
               <property name="minimumSize">
                <size>
-                <width>130</width>
+                <width>100</width>
                 <height>0</height>
                </size>
               </property>
@@ -393,7 +393,7 @@
              <widget class="QLabel" name="label_vo">
               <property name="minimumSize">
                <size>
-                <width>130</width>
+                <width>100</width>
                 <height>0</height>
                </size>
               </property>
@@ -663,6 +663,19 @@
           </item>
          </layout>
         </widget>
+       </item>
+       <item>
+        <spacer name="leftColumnSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
        </item>
       </layout>
      </item>
@@ -1340,6 +1353,19 @@
           <number>10</number>
          </property>
         </layout>
+       </item>
+       <item>
+        <spacer name="rightColumnSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
        </item>
       </layout>
      </item>

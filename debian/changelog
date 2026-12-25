@@ -1,3 +1,21 @@
+fantascene-dynamic-wallpaper (2.1.7-27) unstable; urgency=medium
+
+  * Optimize spacing and adaptive layout of embedded MoreSetting page:
+    - Add vertical expanding spacers at the bottom of both columns so
+      cards keep their natural height instead of stretching internal row
+      gaps to fill the window.
+    - Constrain row controls (QComboBox 220..280 px, QLineEdit <= 280 px)
+      and append trailing stretch so labels and controls sit compactly
+      together instead of being pulled to opposite edges.
+    - Tighten playback card label min-width from 130 to 100 px.
+    - Verified on 114 Xvfb :98 (compiled GUI test -> close app -> unit
+      tests -> package) with before/after screenshots.
+  * Update doc/构建测试与发布流程.md to close the app with
+    "kill $(pgrep -x fantascene-dyna)" (pkill -f matched the remote
+    bash -c command line and killed the SSH session).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 21:25:42 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-26) unstable; urgency=medium
 
   * Fix SIGSEGV when opening the online wallpaper hub ("星火仓库"):
