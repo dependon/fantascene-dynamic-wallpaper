@@ -1,3 +1,22 @@
+fantascene-dynamic-wallpaper (2.1.7-31) unstable; urgency=medium
+
+  * Complete UI translations for all 29 languages:
+    - Rebuilt .ts baselines with lupdate -no-obsolete: dropped 39 stale
+      entries, kept 374 existing translations and added 210 new messages
+      (202 unique sources) for audio visualizer, per-component card
+      background, layout editor, playback policy, render effects,
+      slideshow, config backup and online download UI.
+    - Filled 6090 translations (210 x 29; 584 entries per language) with
+      placeholders, newlines and leading-space suffixes preserved;
+      zh_CN uses source text, zh_TW/zh_HK use traditional terminology.
+    - Add tst_translations (5 cases) guarding file count, key-set parity,
+      completeness, placeholders/newlines/leading spaces and Chinese
+      variants; all 29 files compile with lrelease (584 finished, 0
+      unfinished); full suite 36 targets / 477 cases pass; GUI package
+      verified on 114.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 01:21:24 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-30) unstable; urgency=medium
 
   * Per-component card background for desktop widgets ("其他显示控件"):
