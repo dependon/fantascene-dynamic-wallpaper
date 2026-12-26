@@ -4,8 +4,10 @@ Priority: optional
 Maintainer: liuminghang <liuminghang0821@gmail.com>
 Build-Depends: debhelper-compat (= 12),
                pkg-config,
+               qmake6,
                qt6-base-dev,
                qt6-multimedia-dev,
+               qt6-l10n-tools,
                libxcb-ewmh-dev,
                libmpv-dev,
                qt6-tools-dev-tools,

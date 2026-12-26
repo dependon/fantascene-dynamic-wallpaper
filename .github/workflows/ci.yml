@@ -1,43 +1,53 @@
-name: Unit Tests
+name: CI
 
 on:
   push:
     branches:
       - master
+    tags:
+      - "v*"
     paths:
       - "src/**"
       - "tests/**"
-      - "debian/control"
+      - "debian/**"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "src/**"
       - "tests/**"
-      - "debian/control"
+      - "debian/**"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
 concurrency:
-  group: unit-tests-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   unit-tests:
     name: Unit tests & translation checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    container: debian:trixie
+    timeout-minutes: 90
+    env:
+      DEBIAN_FRONTEND: noninteractive
     steps:
+      - name: Install container prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
+
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install build dependencies
+      - name: Install test dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          apt-get update
+          apt-get install -y --no-install-recommends \
             build-essential pkg-config python3 \
             qmake6 qt6-base-dev qt6-base-dev-tools \
             qt6-multimedia-dev qt6-tools-dev-tools qt6-charts-dev \
-            qt6-webengine-dev qt6-qpa-plugins \
+            qt6-webengine-dev qt6-l10n-tools qt6-qpa-plugins \
             libmpv-dev libxcb-ewmh-dev libx11-xcb-dev \
             libxext-dev libxrender-dev libxcb-shape0-dev \
             libglib2.0-dev libmtdev-dev libwayland-dev \
@@ -50,3 +60,114 @@ jobs:
 
       - name: Verify translation resources
         run: python3 tests/check_translations.py
+
+  build-deb:
+    name: Build .deb (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    container: debian:trixie
+    timeout-minutes: 90
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install container prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential pkg-config fakeroot debhelper dpkg-dev file \
+            qmake6 qt6-base-dev qt6-base-dev-tools qt6-multimedia-dev \
+            qt6-tools-dev-tools qt6-charts-dev qt6-webengine-dev \
+            qt6-l10n-tools \
+            libmpv-dev libxcb-ewmh-dev libx11-xcb-dev \
+            libxext-dev libxrender-dev libxcb-shape0-dev \
+            libglib2.0-dev libmtdev-dev libwayland-dev \
+            liblayershellqtinterface-dev
+
+      - name: Verify build dependencies
+        run: dpkg-checkbuilddeps
+
+      - name: Build Debian package
+        run: |
+          set -euo pipefail
+          dpkg-buildpackage -us -uc -b
+          shopt -s nullglob
+          debs=(../fantascene-dynamic-wallpaper_*_${{ matrix.arch }}.deb)
+          if [ "${#debs[@]}" -ne 1 ]; then
+            echo "Expected exactly one ${{ matrix.arch }} .deb, found: ${debs[*]}" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          cp "${debs[0]}" dist/
+          deb="dist/$(basename "${debs[0]}")"
+          dpkg-deb --info "$deb"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          dpkg-deb -x "$deb" "$tmp"
+          file "$tmp/usr/bin/fantascene-dynamic-wallpaper"
+          case "${{ matrix.arch }}" in
+            amd64) file "$tmp/usr/bin/fantascene-dynamic-wallpaper" | grep -q "x86-64" ;;
+            arm64) file "$tmp/usr/bin/fantascene-dynamic-wallpaper" | grep -q "ARM aarch64" ;;
+            *) echo "Unsupported architecture: ${{ matrix.arch }}" >&2; exit 1 ;;
+          esac
+          echo "Built $deb"
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deb-${{ matrix.arch }}
+          path: dist/*.deb
+          if-no-files-found: error
+
+  release-deb:
+    name: Attach .deb files to GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [unit-tests, build-deb]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    steps:
+      - name: Download .deb artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: deb-*
+          path: dist
+          merge-multiple: true
+
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          ls -l
+          sha256sum *.deb > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.deb dist/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" dist/*.deb dist/SHA256SUMS \
+              --title "$TAG" \
+              --notes "Automated Debian packages for $TAG (amd64, arm64)."
+          fi

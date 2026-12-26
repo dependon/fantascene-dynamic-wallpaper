@@ -1,3 +1,18 @@
+fantascene-dynamic-wallpaper (2.1.7-33) unstable; urgency=medium
+
+  * CI: build and publish amd64 + arm64 Debian packages:
+    - .github/workflows/ci.yml: run tests and translation checks in a
+      Debian trixie container (Qt 6.8.2 + Qt6 LayerShell, matching target
+      desktops); add build-deb matrix (amd64 on ubuntu-24.04, arm64 on
+      ubuntu-24.04-arm) running dpkg-buildpackage, checking package
+      metadata and ELF architecture, and uploading .deb artifacts; on v*
+      tags attach both packages and SHA256SUMS to the GitHub Release.
+    - debian/control: add qmake6 and qt6-l10n-tools to Build-Depends so clean
+      builds always use Qt6 qmake/lrelease instead of skipping translations.
+    - Trigger paths now include debian/** and version tags v*.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:20:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-32) unstable; urgency=medium
 
   * Audio visualizer performance, missing-tool hint, packaging and CI:
