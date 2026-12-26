@@ -171,3 +171,91 @@ jobs:
               --title "$TAG" \
               --notes "Automated Debian packages for $TAG (amd64, arm64)."
           fi
+
+  snapshot-release:
+    name: Publish rolling latest pre-release
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
+    needs: [unit-tests, build-deb]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download .deb artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: deb-*
+          path: raw
+          merge-multiple: true
+
+      - name: Prepare rolling assets and notes
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n '1s/.*(\([^)]*\)).*/\1/p' debian/changelog)
+          test -n "$VERSION"
+          shopt -s nullglob
+          amd_debs=(raw/fantascene-dynamic-wallpaper_*_amd64.deb)
+          arm_debs=(raw/fantascene-dynamic-wallpaper_*_arm64.deb)
+          test "${#amd_debs[@]}" -eq 1
+          test "${#arm_debs[@]}" -eq 1
+          mkdir -p dist
+          cp "${amd_debs[0]}" dist/fantascene-dynamic-wallpaper_amd64.deb
+          cp "${arm_debs[0]}" dist/fantascene-dynamic-wallpaper_arm64.deb
+          cat > dist/BUILD-INFO.txt <<EOF
+          version: $VERSION
+          commit: $GITHUB_SHA
+          branch: $GITHUB_REF_NAME
+          built_at_utc: $(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          assets:
+            - fantascene-dynamic-wallpaper_amd64.deb (from $(basename "${amd_debs[0]}"))
+            - fantascene-dynamic-wallpaper_arm64.deb (from $(basename "${arm_debs[0]}"))
+          EOF
+          (cd dist && sha256sum *.deb > SHA256SUMS)
+          cat dist/BUILD-INFO.txt
+          cat dist/SHA256SUMS
+          {
+            echo "自动构建的最新 master 临时版本（滚动更新，非正式发布）。"
+            echo
+            echo "- 版本: $VERSION"
+            echo "- 提交: $GITHUB_SHA"
+            echo "- 分支: $GITHUB_REF_NAME"
+            echo "- 构建时间: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            echo "- 工作流运行: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "资产: fantascene-dynamic-wallpaper_amd64.deb、fantascene-dynamic-wallpaper_arm64.deb、SHA256SUMS、BUILD-INFO.txt"
+            echo
+            echo "正式版本请查看 v* 标签对应的 Release。"
+          } > NOTES.md
+
+      - name: Create or update rolling latest pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view latest >/dev/null 2>&1; then
+            # 先移除旧资产，避免历史版本 deb 在滚动 release 中堆积。
+            gh release view latest --json assets --jq '.assets[].name' | while IFS= read -r name; do
+              if [ -n "$name" ]; then
+                gh release delete-asset latest "$name" --yes
+              fi
+            done
+            gh release upload latest dist/* --clobber
+            gh release edit latest \
+              --prerelease \
+              --title "最新开发构建（滚动临时版本）" \
+              --notes-file NOTES.md
+            git tag -f latest "$GITHUB_SHA"
+            git push --force origin refs/tags/latest
+          else
+            gh release create latest dist/* \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "最新开发构建（滚动临时版本）" \
+              --notes-file NOTES.md
+          fi
+          gh release view latest --json tagName,name,isPrerelease,url,assets

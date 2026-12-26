@@ -1,3 +1,14 @@
+fantascene-dynamic-wallpaper (2.1.7-34) unstable; urgency=medium
+
+  * CI: publish rolling latest development build on master pushes:
+    - Add snapshot-release job (push master or workflow_dispatch on master,
+      gated by unit-tests and build-deb): renames both arch debs to stable
+      asset names, writes BUILD-INFO.txt/SHA256SUMS, clears old assets,
+      updates the prerelease tagged `latest` and moves the `latest` tag to
+      the built commit. Formal v* tag releases remain unchanged.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:35:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-33) unstable; urgency=medium
 
   * CI: build and publish amd64 + arm64 Debian packages:
