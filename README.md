@@ -1,84 +1,84 @@
 # Fantascene-dynamic-wallpaper
 
-**Animated wallpaper manager for X11 and Wayland on Linux** — video, web and image wallpapers, multi-monitor setups, desktop widgets, playback policies, render effects and an online wallpaper library, all in one lightweight app.
+**Animated wallpaper manager for X11 and Wayland on Linux** — video, web and image wallpapers, multi-monitor support, desktop widgets, playback policies, picture enhancements and an online wallpaper library, lightweight and ready to use.
 
-- Official website: [https://www.fantacy.online](https://www.fantacy.online)
+- Official website: [https://www.fantacy.online/](https://www.fantacy.online/)
 - Download latest build: [GitHub Releases `latest`](https://github.com/dependon/fantascene-dynamic-wallpaper/releases/tag/latest)
-- Other languages: [English](README.md) · [中文](README_zh.md)
-- Update log: [English](md/UpdateLog.md) · [中文](md/UpdateLog_zh.md)
+- Other languages: [English](README.md) · [中文项目介绍](README_zh.md)
+- Update log: [English](md/UpdateLog.md) · [中文日志](md/UpdateLog_zh.md)
 
 ## Features
 
 ### Wallpapers & rendering
 
-- **Video wallpapers** powered by mpv (≥ 29) and **web wallpapers** rendered with Qt WebEngine, plus plain **image wallpapers**.
-- **Native Wayland**: LayerShellQt creates one background-layer surface per output, supporting monitor hot-plugging and separate primary/secondary wallpapers (see [Wayland.md](./md/Wayland.md)). Your compositor must support `zwlr_layer_shell_v1`. On X11 the desktop-window implementation is used.
-- **Image slideshow (material library)**: pick a folder of images and switch them on a timer with configurable interval, playback order and transition; supports JPG / PNG / GIF / WebP / APNG / BMP / SVG. Turning it off restores your current wallpaper.
-- **Picture effects & filling**: brightness, contrast, saturation, gamma, sharpen, blur and darken, plus cover / fit / stretch / tile fill modes. Changes apply immediately with a live preview and one-click reset.
-- **Per-wallpaper controls**: volume, transparency, custom window geometry and aspect ratio, plus a tray screenshot action.
+- **Video wallpapers** powered by mpv (≥ 29), **web wallpapers** rendered with Qt WebEngine, and plain **image wallpapers**.
+- **Native Wayland**: LayerShellQt creates one background-layer surface per output, supporting monitor hot-plugging and separate primary/secondary wallpapers (see [Wayland.md](./md/Wayland.md)); your compositor must support `zwlr_layer_shell_v1`. On X11 the existing desktop-window implementation is used.
+- **Image slideshow (material library)**: choose an image folder and switch images automatically with a configurable interval, order and transition; supports JPG / PNG / GIF / WebP / APNG / BMP / SVG. Turning it off restores the current wallpaper.
+- **Picture effects & fill modes**: brightness, contrast, saturation, gamma, sharpen, blur and darken, plus cover / fit / stretch / tile fill modes; changes apply immediately, with a live preview and one-click reset.
+- **Per-wallpaper controls**: volume, transparency, custom window geometry and aspect ratio, plus one-click screenshot from the tray.
 
 ### Playback policy & power saving
 
-- **Fullscreen auto-pause**: pause the dynamic wallpaper while selected apps are fullscreen (Tencent Meeting, Zoom, Feishu, Teams, OBS, Steam) and resume automatically when you leave.
-- **Battery saver**: cap the frame rate to 30 fps (recommended) or 15 fps while on battery and restore instantly when plugged in.
-- **Low-battery pause**: stop playback below a configurable battery threshold.
-- **Lock screen & suspend**: pause while locked or suspended and resume on return; if playback cannot resume within the timeout, a static first frame is shown automatically.
+- **Fullscreen auto-pause**: pause the dynamic wallpaper while a selected app is fullscreen (Tencent Meeting, Zoom, Feishu, Teams, OBS, Steam) and resume automatically after leaving fullscreen.
+- **Battery saver**: drop to 30 fps (recommended) or 15 fps on battery, and restore immediately when plugged in.
+- **Low-battery pause**: stop playback when the battery drops below the configured threshold.
+- **Lock screen & suspend**: pause and suspend timing while locked or suspended, then resume on return; if playback cannot resume within the timeout, a static first frame is shown automatically.
 
 ### Desktop widgets
 
-Optional overlay widgets on the desktop, configured in **Other Display Tools**:
+Configured in **Other Display Tools**, optional widgets can be overlaid on the desktop:
 
 | Widget | What it shows |
 |---|---|
-| Clock | Real-time time display with format, font, size, color and transparency |
+| Clock | Real-time clock, with format, font, size, color and transparency |
 | CPU | Live CPU usage |
 | Memory | Live memory usage |
-| Network | Upstream / downstream speed with automatic KB/s · MB/s units and separate colors |
-| Audio visualizer | Reaction to the system audio output |
+| Network | Upstream / downstream speed with automatic KB/s · MB/s units and separate colors for each direction |
+| Audio visualizer | A dynamic audio wave that follows the system audio output |
 
 **Audio visualizer**
 
-- 4 styles: spectrum bars, mirror bars, rhythmic wave and ring rhythm.
-- 5 palettes: Neon, Rainbow, Ice Blue, Warm Orange and Custom.
-- 16–96 frequency bands, adjustable sensitivity and smoothing presets.
-- Bar and stroke widths scale automatically with the band count and widget size (the ring style looks best in a square size).
-- Captures system audio output loopback only (`parec` / `pw-cat`): no microphone input and nothing is written to disk.
-- Falls back to a thin line when silent or when no audio service is available, and stops its animation timer while idle — active 30 fps, idle reduced updates, near-zero CPU at rest.
+- 4 styles: spectrum bars, mirror bars, rhythmic wave, ring rhythm.
+- 5 palettes: Neon, Rainbow, Ice Blue, Warm Orange, Custom.
+- 16–96 frequency bands, with adjustable sensitivity and smoothing presets.
+- Bar / stroke width adapts automatically to the band count and widget size (the ring style looks best in a square size).
+- Captures only the system audio output (`parec` / `pw-cat` loopback monitoring) — no microphone input and nothing written to disk.
+- Falls back to a thin line when silent or when no audio service is detected; stops its refresh timer while idle — 30 fps when active, reduced frame rate when silent, near-zero usage at rest.
 
-**Layout editor**
+**Desktop layout editor**
 
-- Arrange all widgets on the desktop per screen with a grid-snapping canvas and edge snapping.
-- 9-grid anchors, safe-area guide, undo / redo, reset to default, keyboard nudges (arrow keys 1 px, Shift+arrow 10 px; Esc to cancel, Enter to confirm).
+- Adjust the position of all desktop widgets per screen; the canvas supports grid snapping and edge snapping when dragged near an edge.
+- 9-grid anchors, safe-area guides, undo / redo, reset to default; keyboard nudges (arrow keys 1 px, Shift 10 px), Esc to cancel, Enter to confirm.
 
 **Component-level card backgrounds**
 
 - Every widget has its own card background switch and background color, all off by default.
-- A disabled switch or fully transparent color draws no card; light backgrounds automatically switch text to dark.
+- When the switch is off or the color is fully transparent, no card is drawn; light backgrounds automatically switch to dark text.
 
 ### Wallpaper library, downloads & uploads
 
-- **Online wallpaper library** with search; metadata is fetched over **HTTP/JSON** (default `http://server.fantacy.online:26669`, override with `FANTASCENE_HTTP_BASE`; the legacy TCP protocol remains available as a build switch).
-- **Download manager**: queued downloads with progress, cancel, stall detection (45 s without data) and 15-minute timeout, built-in or external download tools, and a list of third-party download channels.
-- **Upload & submission**: from the online wallpaper page, submit either a local video (MP4 / MKV / MOV, up to 300 MB, auto-sharded above 32 MB) or a direct video URL, with title, description, category and author. Submissions enter a moderation queue and appear after approval.
-- **Wallpaper history & playlists**, **Spark Hub** integration and quick screenshot from the tray menu.
+- **Online wallpaper library**: searchable, with metadata fetched over **HTTP/JSON** by default (`http://server.fantacy.online:26669`, overridable with the `FANTASCENE_HTTP_BASE` environment variable; the old TCP protocol is kept as a build switch).
+- **Download manager**: queued downloads with progress, cancel, stall detection (45 s without data) and a 15-minute timeout; supports built-in or external download tools and provides a list of third-party download channels.
+- **Upload submission**: on the online wallpaper page, submit a local video (MP4 / MKV / MOV, up to 300 MB, auto-sharded above 32 MB) or a direct video URL, with title, description, category and author; submissions enter the moderation queue and only appear in the wallpaper list after approval.
+- **Wallpaper history & playlists**, **Spark Hub** entry, and quick screenshot from the tray menu.
 
-### Settings, backup & localization
+### Settings, backup & multi-language
 
 - Single-window settings with embedded pages: wallpapers (local, history, online, downloads), other display tools, Wallpaper Engine plugin, advanced settings and help.
-- **More settings**: dark / white theme, language, desktop display options (show desktop icons, layer placement, desktop transparency, event penetration, wallpaper transparency), video FPS / decoder / VO, per-screen default URL, current workspace / desktop modes, restore normal wallpaper and start at login.
-- **Backup & restore**: export all settings as a readable `.fanta.json` (read back and verified after export), import with preview and diff, merge (whitelisted keys only) or replace, automatic backup before import, and one-click undo.
-- **29 UI languages** (listed below). Translation files are complete and checked in CI.
+- **More settings**: dark / light theme, language, desktop display (show desktop icons, window layer, desktop transparency, event penetration, wallpaper transparency), video frame rate / decoder / VO, default wallpaper path per screen, current workspace / current desktop mode, restore normal wallpaper, start on login.
+- **Backup & restore**: export all settings to a readable `.fanta.json` (read back and verified right after export); import with preview and diff, merge (whitelisted keys only) or replace, automatic backup before import, and one-click undo.
+- **29 UI languages** (listed below); translation files are complete and verified in CI.
 
 ### Tests & CI
 
-- Qt Test unit suites run offscreen (`tests/run_tests.sh`) plus a translation integrity check (`tests/check_translations.py`); a pre-commit hook is included.
-- GitHub Actions builds and tests inside Debian 13 (trixie) containers, then packages **amd64 / arm64 `.deb`** and **x86_64 / aarch64 `.AppImage`**. Every push to `master` refreshes the rolling `latest` release; `v*` tags publish versioned releases.
+- Qt Test unit tests (run offscreen via `tests/run_tests.sh`) and a translation integrity check (`tests/check_translations.py`); the repository ships a pre-commit hook.
+- GitHub Actions runs tests and builds inside Debian 13 (trixie) containers, producing **amd64 / arm64 `.deb`** and **x86_64 / aarch64 `.AppImage`**; every push to `master` updates the rolling `latest` Release, and `v*` tags publish formal releases.
 
 ## Download & install
 
 ### GitHub Releases (rolling latest build)
 
-Development builds are rebuilt automatically on every `master` push and published as a regular GitHub release with the `latest` tag; formal releases keep `v*` tags.
+Development builds are automatically updated on GitHub Releases after every push to `master` (tag `latest`, shown as a regular Release); formal releases keep using `v*` tags.
 
 - Download page: https://github.com/dependon/fantascene-dynamic-wallpaper/releases/tag/latest
 - Assets:
@@ -86,51 +86,49 @@ Development builds are rebuilt automatically on every `master` push and publishe
   - `fantascene-dynamic-wallpaper_arm64.deb` (Debian package, ARM64)
   - `fantascene-dynamic-wallpaper_x86_64.AppImage` (portable AppImage, x86_64)
   - `fantascene-dynamic-wallpaper_aarch64.AppImage` (portable AppImage, ARM64)
-  - `SHA256SUMS`, `BUILD-INFO.txt` (version, commit, build time, run link, compatibility info)
-
-| Format | Compatibility |
-|---|---|
-| `.deb` (amd64 / arm64) | Built on Debian 13 (trixie) with Qt 6.8.2; works on Debian 13+, GXDE OS 25 and Ubuntu 25.04+. **Not compatible with Ubuntu 24.04** (ships Qt 6.4.2, which does not satisfy `libqt6core6t64 >= 6.8.2`) — use the AppImage there. |
-| `.AppImage` (x86_64 / aarch64) | Bundles Qt and runtime libraries, no system Qt needed. Highest GLIBC symbol in the bundle is 2.39, so it requires glibc ≥ 2.39 and works on Ubuntu 24.04+, Debian 13+, GXDE OS 25. |
+  - `SHA256SUMS`, `BUILD-INFO.txt` (version, commit, build time, run link and compatibility info)
+- Compatibility:
+  - `.deb` (amd64 / arm64): built on Debian 13 (trixie) / Qt 6.8.2; works on Debian 13+, GXDE OS 25, Ubuntu 25.04+. Ubuntu 24.04 ships Qt 6.4.2 and cannot satisfy `libqt6core6t64 >= 6.8.2`, so the deb cannot be installed there; use the AppImage instead.
+  - `.AppImage` (x86_64 / aarch64): bundles Qt and runtime libraries, no dependency on the system Qt; the highest GLIBC symbol in the bundle is 2.39, so it requires glibc >= 2.39 and works on Ubuntu 24.04+, Debian 13+, GXDE OS 25.
 
 ```bash
-# Debian package
+# Install the deb
 sudo apt install ./fantascene-dynamic-wallpaper_amd64.deb
 
-# AppImage
+# Run the AppImage
 chmod +x fantascene-dynamic-wallpaper_x86_64.AppImage
 ./fantascene-dynamic-wallpaper_x86_64.AppImage
 
-# Verify checksums
+# Verify files
 sha256sum -c SHA256SUMS
 ```
 
-Release notes and metadata are written in English for an international audience.
+Release titles, notes and metadata are written in English for readers from different countries.
 
 ### Open Build Service & distro packages
 
-Packages for Debian testing, Ubuntu 18+, Fedora, openSUSE and others are available from OBS (recommended for distribution-native installs):
+Packages for Debian testing, Ubuntu 18+, Fedora, openSUSE and other distributions are provided by OBS (prefer the distro-native package when available):
 
 [https://software.opensuse.org//download.html?project=home%3Aliuminghang&package=fantascene-dynamic-wallpaper](https://software.opensuse.org//download.html?project=home%3Aliuminghang&package=fantascene-dynamic-wallpaper)
 
 - **Arch Linux / Manjaro**: `yay -S fantascene-dynamic-wallpaper-git` or `yay -S fantascene-dynamic-wallpaper`
-- **Fedora / openSUSE**: use the OBS packages above
+- **Fedora / openSUSE / CentOS Stream**: use the OBS packages above
 
 ### Legacy builds
 
-- Legacy AppImage (1.9.8, packed on Ubuntu 16.04, older mpv with higher crash risk when switching web wallpapers): https://sourceforge.net/projects/fantascene-dynamic-wallpaper/files/1.9.8/ — prefer the `.deb` or the current GitHub Releases build when available.
-- Windows demo: https://sourceforge.net/projects/fantascene-dynamic-wallpaper/files/1.9.1/
+- Legacy AppImage (1.9.8, packaged on Ubuntu 16.04, compatible with most versions but ships an old mpv with a higher chance of crashing when switching web wallpapers): https://sourceforge.net/projects/fantascene-dynamic-wallpaper/files/1.9.8/ — prefer the deb or the current GitHub Releases build when available.
+- Windows simple demo: https://sourceforge.net/projects/fantascene-dynamic-wallpaper/files/1.9.1/
 
 ## Runtime requirements
 
-- Qt 6 for native Wayland / LayerShell builds; Qt 5 is still supported for X11 builds.
-- LayerShellQt and Qt Wayland for native Wayland multi-monitor support.
+- Qt 6 is required for native Wayland / LayerShell builds; Qt 5 is still usable for X11 builds.
+- Native Wayland multi-monitor support requires LayerShellQt and Qt Wayland.
 - mpv ≥ 29.0.
-- For the audio visualizer, install `pulseaudio-utils` (`parec`) or `pipewire-bin` (`pw-cat`); both are listed in the `.deb` `Recommends`.
+- The audio visualizer requires `pulseaudio-utils` (`parec`) or `pipewire-bin` (`pw-cat`); the deb already lists both in `Recommends`.
 
 ## Build from source
 
-### Debian / Ubuntu / Deepin
+### Debian / Deepin / Others
 
 ```bash
 git clone https://gitee.com/liuminghang/fantascene-dynamic-wallpaper
@@ -138,7 +136,7 @@ cd fantascene-dynamic-wallpaper
 sh qt6-build.sh
 ```
 
-### Build a .deb package
+### Building the deb package
 
 ```bash
 git clone https://gitee.com/liuminghang/fantascene-dynamic-wallpaper
@@ -146,25 +144,25 @@ cd fantascene-dynamic-wallpaper
 sh start_deb.sh
 ```
 
-### Tests & pre-commit hook
+### Unit tests & commit hook
 
 ```bash
 ./tests/run_tests.sh
 python3 tests/check_translations.py
 
-# enable automatic test run before every commit
+# Enable the pre-commit hook to run the full test suite automatically
 git config core.hooksPath .githooks
 ```
 
-New features must come with unit tests and bug fixes with regression tests; see [CONTRIBUTING.md](./CONTRIBUTING.md) and the [build, test & release guide](./doc/构建测试与发布流程.md).
+New features must include corresponding unit tests, and bug fixes must include regression tests; see [CONTRIBUTING.md](./CONTRIBUTING.md) and the [build, test & release guide](./doc/构建测试与发布流程.md).
 
 ## Supported languages
 
-29 UI languages, machine translated and kept in sync (every `.ts` file carries the same 585 messages):
+29 UI languages, currently machine translated and kept in sync (every `.ts` file carries 585 messages):
 
 English, 中文, 繁體中文（中国台湾）, 繁體中文（中国香港）, Español, Polski, 日本語, Deutsch, 한국어, Italiano, Français, Русский, Português, Português (Brasil), Suomi, Tiếng Việt, Türkçe, ภาษาไทย, Magyar, Svenska, Slovenčina, Română, Bahasa Melayu, Nederlands, Eesti keel, Български, Čeština, Dansk sprog, Ελληνική γλώσσα.
 
-If possible, please submit updates for `.ts` files to help us improve the translations.
+If possible, please submit updates to `.ts` files to help us improve the translations.
 
 ## Wiki
 
@@ -174,25 +172,25 @@ https://github.com/dependon/fantascene-dynamic-wallpaper/wiki
 
 Solution: turn off desktop display in **More Settings**.
 
-The double icon appears because the app draws a desktop layer at the bottom. On most desktops the icons and wallpaper are separate layers and our app only provides the wallpaper. On some Ubuntu layouts (MATE / Unity style) icons and wallpaper are a single layer; the app can emulate a simple desktop, but that layer ends up under the icon layer. Turn off desktop display in **More Settings** and native icons stay on top.
+The dual-icon issue happens because the app draws a desktop layer at the very bottom: on most systems icons and wallpaper are separate, and the app only acts as the wallpaper; on some Ubuntu desktops (MATE / Unity style) icons and wallpaper are a single window and cannot be split, so the simple desktop emulated by the app ends up underneath the icon layer. Turn off desktop display in **More Settings** and the native icon layer displays normally.
 
-## How it works
+## Principle
 
-MPV windows and WebEngine-managed windows are set to desktop properties (bottom layer). When wallpaper and icons are separated, the app does not need to draw its own desktop; when they are merged into one surface, a desktop layer is required. This is also why native desktops without a public interface cannot be fully replaced.
+MPV windows and WebView-managed windows are set to desktop properties (bottom layer). When wallpaper and icons are separate, the app does not need to provide a desktop itself; when they are merged into one surface, a desktop layer is needed, otherwise it cannot be implemented (which is why native desktops cannot be fully replaced unless an official interface is provided).
 
-## Credits
+## Origins
 
-The inspiration comes from the deepin desktop `dde-desktop`. After modifying its source we could make the wallpaper transparent over D-Bus, which became our first version of dynamic wallpaper. Later, because recompiling `dde-desktop` for every change was painful, we wrote a general-purpose desktop implementation instead.
+The inspiration came from the deepin desktop `dde-desktop`. After modifying its source code, we could make the wallpaper transparent via D-Bus, which became the first version of dynamic wallpaper. Later, because recompiling `dde-desktop` for every change was too painful, we wrote our own general-purpose desktop implementation.
 
 ## Thanks
 
-Thanks [shenmo](https://gitee.com/spark-store-project) for great support. [Welcome to Spark Store, a community app store built for Linux distribution](https://www.spark-app.store)
+Thanks [shenmo](https://gitee.com/spark-store-project) for the great support. [Welcome to Spark Store, a community app store built for Linux distribution](https://www.spark-app.store)
 
-Thanks [taotieren](https://github.com/taotieren) for help on Arch.
+Thanks [taotieren](https://github.com/taotieren) for help with Arch.
 
-Thanks [gesangtome](https://github.com/gesangtome) for fixing some project bugs.
+Thanks [gesangtome](https://github.com/gesangtome) for fixing project bugs.
 
-Thanks [Akiba illusion](https://github.com/AkibaIllusionLinux) for great support.
+Thanks [Akiba illusion](https://github.com/AkibaIllusionLinux) for the great support.
 
 Thanks [raspin0](https://github.com/raspin0) for the Polish translation.
 
@@ -202,17 +200,25 @@ Thanks [M0rtzz](https://github.com/M0rtzz) for the `pkg2mp4.md` guide.
 
 Thanks [lisuke](https://github.com/lisuke) for bug fixes.
 
-Thanks [gfdgd_xi](https://github.com/lisuke) for solving LoongArch build issues. Welcome to [GXDE OS](https://www.gxde.top/).
+Thanks [gfdgd_xi](https://github.com/gfdgd-xi) for LoongArch build support. Welcome to [GXDE OS](https://www.gxde.top/).
 
-Thanks [SoHugePenguin](https://github.com/SoHugePenguin) for the dark style QSS and UX improvements.
+Thanks [SoHugePenguin](https://github.com/SoHugePenguin) for the dark-style QSS and program experience improvements.
 
 ## Contribute
 
-Contributions are always welcome — please open a pull request or issue if needed. Run the full test suite before submitting.
+Contributions are always welcome. Please open a merge request or issue when necessary; run the full test suite before submitting.
 
-## Extremely simple example
+## Simplest example
 
-A minimal reference implementation with a simple code structure: https://github.com/dependon/simple-wallpaper
+Compiles with older mpv and Qt versions, with a simple code structure (suitable for embedded devices): https://github.com/dependon/simple-wallpaper
+
+## A possible way to unpack `scene.pkg` into `.mp4`
+
+[Steps](md/pkg2mp4.md)
+
+## QQ group
+
+Group number: 917552088 (for quick feedback and sharing bugs / feature requests; please note why you are joining so that spam accounts stay out)
 
 ## License
 
@@ -237,3 +243,66 @@ THE PROJECT IS RELEASED UNDER THE:
 
 #### Ubuntu
 <img src="https://s4.ax1x.com/2022/02/24/biuJKO.gif" alt="show" />
+
+[![biMxKK.gif](https://s4.ax1x.com/2022/02/24/biMxKK.gif)](https://imgtu.com/i/biMxKK)
+
+---
+
+## Server protocol: TCP / HTTP switch
+
+Metadata queries for the online wallpaper list now use **HTTP/JSON** by default, so IPv4 machines can reach it over standard web ports (nginx reverse proxy on 443) without relying on public IPv6 direct connections.
+
+### Build switch
+
+In `src/fantascene-dynamic-wallpaper.pro`:
+
+```pro
+DEFINES += FANTASCENE_USE_HTTP   # HTTP enabled by default
+```
+
+- **HTTP enabled (default)**: `onlineclient` uses `src/download/httpclient.cpp`, translating the original pipe commands into HTTP requests.
+- **TCP fallback**: comment out the line above to switch back to `src/download/tcpclient.cpp` (the original `server.fantacy.online:26667` behavior).
+
+Both modes are fully transparent to the upper layers — `sendData()` still receives the same pipe command strings, and data still comes back through the `sigShowData` / `sigSearchTotalCount` signals, so UI code needs no changes.
+
+### HTTP endpoint configuration
+
+Requests go to `http://server.fantacy.online:26669` by default. Override it with an environment variable (for example when behind an HTTPS reverse proxy):
+
+```bash
+export FANTASCENE_HTTP_BASE=https://your-domain
+```
+
+### Why HTTP
+
+The old TCP protocol separates fields with `|` and splits packets with `TTTSTART` / `TTTOVER`, but the `downloadPath` field of some videos itself contains `|`, which misaligns client parsing. JSON is immune to that problem, and standard HTTP over 80/443 is not blocked by strict network environments. The video file download channel (26668 / nginx) is unaffected and still uses the original path.
+
+### Upload submission (HTTP mode only)
+
+On the **Online Wallpapers** page, click **Upload** to open the submission dialog, which supports two modes:
+
+- **Upload video file**: choose a local video; the server computes md5 and automatically generates width, height and preview images, and the video itself is uploaded to the server for staging.
+- **Submit video URL**: the video is already on a CDN or elsewhere; only the direct URL is registered.
+
+Fill in title / description / category / author and click **Submit for review**. The content enters the server-side moderation queue and **is not listed immediately** — it only appears in the wallpaper list after an administrator approves it in the review backend.
+
+Implementation files: `src/download/uploadclient.h/.cpp` (calls `/api/upload`, multipart file + JSON URL) and `src/download/uploaddialog.h/.cpp` (submission dialog UI). The entry button is guarded by the `FANTASCENE_USE_HTTP` macro — the old TCP server has no upload API, so it is not shown in TCP mode.
+
+The upload endpoint is fixed to `server.fantacy.online:26669` (same port as the metadata HTTP service). Submission has no authentication; review is done in the server-side web backend at `/admin` (password required).
+
+## Testing and commit rules
+
+- New features must include corresponding unit tests; bug fixes must include regression tests.
+- Run the full test suite before every commit and make sure everything passes:
+
+```bash
+./tests/run_tests.sh
+```
+
+- The repository ships `.githooks/pre-commit`; enable it with:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Once enabled, every `git commit` automatically runs the tests and blocks the commit on any failure. See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
