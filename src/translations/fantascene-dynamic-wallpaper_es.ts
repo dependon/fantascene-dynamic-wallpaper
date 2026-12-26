@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="337"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>No se detecta salida de audio · esperando a PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="341"/>
         <source>正在连接音频输出…</source>
         <translation>Conectando con la salida de audio…</translation>
     </message>
@@ -465,8 +465,8 @@
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
-        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Dudas de uso, bloqueos o errores al abrir, soluciones de compilación para distribuciones, contribuciones de código y sugerencias de funciones se pueden tratar en el grupo.</translation>
+        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。入群申请理由务必带上「壁纸」二字（防止广告号加入，否则不会通过）。</source>
+        <translation>Las preguntas de uso, problemas de inicio/cierres inesperados, soluciones de compilación para distros, aportaciones de código y sugerencias son bienvenidas en el grupo. Incluye obligatoriamente los caracteres chinos «壁纸» (fondo de pantalla) en el motivo de tu solicitud: evita cuentas publicitarias y, sin ellos, la solicitud no se aprobará.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
@@ -510,11 +510,26 @@
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="92"/>
+        <source>GitHub 滚动最新版</source>
+        <translation>Última versión rolling en GitHub</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="95"/>
+        <source>GitHub 自动构建的滚动最新发行版本下载：</source>
+        <translation>Descarga de la versión rolling compilada automáticamente por GitHub:</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="97"/>
+        <source>GitHub 自动构建滚动最新发行版本（含 deb 与 AppImage）。</source>
+        <translation>Versión rolling compilada automáticamente por GitHub (incluye deb y AppImage).</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="102"/>
         <source>Gitee 项目</source>
         <translation>Proyecto Gitee</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.cpp" line="94"/>
+        <location filename="../help/helpdialog.cpp" line="104"/>
         <source>GitHub 项目</source>
         <translation>Proyecto GitHub</translation>
     </message>
@@ -1705,12 +1720,12 @@ Comprueba la red o si la URL de descarga original del fondo sigue siendo válida
         <translation>Solo captura la salida de audio del sistema (escucha en bucle), no el micrófono, y no escribe nada en disco; si hay silencio o no se detecta servicio de audio, vuelve a una línea fina.</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3534"/>
+        <location filename="../othertools/othersetdialog.ui" line="3521"/>
         <source>修改后点击关闭自动保存</source>
         <translation>Los cambios se guardan automáticamente al cerrar</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3563"/>
+        <location filename="../othertools/othersetdialog.ui" line="3550"/>
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
@@ -1790,22 +1805,22 @@ Comprueba la red o si la URL de descarga original del fondo sigue siendo válida
         <translation>Nítido</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="780"/>
+        <location filename="../othertools/othersetdialog.cpp" line="782"/>
         <source>自适应 · 单柱约 %1px</source>
         <translation>Adaptativo · barra ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="783"/>
+        <location filename="../othertools/othersetdialog.cpp" line="785"/>
         <source>自适应 · 线宽约 %1px</source>
         <translation>Adaptativo · línea ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="787"/>
+        <location filename="../othertools/othersetdialog.cpp" line="789"/>
         <source>自适应 · 径向线宽约 %1px</source>
         <translation>Adaptativo · línea radial ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="791"/>
+        <location filename="../othertools/othersetdialog.cpp" line="793"/>
         <source> · 方形尺寸更佳</source>
         <translation> · tamaño cuadrado recomendado</translation>
     </message>
@@ -2683,13 +2698,13 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
     </message>
     <message>
         <location filename="../settingwindow.ui" line="865"/>
-        <location filename="../settingwindow.cpp" line="226"/>
+        <location filename="../settingwindow.cpp" line="228"/>
         <source>Play</source>
         <translation>Reproducir</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="878"/>
-        <location filename="../settingwindow.cpp" line="238"/>
+        <location filename="../settingwindow.cpp" line="240"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
@@ -2892,7 +2907,7 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1421"/>
-        <location filename="../settingwindow.cpp" line="923"/>
+        <location filename="../settingwindow.cpp" line="925"/>
         <source>开机自启动</source>
         <translation>Iniciar al iniciar sesión</translation>
     </message>
@@ -2950,7 +2965,7 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
-        <location filename="../settingwindow.cpp" line="245"/>
+        <location filename="../settingwindow.cpp" line="247"/>
         <source>Wallpaper History</source>
         <translation>Historial de fondos de pantalla</translation>
     </message>
@@ -3000,29 +3015,29 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
         <translation>Aplicar tamaño personalizado</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="217"/>
+        <location filename="../settingwindow.cpp" line="219"/>
         <source>Exit</source>
         <translation>Salir</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="233"/>
+        <location filename="../settingwindow.cpp" line="235"/>
         <source>Screenshot</source>
         <translation>Captura de pantalla</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="249"/>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Main View</source>
         <translation>Vista principal</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="255"/>
+        <location filename="../settingwindow.cpp" line="257"/>
         <source>Spark Hub</source>
         <translation>SPARK Hub</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="215"/>
-        <location filename="../settingwindow.cpp" line="268"/>
-        <location filename="../settingwindow.cpp" line="275"/>
+        <location filename="../settingwindow.cpp" line="270"/>
+        <location filename="../settingwindow.cpp" line="277"/>
         <source>Help</source>
         <translation>Ayuda</translation>
     </message>
@@ -3033,13 +3048,13 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
         <translation>Spark Wallpaper</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="293"/>
+        <location filename="../settingwindow.cpp" line="295"/>
         <source>Double click to open the configuration interface</source>
         <translatorcomment>Haga doble clic para abrir el formulario principal</translatorcomment>
         <translation>Doble clic para abrir la configuración</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="332"/>
+        <location filename="../settingwindow.cpp" line="334"/>
         <source>Latest version</source>
         <translatorcomment>Última versión</translatorcomment>
         <translation>Última versión</translation>
@@ -3047,65 +3062,65 @@ El contenido está en la cola de revisión y solo se publicará tras su aprobaci
     <message>
         <location filename="../settingwindow.ui" line="523"/>
         <location filename="../settingwindow.ui" line="686"/>
-        <location filename="../settingwindow.cpp" line="361"/>
+        <location filename="../settingwindow.cpp" line="363"/>
         <source>未选择壁纸</source>
         <translation>Ningún fondo de pantalla seleccionado</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="874"/>
+        <location filename="../settingwindow.cpp" line="876"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
         <translation>No se encontró el archivo de inicio instalado %1; no se puede configurar el inicio automático</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="881"/>
+        <location filename="../settingwindow.cpp" line="883"/>
         <source>启动项文件 %1 内容为空</source>
         <translation>El archivo de inicio automático %1 está vacío</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="890"/>
+        <location filename="../settingwindow.cpp" line="892"/>
         <source>无法创建自启动目录 %1</source>
         <translation>No se pudo crear el directorio de inicio %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="898"/>
+        <location filename="../settingwindow.cpp" line="900"/>
         <source>无法写入自启动条目 %1：%2</source>
         <translation>No se pudo escribir la entrada de inicio %1: %2</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="903"/>
+        <location filename="../settingwindow.cpp" line="905"/>
         <source>自启动条目写入不完整 %1</source>
         <translation>Escritura incompleta de la entrada de inicio: %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>Tips</source>
         <translation>Consejos</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>File </source>
         <translation>El archivo </translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source> does not exist</source>
         <translation> no existe</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close!!</source>
         <translation>¡Cerrar!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close the App ?</source>
         <translation>¿Cerrar la aplicación?</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="193"/>
-        <location filename="../settingwindow.cpp" line="1260"/>
-        <location filename="../settingwindow.cpp" line="1394"/>
-        <location filename="../settingwindow.cpp" line="1610"/>
+        <location filename="../settingwindow.cpp" line="195"/>
+        <location filename="../settingwindow.cpp" line="1262"/>
+        <location filename="../settingwindow.cpp" line="1396"/>
+        <location filename="../settingwindow.cpp" line="1612"/>
         <source>返回</source>
         <translation>Volver</translation>
     </message>

@@ -289,7 +289,7 @@
          </size>
         </property>
         <property name="text">
-         <string>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</string>
+         <string>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。入群申请理由务必带上「壁纸」二字（防止广告号加入，否则不会通过）。</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>

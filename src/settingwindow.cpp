@@ -122,6 +122,8 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui->setupUi(this);
     setAttribute(Qt::WA_StyledBackground, true);
     setWindowTitle(tr("星火壁纸"));
+    // 侧栏品牌图标与程序启动/标题栏图标保持一致（与 main.cpp 的窗口图标同源）
+    ui->label_brandIcon->setPixmap(QIcon(QStringLiteral(":/install/wallpaper.png")).pixmap(QSize(30, 30)));
 
     // 多屏模式下拉框使用固定的 itemData 做逻辑判断，不依赖翻译后的界面文本
     ui->comboBox->setItemData(0, QStringLiteral("Copy"));

@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="337"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Geen audio-uitgang gedetecteerd · wachten op PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="341"/>
         <source>正在连接音频输出…</source>
         <translation>Verbinden met audio-uitgang…</translation>
     </message>
@@ -465,8 +465,8 @@
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
-        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Vragen over gebruik, vastlopen of niet starten, buildoplossingen voor distributies, codebijdragen en functievoorstellen kun je in de groep bespreken.</translation>
+        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。入群申请理由务必带上「壁纸」二字（防止广告号加入，否则不会通过）。</source>
+        <translation>Vragen over gebruik, problemen bij het starten/crashes, bouwinstructies voor distro’s, code-bijdragen en functieverzoeken zijn allemaal welkom in de groep. Vermeld in je aanvraagreden verplicht de Chinese tekens "壁纸" (wallpaper) — dat houdt spambots buiten; zonder deze vermelding wordt de aanvraag niet goedgekeurd.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
@@ -510,11 +510,26 @@
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="92"/>
+        <source>GitHub 滚动最新版</source>
+        <translation>Nieuwste rolling-build op GitHub</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="95"/>
+        <source>GitHub 自动构建的滚动最新发行版本下载：</source>
+        <translation>Download van automatisch door GitHub gebouwde rolling-versie:</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="97"/>
+        <source>GitHub 自动构建滚动最新发行版本（含 deb 与 AppImage）。</source>
+        <translation>Door GitHub automatisch gebouwde rolling-versie (incl. deb en AppImage).</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="102"/>
         <source>Gitee 项目</source>
         <translation>Gitee-project</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.cpp" line="94"/>
+        <location filename="../help/helpdialog.cpp" line="104"/>
         <source>GitHub 项目</source>
         <translation>GitHub-project</translation>
     </message>
@@ -1705,12 +1720,12 @@ Controleer je netwerk of of de oorspronkelijke download-URL van de achtergrond n
         <translation>Neemt alleen systeem-audio-uitgang op (loopback-monitoring), niet de microfoon, en schrijft niets naar schijf; bij stilte of als geen audiodienst wordt gedetecteerd valt het terug op een dunne lijn.</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3534"/>
+        <location filename="../othertools/othersetdialog.ui" line="3521"/>
         <source>修改后点击关闭自动保存</source>
         <translation>Wijzigingen worden automatisch opgeslagen bij het sluiten</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3563"/>
+        <location filename="../othertools/othersetdialog.ui" line="3550"/>
         <source>Close</source>
         <translation>Sluiten</translation>
     </message>
@@ -1790,22 +1805,22 @@ Controleer je netwerk of of de oorspronkelijke download-URL van de achtergrond n
         <translation>Scherp</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="780"/>
+        <location filename="../othertools/othersetdialog.cpp" line="782"/>
         <source>自适应 · 单柱约 %1px</source>
         <translation>Automatisch · balk ca. %1px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="783"/>
+        <location filename="../othertools/othersetdialog.cpp" line="785"/>
         <source>自适应 · 线宽约 %1px</source>
         <translation>Automatisch · lijn ca. %1px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="787"/>
+        <location filename="../othertools/othersetdialog.cpp" line="789"/>
         <source>自适应 · 径向线宽约 %1px</source>
         <translation>Automatisch · radiale lijn ca. %1px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="791"/>
+        <location filename="../othertools/othersetdialog.cpp" line="793"/>
         <source> · 方形尺寸更佳</source>
         <translation> · vierkante grootte aanbevolen</translation>
     </message>
@@ -2675,13 +2690,13 @@ De inhoud staat in de beoordelingswachtrij en wordt pas gepubliceerd na goedkeur
     </message>
     <message>
         <location filename="../settingwindow.ui" line="865"/>
-        <location filename="../settingwindow.cpp" line="226"/>
+        <location filename="../settingwindow.cpp" line="228"/>
         <source>Play</source>
         <translation>Afspelen</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="878"/>
-        <location filename="../settingwindow.cpp" line="238"/>
+        <location filename="../settingwindow.cpp" line="240"/>
         <source>Pause</source>
         <translation>Pauze</translation>
     </message>
@@ -2889,7 +2904,7 @@ De inhoud staat in de beoordelingswachtrij en wordt pas gepubliceerd na goedkeur
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1421"/>
-        <location filename="../settingwindow.cpp" line="923"/>
+        <location filename="../settingwindow.cpp" line="925"/>
         <source>开机自启动</source>
         <translation>Starten bij aanmelden</translation>
     </message>
@@ -2985,7 +3000,7 @@ De inhoud staat in de beoordelingswachtrij en wordt pas gepubliceerd na goedkeur
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
-        <location filename="../settingwindow.cpp" line="245"/>
+        <location filename="../settingwindow.cpp" line="247"/>
         <source>Wallpaper History</source>
         <translation>Achtergrondgeschiedenis</translation>
     </message>
@@ -2995,29 +3010,29 @@ De inhoud staat in de beoordelingswachtrij en wordt pas gepubliceerd na goedkeur
         <translation>Wallpaper Engine-plugin</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="217"/>
+        <location filename="../settingwindow.cpp" line="219"/>
         <source>Exit</source>
         <translation>Afsluiten</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="233"/>
+        <location filename="../settingwindow.cpp" line="235"/>
         <source>Screenshot</source>
         <translation>Schermafbeelding</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="249"/>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Main View</source>
         <translation>Hoofdweergave</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="255"/>
+        <location filename="../settingwindow.cpp" line="257"/>
         <source>Spark Hub</source>
         <translation>De Spark Hub</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="215"/>
-        <location filename="../settingwindow.cpp" line="268"/>
-        <location filename="../settingwindow.cpp" line="275"/>
+        <location filename="../settingwindow.cpp" line="270"/>
+        <location filename="../settingwindow.cpp" line="277"/>
         <source>Help</source>
         <translation>Help</translation>
     </message>
@@ -3028,77 +3043,77 @@ De inhoud staat in de beoordelingswachtrij en wordt pas gepubliceerd na goedkeur
         <translation>Spark Wallpaper</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="293"/>
+        <location filename="../settingwindow.cpp" line="295"/>
         <source>Double click to open the configuration interface</source>
         <translation>Dubbelklik om de instellingen te openen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="332"/>
+        <location filename="../settingwindow.cpp" line="334"/>
         <source>Latest version</source>
         <translation>Nieuwste versie</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="523"/>
         <location filename="../settingwindow.ui" line="686"/>
-        <location filename="../settingwindow.cpp" line="361"/>
+        <location filename="../settingwindow.cpp" line="363"/>
         <source>未选择壁纸</source>
         <translation>Geen achtergrond geselecteerd</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="874"/>
+        <location filename="../settingwindow.cpp" line="876"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
         <translation>Geïnstalleerd opstartbestand %1 niet gevonden; kan starten bij aanmelden niet instellen</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="881"/>
+        <location filename="../settingwindow.cpp" line="883"/>
         <source>启动项文件 %1 内容为空</source>
         <translation>Opstartbestand %1 is leeg</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="890"/>
+        <location filename="../settingwindow.cpp" line="892"/>
         <source>无法创建自启动目录 %1</source>
         <translation>Kan opstartmap %1 niet aanmaken</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="898"/>
+        <location filename="../settingwindow.cpp" line="900"/>
         <source>无法写入自启动条目 %1：%2</source>
         <translation>Kan opstartitem %1 niet schrijven: %2</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="903"/>
+        <location filename="../settingwindow.cpp" line="905"/>
         <source>自启动条目写入不完整 %1</source>
         <translation>Opstartitem onvolledig geschreven: %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>Tips</source>
         <translation>Tips</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>File </source>
         <translation>Het bestand </translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source> does not exist</source>
         <translation> bestaat niet</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close!!</source>
         <translation>Sluiten!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close the App ?</source>
         <translation>De toepassing afsluiten?</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="193"/>
-        <location filename="../settingwindow.cpp" line="1260"/>
-        <location filename="../settingwindow.cpp" line="1394"/>
-        <location filename="../settingwindow.cpp" line="1610"/>
+        <location filename="../settingwindow.cpp" line="195"/>
+        <location filename="../settingwindow.cpp" line="1262"/>
+        <location filename="../settingwindow.cpp" line="1396"/>
+        <location filename="../settingwindow.cpp" line="1612"/>
         <source>返回</source>
         <translation>Terug</translation>
     </message>
