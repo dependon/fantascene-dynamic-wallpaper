@@ -28,11 +28,10 @@ concurrency:
 env:
   COMPAT_DEB: >-
     .deb（amd64/arm64）：构建基线 Debian 13 (trixie) / Qt 6.8.2；适用于 Debian 13+、GXDE OS 25、Ubuntu 25.04+。
-    Ubuntu 24.04 自带 Qt 6.4.2，不满足 libqt6core6t64 >= 6.8.2，不能安装该 deb。
+    Ubuntu 24.04 自带 Qt 6.4.2，不满足 libqt6core6t64 >= 6.8.2，不能安装该 deb，请改用 AppImage。
   COMPAT_APPIMAGE: >-
-    .AppImage（x86_64/aarch64）：自带 Qt 与运行库，不依赖系统 Qt；构建基线 Debian 13，
-    需要系统 glibc >= 2.41，适用于 Debian 13+、GXDE OS 25、Ubuntu 25.04+；
-    Ubuntu 24.04（glibc 2.39）不适用。
+    .AppImage（x86_64/aarch64）：自带 Qt 与运行库，不依赖系统 Qt；CI 检查包内最高 GLIBC 符号为 2.39，
+    需系统 glibc >= 2.39，适用于 Ubuntu 24.04+、Debian 13+、GXDE OS 25。
 
 jobs:
   unit-tests:
@@ -241,6 +240,10 @@ jobs:
           max_glibc=$(while IFS= read -r f; do objdump -T "$f" 2>/dev/null || true; done < <(find squashfs-root -type f) \
             | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sort -Vu | tail -1 || true)
           echo "max_required_glibc=${max_glibc:-unknown}" | tee "dist/APPIMAGE-INFO-${{ matrix.apparch }}.txt"
+          if [ -n "${max_glibc:-}" ] && [ "$(printf '%s\n' GLIBC_2.39 "$max_glibc" | sort -V | tail -1)" != "GLIBC_2.39" ]; then
+            echo "AppImage requires ${max_glibc}, newer than Ubuntu 24.04 GLIBC_2.39; update compatibility notes/baseline." >&2
+            exit 1
+          fi
           echo "Built $app (qm=$qm_count, ${max_glibc:-unknown})"
 
       - name: Upload AppImage artifact

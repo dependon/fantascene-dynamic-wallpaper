@@ -67,6 +67,16 @@ AppImage:，在ubuntu16.04打包，兼容大部分版本，但是mpv版本为很
 
 下载地址 https://sourceforge.net/projects/fantascene-dynamic-wallpaper/
 
+### GitHub Releases 自动构建（滚动最新版）
+
+开发构建会自动更新到 GitHub Release（标签 `latest`，每次 master 推送覆盖资产；正式版本仍使用 `v*` 标签）：
+
+- 下载页：https://github.com/dependon/fantascene-dynamic-wallpaper/releases/tag/latest
+- 资产：`fantascene-dynamic-wallpaper_amd64.deb`、`fantascene-dynamic-wallpaper_arm64.deb`、`fantascene-dynamic-wallpaper_x86_64.AppImage`、`fantascene-dynamic-wallpaper_aarch64.AppImage`、`SHA256SUMS`、`BUILD-INFO.txt`
+- 兼容性：
+  - `.deb`（amd64/arm64）：构建基线 Debian 13 (trixie) / Qt 6.8.2；适用于 Debian 13+、GXDE OS 25、Ubuntu 25.04+。Ubuntu 24.04 自带 Qt 6.4.2，不满足 `libqt6core6t64 >= 6.8.2`，不能安装该 deb，请改用 AppImage。
+  - `.AppImage`（x86_64/aarch64）：自带 Qt 与运行库，不依赖系统 Qt；包内最高 GLIBC 符号为 2.39，需系统 glibc >= 2.39，适用于 Ubuntu 24.04+、Debian 13+、GXDE OS 25。
+
 Windows:
 
 下载地址 https://sourceforge.net/projects/fantascene-dynamic-wallpaper/

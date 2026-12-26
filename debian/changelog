@@ -1,3 +1,13 @@
+fantascene-dynamic-wallpaper (2.1.7-37) unstable; urgency=medium
+
+  * CI: correct AppImage compatibility note and guard Ubuntu 24.04 support:
+    - Measured max GLIBC symbol in both AppImages: GLIBC_2.39, so AppImage
+      works on Ubuntu 24.04+ (glibc >= 2.39), Debian 13+ and GXDE OS 25;
+      assert max GLIBC <= 2.39 in build-appimage and explain deb vs AppImage
+      compatibility in release notes (deb needs Qt 6.8.2 -> Ubuntu 25.04+).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 13:45:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-36) unstable; urgency=medium
 
   * CI: rolling release is now a normal (latest) Release and add AppImage:

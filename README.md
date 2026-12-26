@@ -61,6 +61,16 @@ AppImage: 1.9.8， Packaged in Ubuntu 16.04, compatible with most versions, but 
 
 DownloadPath: https://sourceforge.net/projects/fantascene-dynamic-wallpaper/files/1.9.8/
 
+### GitHub Releases (rolling latest build)
+
+Development builds are updated automatically on GitHub Releases (tag `latest`, overwritten on every master push; formal releases keep `v*` tags):
+
+- Download page: https://github.com/dependon/fantascene-dynamic-wallpaper/releases/tag/latest
+- Assets: `fantascene-dynamic-wallpaper_amd64.deb`, `fantascene-dynamic-wallpaper_arm64.deb`, `fantascene-dynamic-wallpaper_x86_64.AppImage`, `fantascene-dynamic-wallpaper_aarch64.AppImage`, `SHA256SUMS`, `BUILD-INFO.txt`
+- Compatibility:
+  - `.deb` (amd64/arm64): built on Debian 13 (trixie) with Qt 6.8.2; for Debian 13+, GXDE OS 25, Ubuntu 25.04+. Ubuntu 24.04 ships Qt 6.4.2 and cannot satisfy `libqt6core6t64 >= 6.8.2`; use the AppImage instead.
+  - `.AppImage` (x86_64/aarch64): bundles Qt and runtime libraries (no system Qt needed); highest GLIBC symbol in the bundle is 2.39, so it requires glibc >= 2.39 and works on Ubuntu 24.04+, Debian 13+, GXDE OS 25.
+
  
 ### Give me a star on github page if you like this toy :)
 
