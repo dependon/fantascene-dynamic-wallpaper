@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="337"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nebyl detekován zvukový výstup · čekání na PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="341"/>
         <source>正在连接音频输出…</source>
         <translation>Připojování ke zvukovému výstupu…</translation>
     </message>
@@ -465,8 +465,8 @@
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
-        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Dotazy k používání, pády nebo chyby spuštění, způsoby sestavení pro distribuce, příspěvky do kódu a návrhy funkcí můžete probrat ve skupině.</translation>
+        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。入群申请理由务必带上「壁纸」二字（防止广告号加入，否则不会通过）。</source>
+        <translation>Otázky k používání, problémy se spuštěním/pády, řešení sestavení pro distribuce, příspěvky do kódu a návrhy funkcí jsou v grupě vítané. Do odůvodnění žádosti o členství povinně uveďte čínské znaky „壁纸“ (tapeta) – brání to reklamním účtům a žádosti bez nich nebudou schváleny.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
@@ -510,11 +510,26 @@
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="92"/>
+        <source>GitHub 滚动最新版</source>
+        <translation>Nejnovější rolling verze na GitHubu</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="95"/>
+        <source>GitHub 自动构建的滚动最新发行版本下载：</source>
+        <translation>Stažení rolling verze automaticky sestavené GitHubem:</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="97"/>
+        <source>GitHub 自动构建滚动最新发行版本（含 deb 与 AppImage）。</source>
+        <translation>Rolling verze automaticky sestavovaná GitHubem (obsahuje deb a AppImage).</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="102"/>
         <source>Gitee 项目</source>
         <translation>Projekt Gitee</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.cpp" line="94"/>
+        <location filename="../help/helpdialog.cpp" line="104"/>
         <source>GitHub 项目</source>
         <translation>Projekt GitHub</translation>
     </message>
@@ -1705,12 +1720,12 @@ Zkontrolujte síť nebo zda je původní adresa pro stažení tapety stále plat
         <translation>Zachytává pouze systémový zvukový výstup (monitorování smyčky), ne mikrofon, a nic nezapisuje na disk; při tichu nebo pokud není detekována zvuková služba se vrátí na tenkou linku.</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3534"/>
+        <location filename="../othertools/othersetdialog.ui" line="3521"/>
         <source>修改后点击关闭自动保存</source>
         <translation>Změny se při zavření automaticky uloží</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3563"/>
+        <location filename="../othertools/othersetdialog.ui" line="3550"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -1790,22 +1805,22 @@ Zkontrolujte síť nebo zda je původní adresa pro stažení tapety stále plat
         <translation>Ostrý</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="780"/>
+        <location filename="../othertools/othersetdialog.cpp" line="782"/>
         <source>自适应 · 单柱约 %1px</source>
         <translation>Automaticky · sloupec ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="783"/>
+        <location filename="../othertools/othersetdialog.cpp" line="785"/>
         <source>自适应 · 线宽约 %1px</source>
         <translation>Automaticky · linka ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="787"/>
+        <location filename="../othertools/othersetdialog.cpp" line="789"/>
         <source>自适应 · 径向线宽约 %1px</source>
         <translation>Automaticky · radiální linka ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="791"/>
+        <location filename="../othertools/othersetdialog.cpp" line="793"/>
         <source> · 方形尺寸更佳</source>
         <translation> · doporučen čtvercový rozměr</translation>
     </message>
@@ -2675,13 +2690,13 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
     </message>
     <message>
         <location filename="../settingwindow.ui" line="865"/>
-        <location filename="../settingwindow.cpp" line="226"/>
+        <location filename="../settingwindow.cpp" line="228"/>
         <source>Play</source>
         <translation>Přehrát</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="878"/>
-        <location filename="../settingwindow.cpp" line="238"/>
+        <location filename="../settingwindow.cpp" line="240"/>
         <source>Pause</source>
         <translation>Pozastavit</translation>
     </message>
@@ -2889,7 +2904,7 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1421"/>
-        <location filename="../settingwindow.cpp" line="923"/>
+        <location filename="../settingwindow.cpp" line="925"/>
         <source>开机自启动</source>
         <translation>Spustit při přihlášení</translation>
     </message>
@@ -2985,7 +3000,7 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
-        <location filename="../settingwindow.cpp" line="245"/>
+        <location filename="../settingwindow.cpp" line="247"/>
         <source>Wallpaper History</source>
         <translation>Historie tapet</translation>
     </message>
@@ -2995,29 +3010,29 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
         <translation>Plugin Wallpaper Engine</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="217"/>
+        <location filename="../settingwindow.cpp" line="219"/>
         <source>Exit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="233"/>
+        <location filename="../settingwindow.cpp" line="235"/>
         <source>Screenshot</source>
         <translation>Snímek obrazovky</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="249"/>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Main View</source>
         <translation>Hlavní zobrazení</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="255"/>
+        <location filename="../settingwindow.cpp" line="257"/>
         <source>Spark Hub</source>
         <translation>Spark Hub</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="215"/>
-        <location filename="../settingwindow.cpp" line="268"/>
-        <location filename="../settingwindow.cpp" line="275"/>
+        <location filename="../settingwindow.cpp" line="270"/>
+        <location filename="../settingwindow.cpp" line="277"/>
         <source>Help</source>
         <translation>Nápověda</translation>
     </message>
@@ -3028,77 +3043,77 @@ Obsah je ve frontě schvalování a bude zveřejněn až po schválení.</transl
         <translation>Spark Wallpaper</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="293"/>
+        <location filename="../settingwindow.cpp" line="295"/>
         <source>Double click to open the configuration interface</source>
         <translation>Dvojitým kliknutím otevřete nastavení</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="332"/>
+        <location filename="../settingwindow.cpp" line="334"/>
         <source>Latest version</source>
         <translation>Nejnovější verze</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="523"/>
         <location filename="../settingwindow.ui" line="686"/>
-        <location filename="../settingwindow.cpp" line="361"/>
+        <location filename="../settingwindow.cpp" line="363"/>
         <source>未选择壁纸</source>
         <translation>Není vybrána tapeta</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="874"/>
+        <location filename="../settingwindow.cpp" line="876"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
         <translation>Nainstalovaný soubor automatického spuštění %1 nebyl nalezen; nelze nastavit spuštění při přihlášení</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="881"/>
+        <location filename="../settingwindow.cpp" line="883"/>
         <source>启动项文件 %1 内容为空</source>
         <translation>Soubor automatického spuštění %1 je prázdný</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="890"/>
+        <location filename="../settingwindow.cpp" line="892"/>
         <source>无法创建自启动目录 %1</source>
         <translation>Nelze vytvořit složku automatického spuštění %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="898"/>
+        <location filename="../settingwindow.cpp" line="900"/>
         <source>无法写入自启动条目 %1：%2</source>
         <translation>Nelze zapsat položku automatického spuštění %1: %2</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="903"/>
+        <location filename="../settingwindow.cpp" line="905"/>
         <source>自启动条目写入不完整 %1</source>
         <translation>Zápis položky automatického spuštění není úplný: %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>Tips</source>
         <translation>Tipy</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>File </source>
         <translation>Soubor </translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source> does not exist</source>
         <translation> neexistuje</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close!!</source>
         <translation>Zavřít!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close the App ?</source>
         <translation>Zavřít aplikaci?</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="193"/>
-        <location filename="../settingwindow.cpp" line="1260"/>
-        <location filename="../settingwindow.cpp" line="1394"/>
-        <location filename="../settingwindow.cpp" line="1610"/>
+        <location filename="../settingwindow.cpp" line="195"/>
+        <location filename="../settingwindow.cpp" line="1262"/>
+        <location filename="../settingwindow.cpp" line="1396"/>
+        <location filename="../settingwindow.cpp" line="1612"/>
         <source>返回</source>
         <translation>Zpět</translation>
     </message>

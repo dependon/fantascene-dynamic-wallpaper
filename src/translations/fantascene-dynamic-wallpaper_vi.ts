@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="337"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Không phát hiện đầu ra âm thanh · đang chờ PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="341"/>
         <source>正在连接音频输出…</source>
         <translation>Đang kết nối tới đầu ra âm thanh…</translation>
     </message>
@@ -465,8 +465,8 @@
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="292"/>
-        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。</source>
-        <translation>Thắc mắc sử dụng, không mở được/bị crash, cách biên dịch cho bản phân phối, đóng góp mã và đề xuất tính năng đều có thể trao đổi trong nhóm.</translation>
+        <source>使用问题、程序打不开/崩溃、发行版编译方案、代码合入与功能建议都可以在群里交流。入群申请理由务必带上「壁纸」二字（防止广告号加入，否则不会通过）。</source>
+        <translation>Câu hỏi sử dụng, lỗi không mở được/treo máy, cách biên dịch cho các bản phân phối, đóng góp mã nguồn và đề xuất tính năng đều được hoan nghênh trong nhóm. Trong lý do xin vào nhóm bắt buộc phải ghi chữ Hán "壁纸" (hình nền) để chặn tài khoản quảng cáo — nếu thiếu sẽ không được duyệt.</translation>
     </message>
     <message>
         <location filename="../help/helpdialog.ui" line="353"/>
@@ -510,11 +510,26 @@
     </message>
     <message>
         <location filename="../help/helpdialog.cpp" line="92"/>
+        <source>GitHub 滚动最新版</source>
+        <translation>Bản rolling mới nhất trên GitHub</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="95"/>
+        <source>GitHub 自动构建的滚动最新发行版本下载：</source>
+        <translation>Tải bản rolling mới nhất do GitHub tự động xây dựng:</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="97"/>
+        <source>GitHub 自动构建滚动最新发行版本（含 deb 与 AppImage）。</source>
+        <translation>Bản rolling mới nhất do GitHub tự động xây dựng (gồm deb và AppImage).</translation>
+    </message>
+    <message>
+        <location filename="../help/helpdialog.cpp" line="102"/>
         <source>Gitee 项目</source>
         <translation>Dự án Gitee</translation>
     </message>
     <message>
-        <location filename="../help/helpdialog.cpp" line="94"/>
+        <location filename="../help/helpdialog.cpp" line="104"/>
         <source>GitHub 项目</source>
         <translation>Dự án GitHub</translation>
     </message>
@@ -1705,12 +1720,12 @@ Vui lòng kiểm tra mạng hoặc xem địa chỉ tải xuống gốc của h�
         <translation>Chỉ thu đầu ra âm thanh hệ thống (giám sát vòng lặp), không thu micrô và không ghi gì xuống đĩa; khi im lặng hoặc không phát hiện dịch vụ âm thanh sẽ quay về đường mảnh.</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3534"/>
+        <location filename="../othertools/othersetdialog.ui" line="3521"/>
         <source>修改后点击关闭自动保存</source>
         <translation>Các thay đổi được tự động lưu khi đóng</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.ui" line="3563"/>
+        <location filename="../othertools/othersetdialog.ui" line="3550"/>
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
@@ -1790,22 +1805,22 @@ Vui lòng kiểm tra mạng hoặc xem địa chỉ tải xuống gốc của h�
         <translation>Sắc</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="780"/>
+        <location filename="../othertools/othersetdialog.cpp" line="782"/>
         <source>自适应 · 单柱约 %1px</source>
         <translation>Tự động · cột ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="783"/>
+        <location filename="../othertools/othersetdialog.cpp" line="785"/>
         <source>自适应 · 线宽约 %1px</source>
         <translation>Tự động · nét ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="787"/>
+        <location filename="../othertools/othersetdialog.cpp" line="789"/>
         <source>自适应 · 径向线宽约 %1px</source>
         <translation>Tự động · nét tỏa ≈ %1 px</translation>
     </message>
     <message>
-        <location filename="../othertools/othersetdialog.cpp" line="791"/>
+        <location filename="../othertools/othersetdialog.cpp" line="793"/>
         <source> · 方形尺寸更佳</source>
         <translation> · khuyến nghị kích thước vuông</translation>
     </message>
@@ -2675,13 +2690,13 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
     </message>
     <message>
         <location filename="../settingwindow.ui" line="865"/>
-        <location filename="../settingwindow.cpp" line="226"/>
+        <location filename="../settingwindow.cpp" line="228"/>
         <source>Play</source>
         <translation>Phát</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="878"/>
-        <location filename="../settingwindow.cpp" line="238"/>
+        <location filename="../settingwindow.cpp" line="240"/>
         <source>Pause</source>
         <translation>Tạm dừng</translation>
     </message>
@@ -2889,7 +2904,7 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
     </message>
     <message>
         <location filename="../settingwindow.ui" line="1421"/>
-        <location filename="../settingwindow.cpp" line="923"/>
+        <location filename="../settingwindow.cpp" line="925"/>
         <source>开机自启动</source>
         <translation>Tự khởi động khi đăng nhập</translation>
     </message>
@@ -2985,7 +3000,7 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
-        <location filename="../settingwindow.cpp" line="245"/>
+        <location filename="../settingwindow.cpp" line="247"/>
         <source>Wallpaper History</source>
         <translation>Lịch sử hình nền</translation>
     </message>
@@ -2995,29 +3010,29 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
         <translation>Phần mở rộng Wallpaper Engine</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="217"/>
+        <location filename="../settingwindow.cpp" line="219"/>
         <source>Exit</source>
         <translation>Thoát</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="233"/>
+        <location filename="../settingwindow.cpp" line="235"/>
         <source>Screenshot</source>
         <translation>Ảnh chụp màn hình</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="249"/>
+        <location filename="../settingwindow.cpp" line="251"/>
         <source>Main View</source>
         <translation>Chế độ xem chính</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="255"/>
+        <location filename="../settingwindow.cpp" line="257"/>
         <source>Spark Hub</source>
         <translation>Trung tâm Spark</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="215"/>
-        <location filename="../settingwindow.cpp" line="268"/>
-        <location filename="../settingwindow.cpp" line="275"/>
+        <location filename="../settingwindow.cpp" line="270"/>
+        <location filename="../settingwindow.cpp" line="277"/>
         <source>Help</source>
         <translation>Trợ giúp</translation>
     </message>
@@ -3028,77 +3043,77 @@ Nội dung đã vào hàng chờ duyệt và chỉ được đăng lên sau khi 
         <translation>Spark Wallpaper</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="293"/>
+        <location filename="../settingwindow.cpp" line="295"/>
         <source>Double click to open the configuration interface</source>
         <translation>Nhấp đúp để mở phần cài đặt</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="332"/>
+        <location filename="../settingwindow.cpp" line="334"/>
         <source>Latest version</source>
         <translation>Phiên bản mới nhất</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="523"/>
         <location filename="../settingwindow.ui" line="686"/>
-        <location filename="../settingwindow.cpp" line="361"/>
+        <location filename="../settingwindow.cpp" line="363"/>
         <source>未选择壁纸</source>
         <translation>Chưa chọn hình nền</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="874"/>
+        <location filename="../settingwindow.cpp" line="876"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
         <translation>Không tìm thấy tệp tự khởi động đã cài %1; không thể thiết lập tự khởi động khi đăng nhập</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="881"/>
+        <location filename="../settingwindow.cpp" line="883"/>
         <source>启动项文件 %1 内容为空</source>
         <translation>Tệp tự khởi động %1 trống</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="890"/>
+        <location filename="../settingwindow.cpp" line="892"/>
         <source>无法创建自启动目录 %1</source>
         <translation>Không thể tạo thư mục tự khởi động %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="898"/>
+        <location filename="../settingwindow.cpp" line="900"/>
         <source>无法写入自启动条目 %1：%2</source>
         <translation>Không thể ghi mục tự khởi động %1: %2</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="903"/>
+        <location filename="../settingwindow.cpp" line="905"/>
         <source>自启动条目写入不完整 %1</source>
         <translation>Ghi mục tự khởi động chưa đầy đủ: %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>Tips</source>
         <translation>Mẹo</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source>File </source>
         <translation>Tệp </translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1520"/>
+        <location filename="../settingwindow.cpp" line="1522"/>
         <source> does not exist</source>
         <translation> không tồn tại</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close!!</source>
         <translation>Đóng!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1558"/>
+        <location filename="../settingwindow.cpp" line="1560"/>
         <source>Close the App ?</source>
         <translation>Đóng ứng dụng?</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="193"/>
-        <location filename="../settingwindow.cpp" line="1260"/>
-        <location filename="../settingwindow.cpp" line="1394"/>
-        <location filename="../settingwindow.cpp" line="1610"/>
+        <location filename="../settingwindow.cpp" line="195"/>
+        <location filename="../settingwindow.cpp" line="1262"/>
+        <location filename="../settingwindow.cpp" line="1396"/>
+        <location filename="../settingwindow.cpp" line="1612"/>
         <source>返回</source>
         <translation>Quay lại</translation>
     </message>

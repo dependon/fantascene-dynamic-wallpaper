@@ -158,7 +158,7 @@ New features must include corresponding unit tests, and bug fixes must include r
 
 ## Supported languages
 
-29 UI languages, currently machine translated and kept in sync (every `.ts` file carries 585 messages):
+29 UI languages, currently machine translated and kept in sync (every `.ts` file carries 588 messages):
 
 English, 中文, 繁體中文（中国台湾）, 繁體中文（中国香港）, Español, Polski, 日本語, Deutsch, 한국어, Italiano, Français, Русский, Português, Português (Brasil), Suomi, Tiếng Việt, Türkçe, ภาษาไทย, Magyar, Svenska, Slovenčina, Română, Bahasa Melayu, Nederlands, Eesti keel, Български, Čeština, Dansk sprog, Ελληνική γλώσσα.
 

@@ -91,7 +91,7 @@
            <string/>
           </property>
           <property name="pixmap">
-           <pixmap resource="../qrc.qrc">:/icons/spark.svg</pixmap>
+           <pixmap resource="../qrc.qrc">:/install/wallpaper.png</pixmap>
           </property>
           <property name="scaledContents">
            <bool>true</bool>

@@ -89,6 +89,16 @@ HelpDialog::HelpDialog(QWidget *parent, bool embedded) :
                                            QStringLiteral("https://www.fantacy.online/"), 250));
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/download.svg", tr("最新版下载"),
                                            QStringLiteral("https://software.opensuse.org//download.html?project=home%3Aliuminghang&package=fantascene-dynamic-wallpaper"), 250));
+    QPushButton *ghReleaseRow = makeLinkRow(this, ":/icons/download.svg", tr("GitHub 滚动最新版"),
+                                           QStringLiteral("https://github.com/dependon/fantascene-dynamic-wallpaper/releases"), 250);
+    ghReleaseRow->setObjectName(QStringLiteral("btnGithubRollingRelease"));
+    ghReleaseRow->setToolTip(tr("GitHub 自动构建的滚动最新发行版本下载：") + QStringLiteral("\nhttps://github.com/dependon/fantascene-dynamic-wallpaper/releases"));
+    ui->linksLayout->addWidget(ghReleaseRow);
+    QLabel *ghBuildHint = new QLabel(tr("GitHub 自动构建滚动最新发行版本（含 deb 与 AppImage）。"), this);
+    ghBuildHint->setProperty("role", "hint");
+    ghBuildHint->setWordWrap(true);
+    ghBuildHint->setContentsMargins(10, 2, 10, 4);
+    ui->linksLayout->addWidget(ghBuildHint);
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("Gitee 项目"),
                                            QStringLiteral("https://gitee.com/liuminghang/fantascene-dynamic-wallpaper"), 250));
     ui->linksLayout->addWidget(makeLinkRow(this, ":/icons/link.svg", tr("GitHub 项目"),

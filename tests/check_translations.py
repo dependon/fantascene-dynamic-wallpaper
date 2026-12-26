@@ -151,7 +151,10 @@ def main():
             continue
 
         is_zh_cn = ts.name.endswith("_zh_CN.ts")
-        for key, src in base.items():
+        # CJK-script languages (zh_TW, zh_HK, ja) may legitimately share kanji words like 取消/配色
+        is_cjk_script_lang = any(ts.name.endswith(sfx) for sfx in ("_zh_CN.ts", "_zh_TW.ts", "_zh_HK.ts", "_ja.ts"))
+        for key in base:
+            src = key[1]
             text = entries[key]
             if sorted(PLACEHOLDER.findall(src)) != sorted(PLACEHOLDER.findall(text)):
                 errors.append(f"{ts.name}: placeholder mismatch for {src!r}")
@@ -161,8 +164,9 @@ def main():
                 if is_zh_cn:
                     if text != src:
                         errors.append(f"{ts.name}: zh_CN changed Chinese source {src!r}")
-                elif text == src:
+                elif not is_cjk_script_lang and text == src:
                     errors.append(f"{ts.name}: untranslated Chinese source {src!r}")
+
 
     check_source_coverage(set(base.keys()) if base else set(), errors)
 

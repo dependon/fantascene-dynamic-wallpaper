@@ -36,4 +36,5 @@ SUBDIRS += \
     tst_imagewallpaper \
     tst_filefilters \
     tst_customtitlebar \
-    tst_translations
+    tst_translations \
+    tst_helpdialog

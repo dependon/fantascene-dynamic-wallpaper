@@ -160,7 +160,7 @@ git config core.hooksPath .githooks
 
 ## 支持语言
 
-共 29 种界面语言，当前为机器翻译并保持同步（每个 `.ts` 文件均为 585 条）：
+共 29 种界面语言，当前为机器翻译并保持同步（每个 `.ts` 文件均为 588 条）：
 
 English、中文、繁體中文（中国台湾）、繁體中文（中国香港）、Español、Polski、日本語、Deutsch、한국어、Italiano、Français、Русский、Português、Português (Brasil)、Suomi、Tiếng Việt、Türkçe、ภาษาไทย、Magyar、Svenska、Slovenčina、Română、Bahasa Melayu、Nederlands、Eesti keel、Български、Čeština、Dansk sprog、Ελληνική γλώσσα。
 
