@@ -27,11 +27,11 @@ concurrency:
 
 env:
   COMPAT_DEB: >-
-    .deb（amd64/arm64）：构建基线 Debian 13 (trixie) / Qt 6.8.2；适用于 Debian 13+、GXDE OS 25、Ubuntu 25.04+。
-    Ubuntu 24.04 自带 Qt 6.4.2，不满足 libqt6core6t64 >= 6.8.2，不能安装该 deb，请改用 AppImage。
+    .deb (amd64/arm64): built on Debian 13 (trixie) with Qt 6.8.2; compatible with Debian 13+, GXDE OS 25 and Ubuntu 25.04+.
+    Ubuntu 24.04 ships Qt 6.4.2, which does not satisfy libqt6core6t64 >= 6.8.2, so the .deb cannot be installed there; use the AppImage instead.
   COMPAT_APPIMAGE: >-
-    .AppImage（x86_64/aarch64）：自带 Qt 与运行库，不依赖系统 Qt；CI 检查包内最高 GLIBC 符号为 2.39，
-    需系统 glibc >= 2.39，适用于 Ubuntu 24.04+、Debian 13+、GXDE OS 25。
+    .AppImage (x86_64/aarch64): bundles Qt and runtime libraries, so no system Qt is needed;
+    the highest GLIBC symbol in the bundle is GLIBC_2.39, which means it requires glibc >= 2.39 and works on Ubuntu 24.04+, Debian 13+ and GXDE OS 25.
 
 jobs:
   unit-tests:
@@ -284,13 +284,21 @@ jobs:
           sha256sum *.deb *.AppImage > SHA256SUMS
           cat SHA256SUMS
           {
-            echo "Automated packages for $TAG (amd64, arm64)."
+            echo "Automated packages for \`$TAG\` (amd64 / arm64)."
             echo
-            echo "### 兼容性"
+            echo "### Downloads"
+            for f in *.deb *.AppImage SHA256SUMS; do
+              echo "- \`$f\`"
+            done
+            echo
+            echo "### Compatibility"
             echo "- $COMPAT_DEB"
             echo "- $COMPAT_APPIMAGE"
             echo
-            echo "资产：deb（amd64/arm64）、AppImage（x86_64/aarch64）、SHA256SUMS"
+            echo "### Install"
+            echo "- Debian / Ubuntu: \`sudo apt install ./<package>.deb\` (or \`sudo dpkg -i <package>.deb\`)"
+            echo "- AppImage: \`chmod +x <file>.AppImage && ./<file>.AppImage\`"
+            echo "- Verify checksums: \`sha256sum -c SHA256SUMS\`"
           } > ../NOTES.md
         env:
           TAG: ${{ github.ref_name }}
@@ -381,21 +389,32 @@ jobs:
           cat dist/BUILD-INFO.txt
           cat dist/SHA256SUMS
           {
-            echo "自动构建的最新 master 滚动版本（随每次推送更新，直接作为正式 Release 展示）。"
+            echo "Latest rolling build from the \`master\` branch. It is rebuilt automatically on every push and published as a regular GitHub release."
             echo
-            echo "- 版本: $VERSION"
-            echo "- 提交: $GITHUB_SHA"
-            echo "- 分支: $GITHUB_REF_NAME"
-            echo "- 构建时间: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            echo "- 工作流运行: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- Version: $VERSION"
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Branch: \`$GITHUB_REF_NAME\`"
+            echo "- Built at: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            echo "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo
-            echo "### 兼容性"
+            echo "### Downloads"
+            echo "- \`fantascene-dynamic-wallpaper_amd64.deb\` (Debian package, x86_64)"
+            echo "- \`fantascene-dynamic-wallpaper_arm64.deb\` (Debian package, ARM64)"
+            echo "- \`fantascene-dynamic-wallpaper_x86_64.AppImage\` (portable AppImage, x86_64)"
+            echo "- \`fantascene-dynamic-wallpaper_aarch64.AppImage\` (portable AppImage, ARM64)"
+            echo "- \`SHA256SUMS\`"
+            echo "- \`BUILD-INFO.txt\`"
+            echo
+            echo "### Compatibility"
             echo "- $COMPAT_DEB"
             echo "- $COMPAT_APPIMAGE"
             echo
-            echo "资产: fantascene-dynamic-wallpaper_amd64.deb、fantascene-dynamic-wallpaper_arm64.deb、fantascene-dynamic-wallpaper_x86_64.AppImage、fantascene-dynamic-wallpaper_aarch64.AppImage、SHA256SUMS、BUILD-INFO.txt"
+            echo "### Install"
+            echo "- Debian / Ubuntu: \`sudo apt install ./fantascene-dynamic-wallpaper_amd64.deb\` (or \`sudo dpkg -i ...\`)"
+            echo "- AppImage: \`chmod +x fantascene-dynamic-wallpaper_x86_64.AppImage && ./fantascene-dynamic-wallpaper_x86_64.AppImage\`"
+            echo "- Verify checksums: \`sha256sum -c SHA256SUMS\`"
             echo
-            echo "正式版本请查看 v* 标签对应的 Release。"
+            echo "Formal versioned releases are published from \`v*\` tags."
           } > NOTES.md
 
       - name: Create or update rolling latest release
@@ -405,7 +424,7 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view latest >/dev/null 2>&1; then
-            # 先移除旧资产，避免历史版本在滚动 release 中堆积。
+            # Remove old assets first so past builds do not pile up in the rolling release.
             gh release view latest --json assets --jq '.assets[].name' | while IFS= read -r name; do
               if [ -n "$name" ]; then
                 gh release delete-asset latest "$name" --yes
@@ -415,7 +434,7 @@ jobs:
             gh release edit latest \
               --prerelease=false \
               --latest \
-              --title "最新开发构建（滚动版本）" \
+              --title "Latest development build (rolling)" \
               --notes-file NOTES.md
             git tag -f latest "$GITHUB_SHA"
             git push --force origin refs/tags/latest
@@ -423,7 +442,7 @@ jobs:
             gh release create latest dist/* \
               --target "$GITHUB_SHA" \
               --latest \
-              --title "最新开发构建（滚动版本）" \
+              --title "Latest development build (rolling)" \
               --notes-file NOTES.md
           fi
           gh release view latest --json tagName,name,isPrerelease,url,assets

@@ -1,3 +1,12 @@
+fantascene-dynamic-wallpaper (2.1.7-38) unstable; urgency=medium
+
+  * CI: write all GitHub Release content in English for an international audience:
+    - Release titles, notes, section headings, download lists, install steps
+      and compatibility notes for both `latest` and `v*` releases are English.
+    - COMPAT_DEB / COMPAT_APPIMAGE and the generated BUILD-INFO.txt are English.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 14:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-37) unstable; urgency=medium
 
   * CI: correct AppImage compatibility note and guard Ubuntu 24.04 support:
