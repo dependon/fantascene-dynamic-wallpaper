@@ -31,7 +31,7 @@ set -u
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 PRO="$HERE/fantascene-dynamic-wallpaper.pro"
 APP="fantascene-dynamic-wallpaper"
-VERSION="$(head -1 "$HERE/debian/changelog" | sed -E 's/.*\(([0-9.]+).*/\1/')"
+VERSION="$(head -1 "$HERE/debian/changelog" | sed -E 's/.*\(([^)]+)\).*/\1/')"
 
 # ---- 架构探测（决定 multiarch 目录、输出文件名、runtime）----
 ARCH="$(uname -m)"

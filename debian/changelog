@@ -1,3 +1,22 @@
+fantascene-dynamic-wallpaper (2.1.7-36) unstable; urgency=medium
+
+  * CI: rolling release is now a normal (latest) Release and add AppImage:
+    - snapshot-release no longer marks `latest` as prerelease; it updates
+      `latest` with --latest so GitHub shows it as the latest release.
+    - Add build-appimage matrix (amd64 on ubuntu-24.04 / arm64 on
+      ubuntu-24.04-arm) in debian:trixie, downloading type2-runtime for each
+      architecture and running build-appimage.sh; verify the extracted AppDir
+      contains AppRun, the binary and 29 .qm translations, report max GLIBC.
+    - build-appimage.sh uses the full changelog version (including Debian
+      revision) for the AppImage filename.
+    - Release and rolling latest now attach deb (amd64/arm64) and AppImage
+      (x86_64/aarch64) plus compatibility notes: deb built on Debian 13 /
+      Qt 6.8.2 (Debian 13+, GXDE OS 25, Ubuntu 25.04+; not Ubuntu 24.04);
+      AppImage bundles Qt/runtime and requires glibc >= 2.41 (Debian 13+,
+      GXDE OS 25, Ubuntu 25.04+).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 13:30:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-35) unstable; urgency=medium
 
   * Fix first GitHub Actions run on a clean Debian trixie container:
