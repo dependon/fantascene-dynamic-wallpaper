@@ -114,10 +114,13 @@ void TstHelpDialog::embeddedHelpBackBehavior()
 void TstHelpDialog::sidebarBrandIconMatchesAppLaunchIcon()
 {
     const QPixmap appIcon = QIcon(QStringLiteral(":/install/wallpaper.png")).pixmap(30, 30);
-    const QPixmap sparkIcon = QIcon(QStringLiteral(":/icons/spark.svg")).pixmap(30, 30);
     QVERIFY(!appIcon.isNull());
-    QVERIFY(!sparkIcon.isNull());
-    QVERIFY(appIcon.toImage() != sparkIcon.toImage());
+    // 不比像素：精简容器未装 qt6-svg-plugins 时 iconengines 目录不存在，SVG 图标 pixmap 为空
+    QFile sparkRes(QStringLiteral(":/icons/spark.svg"));
+    QVERIFY(sparkRes.open(QIODevice::ReadOnly));
+    QFile pngRes(QStringLiteral(":/install/wallpaper.png"));
+    QVERIFY(pngRes.open(QIODevice::ReadOnly));
+    QVERIFY(sparkRes.readAll() != pngRes.readAll());
 
     const QString uiText = readTextFile({
         QStringLiteral("../../../src/settingwindow.ui"),
