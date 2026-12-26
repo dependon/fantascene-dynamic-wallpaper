@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nebyl detekován zvukový výstup · čekání na PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Připojování ke zvukovému výstupu…</translation>
     </message>
@@ -2000,14 +2000,19 @@ Zkontrolujte síť nebo zda je původní adresa pro stažení tapety stále plat
         <translation>Aktuální kompozitor Wayland neposkytuje zwlr_layer_shell_v1. Povrchy dynamických tapet byly vypnuty, aby nevzniklo běžné celoobrazovkové okno. GNOME Wayland vyžaduje rozšíření GNOME Shell nebo jiný kompatibilní backend.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Nebyl nalezen nástroj pro zachycení zvuku · nainstalujte pulseaudio-utils nebo pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nebyl detekován zvukový výstup · čekání na PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Proces zachytávání zvuku skončil (%1)</translation>
     </message>

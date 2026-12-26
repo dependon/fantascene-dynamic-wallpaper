@@ -13,14 +13,14 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nessuna uscita audio rilevata · in attesa di PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
-        <translation>Connessione all'uscita audio…</translation>
+        <translation>Connessione all&apos;uscita audio…</translation>
     </message>
 </context>
 <context>
@@ -33,7 +33,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="400"/>
         <source>把显示控件、布局、播放策略与通用设置导出为一个 .fanta.json 文件；导入前会自动备份当前配置，可一键撤销。</source>
-        <translation>Esporta widget di visualizzazione, layout, criteri di riproduzione e impostazioni generali in un unico file .fanta.json; prima dell'importazione la configurazione attuale viene salvata automaticamente e può essere annullata con un clic.</translation>
+        <translation>Esporta widget di visualizzazione, layout, criteri di riproduzione e impostazioni generali in un unico file .fanta.json; prima dell&apos;importazione la configurazione attuale viene salvata automaticamente e può essere annullata con un clic.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="402"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="408"/>
         <source>文件为明文 JSON，可自行检查内容；导出后会立即回读校验。</source>
-        <translation>Il file è JSON semplice e puoi controllarlo; dopo l'esportazione viene riletto e verificato subito.</translation>
+        <translation>Il file è JSON semplice e puoi controllarlo; dopo l&apos;esportazione viene riletto e verificato subito.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="409"/>
@@ -104,7 +104,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="418"/>
         <source>本机壁纸路径（换机后路径可能不存在）</source>
-        <translation>Percorsi locali degli sfondi (i percorsi possono non esistere su un'altra macchina)</translation>
+        <translation>Percorsi locali degli sfondi (i percorsi possono non esistere su un&apos;altra macchina)</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="419"/>
@@ -171,7 +171,7 @@
         <location filename="../othertools/backuppanel.cpp" line="434"/>
         <location filename="../othertools/backuppanel.cpp" line="443"/>
         <source>导入前自动备份当前配置（config.ini.bak-时间）</source>
-        <translation>Backup automatico della configurazione prima dell'importazione (config.ini.bak-ora)</translation>
+        <translation>Backup automatico della configurazione prima dell&apos;importazione (config.ini.bak-ora)</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="435"/>
@@ -181,7 +181,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="436"/>
         <source>没有需要改动的项，确认导入不会改变当前配置。</source>
-        <translation>Nessuna modifica necessaria; confermare l'importazione non cambierà la configurazione attuale.</translation>
+        <translation>Nessuna modifica necessaria; confermare l&apos;importazione non cambierà la configurazione attuale.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="437"/>
@@ -251,7 +251,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="595"/>
         <source>导出校验失败：%1，已删除临时文件。</source>
-        <translation>Verifica dell'esportazione non riuscita: %1; file temporaneo eliminato.</translation>
+        <translation>Verifica dell&apos;esportazione non riuscita: %1; file temporaneo eliminato.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="617"/>
@@ -342,7 +342,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="887"/>
         <source>撤销失败：未能读取导入前的备份文件。</source>
-        <translation>Annullamento non riuscito: impossibile leggere il file di backup precedente all'importazione.</translation>
+        <translation>Annullamento non riuscito: impossibile leggere il file di backup precedente all&apos;importazione.</translation>
     </message>
 </context>
 <context>
@@ -853,7 +853,7 @@
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="532"/>
         <source>先选中控件，再点九宫格固定它贴靠的边角；切换锚点不会移动控件。</source>
-        <translation>Seleziona prima un widget, poi fai clic sulla griglia 3×3 per fissare l'angolo a cui aderisce; cambiare ancoraggio non sposta il widget.</translation>
+        <translation>Seleziona prima un widget, poi fai clic sulla griglia 3×3 per fissare l&apos;angolo a cui aderisce; cambiare ancoraggio non sposta il widget.</translation>
     </message>
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="533"/>
@@ -1431,7 +1431,7 @@
 请检查网络或该壁纸的原始下载地址是否仍然有效。</source>
         <translation>Download dello sfondo non riuscito: %1
 
-Controlla la rete o se l'URL di download originale dello sfondo è ancora valido.</translation>
+Controlla la rete o se l&apos;URL di download originale dello sfondo è ancora valido.</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.cpp" line="871"/>
@@ -1702,7 +1702,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/othersetdialog.ui" line="3486"/>
         <source>仅采集系统音频输出（回环监听），不采集麦克风、不落盘；静音或未检测到音频服务时回落为细线。</source>
-        <translation>Cattura solo l'uscita audio di sistema (monitoraggio loopback), non il microfono, e non scrive nulla su disco; in caso di silenzio o se non viene rilevato alcun servizio audio torna a una linea sottile.</translation>
+        <translation>Cattura solo l&apos;uscita audio di sistema (monitoraggio loopback), non il microfono, e non scrive nulla su disco; in caso di silenzio o se non viene rilevato alcun servizio audio torna a una linea sottile.</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="3534"/>
@@ -1826,7 +1826,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="216"/>
         <source>全屏玩游戏、看视频或开会时暂停动态壁纸，退出后自动继续播放。</source>
-        <translation>Mette in pausa lo sfondo animato durante giochi a schermo intero, video o riunioni e riprende automaticamente all'uscita.</translation>
+        <translation>Mette in pausa lo sfondo animato durante giochi a schermo intero, video o riunioni e riprende automaticamente all&apos;uscita.</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="217"/>
@@ -1841,7 +1841,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="221"/>
         <source>拔电自动降低帧率，插电立即恢复；低电量时可暂停播放（仅对视频壁纸生效）。</source>
-        <translation>Riduce il frame rate a batteria e lo ripristina subito con l'alimentazione; può mettere in pausa la riproduzione con batteria scarica (solo sfondi video).</translation>
+        <translation>Riduce il frame rate a batteria e lo ripristina subito con l&apos;alimentazione; può mettere in pausa la riproduzione con batteria scarica (solo sfondi video).</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="222"/>
@@ -2000,14 +2000,19 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
         <translation>Il compositor Wayland attuale non fornisce zwlr_layer_shell_v1. Le superfici degli sfondi dinamici sono state disabilitate per evitare la creazione di una normale finestra a schermo intero. GNOME Wayland richiede un&apos;estensione di GNOME Shell o un altro backend compatibile.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Nessuno strumento di acquisizione audio trovato · installare pulseaudio-utils o pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nessuna uscita audio rilevata · in attesa di PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Il processo di acquisizione audio è terminato (%1)</translation>
     </message>
@@ -2050,7 +2055,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="293"/>
         <source>调节壁纸的亮度、模糊、暗化与填充方式，修改后立即生效；全部为默认值时保持原画面。</source>
-        <translation>Regola luminosità, sfocatura, oscuramento e modalità di riempimento dello sfondo; le modifiche si applicano subito; con tutti i valori predefiniti l'immagine originale viene mantenuta.</translation>
+        <translation>Regola luminosità, sfocatura, oscuramento e modalità di riempimento dello sfondo; le modifiche si applicano subito; con tutti i valori predefiniti l&apos;immagine originale viene mantenuta.</translation>
     </message>
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="294"/>
@@ -2095,7 +2100,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="304"/>
         <source>范围 -100 ~ +100，0 为原始画面</source>
-        <translation>Intervallo -100 ~ +100, 0 è l'immagine originale</translation>
+        <translation>Intervallo -100 ~ +100, 0 è l&apos;immagine originale</translation>
     </message>
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="305"/>
@@ -2223,7 +2228,7 @@ Controlla la rete o se l'URL di download originale dello sfondo è ancora valido
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>
         <source>已关闭：文件夹内有 %1 张图片，开启后每 %2 秒切换。</source>
-        <translation>Disattivo: %1 immagini nella cartella; cambierà ogni %2 s dopo l'attivazione.</translation>
+        <translation>Disattivo: %1 immagini nella cartella; cambierà ogni %2 s dopo l&apos;attivazione.</translation>
     </message>
 </context>
 <context>

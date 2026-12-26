@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Audio väljundit ei tuvastatud · ootab PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Ühendamine audio väljundiga…</translation>
     </message>
@@ -2000,14 +2000,19 @@ Kontrollige võrku või kas taustapildi algne allalaadimisaadress on endiselt ke
         <translation>Praegune Waylandi komposiitor ei paku zwlr_layer_shell_v1 liidest. Dünaamiliste taustapiltide pinnad keelati, et vältida tavalise täisekraani akna loomist. GNOME Wayland vajab GNOME Shell laiendust või muud ühilduvat taustasüsteemi.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Helisalvestustööriista ei leitud · palun installige pulseaudio-utils või pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Audio väljundit ei tuvastatud · ootab PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Audio salvestamise protsess lõppes (%1)</translation>
     </message>

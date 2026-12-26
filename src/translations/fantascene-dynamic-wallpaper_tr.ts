@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Ses çıkışı algılanmadı · PulseAudio / PipeWire bekleniyor</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Ses çıkışına bağlanılıyor…</translation>
     </message>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="408"/>
         <source>文件为明文 JSON，可自行检查内容；导出后会立即回读校验。</source>
-        <translation>Dosya düz JSON'dur ve kendiniz inceleyebilirsiniz; dışa aktarmadan sonra hemen geri okunup doğrulanır.</translation>
+        <translation>Dosya düz JSON&apos;dur ve kendiniz inceleyebilirsiniz; dışa aktarmadan sonra hemen geri okunup doğrulanır.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="409"/>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Bunlardan %1 aralık dışı değer otomatik olarak geçerli aralığa düzeltildi ve aşağıdaki tabloda "Düzeltildi" olarak işaretlendi.</translation>
+        <translation>Bunlardan %1 aralık dışı değer otomatik olarak geçerli aralığa düzeltildi ve aşağıdaki tabloda &quot;Düzeltildi&quot; olarak işaretlendi.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -1851,12 +1851,12 @@ Ağı veya duvar kağıdının özgün indirme adresinin hâlâ geçerli olup ol
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="223"/>
         <source>降到 30 fps（推荐）</source>
-        <translation>30 fps'e düşür (önerilen)</translation>
+        <translation>30 fps&apos;e düşür (önerilen)</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="224"/>
         <source>降到 15 fps</source>
-        <translation>15 fps'e düşür</translation>
+        <translation>15 fps&apos;e düşür</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="225"/>
@@ -2000,14 +2000,19 @@ Ağı veya duvar kağıdının özgün indirme adresinin hâlâ geçerli olup ol
         <translation>Geçerli Wayland bileştiricisi zwlr_layer_shell_v1 sağlamıyor. Sıradan bir tam ekran penceresinin oluşmasını önlemek için dinamik duvar kağıdı yüzeyleri devre dışı bırakıldı. GNOME Wayland, bir GNOME Shell eklentisi veya başka bir uyumlu arka uç gerektirir.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Ses yakalama aracı bulunamadı · lütfen pulseaudio-utils veya pipewire-bin kurun</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Ses çıkışı algılanmadı · PulseAudio / PipeWire bekleniyor</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Ses yakalama işlemi sonlandı (%1)</translation>
     </message>
@@ -2218,12 +2223,12 @@ Ağı veya duvar kağıdının özgün indirme adresinin hâlâ geçerli olup ol
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Açık: %1 resim, her %2 s'de "%3" sırasıyla değişir.</translation>
+        <translation>Açık: %1 resim, her %2 s&apos;de &quot;%3&quot; sırasıyla değişir.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>
         <source>已关闭：文件夹内有 %1 张图片，开启后每 %2 秒切换。</source>
-        <translation>Kapalı: klasörde %1 resim var; açılınca her %2 s'de değişir.</translation>
+        <translation>Kapalı: klasörde %1 resim var; açılınca her %2 s&apos;de değişir.</translation>
     </message>
 </context>
 <context>

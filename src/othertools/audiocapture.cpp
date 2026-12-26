@@ -165,6 +165,7 @@ void AudioCapture::startProcess()
 
     const QString parec = QStandardPaths::findExecutable(QStringLiteral("parec"));
     const QString pwcat = QStandardPaths::findExecutable(QStringLiteral("pw-cat"));
+    const bool havePactl = !QStandardPaths::findExecutable(QStringLiteral("pactl")).isEmpty();
 
     QString sink = resolveSinkName();
     if (!sink.isEmpty())
@@ -199,7 +200,12 @@ void AudioCapture::startProcess()
         return;
     }
 
-    setError(QObject::tr("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
+    // 区分“缺少采集工具”与“有工具但无输出设备”：前者直接给出安装指引
+    const bool missingTools = parec.isEmpty() && (pwcat.isEmpty() || !havePactl);
+    if (missingTools)
+        setError(QObject::tr("未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin"));
+    else
+        setError(QObject::tr("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
     setState(State::Unavailable);
     scheduleRestart(5000);
 }

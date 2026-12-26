@@ -86,6 +86,7 @@ private Q_SLOTS:
     void audioCardDefaultsComputedAndSignals();
     void audioLayoutEntrySingleOpenAndRestore();
     void componentCardColorsAndSignals();
+    void audioStatusHintOnOpen();
 };
 
 void TstOtherSetDialog::init()
@@ -862,7 +863,9 @@ void TstOtherSetDialog::audioCardDefaultsComputedAndSignals()
     QCOMPARE(barInfo->text(), QStringLiteral("自适应 · 单柱约 7.7px"));
     QVERIFY(child<QWidget>(dlg, "audioCustomBox")->isHidden());
     QVERIFY(child<QWidget>(dlg, "audioAdvPos")->isHidden());
-    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->isHidden());
+    // 状态提示位复用底部说明：正常时不隐藏，显示默认说明文案
+    QVERIFY(!child<QLabel>(dlg, "audioStatusHint")->isHidden());
+    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->text().contains(QStringLiteral("仅采集系统音频输出")));
 
     QSignalSpy visSpy(dApp, &Application::setAudioVisible);
     QSignalSpy styleSpy(dApp, &Application::setAudioStyle);
@@ -989,13 +992,14 @@ void TstOtherSetDialog::audioCardDefaultsComputedAndSignals()
     QCOMPARE(IniManager::instance()->value("AudioDisplay/OffsetX").toInt(), 60);
     QCOMPARE(IniManager::instance()->value("AudioDisplay/Anchor").toString(), QStringLiteral("bc"));
 
-    // 采集状态提示：非空显示、空串隐藏
+    // 采集状态提示：异常替换默认说明，空串恢复默认说明（均不隐藏，不额外占行）
     Q_EMIT dApp->audioStatusChanged(QStringLiteral("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
     QVERIFY(!child<QLabel>(dlg, "audioStatusHint")->isHidden());
     QCOMPARE(child<QLabel>(dlg, "audioStatusHint")->text(),
              QStringLiteral("未检测到音频输出 · 等待 PulseAudio / PipeWire"));
     Q_EMIT dApp->audioStatusChanged(QString());
-    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->isHidden());
+    QVERIFY(!child<QLabel>(dlg, "audioStatusHint")->isHidden());
+    QVERIFY(child<QLabel>(dlg, "audioStatusHint")->text().contains(QStringLiteral("仅采集系统音频输出")));
 
     // 重新打开：从 ini 回填已保存配置
     OtherSetDialog dlg2(nullptr, true);
@@ -1098,6 +1102,42 @@ void TstOtherSetDialog::componentCardColorsAndSignals()
     checkBox(dlg2, "checkBoxCardAudio")->click();
     QVERIFY(IniManager::instance()->value("AudioDisplay/CardEnabled", false).toBool());
     QCOMPARE(iniColor("AudioDisplay/Color_Background"), QColor(40, 60, 80, 90));
+}
+
+void TstOtherSetDialog::audioStatusHintOnOpen()
+{
+    // 模拟音频控件响应 requestAudioStatus：先前已进入“缺工具”失败态，打开设置页应能立即看到提示
+    {
+        QObject responder;
+        QObject::connect(dApp, &Application::requestAudioStatus, &responder, [this]() {
+            Q_EMIT dApp->audioStatusChanged(
+                    QStringLiteral("未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin"));
+        });
+        OtherSetDialog dlg(nullptr, true);
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        QLabel *hint = child<QLabel>(dlg, "audioStatusHint");
+        QVERIFY(hint != nullptr);
+        QVERIFY2(hint->text().contains(QStringLiteral("pulseaudio-utils")),
+                 qPrintable(hint->text()));
+        QVERIFY2(!hint->isHidden(), "hint should display when audio capture is unavailable");
+    }
+
+    // 状态正常（空串）时打开设置页：提示保持隐藏
+    {
+        QObject responder;
+        QObject::connect(dApp, &Application::requestAudioStatus, &responder, [this]() {
+            Q_EMIT dApp->audioStatusChanged(QString());
+        });
+        OtherSetDialog dlg(nullptr, true);
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        QLabel *hint = child<QLabel>(dlg, "audioStatusHint");
+        QVERIFY(hint != nullptr);
+        QVERIFY2(hint->text().contains(QStringLiteral("仅采集系统音频输出")),
+                 qPrintable(hint->text()));
+        QVERIFY(!hint->isHidden());
+    }
 }
 
 int main(int argc, char **argv)

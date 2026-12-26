@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nie wykryto wyjścia audio · oczekiwanie na PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Łączenie z wyjściem audio…</translation>
     </message>
@@ -2000,14 +2000,19 @@ Sprawdź sieć lub czy pierwotny adres pobierania tapety jest nadal ważny.</tra
         <translation>Bieżący kompozytor Wayland nie udostępnia zwlr_layer_shell_v1. Powierzchnie dynamicznych tapet zostały wyłączone, aby nie powstawało zwykłe okno pełnoekranowe. GNOME Wayland wymaga rozszerzenia GNOME Shell lub innego zgodnego backendu.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Nie znaleziono narzędzia do przechwytywania dźwięku · zainstaluj pulseaudio-utils lub pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nie wykryto wyjścia audio · oczekiwanie na PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Proces przechwytywania audio zakończony (%1)</translation>
     </message>

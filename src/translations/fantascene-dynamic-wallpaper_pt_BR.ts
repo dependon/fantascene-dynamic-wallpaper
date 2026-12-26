@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nenhuma saída de áudio detectada · aguardando PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Conectando à saída de áudio…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Desses, %1 valores fora do intervalo foram corrigidos automaticamente para intervalos válidos e marcados como "Corrigido" na tabela abaixo.</translation>
+        <translation>Desses, %1 valores fora do intervalo foram corrigidos automaticamente para intervalos válidos e marcados como &quot;Corrigido&quot; na tabela abaixo.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@ Verifique a rede ou se o endereço original de download do papel de parede ainda
         <translation>O compositor Wayland atual não fornece zwlr_layer_shell_v1. As superfícies de papel de parede dinâmico foram desativadas para evitar a criação de uma janela comum em tela cheia. O GNOME Wayland requer uma extensão do GNOME Shell ou outro backend compatível.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Nenhuma ferramenta de captura de áudio encontrada · instale pulseaudio-utils ou pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nenhuma saída de áudio detectada · aguardando PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>O processo de captura de áudio foi encerrado (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Verifique a rede ou se o endereço original de download do papel de parede ainda
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Ativado: %1 imagens, alterna a cada %2 s em ordem "%3".</translation>
+        <translation>Ativado: %1 imagens, alterna a cada %2 s em ordem &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

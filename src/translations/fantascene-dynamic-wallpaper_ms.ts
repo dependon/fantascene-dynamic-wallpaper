@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Tiada output audio dikesan · menunggu PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Menyambung ke output audio…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Daripadanya %1 nilai di luar julat telah dibetulkan secara automatik dan ditanda "Dibetulkan" dalam jadual di bawah.</translation>
+        <translation>Daripadanya %1 nilai di luar julat telah dibetulkan secara automatik dan ditanda &quot;Dibetulkan&quot; dalam jadual di bawah.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@ Sila periksa rangkaian atau sama ada alamat muat turun asal kertas dinding masih
         <translation>Kompositor Wayland semasa tidak menyediakan zwlr_layer_shell_v1. Permukaan kertas dinding dinamik dilumpuhkan untuk mengelakkan tetingkap skrin penuh biasa dicipta. GNOME Wayland memerlukan sambungan GNOME Shell atau backend serasi lain.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Tiada alat tangkap audio ditemui · sila pasang pulseaudio-utils atau pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Tiada output audio dikesan · menunggu PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Proses tangkapan audio telah keluar (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Sila periksa rangkaian atau sama ada alamat muat turun asal kertas dinding masih
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Diaktifkan: %1 imej, tukar setiap %2 s dalam susunan "%3".</translation>
+        <translation>Diaktifkan: %1 imej, tukar setiap %2 s dalam susunan &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

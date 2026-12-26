@@ -3481,22 +3481,9 @@
            </layout>
           </item>
           <item>
-           <widget class="QLabel" name="audioHint">
-            <property name="text">
-             <string>仅采集系统音频输出（回环监听），不采集麦克风、不落盘；静音或未检测到音频服务时回落为细线。</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-            <property name="role" stdset="0">
-             <string notr="true">hint</string>
-            </property>
-           </widget>
-          </item>
-          <item>
            <widget class="QLabel" name="audioStatusHint">
             <property name="text">
-             <string/>
+             <string>仅采集系统音频输出（回环监听），不采集麦克风、不落盘；静音或未检测到音频服务时回落为细线。</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>

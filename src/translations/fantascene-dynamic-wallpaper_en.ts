@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Not detected audio output · waiting for PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Connecting to audio output…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>%1 out-of-range values were clamped to valid ranges and marked "Fixed" in the table below.</translation>
+        <translation>%1 out-of-range values were clamped to valid ranges and marked &quot;Fixed&quot; in the table below.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -1437,7 +1437,7 @@
 请检查网络或该壁纸的原始下载地址是否仍然有效。</source>
         <translation>Wallpaper download failed: %1
 
-Please check your network or whether the wallpaper's original download URL is still valid.</translation>
+Please check your network or whether the wallpaper&apos;s original download URL is still valid.</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.cpp" line="871"/>
@@ -2000,14 +2000,19 @@ Please check your network or whether the wallpaper's original download URL is st
         <translation>The current Wayland compositor does not provide zwlr_layer_shell_v1. Dynamic wallpaper surfaces have been disabled to prevent an ordinary fullscreen window from being created. GNOME Wayland requires a GNOME Shell extension or another compatible backend.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>No audio capture tool found · please install pulseaudio-utils or pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Not detected audio output · waiting for PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Audio capture process exited (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Please check your network or whether the wallpaper's original download URL is st
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Enabled: %1 images, switching every %2 s in "%3" order.</translation>
+        <translation>Enabled: %1 images, switching every %2 s in &quot;%3&quot; order.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

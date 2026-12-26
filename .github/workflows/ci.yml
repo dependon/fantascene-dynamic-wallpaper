@@ -1,0 +1,52 @@
+name: Unit Tests
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "debian/control"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "debian/control"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Unit tests & translation checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config python3 \
+            qmake6 qt6-base-dev qt6-base-dev-tools \
+            qt6-multimedia-dev qt6-tools-dev-tools qt6-charts-dev \
+            qt6-webengine-dev qt6-qpa-plugins \
+            libmpv-dev libxcb-ewmh-dev libx11-xcb-dev \
+            libxext-dev libxrender-dev libxcb-shape0-dev \
+            libglib2.0-dev libmtdev-dev libwayland-dev \
+            liblayershellqtinterface-dev fonts-dejavu-core
+
+      - name: Build and run unit tests (offscreen)
+        run: |
+          cd tests
+          sh run_tests.sh
+
+      - name: Verify translation resources
+        run: python3 tests/check_translations.py

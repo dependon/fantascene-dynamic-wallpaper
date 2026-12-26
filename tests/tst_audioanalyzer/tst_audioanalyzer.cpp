@@ -7,12 +7,14 @@
  *   3. 平滑攻击/释放系数方向；
  *   4. 四种样式自适应几何（柱宽/间距/波浪描边/环形径向线宽）；
  *   5. 调色板色标与渐变插值；
- *   6. PcmChunker 跨包拼接与字节序。
+ *   6. PcmChunker 跨包拼接与字节序、大流量跨包切帧；
+ *   7. 帧率无关的显示平滑系数、静音 PCM 预检、缺采集工具安装指引。
  */
 
 #include <QtTest>
 #include <cmath>
 #include <complex>
+#include <limits>
 #include <vector>
 
 #include "audioanalyzer.h"
@@ -57,6 +59,10 @@ private Q_SLOTS:
     void waveAndRingStrokeAdaptive();
     void paletteColorsAndInterpolation();
     void pcmChunkerSplitsFrames();
+    void pcmChunkerLargeStream();
+    void displayAlphaFrameRateIndependent();
+    void silentFramePrecheck();
+    void captureReportsMissingTools();
 };
 
 void TstAudioAnalyzer::fftMatchesBruteDft()
@@ -276,6 +282,109 @@ void TstAudioAnalyzer::pcmChunkerSplitsFrames()
 
     chunker.reset();
     QCOMPARE(chunker.pendingSamples(), 0);
+}
+
+void TstAudioAnalyzer::pcmChunkerLargeStream()
+{
+    // 大流量跨包输入：帧内容与顺序正确（单次移除已消费字节，不再逐帧 remove）
+    PcmChunker chunker(1024);
+    QVector<qint16> expected(1024 * 20);
+    for (int i = 0; i < expected.size(); ++i)
+        expected[i] = static_cast<qint16>((i * 37) % 30000 - 15000);
+    QByteArray bytes;
+    bytes.reserve(expected.size() * 2);
+    for (qint16 v : expected) {
+        bytes.append(static_cast<char>(v & 0xff));
+        bytes.append(static_cast<char>((v >> 8) & 0xff));
+    }
+    QVector<QVector<qint16>> frames;
+    int pos = 0;
+    while (pos < bytes.size()) {
+        const int n = qMin(3333, bytes.size() - pos);
+        frames += chunker.feed(bytes.mid(pos, n));
+        pos += n;
+    }
+    QCOMPARE(frames.size(), 20);
+    for (int f = 0; f < 20; ++f) {
+        QCOMPARE(frames.at(f).size(), 1024);
+        for (int i = 0; i < 1024; i += 97)
+            QCOMPARE(frames.at(f).at(i), expected.at(f * 1024 + i));
+    }
+    QCOMPARE(chunker.pendingSamples(), 0);
+
+    // 一次喂入多帧数据一次性全部切出
+    PcmChunker bulk(4);
+    const auto got = bulk.feed(pcmBytes({ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 }));
+    QCOMPARE(got.size(), 3);
+    QCOMPARE(got.at(2).at(3), qint16(12));
+    QCOMPARE(bulk.pendingSamples(), 0);
+}
+
+void TstAudioAnalyzer::displayAlphaFrameRateIndependent()
+{
+    // 60fps 系数应≈旧固定系数 0.35；15fps 更大；上限 1
+    const float a60 = AudioAnalyzer::displayAlpha(1.0 / 60.0);
+    const float a15 = AudioAnalyzer::displayAlpha(1.0 / 15.0);
+    QVERIFY2(qAbs(a60 - 0.35f) < 0.01f, qPrintable(QString::number(a60)));
+    QVERIFY2(a15 > 0.7f && a15 <= 1.0f, qPrintable(QString::number(a15)));
+    QVERIFY(a15 > a60);
+    QVERIFY(AudioAnalyzer::displayAlpha(0.0) > 0.0f);
+    QVERIFY(AudioAnalyzer::displayAlpha(10.0) <= 1.0f);
+
+    // 指数衰减可组合：两段 20ms ≈ 一段 40ms
+    const float one = AudioAnalyzer::displayAlpha(0.04);
+    const float half = AudioAnalyzer::displayAlpha(0.02);
+    const float two = 1.0f - (1.0f - half) * (1.0f - half);
+    QVERIFY2(qAbs(one - two) < 1e-4f, qPrintable(QString::number(one - two)));
+}
+
+void TstAudioAnalyzer::silentFramePrecheck()
+{
+    QVERIFY(AudioAnalyzer::isSilentFrame(QVector<qint16>()));
+    QVERIFY(AudioAnalyzer::isSilentFrame(QVector<qint16>(1024, 0)));
+
+    QVector<qint16> quiet(1024, 0);
+    quiet[100] = -15;
+    quiet[101] = 15;
+    QVERIFY(AudioAnalyzer::isSilentFrame(quiet));
+    QVERIFY(!AudioAnalyzer::isSilentFrame(quiet, 8));
+
+    QVector<qint16> loud(1024, 0);
+    loud[500] = 16;
+    QVERIFY(!AudioAnalyzer::isSilentFrame(loud));
+
+    QVector<qint16> minInt16(1024, 0);
+    minInt16[7] = std::numeric_limits<qint16>::min();
+    QVERIFY(!AudioAnalyzer::isSilentFrame(minInt16));
+
+    // 正常幅度单音不得被误判为静音
+    QVERIFY(!AudioAnalyzer::isSilentFrame(makeTone(1000.0, 0.5)));
+    QVERIFY(!AudioAnalyzer::isSilentFrame(makeTone(1000.0, 0.002)));
+}
+
+void TstAudioAnalyzer::captureReportsMissingTools()
+{
+    // 把 PATH 指向空目录，模拟系统未安装 parec/pactl/pw-cat：应立即给出安装指引
+    const QByteArray oldPath = qgetenv("PATH");
+    qputenv("PATH", QByteArray("/nonexistent-path-for-audio-test"));
+
+    AudioCapture capture;
+    QSignalSpy errorSpy(&capture, &AudioCapture::errorTextChanged);
+    capture.start();
+
+    const bool ok = capture.state() == AudioCapture::State::Unavailable
+            && capture.lastError().contains(QStringLiteral("pulseaudio-utils"))
+            && capture.lastError().contains(QStringLiteral("pipewire-bin"))
+            && errorSpy.count() >= 1;
+    const QString detail = capture.lastError();
+    capture.stop();
+
+    if (oldPath.isEmpty())
+        qunsetenv("PATH");
+    else
+        qputenv("PATH", oldPath);
+
+    QVERIFY2(ok, qPrintable(detail));
 }
 
 QTEST_GUILESS_MAIN(TstAudioAnalyzer)

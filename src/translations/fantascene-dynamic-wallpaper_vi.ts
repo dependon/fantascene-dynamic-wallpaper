@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Không phát hiện đầu ra âm thanh · đang chờ PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Đang kết nối tới đầu ra âm thanh…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Trong đó %1 giá trị ngoài phạm vi đã được tự động sửa về phạm vi hợp lệ và được đánh dấu "Đã sửa" trong bảng bên dưới.</translation>
+        <translation>Trong đó %1 giá trị ngoài phạm vi đã được tự động sửa về phạm vi hợp lệ và được đánh dấu &quot;Đã sửa&quot; trong bảng bên dưới.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@ Vui lòng kiểm tra mạng hoặc xem địa chỉ tải xuống gốc của h�
         <translation>Trình hợp thành Wayland hiện tại không cung cấp zwlr_layer_shell_v1. Các bề mặt hình nền động đã bị tắt để tránh tạo cửa sổ toàn màn hình thông thường. GNOME Wayland cần một tiện ích mở rộng GNOME Shell hoặc backend tương thích khác.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Không tìm thấy công cụ ghi âm · vui lòng cài đặt pulseaudio-utils hoặc pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Không phát hiện đầu ra âm thanh · đang chờ PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Tiến trình thu âm thanh đã thoát (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Vui lòng kiểm tra mạng hoặc xem địa chỉ tải xuống gốc của h�
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Đã bật: %1 ảnh, chuyển mỗi %2 s theo thứ tự "%3".</translation>
+        <translation>Đã bật: %1 ảnh, chuyển mỗi %2 s theo thứ tự &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

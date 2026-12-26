@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nem észlelhető audio kimenet · várakozás a PulseAudio / PipeWire szolgáltatásra</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Csatlakozás az audio kimenethez…</translation>
     </message>
@@ -2000,14 +2000,19 @@ Ellenőrizze a hálózatot, vagy hogy a háttérkép eredeti letöltési címe m
         <translation>A jelenlegi Wayland kompozitor nem biztosítja a zwlr_layer_shell_v1 felületet. A dinamikus háttérképek felületei le lettek tiltva, hogy ne jöjjön létre közönséges teljes képernyős ablak. A GNOME Waylandhoz GNOME Shell kiterjesztés vagy más kompatibilis háttérrendszer szükséges.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Nem található hangrögzítő eszköz · telepítse a pulseaudio-utils vagy a pipewire-bin csomagot</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Nem észlelhető audio kimenet · várakozás a PulseAudio / PipeWire szolgáltatásra</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>A hangrögzítő folyamat kilépett (%1)</translation>
     </message>

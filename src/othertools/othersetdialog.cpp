@@ -633,8 +633,8 @@ void OtherSetDialog::setupAudioUi()
     ui->height_audio->setText(QString::number(height));
     ui->checkBoxAudioVisible->setChecked(visible);
     ui->label_audioSensValue->setText(QString::number(sensitivity) + QStringLiteral("%"));
-    ui->audioStatusHint->clear();
-    ui->audioStatusHint->setVisible(false);
+    // 卡片底部 hint 复用为采集状态位：正常显示默认说明，异常时替换为具体提示，不额外占行
+    const QString defaultAudioHint = ui->audioStatusHint->text();
 
     connect(ui->checkBoxAudioVisible, &QCheckBox::toggled, this, [this](bool checked) {
         IniManager::instance()->setValue("AudioDisplay/Visible", checked);
@@ -735,10 +735,12 @@ void OtherSetDialog::setupAudioUi()
         }
     });
 
-    connect(dApp, &Application::audioStatusChanged, this, [this](const QString &message) {
-        ui->audioStatusHint->setText(message);
-        ui->audioStatusHint->setVisible(!message.isEmpty());
+    connect(dApp, &Application::audioStatusChanged, this, [this, defaultAudioHint](const QString &message) {
+        ui->audioStatusHint->setText(message.isEmpty() ? defaultAudioHint : message);
     });
+    // 音频控件可能在本页打开前就已进入失败态（只广播一次），打开页面时主动拉一次当前状态
+    if (dApp)
+        Q_EMIT dApp->requestAudioStatus();
 }
 
 void OtherSetDialog::refreshAudioUi()

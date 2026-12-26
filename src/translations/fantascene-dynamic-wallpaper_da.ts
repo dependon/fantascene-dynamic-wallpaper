@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Ingen audio-udgang fundet · venter på PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Forbinder til audio-udgang…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Heraf blev %1 værdier uden for interval automatisk rettet til gyldige intervaller og markeret som "Rettet" i tabellen nedenfor.</translation>
+        <translation>Heraf blev %1 værdier uden for interval automatisk rettet til gyldige intervaller og markeret som &quot;Rettet&quot; i tabellen nedenfor.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@ Kontrollér netværket, eller om baggrundsbilledets oprindelige downloadadresse 
         <translation>Den aktuelle Wayland-compositor tilbyder ikke zwlr_layer_shell_v1. Dynamiske baggrundsoverflader er blevet deaktiveret for at forhindre, at der oprettes et almindeligt fuldskærmsvindue. GNOME Wayland kræver en GNOME Shell-udvidelse eller en anden kompatibel backend.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Intet lydoptagelsesværktøj fundet · installér pulseaudio-utils eller pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Ingen audio-udgang fundet · venter på PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Lydoptagelsesprocessen afsluttede (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Kontrollér netværket, eller om baggrundsbilledets oprindelige downloadadresse 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Aktiveret: %1 billeder, skifter hvert %2 s i rækkefølgen "%3".</translation>
+        <translation>Aktiveret: %1 billeder, skifter hvert %2 s i rækkefølgen &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

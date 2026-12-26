@@ -1,3 +1,27 @@
+fantascene-dynamic-wallpaper (2.1.7-32) unstable; urgency=medium
+
+  * Audio visualizer performance, missing-tool hint, packaging and CI:
+    - Skip FFT for silent PCM frames (AudioAnalyzer::isSilentFrame, peak<16),
+      reuse zero target vector, make display smoothing frame-rate independent
+      (displayAlpha, tau 0.039s). Active refresh 30fps, 15fps during silence
+      decay, timer stops at idle baseline and wakes on real PCM frames; cache
+      palette stops to avoid per-column allocations; PcmChunker consumes
+      frames with one buffer remove (O(n) instead of O(n^2)).
+    - Distinguish missing capture tools (parec/pactl/pw-cat) from no output
+      device and show install hint for pulseaudio-utils / pipewire-bin; add
+      Application::requestAudioStatus() so the settings page pulls current
+      status on open; reuse audio card bottom note as status line (error
+      replaces note, normal restores it) to avoid clipping.
+    - debian/control: Recommends pulseaudio-utils, pipewire-bin.
+    - Add .github/workflows/ci.yml (unit tests + translation check on
+      push/PR/dispatch) and tests/check_translations.py (29 languages,
+      585 messages, lupdate source coverage).
+    - Add 1 new message with translations for 29 languages (584 -> 585).
+    - Tests: tst_audioanalyzer 14, tst_othersetdialog 22 (36 targets /
+      482 cases pass); GUI verified on 114 Xvfb :98; package installed.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 11:24:41 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-31) unstable; urgency=medium
 
   * Complete UI translations for all 29 languages:

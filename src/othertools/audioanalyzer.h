@@ -39,6 +39,9 @@ constexpr int kSampleRate = 48000;
 constexpr int kMinColumns = 16;
 constexpr int kMaxColumns = 96;
 
+/** 静音预检的 PCM 峰值阈值（int16，约 -66dBFS）：低于此值视为静音帧，跳过 FFT。 */
+constexpr int kSilentPcmPeak = 16;
+
 /** 迭代式 radix-2 FFT（原地，大小须为 2 的幂）。 */
 void fft(std::vector<std::complex<double>> &data);
 
@@ -50,6 +53,15 @@ QVector<float> bandsFromMagnitudes(const QVector<double> &mag, int columns);
 
 /** 一步完成：PCM 样本 → columns 个 0~1 频段能量。 */
 QVector<float> spectrum(const QVector<qint16> &samples, int columns = 48);
+
+/**
+ * 与帧率无关的显示平滑系数（0~1）：按时间常数（0.039s）对 dt 秒做指数逼近。
+ * 60fps（dt≈16.7ms）时≈0.35，与旧固定系数一致；静音降频到 15fps 时手感不变。
+ */
+float displayAlpha(double dtSeconds);
+
+/** 时域静音预检：全部样本峰值低于 threshold 时返回 true（可跳过 FFT）。 */
+bool isSilentFrame(const QVector<qint16> &samples, int threshold = kSilentPcmPeak);
 
 /** 平滑器：上升按 attack、回落按 release 系数逐帧插值。 */
 class Smoother

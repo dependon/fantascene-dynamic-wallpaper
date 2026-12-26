@@ -64,6 +64,13 @@ QRect primaryScreenRect()
     return screens.at(0)->geometry();
 }
 
+// 刷新节奏：有声 30fps / 静音衰减 15fps / 静音静止停表；阈值与 PCM 静音预检联动。
+// 每次 update 会触发同窗 QOpenGLWidget（视频壁纸）合成，30fps 足够顺滑且合成开销减半。
+constexpr int kActiveTickMs = 33;
+constexpr int kIdleTickMs = 66;
+constexpr float kSilentLevel = 0.01f;
+constexpr float kIdleDisplayLevel = 0.003f;
+
 } // namespace
 
 AudioVisualizerWidget::AudioVisualizerWidget(QWidget *parent)
@@ -83,7 +90,7 @@ AudioVisualizerWidget::AudioVisualizerWidget(QWidget *parent)
     connect(m_capture, &AudioCapture::errorTextChanged, this, &AudioVisualizerWidget::onCaptureErrorText);
 
     m_tickTimer = new QTimer(this);
-    m_tickTimer->setInterval(16);
+    m_tickTimer->setInterval(kActiveTickMs);
     connect(m_tickTimer, &QTimer::timeout, this, &AudioVisualizerWidget::onTick);
 
     if (qobject_cast<Application *>(QCoreApplication::instance())) {
@@ -98,6 +105,10 @@ AudioVisualizerWidget::AudioVisualizerWidget(QWidget *parent)
         connect(dApp, &Application::setAudioCardEnabled, this, &AudioVisualizerWidget::setCardEnabled);
         connect(dApp, &Application::setAudioBackgroundColor, this, &AudioVisualizerWidget::setBackgroundColor);
         connect(dApp, &Application::layoutChanged, this, &AudioVisualizerWidget::onLayoutChanged);
+        connect(dApp, &Application::requestAudioStatus, this, [this]() {
+            onCaptureStateChanged(static_cast<int>(m_capture ? m_capture->state()
+                                                             : AudioCapture::State::Stopped));
+        });
     }
 }
 
@@ -128,6 +139,8 @@ void AudioVisualizerWidget::reloadFromIni()
     resize(w, h);
     m_levels.fill(0.0f, m_columns);
     m_display.fill(0.0f, m_columns);
+    m_zeroLevels.fill(0.0f, m_columns);
+    rebuildPalette();
     applyStoredLayout();
 }
 
@@ -159,6 +172,7 @@ void AudioVisualizerWidget::setPalette(int palette)
     if (m_palette == p)
         return;
     m_palette = p;
+    rebuildPalette();
     update();
 }
 
@@ -168,6 +182,7 @@ void AudioVisualizerWidget::setCustomColors(const QColor &colorA, const QColor &
         m_colorA = colorA;
     if (colorB.isValid())
         m_colorB = colorB;
+    rebuildPalette();
     if (m_palette == 4)
         update();
 }
@@ -180,6 +195,7 @@ void AudioVisualizerWidget::setColumns(int columns)
     m_columns = c;
     m_levels.fill(0.0f, m_columns);
     m_display.fill(0.0f, m_columns);
+    m_zeroLevels.fill(0.0f, m_columns);
     m_smoother.reset();
     m_hasFrame = false;
     update();
@@ -233,6 +249,18 @@ void AudioVisualizerWidget::setCardEnabled(bool enabled)
 void AudioVisualizerWidget::onPcmFrame(const QVector<qint16> &samples)
 {
     const int cols = qBound(kMinColumns, m_columns, kMaxColumns);
+    if (AudioAnalyzer::isSilentFrame(samples)) {
+        // 静音帧跳过 FFT；完全静音停表后直接丢弃，出现非静音帧时再唤醒
+        if (m_idle)
+            return;
+        if (m_zeroLevels.size() != cols)
+            m_zeroLevels.fill(0.0f, cols);
+        m_levels = m_smoother.step(m_zeroLevels, m_smooth);
+        m_hasFrame = true;
+        m_lastFrame.restart();
+        return;
+    }
+
     QVector<float> target = AudioAnalyzer::spectrum(samples, cols);
     const float gain = static_cast<float>(m_sensitivity / 100.0);
     for (float &v : target)
@@ -240,6 +268,10 @@ void AudioVisualizerWidget::onPcmFrame(const QVector<qint16> &samples)
     m_levels = m_smoother.step(target, m_smooth);
     m_hasFrame = true;
     m_lastFrame.restart();
+    if (m_idle) {
+        enterActive();
+        update();
+    }
 }
 
 void AudioVisualizerWidget::onTick()
@@ -249,18 +281,47 @@ void AudioVisualizerWidget::onTick()
         m_display.fill(0.0f, cols);
         m_levels.fill(0.0f, cols);
     }
+    if (m_zeroLevels.size() != cols)
+        m_zeroLevels.fill(0.0f, cols);
     if (m_hasFrame && m_lastFrame.isValid() && m_lastFrame.elapsed() > 1000) {
         m_hasFrame = false;
         m_levels.fill(0.0f, cols);
     }
-    if (!m_hasFrame) {
-        QVector<float> zeros(cols, 0.0f);
-        m_levels = m_smoother.step(zeros, m_smooth);
-    }
+    if (!m_hasFrame)
+        m_levels = m_smoother.step(m_zeroLevels, m_smooth);
+
+    // 时间常数固定的指数平滑：60fps 时系数≈0.35，降频到 15fps 后手感不变
+    const double dt = m_lastTick.isValid() ? m_lastTick.elapsed() / 1000.0 : 0.016;
+    m_lastTick.restart();
+    const float alpha = AudioAnalyzer::displayAlpha(dt);
+
+    float maxLevel = 0.0f;
+    float maxDisplay = 0.0f;
     for (int i = 0; i < cols; ++i) {
         const float t = m_levels.value(i, 0.0f);
         const float cur = m_display.value(i, 0.0f);
-        m_display[i] = cur + (t - cur) * 0.35f;
+        const float next = cur + (t - cur) * alpha;
+        m_display[i] = next;
+        maxLevel = qMax(maxLevel, t);
+        maxDisplay = qMax(maxDisplay, next);
+    }
+
+    const bool silent = maxLevel < kSilentLevel && maxDisplay < kSilentLevel;
+    if (silent && maxDisplay < kIdleDisplayLevel) {
+        // 静音且已回落到基线：清零并停表，收到非静音 PCM 帧自动唤醒
+        enterIdle();
+        return;
+    }
+    if (silent) {
+        // 静音衰减阶段降频（60fps → 15fps），减少重绘与合成开销
+        m_levels.fill(0.0f, cols);
+        if (!m_idle) {
+            m_idle = true;
+            m_tickTimer->setInterval(kIdleTickMs);
+        }
+    } else if (m_idle) {
+        m_idle = false;
+        m_tickTimer->setInterval(kActiveTickMs);
     }
     update();
 }
@@ -301,8 +362,7 @@ void AudioVisualizerWidget::showEvent(QShowEvent *event)
 {
     QWidget::showEvent(event);
     m_lastFrame.restart();
-    if (!m_tickTimer->isActive())
-        m_tickTimer->start();
+    enterActive();
     if (m_capture)
         m_capture->start();
 }
@@ -314,35 +374,78 @@ void AudioVisualizerWidget::hideEvent(QHideEvent *event)
         m_tickTimer->stop();
     if (m_capture)
         m_capture->stop();
+    m_lastTick.invalidate();
+    m_idle = false;
     m_display.fill(0.0f);
     m_levels.fill(0.0f);
+    m_zeroLevels.fill(0.0f);
     m_smoother.reset();
     m_hasFrame = false;
 }
 
+void AudioVisualizerWidget::rebuildPalette()
+{
+    m_paletteStops = AudioAnalyzer::paletteColors(
+            static_cast<AudioAnalyzer::Palette>(m_palette), m_colorA, m_colorB);
+}
+
+void AudioVisualizerWidget::enterActive()
+{
+    m_idle = false;
+    if (!m_tickTimer)
+        return;
+    if (m_tickTimer->interval() != kActiveTickMs)
+        m_tickTimer->setInterval(kActiveTickMs);
+    if (!m_tickTimer->isActive())
+        m_tickTimer->start();
+    m_lastTick.restart();
+}
+
+void AudioVisualizerWidget::enterIdle()
+{
+    m_idle = true;
+    if (m_tickTimer)
+        m_tickTimer->stop();
+    m_lastTick.invalidate();
+    m_display.fill(0.0f, m_columns);
+    m_levels.fill(0.0f, m_columns);
+    m_zeroLevels.fill(0.0f, m_columns);
+    m_smoother.reset();
+    m_hasFrame = false;
+    update();
+}
+
 QColor AudioVisualizerWidget::colorAt(double t) const
 {
-    return AudioAnalyzer::paletteColorAt(static_cast<AudioAnalyzer::Palette>(m_palette),
-                                         t, m_colorA, m_colorB);
+    if (m_paletteStops.isEmpty())
+        return QColor(0x22, 0xd3, 0xee);
+    if (m_paletteStops.size() == 1)
+        return m_paletteStops.first();
+    const double x = qBound(0.0, t, 1.0) * (m_paletteStops.size() - 1);
+    const int i = qMin(m_paletteStops.size() - 2, static_cast<int>(std::floor(x)));
+    const double f = x - i;
+    const QColor &c0 = m_paletteStops.at(i);
+    const QColor &c1 = m_paletteStops.at(i + 1);
+    return QColor::fromRgbF(c0.redF() + (c1.redF() - c0.redF()) * f,
+                            c0.greenF() + (c1.greenF() - c0.greenF()) * f,
+                            c0.blueF() + (c1.blueF() - c0.blueF()) * f);
 }
 
 void AudioVisualizerWidget::drawGradientStops(QLinearGradient &grad, int alpha) const
 {
-    const QVector<QColor> cs = AudioAnalyzer::paletteColors(
-            static_cast<AudioAnalyzer::Palette>(m_palette), m_colorA, m_colorB);
-    if (cs.isEmpty())
+    if (m_paletteStops.isEmpty())
         return;
-    if (cs.size() == 1) {
-        QColor c = cs.first();
+    if (m_paletteStops.size() == 1) {
+        QColor c = m_paletteStops.first();
         c.setAlpha(alpha);
         grad.setColorAt(0.0, c);
         grad.setColorAt(1.0, c);
         return;
     }
-    for (int i = 0; i < cs.size(); ++i) {
-        QColor c = cs.at(i);
+    for (int i = 0; i < m_paletteStops.size(); ++i) {
+        QColor c = m_paletteStops.at(i);
         c.setAlpha(alpha);
-        grad.setColorAt(static_cast<double>(i) / (cs.size() - 1), c);
+        grad.setColorAt(static_cast<double>(i) / (m_paletteStops.size() - 1), c);
     }
 }
 

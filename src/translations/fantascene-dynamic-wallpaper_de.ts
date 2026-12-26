@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Keine Audioausgabe erkannt · warte auf PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Verbinde mit Audioausgabe…</translation>
     </message>
@@ -2000,14 +2000,19 @@ Prüfe deine Netzwerkverbindung oder ob die ursprüngliche Download-Adresse des 
         <translation>Der aktuelle Wayland-Compositor bietet zwlr_layer_shell_v1 nicht. Die Dynamischen-Hintergrundbild-Flächen wurden deaktiviert, um ein gewöhnliches Vollbildfenster zu verhindern. GNOME Wayland benötigt eine GNOME-Shell-Erweiterung oder ein anderes kompatibles Backend.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Kein Audioaufnahme-Werkzeug gefunden · bitte pulseaudio-utils oder pipewire-bin installieren</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Keine Audioausgabe erkannt · warte auf PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Audio-Erfassungsprozess beendet (%1)</translation>
     </message>

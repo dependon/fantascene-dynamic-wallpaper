@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>ไม่พบเอาต์พุตเสียง · กำลังรอ PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>กำลังเชื่อมต่อกับเอาต์พุตเสียง…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>ในจำนวนนี้ %1 ค่าที่เกินช่วงถูกแก้ไขเป็นช่วงที่ถูกต้องอัตโนมัติและทำเครื่องหมาย "แก้ไขแล้ว" ในตารางด้านล่าง</translation>
+        <translation>ในจำนวนนี้ %1 ค่าที่เกินช่วงถูกแก้ไขเป็นช่วงที่ถูกต้องอัตโนมัติและทำเครื่องหมาย &quot;แก้ไขแล้ว&quot; ในตารางด้านล่าง</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@
         <translation>Wayland compositor ปัจจุบันไม่มี zwlr_layer_shell_v1 ได้ปิดพื้นผิววอลเปเปอร์แบบไดนามิกเพื่อป้องกันการสร้างหน้าต่างเต็มจอปกติ GNOME Wayland ต้องการส่วนขยาย GNOME Shell หรือแบ็กเอนด์ที่รองรับอื่น</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>ไม่พบเครื่องมือบันทึกเสียง · โปรดติดตั้ง pulseaudio-utils หรือ pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>ไม่พบเอาต์พุตเสียง · กำลังรอ PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>กระบวนการจับเสียงสิ้นสุดแล้ว (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>เปิดอยู่: %1 ภาพ สลับทุก %2 วินาทีตามลำดับ "%3"</translation>
+        <translation>เปิดอยู่: %1 ภาพ สลับทุก %2 วินาทีตามลำดับ &quot;%3&quot;</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

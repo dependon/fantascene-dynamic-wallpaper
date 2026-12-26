@@ -27,6 +27,7 @@ Homepage: http://github.com/dependon/fantascene-dynamic-wallpaper
 Package: fantascene-dynamic-wallpaper
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, wget, ffmpeg, aria2
+Recommends: pulseaudio-utils, pipewire-bin
 Provides: fantascene-gxde
 Replaces: fantascene-gxde (<< 1.9~)
 Breaks: fantascene-gxde (<< 1.9~)

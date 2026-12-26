@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Aucune sortie audio détectée · en attente de PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Connexion à la sortie audio…</translation>
     </message>
@@ -33,7 +33,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="400"/>
         <source>把显示控件、布局、播放策略与通用设置导出为一个 .fanta.json 文件；导入前会自动备份当前配置，可一键撤销。</source>
-        <translation>Exporte les widgets d'affichage, la disposition, la politique de lecture et les paramètres généraux dans un fichier .fanta.json ; la configuration actuelle est sauvegardée automatiquement avant l'import et peut être annulée en un clic.</translation>
+        <translation>Exporte les widgets d&apos;affichage, la disposition, la politique de lecture et les paramètres généraux dans un fichier .fanta.json ; la configuration actuelle est sauvegardée automatiquement avant l&apos;import et peut être annulée en un clic.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="402"/>
@@ -54,17 +54,17 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="408"/>
         <source>文件为明文 JSON，可自行检查内容；导出后会立即回读校验。</source>
-        <translation>Le fichier est du JSON brut, vérifiable vous-même ; après l'export, il est relu et vérifié immédiatement.</translation>
+        <translation>Le fichier est du JSON brut, vérifiable vous-même ; après l&apos;export, il est relu et vérifié immédiatement.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="409"/>
         <source>保存目录</source>
-        <translation>Dossier d'enregistrement</translation>
+        <translation>Dossier d&apos;enregistrement</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="410"/>
         <source>选择保存目录</source>
-        <translation>Choisir le dossier d'enregistrement</translation>
+        <translation>Choisir le dossier d&apos;enregistrement</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="411"/>
@@ -89,12 +89,12 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="415"/>
         <source>显示控件与布局（时间 / CPU / 内存 / 网速 / 锚点布局）</source>
-        <translation>Widgets d'affichage et disposition (heure / CPU / mémoire / débit réseau / disposition d'ancrage)</translation>
+        <translation>Widgets d&apos;affichage et disposition (heure / CPU / mémoire / débit réseau / disposition d&apos;ancrage)</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="416"/>
         <source>播放策略与省电（全屏暂停 / 电池 / 锁屏休眠）</source>
-        <translation>Politique de lecture et économie d'énergie (pause en plein écran / batterie / verrouillage et veille)</translation>
+        <translation>Politique de lecture et économie d&apos;énergie (pause en plein écran / batterie / verrouillage et veille)</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="417"/>
@@ -104,7 +104,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="418"/>
         <source>本机壁纸路径（换机后路径可能不存在）</source>
-        <translation>Chemins locaux des fonds d'écran (les chemins peuvent ne pas exister sur une autre machine)</translation>
+        <translation>Chemins locaux des fonds d&apos;écran (les chemins peuvent ne pas exister sur une autre machine)</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="419"/>
@@ -130,7 +130,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="426"/>
         <source>导入预览</source>
-        <translation>Aperçu de l'import</translation>
+        <translation>Aperçu de l&apos;import</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="427"/>
@@ -155,7 +155,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="431"/>
         <source>导入方式</source>
-        <translation>Mode d'import</translation>
+        <translation>Mode d&apos;import</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="432"/>
@@ -165,7 +165,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="433"/>
         <source>替换：先把所选分组恢复默认，再应用文件内容</source>
-        <translation>Remplacer : réinitialise d'abord les groupes sélectionnés puis applique le contenu du fichier</translation>
+        <translation>Remplacer : réinitialise d&apos;abord les groupes sélectionnés puis applique le contenu du fichier</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="434"/>
@@ -181,7 +181,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="436"/>
         <source>没有需要改动的项，确认导入不会改变当前配置。</source>
-        <translation>Aucune modification nécessaire ; confirmer l'import ne changera pas la configuration actuelle.</translation>
+        <translation>Aucune modification nécessaire ; confirmer l&apos;import ne changera pas la configuration actuelle.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="437"/>
@@ -195,7 +195,7 @@
         <location filename="../othertools/backuppanel.cpp" line="796"/>
         <location filename="../othertools/backuppanel.cpp" line="821"/>
         <source>确认导入</source>
-        <translation>Confirmer l'import</translation>
+        <translation>Confirmer l&apos;import</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="447"/>
@@ -216,12 +216,12 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="519"/>
         <source>选择导出目录</source>
-        <translation>Choisir le dossier d'export</translation>
+        <translation>Choisir le dossier d&apos;export</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="532"/>
         <source>请选择保存目录。</source>
-        <translation>Veuillez choisir un dossier d'enregistrement.</translation>
+        <translation>Veuillez choisir un dossier d&apos;enregistrement.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="536"/>
@@ -236,22 +236,22 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="549"/>
         <source>保存目录不存在：%1</source>
-        <translation>Le dossier d'enregistrement n'existe pas : %1</translation>
+        <translation>Le dossier d&apos;enregistrement n&apos;existe pas : %1</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="563"/>
         <source>请至少勾选一个导出分组。</source>
-        <translation>Veuillez cocher au moins un groupe d'export.</translation>
+        <translation>Veuillez cocher au moins un groupe d&apos;export.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="582"/>
         <source>导出失败：%1</source>
-        <translation>Échec de l'export : %1</translation>
+        <translation>Échec de l&apos;export : %1</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="595"/>
         <source>导出校验失败：%1，已删除临时文件。</source>
-        <translation>Échec de la vérification de l'export : %1 ; fichier temporaire supprimé.</translation>
+        <translation>Échec de la vérification de l&apos;export : %1 ; fichier temporaire supprimé.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="617"/>
@@ -322,7 +322,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="781"/>
         <source>替换会先把文件涉及的分组恢复为默认值，再应用文件内容；敏感项与其他分组不受影响。再次点击按钮继续。</source>
-        <translation>Remplacer réinitialise d'abord les groupes concernés par le fichier puis applique son contenu ; les éléments sensibles et les autres groupes ne sont pas affectés. Cliquez à nouveau sur le bouton pour continuer.</translation>
+        <translation>Remplacer réinitialise d&apos;abord les groupes concernés par le fichier puis applique son contenu ; les éléments sensibles et les autres groupes ne sont pas affectés. Cliquez à nouveau sur le bouton pour continuer.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="794"/>
@@ -342,7 +342,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="887"/>
         <source>撤销失败：未能读取导入前的备份文件。</source>
-        <translation>Échec de l'annulation : impossible de lire le fichier de sauvegarde d'avant l'import.</translation>
+        <translation>Échec de l&apos;annulation : impossible de lire le fichier de sauvegarde d&apos;avant l&apos;import.</translation>
     </message>
 </context>
 <context>
@@ -368,12 +368,12 @@
     <message>
         <location filename="../download/downloadmanager.cpp" line="110"/>
         <source>Download tool is not configured.</source>
-        <translation>L'outil de téléchargement n'est pas configuré.</translation>
+        <translation>L&apos;outil de téléchargement n&apos;est pas configuré.</translation>
     </message>
     <message>
         <location filename="../download/downloadmanager.cpp" line="120"/>
         <source>Failed to start download tool: %1</source>
-        <translation>Impossible de démarrer l'outil de téléchargement : %1</translation>
+        <translation>Impossible de démarrer l&apos;outil de téléchargement : %1</translation>
     </message>
     <message>
         <location filename="../download/downloadmanager.cpp" line="139"/>
@@ -554,7 +554,7 @@
     <message>
         <location filename="../download/httpdownloader.cpp" line="192"/>
         <source>无法保存文件: %1</source>
-        <translation>Impossible d'enregistrer le fichier : %1</translation>
+        <translation>Impossible d&apos;enregistrer le fichier : %1</translation>
     </message>
 </context>
 <context>
@@ -853,12 +853,12 @@
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="532"/>
         <source>先选中控件，再点九宫格固定它贴靠的边角；切换锚点不会移动控件。</source>
-        <translation>Sélectionnez d'abord un widget, puis cliquez sur la grille 3×3 pour fixer le coin auquel il s'accroche ; changer d'ancre ne déplace pas le widget.</translation>
+        <translation>Sélectionnez d&apos;abord un widget, puis cliquez sur la grille 3×3 pour fixer le coin auquel il s&apos;accroche ; changer d&apos;ancre ne déplace pas le widget.</translation>
     </message>
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="533"/>
         <source>拖到边缘会自动吸住；松手后记住的是「靠哪条边、离多远」。Esc 取消 · Enter 完成 · 方向键 1 px（Shift 10 px）</source>
-        <translation>Glissez vers un bord pour l'aimantation ; au relâchement, mémorise le bord et la distance. Échap annuler · Entrée terminer · flèches 1 px (Maj 10 px)</translation>
+        <translation>Glissez vers un bord pour l&apos;aimantation ; au relâchement, mémorise le bord et la distance. Échap annuler · Entrée terminer · flèches 1 px (Maj 10 px)</translation>
     </message>
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="534"/>
@@ -1429,9 +1429,9 @@
         <source>壁纸下载失败：%1
 
 请检查网络或该壁纸的原始下载地址是否仍然有效。</source>
-        <translation>Échec du téléchargement du fond d'écran : %1
+        <translation>Échec du téléchargement du fond d&apos;écran : %1
 
-Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours valide.</translation>
+Vérifiez votre réseau ou si l&apos;adresse d&apos;origine du fond d&apos;écran est toujours valide.</translation>
     </message>
     <message>
         <location filename="../listview/onlineclient.cpp" line="871"/>
@@ -1547,7 +1547,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="80"/>
         <source>桌面上叠加的时间、网络、CPU、内存与音频可视化小组件</source>
-        <translation>Widgets d'heure, réseau, CPU, mémoire et visualiseur audio superposés au bureau</translation>
+        <translation>Widgets d&apos;heure, réseau, CPU, mémoire et visualiseur audio superposés au bureau</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="105"/>
@@ -1566,7 +1566,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="193"/>
         <source>开启后为时间控件绘制卡片底框与背景色（仅作用于本组件）</source>
-        <translation>Dessine un cadre et une couleur de fond pour le widget Heure lorsqu'activé (ce widget uniquement)</translation>
+        <translation>Dessine un cadre et une couleur de fond pour le widget Heure lorsqu&apos;activé (ce widget uniquement)</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="308"/>
@@ -1599,7 +1599,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="804"/>
         <source>开启后为CPU 控件绘制卡片底框与背景色（仅作用于本组件）</source>
-        <translation>Dessine un cadre et une couleur de fond pour le widget CPU lorsqu'activé (ce widget uniquement)</translation>
+        <translation>Dessine un cadre et une couleur de fond pour le widget CPU lorsqu&apos;activé (ce widget uniquement)</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1016"/>
@@ -1622,7 +1622,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1416"/>
         <source>开启后为网速插件绘制卡片底框与背景色（仅作用于本组件）</source>
-        <translation>Dessine un cadre et une couleur de fond pour le widget Débit réseau lorsqu'activé (ce widget uniquement)</translation>
+        <translation>Dessine un cadre et une couleur de fond pour le widget Débit réseau lorsqu&apos;activé (ce widget uniquement)</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="1945"/>
@@ -1637,7 +1637,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2024"/>
         <source>开启后为内存工具绘制卡片底框与背景色（仅作用于本组件）</source>
-        <translation>Dessine un cadre et une couleur de fond pour le widget Mémoire lorsqu'activé (ce widget uniquement)</translation>
+        <translation>Dessine un cadre et une couleur de fond pour le widget Mémoire lorsqu&apos;activé (ce widget uniquement)</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2583"/>
@@ -1647,7 +1647,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2616"/>
         <source>开启后为音频可视化绘制卡片底框与背景色（仅作用于本组件）</source>
-        <translation>Dessine un cadre et une couleur de fond pour le visualiseur audio lorsqu'activé (ce widget uniquement)</translation>
+        <translation>Dessine un cadre et une couleur de fond pour le visualiseur audio lorsqu&apos;activé (ce widget uniquement)</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="2626"/>
@@ -1702,7 +1702,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/othersetdialog.ui" line="3486"/>
         <source>仅采集系统音频输出（回环监听），不采集麦克风、不落盘；静音或未检测到音频服务时回落为细线。</source>
-        <translation>Capture uniquement la sortie audio du système (écoute en boucle), pas le micro, et n'écrit rien sur le disque ; revient à une ligne fine en cas de silence ou si aucun service audio n'est détecté.</translation>
+        <translation>Capture uniquement la sortie audio du système (écoute en boucle), pas le micro, et n&apos;écrit rien sur le disque ; revient à une ligne fine en cas de silence ou si aucun service audio n&apos;est détecté.</translation>
     </message>
     <message>
         <location filename="../othertools/othersetdialog.ui" line="3534"/>
@@ -1826,7 +1826,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="216"/>
         <source>全屏玩游戏、看视频或开会时暂停动态壁纸，退出后自动继续播放。</source>
-        <translation>Met en pause le fond d'écran animé pendant les jeux en plein écran, les vidéos ou les réunions, et reprend automatiquement à la sortie.</translation>
+        <translation>Met en pause le fond d&apos;écran animé pendant les jeux en plein écran, les vidéos ou les réunions, et reprend automatiquement à la sortie.</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="217"/>
@@ -1836,12 +1836,12 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="220"/>
         <source>电池供电时省电</source>
-        <translation>Économie d'énergie sur batterie</translation>
+        <translation>Économie d&apos;énergie sur batterie</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="221"/>
         <source>拔电自动降低帧率，插电立即恢复；低电量时可暂停播放（仅对视频壁纸生效）。</source>
-        <translation>Réduit la fréquence d'images sur batterie et la rétablit immédiatement sur secteur ; peut mettre la lecture en pause en batterie faible (fonds d'écran vidéo uniquement).</translation>
+        <translation>Réduit la fréquence d&apos;images sur batterie et la rétablit immédiatement sur secteur ; peut mettre la lecture en pause en batterie faible (fonds d&apos;écran vidéo uniquement).</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="222"/>
@@ -1881,7 +1881,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="230"/>
         <source>锁屏时暂停壁纸</source>
-        <translation>Mettre le fond d'écran en pause au verrouillage</translation>
+        <translation>Mettre le fond d&apos;écran en pause au verrouillage</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="231"/>
@@ -1891,7 +1891,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="301"/>
         <source>锁屏或休眠时暂停壁纸，回来接着播放；唤醒后若 %1 秒内无法恢复，会自动显示静态首帧。</source>
-        <translation>Met le fond d'écran en pause au verrouillage ou en veille et reprend au retour ; s'il ne peut pas reprendre dans les %1 secondes après le réveil, la première image statique est affichée.</translation>
+        <translation>Met le fond d&apos;écran en pause au verrouillage ou en veille et reprend au retour ; s&apos;il ne peut pas reprendre dans les %1 secondes après le réveil, la première image statique est affichée.</translation>
     </message>
 </context>
 <context>
@@ -2000,16 +2000,21 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
         <translation>Le compositeur Wayland actuel ne fournit pas zwlr_layer_shell_v1. Les surfaces de fond d&apos;écran dynamique ont été désactivées pour éviter la création d&apos;une simple fenêtre plein écran. GNOME Wayland nécessite une extension GNOME Shell ou un autre backend compatible.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Aucun outil de capture audio trouvé · veuillez installer pulseaudio-utils ou pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Aucune sortie audio détectée · en attente de PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
-        <translation>Le processus de capture audio s'est arrêté (%1)</translation>
+        <translation>Le processus de capture audio s&apos;est arrêté (%1)</translation>
     </message>
 </context>
 <context>
@@ -2040,7 +2045,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="291"/>
         <source>画面增强</source>
-        <translation>Amélioration de l'image</translation>
+        <translation>Amélioration de l&apos;image</translation>
     </message>
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="292"/>
@@ -2050,7 +2055,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="293"/>
         <source>调节壁纸的亮度、模糊、暗化与填充方式，修改后立即生效；全部为默认值时保持原画面。</source>
-        <translation>Ajuste la luminosité, le flou, l'assombrissement et le mode de remplissage du fond d'écran ; les modifications s'appliquent immédiatement ; lorsque toutes les valeurs sont par défaut, l'image d'origine est conservée.</translation>
+        <translation>Ajuste la luminosité, le flou, l&apos;assombrissement et le mode de remplissage du fond d&apos;écran ; les modifications s&apos;appliquent immédiatement ; lorsque toutes les valeurs sont par défaut, l&apos;image d&apos;origine est conservée.</translation>
     </message>
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="294"/>
@@ -2095,7 +2100,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="304"/>
         <source>范围 -100 ~ +100，0 为原始画面</source>
-        <translation>Plage -100 ~ +100, 0 correspond à l'image d'origine</translation>
+        <translation>Plage -100 ~ +100, 0 correspond à l&apos;image d&apos;origine</translation>
     </message>
     <message>
         <location filename="../othertools/rendereffectspanel.cpp" line="305"/>
@@ -2113,17 +2118,17 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="198"/>
         <source>图片轮播</source>
-        <translation>Diaporama d'images</translation>
+        <translation>Diaporama d&apos;images</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="199"/>
         <source>图片轮播（素材库）</source>
-        <translation>Diaporama d'images (bibliothèque)</translation>
+        <translation>Diaporama d&apos;images (bibliothèque)</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="200"/>
         <source>从文件夹挑选图片定时换图，支持 JPG / PNG / GIF / WebP / APNG / BMP / SVG；关闭后恢复当前壁纸。</source>
-        <translation>Choisit des images dans un dossier et les change à intervalle régulier ; prend en charge JPG / PNG / GIF / WebP / APNG / BMP / SVG ; la désactivation restaure le fond d'écran actuel.</translation>
+        <translation>Choisit des images dans un dossier et les change à intervalle régulier ; prend en charge JPG / PNG / GIF / WebP / APNG / BMP / SVG ; la désactivation restaure le fond d&apos;écran actuel.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="201"/>
@@ -2133,12 +2138,12 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="203"/>
         <source>图片文件夹</source>
-        <translation>Dossier d'images</translation>
+        <translation>Dossier d&apos;images</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="204"/>
         <source>尚未选择图片文件夹</source>
-        <translation>Aucun dossier d'images sélectionné</translation>
+        <translation>Aucun dossier d&apos;images sélectionné</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="205"/>
@@ -2173,7 +2178,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="213"/>
         <source>按文件名顺序循环切换</source>
-        <translation>Parcourir les images dans l'ordre des noms de fichier</translation>
+        <translation>Parcourir les images dans l&apos;ordre des noms de fichier</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="214"/>
@@ -2193,7 +2198,7 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="290"/>
         <source>选择图片文件夹</source>
-        <translation>Choisir le dossier d'images</translation>
+        <translation>Choisir le dossier d&apos;images</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="292"/>
@@ -2203,12 +2208,12 @@ Vérifiez votre réseau ou si l'adresse d'origine du fond d'écran est toujours 
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="319"/>
         <source>尚未选择图片文件夹，轮播不会启动。</source>
-        <translation>Aucun dossier d'images sélectionné ; le diaporama ne démarrera pas.</translation>
+        <translation>Aucun dossier d&apos;images sélectionné ; le diaporama ne démarrera pas.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="320"/>
         <source>轮播关闭，当前壁纸照常显示。</source>
-        <translation>Diaporama désactivé ; le fond d'écran actuel reste affiché.</translation>
+        <translation>Diaporama désactivé ; le fond d&apos;écran actuel reste affiché.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="325"/>
@@ -2506,12 +2511,12 @@ Le contenu est dans la file de vérification et ne sera publié qu&apos;après a
     <message>
         <location filename="../wallpaper.cpp" line="2211"/>
         <source>静态壁纸</source>
-        <translation>Fond d'écran statique</translation>
+        <translation>Fond d&apos;écran statique</translation>
     </message>
     <message>
         <location filename="../wallpaper.cpp" line="2219"/>
         <source>无法播放，已切换为静态显示</source>
-        <translation>Lecture impossible, basculé vers l'affichage statique</translation>
+        <translation>Lecture impossible, basculé vers l&apos;affichage statique</translation>
     </message>
 </context>
 <context>

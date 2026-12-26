@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Geen audio-uitgang gedetecteerd · wachten op PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Verbinden met audio-uitgang…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Waarvan %1 waarden buiten bereik automatisch naar geldige bereiken zijn bijgesteld en hieronder als 'Bijgesteld' gemarkeerd.</translation>
+        <translation>Waarvan %1 waarden buiten bereik automatisch naar geldige bereiken zijn bijgesteld en hieronder als &apos;Bijgesteld&apos; gemarkeerd.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -1826,7 +1826,7 @@ Controleer je netwerk of of de oorspronkelijke download-URL van de achtergrond n
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="216"/>
         <source>全屏玩游戏、看视频或开会时暂停动态壁纸，退出后自动继续播放。</source>
-        <translation>Pauzeert de live-achtergrond bij games op volledig scherm, video's of vergaderingen en hervat automatisch daarna.</translation>
+        <translation>Pauzeert de live-achtergrond bij games op volledig scherm, video&apos;s of vergaderingen en hervat automatisch daarna.</translation>
     </message>
     <message>
         <location filename="../othertools/playbackpolicypanel.cpp" line="217"/>
@@ -2000,14 +2000,19 @@ Controleer je netwerk of of de oorspronkelijke download-URL van de achtergrond n
         <translation>De huidige Wayland-compositor biedt geen zwlr_layer_shell_v1. De dynamische achtergrondoppervlakken zijn uitgeschakeld om te voorkomen dat er een normaal volledig-schermvenster wordt gemaakt. GNOME Wayland vereist een GNOME Shell-extensie of een andere compatibele backend.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Geen audio-opnametool gevonden · installeer pulseaudio-utils of pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Geen audio-uitgang gedetecteerd · wachten op PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Audio-opnameproces beëindigd (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Controleer je netwerk of of de oorspronkelijke download-URL van de achtergrond n
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Ingeschakeld: %1 afbeeldingen, wissel elke %2 s in volgorde "%3".</translation>
+        <translation>Ingeschakeld: %1 afbeeldingen, wissel elke %2 s in volgorde &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>오디오 출력이 감지되지 않음 · PulseAudio / PipeWire 대기 중</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>오디오 출력 연결 중…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>그중 %1개 범위 초과 값이 유효 범위로 자동 수정되어 아래 표에 "수정됨"으로 표시되었습니다.</translation>
+        <translation>그중 %1개 범위 초과 값이 유효 범위로 자동 수정되어 아래 표에 &quot;수정됨&quot;으로 표시되었습니다.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -858,7 +858,7 @@
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="533"/>
         <source>拖到边缘会自动吸住；松手后记住的是「靠哪条边、离多远」。Esc 取消 · Enter 完成 · 方向键 1 px（Shift 10 px）</source>
-        <translation>가장자리로 끌면 자동으로 붙으며, 놓으면 "어느 변에 얼마나 떨어져 있는지"를 기억합니다. Esc 취소 · Enter 완료 · 방향키 1 px(Shift 10 px)</translation>
+        <translation>가장자리로 끌면 자동으로 붙으며, 놓으면 &quot;어느 변에 얼마나 떨어져 있는지&quot;를 기억합니다. Esc 취소 · Enter 완료 · 방향키 1 px(Shift 10 px)</translation>
     </message>
     <message>
         <location filename="../othertools/layouteditorwidget.cpp" line="534"/>
@@ -2000,14 +2000,19 @@
         <translation>현재 Wayland 컴포지터가 zwlr_layer_shell_v1을 제공하지 않습니다. 일반 전체 화면 창이 만들어지는 것을 막기 위해 동적 배경화면 표면을 비활성화했습니다. GNOME Wayland에는 GNOME Shell 확장 기능이나 호환되는 다른 백엔드가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>오디오 캡처 도구를 찾을 수 없습니다 · pulseaudio-utils 또는 pipewire-bin을 설치하세요</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>오디오 출력이 감지되지 않음 · PulseAudio / PipeWire 대기 중</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>오디오 캡처 프로세스가 종료됨(%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>켜짐: %1장 이미지, %2초마다 "%3"로 전환.</translation>
+        <translation>켜짐: %1장 이미지, %2초마다 &quot;%3&quot;로 전환.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

@@ -13,12 +13,12 @@
 <context>
     <name>AudioVisualizerWidget</name>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="276"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="332"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Älä äänilähtöä havaittu · odottaa PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiovisualizerwidget.cpp" line="280"/>
+        <location filename="../othertools/audiovisualizerwidget.cpp" line="336"/>
         <source>正在连接音频输出…</source>
         <translation>Yhdistetään äänilähtöön…</translation>
     </message>
@@ -297,7 +297,7 @@
     <message>
         <location filename="../othertools/backuppanel.cpp" line="729"/>
         <source>其中 %1 项越界值已自动修正为合法范围，已在下表标注「已修正」。</source>
-        <translation>Niistä %1 arvoa alueen ulkopuolelta korjattiin automaattisesti kelvolliselle alueelle ja merkittiin alla olevaan taulukkoon "Korjattu".</translation>
+        <translation>Niistä %1 arvoa alueen ulkopuolelta korjattiin automaattisesti kelvolliselle alueelle ja merkittiin alla olevaan taulukkoon &quot;Korjattu&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/backuppanel.cpp" line="733"/>
@@ -2000,14 +2000,19 @@ Tarkista verkko tai onko taustakuvan alkuperäinen latausosoite edelleen voimass
         <translation>Nykyinen Wayland-kompositori ei tarjoa zwlr_layer_shell_v1 -rajapintaa. Dynaamisten taustakuvien pinnat on poistettu käytöstä, ettei tavallista koko näytön ikkunaa luoda. GNOME Wayland vaatii GNOME Shell -laajennuksen tai toisen yhteensopivan taustajärjestelmän.</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="202"/>
-        <location filename="../othertools/audiocapture.cpp" line="264"/>
-        <location filename="../othertools/audiocapture.cpp" line="285"/>
+        <location filename="../othertools/audiocapture.cpp" line="206"/>
+        <source>未找到音频采集工具 · 请安装 pulseaudio-utils 或 pipewire-bin</source>
+        <translation>Äänentallennustyökalua ei löytynyt · asenna pulseaudio-utils tai pipewire-bin</translation>
+    </message>
+    <message>
+        <location filename="../othertools/audiocapture.cpp" line="208"/>
+        <location filename="../othertools/audiocapture.cpp" line="270"/>
+        <location filename="../othertools/audiocapture.cpp" line="291"/>
         <source>未检测到音频输出 · 等待 PulseAudio / PipeWire</source>
         <translation>Älä äänilähtöä havaittu · odottaa PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../othertools/audiocapture.cpp" line="281"/>
+        <location filename="../othertools/audiocapture.cpp" line="287"/>
         <source>音频采集进程已退出（%1）</source>
         <translation>Äänen sieppausprosessi päättyi (%1)</translation>
     </message>
@@ -2218,7 +2223,7 @@ Tarkista verkko tai onko taustakuvan alkuperäinen latausosoite edelleen voimass
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="329"/>
         <source>已开启：%1 张图片，每 %2 秒按「%3」切换。</source>
-        <translation>Käytössä: %1 kuvaa, vaihto %2 s välein järjestyksessä "%3".</translation>
+        <translation>Käytössä: %1 kuvaa, vaihto %2 s välein järjestyksessä &quot;%3&quot;.</translation>
     </message>
     <message>
         <location filename="../othertools/slideshowpanel.cpp" line="334"/>

@@ -207,4 +207,21 @@ QColor paletteColorAt(Palette palette, double t, const QColor &a, const QColor &
                             c0.blueF() + (c1.blueF() - c0.blueF()) * f);
 }
 
+float displayAlpha(double dtSeconds)
+{
+    // 时间常数取 60fps 下旧系数 0.35 的等效值：0.01667 / -ln(1-0.35) ≈ 0.0388s
+    const double dt = qBound(0.001, dtSeconds, 0.25);
+    return static_cast<float>(1.0 - std::exp(-dt / 0.039));
+}
+
+bool isSilentFrame(const QVector<qint16> &samples, int threshold)
+{
+    const int limit = qMax(0, threshold);
+    for (const qint16 v : samples) {
+        if (qAbs(static_cast<int>(v)) >= limit)
+            return false;
+    }
+    return true;
+}
+
 } // namespace AudioAnalyzer

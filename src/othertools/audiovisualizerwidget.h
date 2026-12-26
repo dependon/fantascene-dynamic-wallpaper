@@ -67,6 +67,9 @@ private:
     void paintBars(QPainter &p, bool mirror) const;
     void paintWave(QPainter &p) const;
     void paintRing(QPainter &p) const;
+    void rebuildPalette();
+    void enterActive();
+    void enterIdle();
     QColor colorAt(double t) const;
     void drawGradientStops(QLinearGradient &grad, int alpha) const;
 
@@ -75,8 +78,12 @@ private:
     AudioAnalyzer::Smoother m_smoother;
     QVector<float> m_levels;
     QVector<float> m_display;
+    QVector<float> m_zeroLevels;
+    QVector<QColor> m_paletteStops;
     QElapsedTimer m_lastFrame;
+    QElapsedTimer m_lastTick;
     bool m_hasFrame{false};
+    bool m_idle{false};
 
     int m_style{0};
     int m_palette{0};
