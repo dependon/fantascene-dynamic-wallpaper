@@ -436,6 +436,12 @@ void TstOtherSetDialog::timeFormatFontAndSizeSignals()
 
     QFontComboBox *font = child<QFontComboBox>(dlg, "fontComboBox");
     QVERIFY(font != nullptr);
+    // 干净容器只装 DejaVu 字体时列表首项即 DejaVu Sans，setCurrentText 不会发
+    // currentTextChanged；先切到另一字体，确保 ini 写入与信号广播路径被覆盖。
+    if (font->currentText() == QStringLiteral("DejaVu Sans")) {
+        QVERIFY(font->count() > 1);
+        font->setCurrentText(font->itemText((font->currentIndex() + 1) % font->count()));
+    }
     font->setCurrentText(QStringLiteral("DejaVu Sans"));
     QCOMPARE(IniManager::instance()->value("TimeDisplay/FontName").toString(), QStringLiteral("DejaVu Sans"));
     QVERIFY(fontSpy.count() >= 1);

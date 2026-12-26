@@ -1,3 +1,17 @@
+fantascene-dynamic-wallpaper (2.1.7-35) unstable; urgency=medium
+
+  * Fix first GitHub Actions run on a clean Debian trixie container:
+    - Container jobs default to /bin/sh (dash), which made the build-deb
+      step exit 127 at `shopt` after dpkg-buildpackage finished. Set job-level
+      `shell: bash` for unit-tests and build-deb.
+    - tst_othersetdialog::timeFormatFontAndSizeSignals: when DejaVu Sans is
+      already the current font (clean container with only DejaVu fonts),
+      setCurrentText is a no-op and emits no currentTextChanged; switch to
+      another font first so ini persistence and Application signals are still
+      exercised.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:50:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-34) unstable; urgency=medium
 
   * CI: publish rolling latest development build on master pushes:
