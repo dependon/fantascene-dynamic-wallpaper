@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fedora 本地构建/打包脚本 (Fedora 40+)
+# Fedora 本地构建/打包脚本 (Fedora 37+)
 # 用法:
 #   fedora/build_fedora.sh deps   # 安装全部构建/运行依赖 (需要 sudo/dnf)
 #   fedora/build_fedora.sh build  # 仅编译 (qmake6 + make)
@@ -20,7 +20,7 @@ BUILD_DEPS=(
     qt6-qtwebengine-devel qt6-qttools
     mpv-devel libxcb-devel xcb-util-wm-devel
     libX11-devel libXext-devel libXrender-devel
-    glib2-devel wayland-devel mtdev-devel
+    glib2-devel wayland-devel
     layer-shell-qt-devel
     rpm-build
 )
