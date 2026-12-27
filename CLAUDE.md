@@ -1,136 +1,83 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for AI assistants / developers working in this repository.
+**Start with [`doc/AI交接速览.md`](doc/AI交接速览.md)** (Chinese one-page handover: current state, commands, architecture, pitfalls). This file is the English quick reference.
 
 ## Project Overview
 
-Fantascene Dynamic Wallpaper is a Linux X11-based dynamic wallpaper application written in C++ using Qt 5/6. It renders videos, images, and web content as desktop backgrounds with support for multi-monitor configurations and custom desktop environments.
+Fantascene Dynamic Wallpaper is a Linux desktop dynamic wallpaper application written in C++ (Qt 6, C++17) that renders videos (mpv), images and web pages as the desktop background. It supports X11 and Wayland (LayerShellQt), 3+ monitors, per-screen wallpapers, desktop widgets (time / network / CPU / memory / audio visualizer), an online wallpaper library, and 29 UI languages.
 
-## Build Commands
+- Current version: **2.1.8** (`APP_VERSION` in `src/application.h`, `setApplicationVersion` in `src/main.cpp`, `debian/changelog` top entry, `opensuse/fantascene-dynamic-wallpaper.spec` `Version:`). Keep all four in sync when releasing.
+- Remote: `origin` = Gitee `liuminghang/fantascene-dynamic-wallpaper` (GitHub is a mirror).
 
-### Local Build (development)
+## Build & Test
+
 ```bash
+# Linux unit tests (required before commit; must print ALL UNIT TESTS PASSED)
+./tests/run_tests.sh
+
+# Translation completeness (29 languages, 589 strings each)
+python3 tests/check_translations.py
+
+# Build (Linux)
+mkdir -p build && cd build && qmake6 .. && make -j"$(nproc)"
+# binary: build/src/release/fantascene-dynamic-wallpaper
+
+# Local install / Debian package
 sh start_makeLocal.sh
-```
-This creates a `build/` directory, runs qmake, compiles with 4 jobs, and installs to system.
-
-### Debian Package Build
-```bash
 sh start_deb.sh
-```
-Builds a `.deb` package using `dpkg-buildpackage`. Installs dependencies first including `mk-build-deps`.
 
-### Manual Build
-```bash
-mkdir build && cd build
-qmake ..
-make -j4
-sudo make install
+# openSUSE RPM (deps: opensuse/openSUSE-Build.md)
+opensuse/build_opensuse.sh rpm
 ```
 
-### Dependencies
-- Qt >= 5.8 (Qt 6 supported)
-- MPV >= 29.0
-- X11 libraries: `libx11-xcb-dev`, `libxcb-ewmh-dev`, `libxext-dev`, `libxrender-dev`
-- Qt modules: `libqt5x11extras5-dev`, `qtwebengine5-dev` (or webkit), `qtmultimedia5-dev`, `libqt5charts5-dev`
-- Additional: `libglib2.0-dev`, `build-essential`, `g++`
-
-### Translation Build
-The .pro file handles `.ts` to `.qm` conversion using `lrelease`. It first checks system PATH, then `/usr/lib/qt6/bin/lrelease` for Qt 6 compatibility.
+- Qt >= 6.5 is required (Qt 6.8+ for deb packages). Key modules: widgets, dbus, concurrent, sql, network, multimedia(+widgets), openglwidgets, charts (optional), webenginewidgets (optional, falls back to a stub `webWidget`), mpv (`PKGCONFIG += mpv`), xcb-ewmh, wayland-client, LayerShellQt (optional, `/usr/include/LayerShellQt/Window`).
+- On Windows only a subset of Qt tests can run; full suite and packaging run on the Linux test VM (`debain_testing`, see handover doc).
+- **Commit rules**: every feature/fix needs Qt Test coverage, registered in both `tests/tests.pro` and `tests/run_tests.sh`. Enable the hook once per clone: `git config core.hooksPath .githooks`. Details in `CONTRIBUTING.md`.
 
 ## Architecture
 
-### Entry Point
-`main.cpp` initializes the application with:
-- X11 platform enforcement (`QT_QPA_PLATFORM=xcb`)
-- Custom logging to `~/.cache/fantascene/log/`
-- Single-instance lock using `QLockFile`
-- D-Bus service registration
-- Main window (1024x700 fixed size)
+- **Entry**: `src/main.cpp` — logging to `~/.cache/fantascene/log/`, single-instance `QLockFile`, D-Bus service, translation loading, `Application` + settings window (1024x700, resizable/maximizable).
+- **Application** (`src/application.{h,cpp}`): global state, screen/wallpaper management, config persistence, desktop-environment detection in `CheckSystem()` (X11 window enumeration runs **only when the Qt platform is `xcb`**).
+- **Wallpaper** (`src/wallpaper.{h,cpp}`): top-level wallpaper window spanning the virtual desktop (X11) or one LayerShell surface per output (Wayland); local-coordinate viewports per screen; manages media/web renderers and applies screen plans in `applyMultiScreenPlans()`.
+- **Multi-screen core** (`src/multiscreen/`, platform-independent, unit-tested):
+  - `screentopology` — topology monitor with 300 ms debounce, stable `ScreenId` (EDID → vendor/model/connector → connector), rebinding;
+  - `displayplanner` — pure `DisplayPlanner::plan()` for Copy / Extend / PerScreen / Manual, local rects, decoder budget (non-primary screens downgraded first);
+  - `screenconfig` — `ScreenProfiles` v2 JSON in QSettings key `WallPaper/ScreenProfiles` (≤256 KB, ≤32 screens), legacy migration, backup validation;
+  - `playbackfanout` — `ScreenPlaybackFanout : PlaybackRenderer` aggregating all screen renderers under one `PlaybackController`.
+- **Runtime**: `src/runtime/` holds `PlaybackController`, `PresenceService` (fullscreen/battery/lock policy), `layoutgeometry`, `backupcodec`, `wallpapertypes` (`isWebWallpaper` shared by backends).
+- **Media**: `src/media/` (`MediaPluginWidget` wraps MPV or Qt Multimedia; image/transition widgets).
+- **Desktop widgets**: `src/othertools/` (time, network, CPU, memory, audio visualizer, layout editor, per-widget card backgrounds).
+- **Desktop icons**: `src/desktop/` (built-in icon view for environments where wallpaper and icons cannot be separated).
+- **Online/download**: `src/download/` (HTTP client/download/upload), `src/listview/` (online library, Spark repository, lists).
+- **Persistence**: `src/ini/` (INI settings) and `src/db/` (SQLite playlist/history).
+- **Settings UI**: `src/settingwindow.*` and per-page widgets (`othersetdialog`, etc.); all former dialogs are in-page now.
+- **Translations**: `src/translations/fantascene-dynamic-wallpaper_<lang>.ts`, 29 languages, 589 strings each; `.pro` detects `lrelease` / `lrelease6` / `/usr/lib/qt6/bin/lrelease`.
 
-### Core Classes
+### Screen modes (`src/data.h`)
 
-**Application** (`application.h/cpp`) - Global singleton managing:
-- Wallpaper state across screens
-- Thumbnail caching (`~/.config/fantascene-dynamic-wallpaper/.thumbnail`)
-- Translation loading
-- Multi-screen mode tracking
-- Configuration persistence
-- Playlist management
+`IdCopyScreen` (clone), `IdlayoutScreen` (extend across screens), `IdPerScreen` (independent wallpaper per screen), `IdManualSet` (manual). D-Bus service `com.deepin.dde.fantascene` exposes legacy controls plus `setScreenFile(QString,QString)` and `listScreens()`.
 
-**Wallpaper** (`wallpaper.h/cpp`) - The desktop background widget:
-- Renders media via `MediaPluginWidget`
-- Handles screen mode: `IdCopyScreen` (clone), `IdLayoutScreen` (layout), `IdManualScreen` (manual)
-- Integrates with X11 window management through `SetDesktop`
+### Desktop environment compatibility
 
-**SetDesktop** (`setdesktop.h/cpp`) - X11 desktop integration:
-- Registers windows as desktop properties
-- Manages multiple screen windows
-- Handles desktop transparency
+`Application::CheckSystem()` distinguishes DDE 23, GXDE, UKUI, LingMo and applies workarounds (X11 desktop window handling, etc.).
 
-**MediaPluginWidget** - Media backend abstraction:
-- Wraps `MPVWidget` (primary video backend)
-- Falls back to Qt Multimedia when MPV unavailable
+## Release / Packaging
 
-### Directory Structure
+- **GitHub Actions** (`.github/workflows/ci.yml`): pushes to `master` touching `src/**`, `tests/**`, `debian/**`, `build-appimage.sh` run tests + amd64/arm64 deb + AppImage, then move tag `latest` and refresh the rolling `latest` Release (English notes). Only `v*` tags attach versioned assets to a release; `2.1.8`-style tags are source markers.
+- **Debian**: `debian/` (debhelper, `VERSION` from changelog). Compatible: Debian 13+, GXDE OS 25, Ubuntu 25.04+ (needs Qt ≥ 6.8.2).
+- **AppImage**: `build-appimage.sh`, `doc/appimage打包方案/`; requires glibc ≥ 2.39 (Ubuntu 24.04+, Debian 13+).
+- **OBS RPM**: https://build.opensuse.org/package/show/home:liuminghang/fantascene-dynamic-wallpaper — upload `fantascene-dynamic-wallpaper-<ver>.tar.gz` (from `git archive --prefix=fantascene-dynamic-wallpaper-<ver>/ <tag>`), `opensuse/fantascene-dynamic-wallpaper.spec`, and the package `.changes`; use `osc` or the OBS REST API (see handover doc §4; Windows curl needs `--ssl-no-revoke`). **Never store the OBS password in the repo.**
+  - Always convert uploaded text files to LF (`sed -i 's/\r$//'`); CRLF breaks `%prep` with `$'\r': command not found`.
+  - `qt6-webengine*-devel` BuildRequires are skipped on `i586`/`%arm` (32-bit ports lack WebEngine; code falls back to non-WebEngine `webWidget`).
+  - 2.1.8 verified on Tumbleweed: x86_64, aarch64, i586, armv7l, riscv64 published; armv6l / loongarch64 / aarch64_ilp32 blocked by OBS repo/infrastructure issues.
 
-- `src/media/` - Media playback components (MPV, Qt Multimedia)
-- `src/desktop/` - Custom desktop implementation with icon view
-- `src/download/` - Wallpaper marketplace and download manager
-- `src/listview/` - Playlist, local/online wallpaper list widgets
-- `src/othertools/` - System monitoring (CPU, memory, network), time display
-- `src/help/` - Help dialogs
-- `src/ini/` - INI configuration management
-- `src/db/` - SQLite database for history/playlists
-- `src/translations/` - 30+ language `.ts` files
-- `debian/` - Debian packaging configuration
+## Development Notes / Pitfalls
 
-### Multi-Screen Support
-
-The application supports three modes configured via the settings UI:
-1. **Copy Mode**: Same wallpaper on all screens
-2. **Layout Mode**: Wallpaper stretched across screens
-3. **Manual Mode**: Different wallpapers per screen
-
-Screen-specific windows are tracked in `Application::m_screenWid` with wallpaper paths in `m_currentPath` (primary) and `m_currentPath2` (secondary).
-
-### D-Bus Integration
-
-Service: `com.deepin.dde.fantascene` defined in `dbuswallpaperservice.h/cpp`
-
-Key signals for wallpaper control: `setWallPaper()`, `setMpvPlay()`, `setMpvstop()`, `setMpvVolume()`
-
-### Desktop Icon Handling
-
-The app includes a custom desktop (`desktop/` directory) for environments where wallpaper and icons cannot be separated (e.g., some Ubuntu configurations). Users can disable the built-in desktop in "More Settings" if their environment separates wallpaper from icons natively.
-
-## Development Notes
-
-- Qt version detection via `QT_MAJOR_VERSION` - conditional code for Qt 6 differences
-- Platform-specific code uses `#ifdef Q_OS_LINUX` and `#ifdef Q_OS_WIN`
-- X11 direct access through `xcb_connection_t*` via `Application::getXcb_connection_t()`
-- Translation path defaults to `/usr/share/fantascene-dynamic-wallpaper/translations`
-- Logs are rotated automatically (files >10 days old deleted)
-
-## Desktop Environment Compatibility
-
-Special handling detected in `Application::CheckSystem()`:
-- DDE 23
-- GXDE
-- UKUI
-- LingMo
-
-Desktop-specific workarounds are applied based on these detections.
-
-## 测试与提交规范（强制）
-
-- 新增功能必须同步新增对应的 Qt Test 用例（`tests/tst_*`），修复缺陷需补回归测试。
-- 每次提交前必须运行完整测试套件并通过：
-
-```bash
-./tests/run_tests.sh
-```
-
-- 只有输出 `ALL UNIT TESTS PASSED` 才允许提交；新增测试需同时加入 `tests/tests.pro` 与 `tests/run_tests.sh`。
-- 仓库提供 `.githooks/pre-commit` 自动执行测试，克隆后执行一次 `git config core.hooksPath .githooks` 启用。
-- 详细规范见 `CONTRIBUTING.md`。
+- X11 window enumeration must be guarded: pure Wayland (no XWayland) has empty `DISPLAY`; `setdesktop.cpp` helpers tolerate a null `Display*`.
+- QSettings INI seeding: JSON strings must be written as a single quoted value with inner quotes/backslashes escaped.
+- Fullscreen pause logic has a 400 ms debounce — inject a virtual clock in tests.
+- `lupdate` on deepin is Qt5: use `/usr/lib/qt6/bin/lupdate`.
+- New test `.pro` files need the right `INCLUDEPATH` (e.g. `$$PWD/../../src/multiscreen`, `$$PWD/../../src/runtime`).
+- Docs convention: design notes go in `doc/<topic>/` with images under `images/`; update `doc/代码架构说明.md` when architecture/tests change; handover summary lives in `doc/AI交接速览.md`.
+- Open items: multi-screen M2/M3 (per-screen X11 windows to remove L-shaped holes, per-screen rotation stagger, audio-active-screen/fullscreen pause scope toggles) and real-hardware multi-monitor verification (EDID, fractional scaling, KWin/GNOME/deepin). See workspace `多屏能力升级_优化计划.md` / `多屏能力升级_实施报告.md` (outside git).
