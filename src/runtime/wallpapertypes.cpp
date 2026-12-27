@@ -181,6 +181,37 @@ bool isLocalLibraryFile(const QString &path)
     return Slideshow::supportedImageSuffixes().contains(suffix);
 }
 
+bool isWebWallpaper(const QString &path)
+{
+    const QString trimmed = path.trimmed();
+    if (trimmed.isEmpty())
+        return false;
+    const QUrl url(trimmed);
+    if (url.isValid() && !url.scheme().isEmpty()) {
+        const QString scheme = url.scheme().toLower();
+        if (scheme == QLatin1String("http") || scheme == QLatin1String("https"))
+            return true;
+        if (scheme == QLatin1String("file"))
+            return isWebWallpaper(url.toLocalFile());
+    }
+    const QFileInfo info(trimmed);
+    if (info.exists()) {
+        if (info.isFile()) {
+            const QString suffix = info.suffix().toLower();
+            return suffix == QLatin1String("html") || suffix == QLatin1String("htm");
+        }
+        if (info.isDir()) {
+            const QDir dir(trimmed);
+            if (dir.exists(QStringLiteral("index.html")) || dir.exists(QStringLiteral("index.htm")))
+                return true;
+            return !dir.entryList(QStringList() << QStringLiteral("*.html") << QStringLiteral("*.htm"),
+                                  QDir::Files).isEmpty();
+        }
+    }
+    return trimmed.endsWith(QLatin1String(".html"), Qt::CaseInsensitive)
+            || trimmed.endsWith(QLatin1String(".htm"), Qt::CaseInsensitive);
+}
+
 QString kindKey(WallpaperMediaKind kind)
 {
     switch (kind) {

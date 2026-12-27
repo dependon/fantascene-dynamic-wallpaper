@@ -2509,27 +2509,27 @@ md5: %3
 <context>
     <name>Wallpaper</name>
     <message>
-        <location filename="../wallpaper.cpp" line="776"/>
+        <location filename="../wallpaper.cpp" line="852"/>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="781"/>
+        <location filename="../wallpaper.cpp" line="857"/>
         <source>Extend</source>
         <translation>Расширенный</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="786"/>
+        <location filename="../wallpaper.cpp" line="862"/>
         <source>Manual</source>
         <translation>Вручную</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="2211"/>
+        <location filename="../wallpaper.cpp" line="2343"/>
         <source>静态壁纸</source>
         <translation>Статичные обои</translation>
     </message>
     <message>
-        <location filename="../wallpaper.cpp" line="2219"/>
+        <location filename="../wallpaper.cpp" line="2351"/>
         <source>无法播放，已切换为静态显示</source>
         <translation>Не удалось воспроизвести; переключено на статичное отображение</translation>
     </message>
@@ -2690,13 +2690,13 @@ md5: %3
     </message>
     <message>
         <location filename="../settingwindow.ui" line="865"/>
-        <location filename="../settingwindow.cpp" line="228"/>
+        <location filename="../settingwindow.cpp" line="229"/>
         <source>Play</source>
         <translation>Воспроизвести</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="878"/>
-        <location filename="../settingwindow.cpp" line="240"/>
+        <location filename="../settingwindow.cpp" line="241"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
@@ -2772,8 +2772,8 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="291"/>
         <location filename="../settingwindow.ui" line="301"/>
-        <location filename="../settingwindow.ui" line="1183"/>
-        <location filename="../settingwindow.ui" line="1434"/>
+        <location filename="../settingwindow.ui" line="1188"/>
+        <location filename="../settingwindow.ui" line="1439"/>
         <source>hint</source>
         <translation>hint</translation>
     </message>
@@ -2805,7 +2805,7 @@ md5: %3
     <message>
         <location filename="../settingwindow.ui" line="407"/>
         <location filename="../settingwindow.ui" line="775"/>
-        <location filename="../settingwindow.ui" line="1363"/>
+        <location filename="../settingwindow.ui" line="1368"/>
         <source>true</source>
         <translation>true</translation>
     </message>
@@ -2873,12 +2873,12 @@ md5: %3
         <location filename="../settingwindow.ui" line="971"/>
         <location filename="../settingwindow.ui" line="1000"/>
         <location filename="../settingwindow.ui" line="1045"/>
-        <location filename="../settingwindow.ui" line="1080"/>
-        <location filename="../settingwindow.ui" line="1206"/>
-        <location filename="../settingwindow.ui" line="1216"/>
-        <location filename="../settingwindow.ui" line="1245"/>
-        <location filename="../settingwindow.ui" line="1287"/>
-        <location filename="../settingwindow.ui" line="1316"/>
+        <location filename="../settingwindow.ui" line="1085"/>
+        <location filename="../settingwindow.ui" line="1211"/>
+        <location filename="../settingwindow.ui" line="1221"/>
+        <location filename="../settingwindow.ui" line="1250"/>
+        <location filename="../settingwindow.ui" line="1292"/>
+        <location filename="../settingwindow.ui" line="1321"/>
         <source>fieldLabel</source>
         <translation>fieldLabel</translation>
     </message>
@@ -2903,68 +2903,73 @@ md5: %3
         <translation>Вручную</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1421"/>
-        <location filename="../settingwindow.cpp" line="925"/>
+        <location filename="../settingwindow.ui" line="1074"/>
+        <source>PerScreen</source>
+        <translation>Для каждого экрана</translation>
+    </message>
+    <message>
+        <location filename="../settingwindow.ui" line="1426"/>
+        <location filename="../settingwindow.cpp" line="926"/>
         <source>开机自启动</source>
         <translation>Автозапуск при входе</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1431"/>
+        <location filename="../settingwindow.ui" line="1436"/>
         <source>登录系统后自动启动并播放壁纸</source>
         <translation>Автоматически запускать и воспроизводить обои после входа в систему</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1077"/>
+        <location filename="../settingwindow.ui" line="1082"/>
         <source>Video aspect ratio</source>
         <translation>Пропорции видео</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1094"/>
+        <location filename="../settingwindow.ui" line="1099"/>
         <source>default</source>
         <translation>По умолчанию</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1124"/>
+        <location filename="../settingwindow.ui" line="1129"/>
         <source>custom</source>
         <translation>Свои</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1160"/>
+        <location filename="../settingwindow.ui" line="1165"/>
         <source>Apply scale</source>
         <translation>Применить масштаб</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1180"/>
+        <location filename="../settingwindow.ui" line="1185"/>
         <source>保持画面比例，铺满屏幕</source>
         <translation>Сохранять пропорции и заполнять экран</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1203"/>
+        <location filename="../settingwindow.ui" line="1208"/>
         <source>自定义尺寸</source>
         <translation>Свой размер</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1284"/>
+        <location filename="../settingwindow.ui" line="1289"/>
         <source>X</source>
         <translation>Смещение X</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1313"/>
+        <location filename="../settingwindow.ui" line="1318"/>
         <source>Y</source>
         <translation>Смещение Y</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1213"/>
+        <location filename="../settingwindow.ui" line="1218"/>
         <source>Width</source>
         <translation>Ширина</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1242"/>
+        <location filename="../settingwindow.ui" line="1247"/>
         <source>Height</source>
         <translation>Высота</translation>
     </message>
     <message>
-        <location filename="../settingwindow.ui" line="1348"/>
+        <location filename="../settingwindow.ui" line="1353"/>
         <source>Apply Custom Dimensions</source>
         <translation>Применить пользовательский размер</translation>
     </message>
@@ -3000,7 +3005,7 @@ md5: %3
     </message>
     <message>
         <location filename="../settingwindow.ui" line="153"/>
-        <location filename="../settingwindow.cpp" line="247"/>
+        <location filename="../settingwindow.cpp" line="248"/>
         <source>Wallpaper History</source>
         <translation>История обоев</translation>
     </message>
@@ -3010,29 +3015,29 @@ md5: %3
         <translation>Плагин Wallpaper Engine</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="219"/>
+        <location filename="../settingwindow.cpp" line="220"/>
         <source>Exit</source>
         <translation>Выход</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="235"/>
+        <location filename="../settingwindow.cpp" line="236"/>
         <source>Screenshot</source>
         <translation>Скриншот</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="251"/>
+        <location filename="../settingwindow.cpp" line="252"/>
         <source>Main View</source>
         <translation>Главный вид</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="257"/>
+        <location filename="../settingwindow.cpp" line="258"/>
         <source>Spark Hub</source>
         <translation>Спарк Хаб</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="215"/>
-        <location filename="../settingwindow.cpp" line="270"/>
-        <location filename="../settingwindow.cpp" line="277"/>
+        <location filename="../settingwindow.cpp" line="271"/>
+        <location filename="../settingwindow.cpp" line="278"/>
         <source>Help</source>
         <translation>Справка</translation>
     </message>
@@ -3043,77 +3048,77 @@ md5: %3
         <translation>Spark Wallpaper</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="295"/>
+        <location filename="../settingwindow.cpp" line="296"/>
         <source>Double click to open the configuration interface</source>
         <translation>Двойной щелчок открывает настройки</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="334"/>
+        <location filename="../settingwindow.cpp" line="335"/>
         <source>Latest version</source>
         <translation>Последняя версия</translation>
     </message>
     <message>
         <location filename="../settingwindow.ui" line="523"/>
         <location filename="../settingwindow.ui" line="686"/>
-        <location filename="../settingwindow.cpp" line="363"/>
+        <location filename="../settingwindow.cpp" line="364"/>
         <source>未选择壁纸</source>
         <translation>Обои не выбраны</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="876"/>
+        <location filename="../settingwindow.cpp" line="877"/>
         <source>未找到已安装的启动项文件 %1，无法设置开机自启动</source>
         <translation>Установленный файл автозагрузки %1 не найден; невозможно настроить автозапуск</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="883"/>
+        <location filename="../settingwindow.cpp" line="884"/>
         <source>启动项文件 %1 内容为空</source>
         <translation>Файл автозагрузки %1 пуст</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="892"/>
+        <location filename="../settingwindow.cpp" line="893"/>
         <source>无法创建自启动目录 %1</source>
         <translation>Не удалось создать каталог автозагрузки %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="900"/>
+        <location filename="../settingwindow.cpp" line="901"/>
         <source>无法写入自启动条目 %1：%2</source>
         <translation>Не удалось записать запись автозагрузки %1: %2</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="905"/>
+        <location filename="../settingwindow.cpp" line="906"/>
         <source>自启动条目写入不完整 %1</source>
         <translation>Запись автозагрузки записана не полностью: %1</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1522"/>
+        <location filename="../settingwindow.cpp" line="1523"/>
         <source>Tips</source>
         <translation>Советы</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1522"/>
+        <location filename="../settingwindow.cpp" line="1523"/>
         <source>File </source>
         <translation>Файл </translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1522"/>
+        <location filename="../settingwindow.cpp" line="1523"/>
         <source> does not exist</source>
         <translation> не существует</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1560"/>
+        <location filename="../settingwindow.cpp" line="1561"/>
         <source>Close!!</source>
         <translation>Закрыть!</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="1560"/>
+        <location filename="../settingwindow.cpp" line="1561"/>
         <source>Close the App ?</source>
         <translation>Закрыть приложение?</translation>
     </message>
     <message>
-        <location filename="../settingwindow.cpp" line="195"/>
-        <location filename="../settingwindow.cpp" line="1262"/>
-        <location filename="../settingwindow.cpp" line="1396"/>
-        <location filename="../settingwindow.cpp" line="1612"/>
+        <location filename="../settingwindow.cpp" line="196"/>
+        <location filename="../settingwindow.cpp" line="1263"/>
+        <location filename="../settingwindow.cpp" line="1397"/>
+        <location filename="../settingwindow.cpp" line="1613"/>
         <source>返回</source>
         <translation>Назад</translation>
     </message>

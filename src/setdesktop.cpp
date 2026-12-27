@@ -114,10 +114,15 @@ void traverseWindows(Display* display, Window parent, std::vector<WindowInfo>& d
  * @return 处理结果
  */
 std::vector<WindowInfo> getAllDesktopWindows() {
-    Display*  display = XOpenDisplay(0);
     std::vector<WindowInfo> desktopWindows;
+    Display* display = XOpenDisplay(0);
+    // 纯 Wayland（无 XWayland / DISPLAY 不可用）时这里返回空，不能解引用空指针
+    if (display == nullptr) {
+        return desktopWindows;
+    }
     Window root = DefaultRootWindow(display);
     traverseWindows(display, root, desktopWindows);
+    XCloseDisplay(display);
     return desktopWindows;
 }
 
@@ -126,6 +131,9 @@ X11MatchingPid::X11MatchingPid(unsigned long pid)
     : _pid(pid)
 {
     _display = XOpenDisplay(0);
+    if (_display == nullptr) {
+        return;
+    }
     Window wRoot = XDefaultRootWindow(_display);
     // Get the PID property atom.
     _atomPID = XInternAtom(_display, "_NET_WM_PID", True);
@@ -147,6 +155,9 @@ const std::list<Window> &X11MatchingPid::allresult() const { return _allresult; 
  */
 void X11MatchingPid::search(unsigned long w)
 {
+    if (_display == nullptr) {
+        return;
+    }
     // Get the PID for the current Window.
     Atom           type;
     int            format;

@@ -4,6 +4,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include "backupcodec.h"
+#include "multiscreen/screenconfig.h"
 
 using namespace BackupCodec;
 
@@ -710,6 +711,39 @@ private slots:
         // 校验和正确，但 format 不对
         const ParsedBackup p2 = parseBackup(makeRaw(s, 1, "something-else"));
         QCOMPARE(p2.error, ParseError::WrongFormat);
+    }
+
+    void screenProfilesValidatedOnSanitizeAndApply()
+    {
+        const QString key = QStringLiteral("WallPaper/ScreenProfiles");
+        const QString valid = QStringLiteral("{\"version\":2,\"mode\":\"PerScreen\",\"defaultSource\":\"/tmp/a.mp4\"}");
+        bool clamped = true;
+        const QString sanitized = sanitizeValue(key, valid, &clamped);
+        QVERIFY(!clamped);
+        ScreenConfig parsed;
+        QVERIFY(ScreenConfigStore::parse(sanitized.toUtf8(), &parsed));
+        QCOMPARE(parsed.version, 2);
+        QCOMPARE(parsed.mode, DisplayMode::PerScreen);
+        QCOMPARE(parsed.defaultSource, QStringLiteral("/tmp/a.mp4"));
+
+        const QString invalid = QStringLiteral("{broken json");
+        clamped = false;
+        QVERIFY(sanitizeValue(key, invalid, &clamped).isEmpty());
+        QVERIFY(clamped);
+
+        QMap<QString, QString> current;
+        current.insert(key, valid);
+        QMap<QString, QString> incoming;
+        incoming.insert(key, invalid);
+        const ApplyResult r = applyIncoming(current, incoming, GroupAll, false);
+        QCOMPARE(r.settings.value(key), valid); // 损坏导入不覆盖现有正确配置
+
+        QMap<QString, QString> exportable;
+        exportable.insert(key, valid);
+        exportable.insert(QStringLiteral("Upload/password"), QStringLiteral("secret"));
+        const QMap<QString, QString> out = collectExportable(exportable, GroupAll);
+        QVERIFY(out.contains(key));
+        QVERIFY(!out.contains(QStringLiteral("Upload/password")));
     }
 };
 

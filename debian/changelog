@@ -1,3 +1,28 @@
+fantascene-dynamic-wallpaper (2.1.7-40) unstable; urgency=medium
+
+  * Multi-screen upgrade (M0 + M1 core):
+    - Add platform-independent src/multiscreen/ core: unified screen topology
+      monitor (debounced hotplug/geometry/primary changes), stable ScreenId
+      with EDID/connector/geometry rebinding, pure-function DisplayPlanner
+      (Copy / Extend / PerScreen / Manual, negative coordinates, decoder
+      budget), versioned WallPaper/ScreenProfiles v2 config with legacy
+      migration and dual-write, and ScreenPlaybackFanout aggregating all
+      screen renderers behind one PlaybackController state machine.
+    - X11: support 3+ screens, use primaryScreen() instead of leftmost screen,
+      fix negative coordinates via local viewport translation, stop secondary
+      playback interference on main-screen changes, forward web mouse events
+      per screen, include audio widget in fade-in.
+    - Wayland: route play/pause/stop through PlaybackController and fan out
+      renderer calls to every layer-shell surface; unify web wallpaper
+      detection (including index.html directories) across backends.
+    - Persistence: back up and validate ScreenProfiles in backup codec; add
+      D-Bus setScreenFile/listScreens while keeping legacy interfaces; add
+      PerScreen mode to the display mode selector.
+    - Tests & i18n: add tst_multiscreen (29 cases, total 38 suites / 517
+      cases); add 1 new translated string across 29 languages (589 each).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 23:40:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-39) unstable; urgency=medium
 
   * UI & help page updates:

@@ -129,6 +129,7 @@ settingWindow::settingWindow(QWidget *parent, QWidget *mainWindow) :
     ui->comboBox->setItemData(0, QStringLiteral("Copy"));
     ui->comboBox->setItemData(1, QStringLiteral("Extend"));
     ui->comboBox->setItemData(2, QStringLiteral("Manual"));
+    ui->comboBox->setItemData(3, QStringLiteral("PerScreen"));
 
     // 自动暂停轮询：在 GUI 线程定时检查前台窗口状态（保留原有 2000ms 间隔）
 

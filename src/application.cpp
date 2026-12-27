@@ -24,6 +24,7 @@
 #include "runtime/presenceservice.h"
 
 #include <QIcon>
+#include <QGuiApplication>
 #include <QUrl>
 #include <QMutexLocker>
 #include <QWindow>
@@ -866,7 +867,12 @@ bool Application::clearPlayListPaths()
  */
 void Application::CheckSystem()
 {
-#ifndef Q_OS_WIN
+#if !defined(Q_OS_WIN)
+    // 桌面窗口枚举属于 X11 逻辑；Wayland LayerShell 会话没有 X11 桌面窗口，
+    // 纯 Wayland（无 XWayland）下 XOpenDisplay 返回空，继续调用会直接崩溃。
+    if (QGuiApplication::platformName() != QLatin1String("xcb")) {
+        return;
+    }
     //add one no wallpaper delay
     std::vector<WindowInfo>  list = getAllDesktopWindows();
     if(list.size() <= 0 )

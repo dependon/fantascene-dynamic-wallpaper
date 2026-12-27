@@ -6,7 +6,9 @@ TARGET = tst_moresetting
 
 INCLUDEPATH += $$PWD/../../src \
     $$PWD/../../src/ini \
-    $$PWD/../../src/utils
+    $$PWD/../../src/utils \
+    $$PWD/../../src/runtime \
+    $$PWD/../../src/multiscreen
 
 FORMS += \
     ../../src/moresetting.ui
@@ -31,7 +33,12 @@ SOURCES += \
     ../../src/runtime/playbacksettings.cpp \
     ../../src/runtime/presenceparse.cpp \
     ../../src/utils/customtitlebar.cpp \
-    ../../src/ini/inimanager.cpp
+    ../../src/ini/inimanager.cpp \
+    ../../src/multiscreen/screentopology.cpp \
+    ../../src/multiscreen/displayplanner.cpp \
+    ../../src/multiscreen/screenconfig.cpp \
+    ../../src/multiscreen/playbackfanout.cpp \
+    ../../src/runtime/wallpapertypes.cpp
 
 HEADERS += \
     ../../src/application.h \
@@ -54,4 +61,9 @@ HEADERS += \
     ../../src/runtime/presenceparse.h \
     ../../src/runtime/presencestatus.h \
     ../../src/utils/customtitlebar.h \
-    ../../src/utils/inpageui.h
+    ../../src/utils/inpageui.h \
+    ../../src/multiscreen/screentopology.h \
+    ../../src/multiscreen/displayplanner.h \
+    ../../src/multiscreen/screenconfig.h \
+    ../../src/multiscreen/playbackfanout.h \
+    ../../src/runtime/wallpapertypes.h

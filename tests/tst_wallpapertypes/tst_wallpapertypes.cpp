@@ -59,6 +59,7 @@ private Q_SLOTS:
     void apngChunkDetection();
     void kindHelpers();
     void localLibraryFileDetection();
+    void isWebWallpaperSharedAcrossBackends();
 };
 
 void TstWallpaperTypes::classifyExistingFiles()
@@ -220,6 +221,25 @@ void TstWallpaperTypes::localLibraryFileDetection()
     }
     QVERIFY(!isLocalLibraryFile(QString()));
     QVERIFY(!isLocalLibraryFile(tmp.path()));
+}
+
+void TstWallpaperTypes::isWebWallpaperSharedAcrossBackends()
+{
+    // X11 / Wayland 共用的网页判定：URL、html 文件、含 index.html 的网页包目录
+    QVERIFY(isWebWallpaper(QStringLiteral("https://example.com/wall")));
+    QVERIFY(isWebWallpaper(QStringLiteral("http://localhost:8080/index.html")));
+    QVERIFY(isWebWallpaper(QStringLiteral("/tmp/page.html")));
+    QVERIFY(isWebWallpaper(QStringLiteral("/tmp/page.HTM")));
+    QVERIFY(!isWebWallpaper(QStringLiteral("/tmp/a.mp4")));
+    QVERIFY(!isWebWallpaper(QStringLiteral("/tmp/a.jpg")));
+    QVERIFY(!isWebWallpaper(QString()));
+
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    QVERIFY(!isWebWallpaper(tmp.path())); // 空目录不是网页包
+    touch(tmp.filePath("index.html"));
+    QVERIFY(isWebWallpaper(tmp.path()));  // 目录型网页包（Wayland B3 修复）
+    QVERIFY(isWebWallpaper(QUrl::fromLocalFile(tmp.path()).toString()));
 }
 
 QTEST_GUILESS_MAIN(TstWallpaperTypes)

@@ -92,6 +92,8 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #include "runtime/slideshow.h"
 #include "runtime/transitions.h"
 #include "runtime/wallpapertypes.h"
+#include "multiscreen/displayplanner.h"
+#include "multiscreen/screenconfig.h"
 #include "media/imagewallpaperwidget.h"
 #include "media/transitionoverlay.h"
 #include <QPropertyAnimation>
@@ -109,31 +111,128 @@ using Utils::LayerShell::WaylandWallpaperSurface;
 #include "utils/inpageui.h"
 
 /**
- * @brief 把 Wallpaper 的媒体组件适配成 PlaybackRenderer（阶段一播放策略落地用）
+ * @brief 把某一个屏幕的媒体组件适配成 PlaybackRenderer。
+ * extra == nullptr 表示主屏（m_media / m_imageWidget），否则表示副屏独立播放器。
+ * 多个适配器由 ScreenPlaybackFanout 聚合，PlaybackController 只面对唯一状态机。
  */
 class WallpaperRenderer : public PlaybackRenderer
 {
 public:
-    explicit WallpaperRenderer(Wallpaper *wallpaper) : m_wallpaper(wallpaper) {}
-    void play() override { m_wallpaper->rendererPlay(); }
-    void pause() override { m_wallpaper->rendererPause(); }
-    void stop() override { m_wallpaper->rendererStop(); }
-    bool setFpsLimit(int fps) override { return m_wallpaper->rendererSetFpsLimit(fps); }
-    double position() const override { return m_wallpaper->rendererPosition(); }
+    explicit WallpaperRenderer(Wallpaper *wallpaper, MediaPluginWidget *extra = nullptr)
+        : m_wallpaper(wallpaper), m_extra(extra) {}
+
+    void play() override
+    {
+        if (m_extra) {
+            m_extra->show();
+            m_extra->play();
+            return;
+        }
+        if (m_wallpaper->m_webView)
+            return;
+        if (m_wallpaper->m_usingImageMedia && m_wallpaper->m_imageWidget) {
+            m_wallpaper->m_imageWidget->show();
+            m_wallpaper->m_imageWidget->play();
+        } else if (m_wallpaper->m_media) {
+            m_wallpaper->m_media->show();
+            m_wallpaper->m_media->play();
+        }
+    }
+    void pause() override
+    {
+        if (m_extra) {
+            m_extra->pause();
+            return;
+        }
+        if (m_wallpaper->m_usingImageMedia && m_wallpaper->m_imageWidget)
+            m_wallpaper->m_imageWidget->pause();
+        if (m_wallpaper->m_media)
+            m_wallpaper->m_media->pause();
+    }
+    void stop() override
+    {
+        if (m_extra) {
+            m_extra->stop();
+            return;
+        }
+        if (m_wallpaper->m_usingImageMedia && m_wallpaper->m_imageWidget)
+            m_wallpaper->m_imageWidget->stop();
+        if (m_wallpaper->m_media)
+            m_wallpaper->m_media->stop();
+    }
+    bool setFpsLimit(int fps) override
+    {
+        if (m_extra)
+            return m_extra->setFpsLimit(fps);
+        if (m_wallpaper->m_usingImageMedia || !m_wallpaper->m_media)
+            return true;
+        return m_wallpaper->m_media->setFpsLimit(fps);
+    }
+    double position() const override
+    {
+        if (m_extra)
+            return m_extra->positionSeconds();
+        if (m_wallpaper->m_usingImageMedia)
+            return -1.0;
+        return m_wallpaper->m_media ? m_wallpaper->m_media->positionSeconds() : -1.0;
+    }
     bool reload(bool disableHardwareDecoding) override
     {
-        return m_wallpaper->rendererReload(disableHardwareDecoding);
+        if (m_extra)
+            return m_extra->reload(disableHardwareDecoding);
+        if (m_wallpaper->m_usingImageMedia && m_wallpaper->m_imageWidget
+                && !m_wallpaper->m_activePath.isEmpty()) {
+            const bool ok = m_wallpaper->m_imageWidget->setFile(m_wallpaper->m_activePath);
+            if (ok)
+                m_wallpaper->m_imageWidget->play();
+            return ok;
+        }
+        return m_wallpaper->m_media ? m_wallpaper->m_media->reload(disableHardwareDecoding) : false;
     }
-    bool seek(double seconds) override { return m_wallpaper->rendererSeek(seconds); }
+    bool seek(double seconds) override
+    {
+        if (m_extra)
+            return m_extra->seek(seconds);
+        if (m_wallpaper->m_usingImageMedia || !m_wallpaper->m_media)
+            return false;
+        return m_wallpaper->m_media->seek(seconds);
+    }
     void showStaticFallback(const QString &path) override
     {
-        m_wallpaper->rendererShowStaticFallback(path);
+        if (!m_extra)
+            m_wallpaper->rendererShowStaticFallback(path);
     }
-    void clearStaticFallback() override { m_wallpaper->rendererClearStaticFallback(); }
+    void clearStaticFallback() override
+    {
+        if (!m_extra)
+            m_wallpaper->rendererClearStaticFallback();
+    }
 
 private:
     Wallpaper *m_wallpaper;
+    MediaPluginWidget *m_extra;
 };
+
+#ifdef HAVE_LAYER_SHELL_QT
+/** Wayland LayerShell 表面适配成 PlaybackRenderer，纳入统一扇出。 */
+class WaylandSurfaceRenderer final : public PlaybackRenderer
+{
+public:
+    explicit WaylandSurfaceRenderer(Utils::LayerShell::WaylandWallpaperSurface *surface)
+        : m_surface(surface) {}
+    void play() override { if (m_surface) m_surface->Play(); }
+    void pause() override { if (m_surface) m_surface->Pause(); }
+    void stop() override { if (m_surface) m_surface->Stop(); }
+    bool setFpsLimit(int) override { return true; }
+    double position() const override { return -1.0; }
+    bool reload(bool) override { return m_surface != nullptr; }
+    bool seek(double) override { return false; }
+    void showStaticFallback(const QString &) override {}
+    void clearStaticFallback() override {}
+private:
+    QPointer<Utils::LayerShell::WaylandWallpaperSurface> m_surface;
+};
+#endif
 
 Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
         : QWidget(parent), m_currentScreen(currentScreen) {
@@ -220,35 +319,19 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
     connect(dApp, &Application::setAudioVisible, this, &Wallpaper::setAudioVisible, Qt::DirectConnection);
 
 
-    QScreen *primaryScreen = QGuiApplication::primaryScreen();
-    if (primaryScreen) {
-        // 监听屏幕大小变化信号
-        QObject::connect(primaryScreen, &QScreen::geometryChanged, this, [=]() {
-            QTimer::singleShot(1000, this, &Wallpaper::updateGeometry);
-            updateGeometry();
-        });
-    }
-
-#ifdef HAVE_LAYER_SHELL_QT
-    if (isLayerShellController()) {
-        connect(qApp, &QGuiApplication::screenAdded, this, [this](QScreen *) {
-            QTimer::singleShot(0, this, &Wallpaper::syncWaylandScreens);
-        });
-        connect(qApp, &QGuiApplication::screenRemoved, this, [this](QScreen *) {
-            QTimer::singleShot(0, this, &Wallpaper::syncWaylandScreens);
-        });
-        connect(qApp, &QGuiApplication::primaryScreenChanged,
-                this, [this](QScreen *) { updateWaylandScreenFiles(); });
-    }
-#endif
+    // 全平台统一屏幕拓扑监听：热插拔、主屏切换、几何/可用区/缩放变化均由单一来源防抖派发
+    connect(&m_topologyMonitor, &ScreenTopologyMonitor::topologyChanged,
+            this, &Wallpaper::onTopologyChanged, Qt::DirectConnection);
+    m_topologyMonitor.setDebounceMs(300);
+    applyMultiScreenPlans();
 
     QDBusConnection::sessionBus().connect("com.deepin.SessionManager", "/com/deepin/SessionManager",
                                           "org.freedesktop.DBus.Properties", "PropertiesChanged", this,
                                           SLOT(onSysLockState(QString, QVariantMap, QStringList)));
 
+    // 网页鼠标转发定时器仅在存在网页壁纸时运行（A7：避免无网页时 20Hz 空转）
     m_mouseWebEventTimer = new QTimer(this);
     connect(m_mouseWebEventTimer, SIGNAL(timeout()), this, SLOT(slotMouseEvent()));
-    m_mouseWebEventTimer->start(50);
 
     QString paths = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
 #ifdef Q_OS_LINUX
@@ -341,12 +424,17 @@ Wallpaper::Wallpaper(QString path, int currentScreen, QWidget *parent)
 Wallpaper::~Wallpaper()
 {
     InPageUi::detach(this);
+    m_playbackFanout.clear();
+    qDeleteAll(m_ownedRenderers);
+    m_ownedRenderers.clear();
     delete m_renderer;
     m_renderer = nullptr;
 #ifdef HAVE_LAYER_SHELL_QT
     if (m_iconView && isLayerShellController()) {
         m_iconView->setParent(this);
     }
+    qDeleteAll(m_waylandRenderers);
+    m_waylandRenderers.clear();
     qDeleteAll(m_waylandSurfaces);
     m_waylandSurfaces.clear();
 #endif
@@ -378,11 +466,19 @@ void Wallpaper::syncWaylandScreens()
 
     const QList<QScreen *> screens = QGuiApplication::screens();
     for (auto it = m_waylandSurfaces.begin(); it != m_waylandSurfaces.end();) {
-        if (!screens.contains(it.key())) {
+        if (!screens.contains(it.key()) || !it.key()) {
+            // 先取消播放、从聚合扇出摘除、隐藏，再销毁，避免向已移除 wl_output 提交配置
+            if (PlaybackRenderer *r = m_waylandRenderers.value(it.key()))
+                m_playbackFanout.removeRenderer(ScreenIdentity::fromScreen(it.key()));
             if (m_iconView && m_iconView->parentWidget() == it.value()) {
                 m_iconView->setParent(this);
                 m_iconView->hide();
             }
+            if (it.value()) {
+                it.value()->hide();
+                it.value()->Stop();
+            }
+            delete m_waylandRenderers.take(it.key());
             delete it.value();
             it = m_waylandSurfaces.erase(it);
         } else {
@@ -396,6 +492,9 @@ void Wallpaper::syncWaylandScreens()
             surface->SetEventPenetration(dApp->m_moreData.isEventPenetration);
             surface->SetVolume(m_volume);
             m_waylandSurfaces.insert(screen, surface);
+            auto *renderer = new WaylandSurfaceRenderer(surface);
+            m_waylandRenderers.insert(screen, renderer);
+            m_playbackFanout.addRenderer(ScreenIdentity::fromScreen(screen), renderer);
         }
     }
 
@@ -414,24 +513,33 @@ void Wallpaper::updateWaylandScreenFiles()
     }
 
     QScreen *primary = QGuiApplication::primaryScreen();
+    const PlannerInput input = buildPlannerInput();
+    const QVector<DisplayPlan> plans = DisplayPlanner::plan(input);
     for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
         surface->SetOverlayWidget(nullptr);
     }
     for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-        const bool isPrimary = surface->screen() == primary;
+        QScreen *screen = surface->screen();
+        if (!screen)
+            continue;
+        const bool isPrimary = screen == primary;
         surface->SetPrimary(isPrimary);
         surface->SetOverlayWidget(isPrimary && dApp->m_moreData.isShowDesktopIcon
                                       ? m_iconView
                                       : nullptr);
-        const QString path = (!isPrimary && dApp->m_isPath2)
-                ? dApp->m_currentPath2 : dApp->m_currentPath;
-        if (!path.isEmpty()) {
-            surface->SetFile(path);
-            if (dApp->m_currentIsPlay) {
-                surface->Play();
-            } else {
-                surface->Pause();
+        const QString key = ScreenIdentity::fromScreen(screen);
+        for (const DisplayPlan &plan : plans) {
+            if (plan.screenKey != key)
+                continue;
+            if (plan.visible && !plan.source.isEmpty()) {
+                surface->SetFile(plan.source);
+                surface->SetVolume(plan.muted ? 0 : m_volume);
+                if (dApp->m_currentIsPlay)
+                    surface->Play();
+                else
+                    surface->Pause();
             }
+            break;
         }
     }
 }
@@ -450,46 +558,23 @@ void Wallpaper::changeScreenMode(ScreenMode mode) {
         return;
     }
     switch (mode) {
-        case IdCopyScreen: {
-            if (QGuiApplication::screens().size() > 1) {
-                QString path = dApp->m_currentPath;
-                if (dApp->m_isPath2) {
-                    path = dApp->m_currentPath2;
-                }
-                setFile2(path);
-            }
+        case IdCopyScreen:
+        case IdPerScreen: {
+            if (QGuiApplication::screens().size() > 1)
+                setFile2(dApp->m_isPath2 ? dApp->m_currentPath2 : dApp->m_currentPath);
             break;
         }
-        case IdlayoutScreen: {
-            if (nullptr != m_webView2) {
-                m_rightLayout->removeWidget(m_webView2);
-                delete m_webView2;
-                m_webView2 = nullptr;
-            }
-            if (nullptr != m_media2) {
-                m_rightLayout->removeWidget(m_media2);
-                delete m_media2;
-                m_media2 = nullptr;
-            }
-            break;
-        }
+        case IdlayoutScreen:
         case IdManualSet: {
-            if (nullptr != m_webView2) {
-                m_rightLayout->removeWidget(m_webView2);
-                delete m_webView2;
-                m_webView2 = nullptr;
-            }
-            if (nullptr != m_media2) {
-                m_rightLayout->removeWidget(m_media2);
-                delete m_media2;
-                m_media2 = nullptr;
-            }
+            // 拼接/手动模式由主屏单路渲染，清理所有副屏独立播放器
+            clearExtraScreens();
             break;
         }
         default:
             break;
     }
-    //暂时调用两次,为保证切换顺利
+    applyMultiScreenPlans();
+    // 暂时调用两次，为保证切换顺利
     QTimer::singleShot(10, this, [=] {
         updateGeometry();
     });
@@ -505,48 +590,6 @@ void Wallpaper::setScreen(const int &index) {
 }
 
 /**
- * @brief 判断壁纸路径是否为网页类型（网络地址或本地 html/网页包目录）
- * @param path 壁纸路径或 URL
- * @return 网页壁纸返回 true
- */
-static bool isWebWallpaper(const QString &path)
-{
-    const QString trimmed = path.trimmed();
-    if (trimmed.isEmpty()) {
-        return false;
-    }
-    const QUrl url(trimmed);
-    if (url.isValid() && !url.scheme().isEmpty()) {
-        const QString scheme = url.scheme().toLower();
-        if (scheme == QLatin1String("http") || scheme == QLatin1String("https")) {
-            return true;
-        }
-        if (scheme == QLatin1String("file")) {
-            return isWebWallpaper(url.toLocalFile());
-        }
-    }
-
-    const QFileInfo info(trimmed);
-    if (info.exists()) {
-        if (info.isFile()) {
-            const QString suffix = info.suffix().toLower();
-            return suffix == QLatin1String("html") || suffix == QLatin1String("htm");
-        }
-        if (info.isDir()) {
-            const QDir dir(trimmed);
-            if (dir.exists(QStringLiteral("index.html")) || dir.exists(QStringLiteral("index.htm"))) {
-                return true;
-            }
-            return !dir.entryList(QStringList() << QStringLiteral("*.html") << QStringLiteral("*.htm"),
-                                  QDir::Files).isEmpty();
-        }
-    }
-    // 路径尚不存在时按扩展名兜底判断
-    return trimmed.endsWith(QLatin1String(".html"), Qt::CaseInsensitive)
-            || trimmed.endsWith(QLatin1String(".htm"), Qt::CaseInsensitive);
-}
-
-/**
  * @brief 设置并播放指定壁纸文件（DBus 接口）
  * @param path 路径
  */
@@ -555,12 +598,7 @@ void Wallpaper::setFile(const QString &path) {
     dApp->m_currentPath = path;
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
-        QScreen *primary = QGuiApplication::primaryScreen();
-        for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            if (surface->screen() == primary || !dApp->m_isPath2) {
-                surface->SetFile(path);
-            }
-        }
+        updateWaylandScreenFiles();
 #endif
         Q_EMIT dApp->sigReadPlayerConfig();
         return;
@@ -578,6 +616,8 @@ void Wallpaper::setFile(const QString &path) {
     if (!slideshowActiveNow)
         applySlideshowOrUserPath(!m_activePath.isEmpty() && m_activePath != path);
 
+    applyMultiScreenPlans();
+
     // 发送读取配置文件
     Q_EMIT dApp->sigReadPlayerConfig();
 
@@ -585,82 +625,160 @@ void Wallpaper::setFile(const QString &path) {
 }
 
 /**
- * @brief 设置副屏壁纸文件
+ * @brief 设置副屏壁纸文件（历史页/外部调用）
  * @param path 路径
  */
 void Wallpaper::setFile2(const QString &path) {
     dApp->m_currentPath2 = path;
-    if (isLayerShellController()) {
-#ifdef HAVE_LAYER_SHELL_QT
-        QScreen *primary = QGuiApplication::primaryScreen();
-        for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            if (surface->screen() != primary) {
-                surface->SetFile(path);
+    // 旧 IsPath2 语义：给副屏组（或第一块非主屏）设置独立壁纸并切到 PerScreen
+    if (dApp->m_isPath2) {
+        const ScreenTopologySnapshot snap = m_topologyMonitor.snapshot();
+        const ScreenDescriptor *primary = snap.primary();
+        for (const ScreenDescriptor &d : snap.screens) {
+            if (!d.isPrimary && (!primary || d.key != primary->key)) {
+                setScreenFile(d.key, path);
+                return;
             }
         }
+    }
+    if (isLayerShellController()) {
+#ifdef HAVE_LAYER_SHELL_QT
+        updateWaylandScreenFiles();
 #endif
         return;
     }
-    if (isWebWallpaper(path)) {
-        if (qApp->screens().count() > 1 && dApp->m_cuurentMode == IdCopyScreen) {
-
-            QString path = dApp->m_currentPath;
-            if (m_webView) {
-                if (!m_webView2) {
-                    m_webView2 = new webWidget(this);
-                    m_webView2->setContextMenuPolicy(Qt::NoContextMenu);
-                }
-
-                if (QFileInfo(path).isFile()) {
-                    m_webView2->load(QUrl::fromLocalFile(path));
-                } else {
-                    m_webView2->load(QUrl(path));
-                }
-                m_webView2->show();
-            }
-        }
-    } else {
-        if (m_webView2) {
-            m_rightLayout->removeWidget(m_webView2);
-            delete m_webView2;
-            m_webView2 = nullptr;
-        }
-        if (qApp->screens().count() > 1 && IdCopyScreen == dApp->m_cuurentMode) {
-            if (!m_media2) {
-                m_media2 = new MediaPluginWidget(this);
-            }
-            m_media2->setGeometry(geometry());
-            m_media2->setVolume(0);
-            m_media2->show();
-        }
-        if (m_media2) {
-            m_media2->setFile(path);
-        }
-    }
+    // 按当前屏幕规划为所有非主屏创建/更新各自的媒体或网页实例（支持 3+ 屏）
+    applyMultiScreenPlans();
     updateGeometry();
 }
 
+void Wallpaper::setScreenFile(const QString &screenKeyOrName, const QString &path)
+{
+    const ScreenTopologySnapshot snap = m_topologyMonitor.snapshot();
+    const ScreenDescriptor *primary = snap.primary();
+    const ScreenDescriptor *target = nullptr;
+    if (screenKeyOrName.isEmpty()
+            || screenKeyOrName.compare(QLatin1String("primary"), Qt::CaseInsensitive) == 0) {
+        target = primary;
+    } else {
+        target = snap.findByKey(screenKeyOrName);
+        if (!target)
+            target = snap.findByName(screenKeyOrName);
+    }
+    if (!target)
+        return;
+
+    const bool isPrimary = target->isPrimary || (primary && target->key == primary->key);
+    ScreenConfig cfg;
+    const QByteArray raw = IniManager::instance()->value("WallPaper/ScreenProfiles").toString().toUtf8();
+    if (raw.isEmpty() || !ScreenConfigStore::parse(raw, &cfg)) {
+        LegacyScreenSettings legacy;
+        legacy.mode = IniManager::instance()->value("WallPaper/Mode").toString();
+        legacy.currentPath = dApp->m_currentPath;
+        legacy.currentPath2 = dApp->m_currentPath2;
+        legacy.isPath2 = dApp->m_isPath2;
+        legacy.defaultPath1 = dApp->m_moreData.defaultPath1;
+        legacy.defaultPath2 = dApp->m_moreData.defaultPath2;
+        cfg = ScreenConfigStore::migrateLegacy(legacy);
+    }
+    cfg = ScreenConfigStore::rebindConfig(cfg, snap);
+    if (isPrimary) {
+        cfg.defaultSource = path;
+        dApp->m_currentPath = path;
+        m_userPath = path;
+    } else {
+        cfg.mode = DisplayMode::PerScreen;
+        cfg.secondarySource = path;
+        dApp->m_currentPath2 = path;
+        dApp->m_isPath2 = true;
+        dApp->m_cuurentMode = IdPerScreen;
+        bool found = false;
+        for (ScreenProfile &p : cfg.screens) {
+            if (p.key == target->key) {
+                p.source = path;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            ScreenProfile p;
+            p.key = target->key;
+            p.tier = target->tier;
+            p.lastName = target->name;
+            p.lastGeometry = target->geometry;
+            p.source = path;
+            cfg.screens.append(p);
+        }
+    }
+    IniManager::instance()->setValue(QStringLiteral("WallPaper/ScreenProfiles"),
+                                     QString::fromUtf8(ScreenConfigStore::serialize(cfg)));
+    const QHash<QString, QVariant> legacy = ScreenConfigStore::legacyKeys(cfg);
+    for (auto it = legacy.constBegin(); it != legacy.constEnd(); ++it)
+        IniManager::instance()->setValue(it.key(), it.value());
+
+    if (isPrimary) {
+        setFile(path);
+    } else {
+        applyMultiScreenPlans();
+        updateGeometry();
+#ifdef HAVE_LAYER_SHELL_QT
+        if (isLayerShellController())
+            updateWaylandScreenFiles();
+#endif
+    }
+}
+
+QStringList Wallpaper::listScreens() const
+{
+    QStringList result;
+    const ScreenTopologySnapshot snap = m_topologyMonitor.snapshot();
+    for (const ScreenDescriptor &d : snap.screens) {
+        result.append(d.key + QLatin1Char('|') + d.name
+                      + (d.isPrimary ? QStringLiteral("|primary") : QString()));
+    }
+    return result;
+}
+
 /**
- * @brief 设置播放器音量
+ * @brief 设置播放器音量（仅发声屏有声，其余屏静音）
  * @param volume 音量
  */
 void Wallpaper::setVolume(const qint32 volume) {
     m_volume = volume;
+    const PlannerInput input = buildPlannerInput();
+    const QVector<DisplayPlan> plans = DisplayPlanner::plan(input);
+    const QString primaryKey = primaryScreenKey();
     if (isLayerShellController()) {
 #ifdef HAVE_LAYER_SHELL_QT
         for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            surface->SetVolume(volume);
+            if (!surface->screen())
+                continue;
+            const QString key = ScreenIdentity::fromScreen(surface->screen());
+            bool muted = (key != primaryKey);
+            for (const DisplayPlan &plan : plans) {
+                if (plan.screenKey == key) {
+                    muted = plan.muted;
+                    break;
+                }
+            }
+            surface->SetVolume(muted ? 0 : volume);
         }
 #endif
         return;
     }
-    if (m_media) {
-        m_media->setVolume(volume);
+    bool primaryMuted = false;
+    for (const DisplayPlan &plan : plans) {
+        if (plan.screenKey == primaryKey) {
+            primaryMuted = plan.muted;
+            break;
+        }
     }
-    if (m_media2) {
-        m_media2->setVolume(0);
+    if (m_media)
+        m_media->setVolume(primaryMuted ? 0 : volume);
+    for (MediaPluginWidget *media : m_extraMedia) {
+        if (media)
+            media->setVolume(0);
     }
-
 }
 
 /**
@@ -683,79 +801,37 @@ void Wallpaper::clear() {
  * @brief 开始播放当前壁纸
  */
 void Wallpaper::play() {
-    if (isLayerShellController()) {
-#ifdef HAVE_LAYER_SHELL_QT
-        for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            surface->Play();
-        }
-#endif
-        dApp->m_currentIsPlay = true;
-        return;
-    }
+    // X11 / Wayland 统一走唯一播放状态机，由 ScreenPlaybackFanout 扇出到全部屏幕
     if (m_playbackController) {
         m_playbackController->requestPlay();
         return;
     }
-    if (!m_webView && m_media) {
-        m_media->show();
-        m_media->play();
-        dApp->m_currentIsPlay = true;
-    }
-    if (m_media2) {
-        m_media2->show();
-        m_media2->play();
-    }
+    m_playbackFanout.play();
+    dApp->m_currentIsPlay = true;
 }
 
 /**
  * @brief 暂停播放
  */
 void Wallpaper::pause() {
-    if (isLayerShellController()) {
-#ifdef HAVE_LAYER_SHELL_QT
-        for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            surface->Pause();
-        }
-#endif
-        dApp->m_currentIsPlay = false;
-        return;
-    }
     if (m_playbackController) {
         m_playbackController->requestPause();
         return;
     }
+    m_playbackFanout.pause();
     dApp->m_currentIsPlay = false;
-    if (m_media) {
-        m_media->pause();
-    }
-    if (m_media2) {
-        m_media2->pause();
-    }
 }
 
 /**
  * @brief 停止线程或网络请求
  */
 void Wallpaper::stop() {
-    if (isLayerShellController()) {
-#ifdef HAVE_LAYER_SHELL_QT
-        for (WaylandWallpaperSurface *surface : m_waylandSurfaces) {
-            surface->Stop();
-        }
-#endif
-        dApp->m_currentIsPlay = false;
-        return;
-    }
     if (m_playbackController) {
         m_playbackController->requestStop();
         return;
     }
-    if (m_media) {
-        m_media->stop();
-    }
-    if (m_media2) {
-        m_media2->stop();
-    }
+    m_playbackFanout.stop();
+    dApp->m_currentIsPlay = false;
 }
 
 /**
@@ -788,9 +864,13 @@ void Wallpaper::slotsetScreenMode(const QString &mode) {
             dApp->m_cuurentMode = IdManualSet;
             changeScreenMode(dApp->m_cuurentMode);
         }
+    } else if (mode.compare(QLatin1String("PerScreen"), Qt::CaseInsensitive) == 0
+               || mode == QStringLiteral("每屏独立")) {
+        if (dApp->m_cuurentMode != IdPerScreen) {
+            dApp->m_cuurentMode = IdPerScreen;
+            changeScreenMode(dApp->m_cuurentMode);
+        }
     }
-
-
 }
 
 #include <QWindow>
@@ -1134,11 +1214,13 @@ void Wallpaper::slotSetMpvValue(const QString &key, const QString &value) {
             m_media->setProperty(key, value);
         }
     }
-    if (m_media2) {
+    for (MediaPluginWidget *extra : m_extraMedia) {
+        if (!extra)
+            continue;
         if (key == "video-aspect") {
-            m_media2->setAspect(value.toDouble());
+            extra->setAspect(value.toDouble());
         } else {
-            m_media2->setProperty(key, value);
+            extra->setProperty(key, value);
         }
     }
 }
@@ -1165,207 +1247,80 @@ void Wallpaper::updateGeometry() {
 #endif
         return;
     }
-    QTimer::singleShot(0, this, [=] {
-        dApp->m_currentScreenNum = QGuiApplication::screens().size();
-
-        QRect rec;
-        QSize size1(0, 0);
-        // 获取主屏幕
+    QTimer::singleShot(0, this, [this]() {
+        const QList<QScreen *> screens = QGuiApplication::screens();
+        if (screens.isEmpty())
+            return;
+        dApp->m_currentScreenNum = screens.size();
         QScreen *primaryScreen = QGuiApplication::primaryScreen();
-        rec = primaryScreen->geometry();
-        QRect rec2 = primaryScreen->geometry();
-        QRect deskRect = primaryScreen->availableGeometry();
-        rec = rec2;
-        // 应需考虑到不规则显示器布局
-        QRect totalGeometry;
-        bool first = true;
-        for (const QScreen *screen: QGuiApplication::screens()) {
-            QRect geom = screen->geometry();
-            if (first) {
-                totalGeometry = geom;
-                first = false;
+        if (!primaryScreen)
+            primaryScreen = screens.first();
+
+        QVector<ScreenDescriptor> descriptors;
+        for (QScreen *s : screens)
+            descriptors.append(ScreenIdentity::descriptorFromScreen(s, s == primaryScreen));
+        const QRect totalGeometry = virtualDesktopRect(descriptors);
+        const QRect deskRect = localRectForScreen(primaryScreen->availableGeometry(), totalGeometry);
+
+        auto placeWidget = [](QWidget *w, const QRect &local) {
+            if (!w)
+                return;
+            w->setGeometry(local);
+            w->setMinimumWidth(local.width());
+            w->setFixedSize(local.size());
+        };
+
+        if (dApp->m_cuurentMode != IdCopyScreen && dApp->m_cuurentMode != IdPerScreen)
+            clearExtraScreens();
+
+        if (dApp->m_cuurentMode == IdManualSet) {
+            const QRect rec = dApp->m_manual;
+            setGeometry(rec);
+            const QRect local(0, 0, rec.width(), rec.height());
+            placeWidget(m_media, local);
+            placeWidget(m_webView, local);
+            placeWidget(m_imageWidget, local);
+        } else {
+            // 窗口原点与虚拟桌面一致；所有子控件使用局部坐标，兼容主屏在左/右/上方及负坐标
+            setGeometry(totalGeometry);
+            if (dApp->m_cuurentMode == IdlayoutScreen) {
+                const QRect fullLocal(0, 0, totalGeometry.width(), totalGeometry.height());
+                placeWidget(m_media, fullLocal);
+                placeWidget(m_webView, fullLocal);
+                placeWidget(m_imageWidget, fullLocal);
             } else {
-                totalGeometry = totalGeometry.united(geom);
+                const QRect mainLocal = localRectForScreen(primaryScreen->geometry(), totalGeometry);
+                if (m_usingImageMedia && m_imageWidget)
+                    placeWidget(m_imageWidget, mainLocal);
+                else if (m_media)
+                    placeWidget(m_media, mainLocal);
+                else if (m_webView)
+                    placeWidget(m_webView, mainLocal);
             }
-        }
-
-
-        if (dApp->m_cuurentMode == IdCopyScreen) {
-            // 复制
-            this->setGeometry(QRect(0, 0, totalGeometry.width(), totalGeometry.height()));
-#if QT_VERSION < QT_VERSION_CHECK(5, 10, 0)
-            this->hide();
-            this->show();
-            this->raise();
-#endif
-            QScreen *priScreen = nullptr;
-            qDebug() << this->size();
-
-            QList < QScreen * > screens = QApplication::screens();
-
-            if (screens.size() >= 2) {
-                QScreen *leftScreen = nullptr;
-                QScreen *rightScreen = nullptr;
-
-                for (QScreen *screen: screens) {
-                    QRect geometry = screen->geometry();
-                    int xPos = geometry.x();
-
-                    if (leftScreen == nullptr || xPos < leftScreen->geometry().x()) {
-                        leftScreen = screen;
-                    }
-
-                    if (rightScreen == nullptr || xPos > rightScreen->geometry().x()) {
-                        rightScreen = screen;
-                    }
-                }
-                priScreen = leftScreen;
-                qDebug() << "left :" << priScreen->name();
-            } else if (screens.size() >= 1) {
-                priScreen = screens.at(0);
-                qDebug() << "left :" << priScreen->name();
-            }
-            int i = 1;
-            int iX = 0;
-
-
-            for (auto screen: qApp->screens()) {
-                dApp->m_currentScreenNum = QGuiApplication::screens().size();
-                qDebug() << "screen->name() " << screen->name();
-
-                // std::cout << "screen111 name: " << screen->name().toStdString()
-                //           << ", x: " << screen->geometry().x()
-                //           << ", y: " << screen->geometry().y()
-                //           << ", width: " << screen->geometry().width()
-                //           << ", height: " << screen->geometry().height()
-                //           << ", priScreen: " << priScreen->name().toStdString()
-                //           << std::endl;
-
-                if (screen->name() == priScreen->name() && m_usingImageMedia && m_imageWidget) {
-                    m_imageWidget->setGeometry(screen->geometry());
-                    m_imageWidget->setMinimumWidth(screen->geometry().width());
-                    m_imageWidget->setFixedSize(screen->size().width(), screen->size().height() + screen->geometry().y());
-                    iX = screen->geometry().width();
-                    i++;
-                    break;
-                }
-                if (screen->name() == priScreen->name() && m_media) {
-                    m_media->setGeometry(screen->geometry());
-                    m_media->setMinimumWidth(screen->geometry().width());
-                    m_media->setFixedSize(screen->size().width(), screen->size().height() + screen->geometry().y());
-                    iX = screen->geometry().width();
-                    qDebug() << "Main : " << screen->geometry();
-                    i++;
-                    break;
-                }
-                if (screen->name() == priScreen->name() && m_webView) {
-                    m_webView->setGeometry(screen->geometry());
-                    m_webView->setMinimumWidth(screen->geometry().width());
-                    m_webView->setFixedSize(screen->size().width(), screen->size().height() + screen->geometry().y());
-                    iX = screen->geometry().width();
-                    i++;
+            if (dApp->m_cuurentMode == IdCopyScreen || dApp->m_cuurentMode == IdPerScreen)
+                applyMultiScreenPlans();
+            for (auto it = m_extraMedia.constBegin(); it != m_extraMedia.constEnd(); ++it) {
+                if (!it.key() || !it.value())
                     continue;
-                }
+                placeWidget(it.value(), localRectForScreen(it.key()->geometry(), totalGeometry));
             }
-
-            for (auto screen: qApp->screens()) {
-                dApp->m_currentScreenNum = QGuiApplication::screens().size();
-
-                // std::cout << "screen222 name: " << screen->name().toStdString()
-                //           << ", x: " << screen->geometry().x()
-                //           << ", y: " << screen->geometry().y()
-                //           << ", width: " << screen->geometry().width()
-                //           << ", height: " << screen->geometry().height()
-                //           << ", priScreen: " << priScreen->name().toStdString()
-                //           << std::endl;
-
-
-                if (m_media2 && screen->name() != priScreen->name()) {
-                    m_media2->setGeometry(screen->geometry());
-                    i++;
-                    break;
-                }
-                if (m_webView2 && screen->name() != priScreen->name()) {
-                    m_webView2->setGeometry(screen->geometry());
-                    i++;
-                    break;
-                }
-            }
-
-
-        } else if (dApp->m_cuurentMode == IdlayoutScreen) {
-            // 扩展 (此时应该只有主屏扩展到其他副屏)
-            this->setGeometry(QRect(0, 0, totalGeometry.width(), totalGeometry.height()));
-
-            if (m_media) {
-                m_media->setGeometry(totalGeometry);
-                m_media->setFixedSize(totalGeometry.size());
-            }
-            if (m_webView) {
-                m_webView->setGeometry(totalGeometry);
-                m_webView->setFixedSize(totalGeometry.size());
-            }
-            if (m_imageWidget) {
-                m_imageWidget->setGeometry(totalGeometry);
-                m_imageWidget->setFixedSize(totalGeometry.size());
-            }
-
-            if (m_media2) {
-                m_rightLayout->removeWidget(m_media2);
-                m_media2->deleteLater();
-                m_media2 = nullptr;
-            }
-            if (m_webView2) {
-                m_rightLayout->removeWidget(m_webView2);
-                m_webView2->deleteLater();
-                m_webView2 = nullptr;
-            }
-        } else if (dApp->m_cuurentMode == IdManualSet) {
-            // 手动
-            rec = dApp->m_manual;
-            size1.setWidth(dApp->m_manual.width());
-            size1.setHeight(dApp->m_manual.height());
-            this->setGeometry(rec);
-            if (m_media) {
-                m_media->setGeometry(rec);
-                m_media->setFixedSize(size1);
-            }
-            if (m_media2) {
-                m_rightLayout->removeWidget(m_media2);
-                m_media2->deleteLater();
-                m_media2 = nullptr;
-            }
-            if (m_webView) {
-                m_webView->setGeometry(rec);
-                m_webView->setFixedSize(size1);
-            }
-            if (m_imageWidget) {
-                m_imageWidget->setGeometry(rec);
-                m_imageWidget->setFixedSize(size1);
-            }
-            if (m_webView2) {
-                m_rightLayout->removeWidget(m_webView2);
-                m_webView2->deleteLater();
-                m_webView2 = nullptr;
+            for (auto it = m_extraWeb.constBegin(); it != m_extraWeb.constEnd(); ++it) {
+                if (!it.key() || !it.value())
+                    continue;
+                placeWidget(it.value(), localRectForScreen(it.key()->geometry(), totalGeometry));
             }
         }
+
         setIconVisble(dApp->m_moreData.isShowDesktopIcon);
         if (m_iconView && m_iconView->isVisible()) {
-            if (m_usingImageMedia && m_imageWidget) {
-                m_iconView->setGeometry(deskRect);
-                m_iconView->setFixedSize(deskRect.width(), deskRect.height());
-                m_iconView->setParent(m_imageWidget);
-            } else if (m_media) {
-                m_iconView->setGeometry(deskRect);
-                m_iconView->setFixedSize(deskRect.width(), deskRect.height());
-                m_iconView->setParent(m_media);
-            } else if (m_webView) {
-                m_iconView->setGeometry(deskRect);
-                m_iconView->setFixedSize(deskRect.width(), deskRect.height());
-                m_iconView->setParent(m_webView);
-            }
+            // 桌面图标保持在 Wallpaper 顶层，不再 reparent 进 QOpenGLWidget（C1）
+            if (m_iconView->parentWidget() != this)
+                m_iconView->setParent(this);
+            m_iconView->setGeometry(deskRect);
+            m_iconView->setFixedSize(deskRect.size());
+            m_iconView->raise();
             m_iconView->show();
-            m_iconView->move(deskRect.x(), deskRect.y());
+            m_iconView->move(deskRect.topLeft());
         }
     });
 }
@@ -1374,27 +1329,31 @@ void Wallpaper::updateGeometry() {
  * @brief 处理壁纸区域鼠标事件
  */
 void Wallpaper::slotMouseEvent() {
-    if (m_webView) {
-        QPoint pos = QCursor::pos();
-        if (m_currentPos != pos) {
-            m_currentPos = pos;
-
-            for (QObject *obj: m_webView->children()) {
-                QWidget * wgt = qobject_cast<QWidget *>(obj);
-                if (wgt) {
-                    LeftMouseMove(wgt, pos);
-                }
-            }
-//            if (m_webView2) {
-//                for (QObject *obj : m_webView2->children()) {
-//                    QWidget *wgt = qobject_cast<QWidget *>(obj);
-//                    if (wgt) {
-//                        LeftMouseClick(wgt, pos);
-//                    }
-//                }
-//            }
-        }
-
+    QVector<webWidget *> views;
+    if (m_webView)
+        views.append(m_webView);
+    for (webWidget *w : m_extraWeb)
+        if (w)
+            views.append(w);
+    if (views.isEmpty()) {
+        if (m_mouseWebEventTimer)
+            m_mouseWebEventTimer->stop();
+        return;
+    }
+    const QPoint pos = QCursor::pos();
+    if (m_currentPos == pos)
+        return;
+    m_currentPos = pos;
+    webWidget *target = m_webView;
+    if (QScreen *screenAt = QGuiApplication::screenAt(pos)) {
+        if (m_extraWeb.contains(screenAt) && m_extraWeb.value(screenAt))
+            target = m_extraWeb.value(screenAt);
+    }
+    if (!target)
+        return;
+    for (QObject *obj : target->children()) {
+        if (QWidget *wgt = qobject_cast<QWidget *>(obj))
+            LeftMouseMove(wgt, pos);
     }
 }
 
@@ -1403,41 +1362,34 @@ void Wallpaper::slotMouseEvent() {
  * @param index 索引
  */
 void Wallpaper::slotMouseClick(const int &index) {
-    if (m_webView) {
-        QPoint pos = QCursor::pos();
-//        if (m_currentPos != pos) {
-        m_currentPos = pos;
-//        QRect rec2 = qApp->desktop()->screenGeometry();
-//        if (pos.x() > rec2.width()) {
-//            pos = QPoint(pos.x() - rec2.width(), pos.y());
-//        }
-        for (QObject *obj: m_webView->children()) {
-            QWidget * wgt = qobject_cast<QWidget *>(obj);
-            if (wgt) {
-                if (index == 0) {
-                    LeftMousePress(wgt, pos);
-                } else if (index == 1) {
-                    LeftMouseRelease(wgt, pos);
-                }
-
-            }
-        }
-//            if (m_webView2) {
-//                for (QObject *obj : m_webView2->children()) {
-//                    QWidget *wgt = qobject_cast<QWidget *>(obj);
-//                    if (wgt) {
-//                        LeftMouseClick(wgt, pos);
-//                    }
-//                }
-//            }
+    QVector<webWidget *> views;
+    if (m_webView)
+        views.append(m_webView);
+    for (webWidget *w : m_extraWeb)
+        if (w)
+            views.append(w);
+    if (views.isEmpty())
+        return;
+    const QPoint pos = QCursor::pos();
+    m_currentPos = pos;
+    webWidget *target = m_webView;
+    if (QScreen *screenAt = QGuiApplication::screenAt(pos)) {
+        if (m_extraWeb.contains(screenAt) && m_extraWeb.value(screenAt))
+            target = m_extraWeb.value(screenAt);
     }
-
+    if (!target)
+        return;
+    for (QObject *obj : target->children()) {
+        QWidget *wgt = qobject_cast<QWidget *>(obj);
+        if (!wgt)
+            continue;
+        if (index == 0)
+            LeftMousePress(wgt, pos);
+        else if (index == 1)
+            LeftMouseRelease(wgt, pos);
+    }
 }
 
-/**
- * @brief 激活壁纸窗口（置顶显示）
- * @param bRet 是否启用
- */
 void Wallpaper::slotActiveWallpaper(bool bRet) {
     if (isLayerShellController()) {
         Q_UNUSED(bRet);
@@ -1785,6 +1737,7 @@ void Wallpaper::setupPlaybackController()
     if (m_playbackController)
         return;
     m_renderer = new WallpaperRenderer(this);
+    rebuildPlaybackFanout();
     m_playbackController = new PlaybackController(m_renderer, this);
     m_playbackController->setSettings(PlaybackSettingsStore::load());
 
@@ -1842,7 +1795,8 @@ void Wallpaper::fadeInMonitorWidgets()
         static_cast<QWidget *>(m_timedisplayWidget),
         static_cast<QWidget *>(m_cpudisplayWidget),
         static_cast<QWidget *>(m_memorydisplayWidget),
-        static_cast<QWidget *>(m_networkMonitorWidget)
+        static_cast<QWidget *>(m_networkMonitorWidget),
+        static_cast<QWidget *>(m_audioVisualizerWidget)
     };
     for (QWidget *w : widgets) {
         if (!w || !w->isVisible() || w->graphicsEffect())
@@ -1894,9 +1848,11 @@ void Wallpaper::applyStoredRenderSettings()
         m_media->setFillMode(mode);
         m_media->setRenderEffects(effects);
     }
-    if (m_media2) {
-        m_media2->setFillMode(mode);
-        m_media2->setRenderEffects(effects);
+    for (MediaPluginWidget *extra : m_extraMedia) {
+        if (!extra)
+            continue;
+        extra->setFillMode(mode);
+        extra->setRenderEffects(effects);
     }
 }
 
@@ -1973,7 +1929,7 @@ void Wallpaper::performDisplayPath(const QString &path, bool fromSlideshow)
     Q_UNUSED(fromSlideshow);
     m_activePath = path;
 
-    if (isWebWallpaper(path)) {
+    if (WallpaperTypes::isWebWallpaper(path)) {
         m_usingImageMedia = false;
         if (m_imageWidget) {
             m_imageWidget->stop();
@@ -1994,14 +1950,18 @@ void Wallpaper::performDisplayPath(const QString &path, bool fromSlideshow)
         else
             m_webView->load(QUrl(path));
         m_webView->show();
+        if (m_mouseWebEventTimer)
+            m_mouseWebEventTimer->start(50);
         if (m_playbackController)
             m_playbackController->requestStop();
-        if (m_media2)
-            m_media2->pause();
+        // 主屏切换网页不再暂停/干扰副屏独立播放器（A5）
+        rebuildPlaybackFanout();
         dApp->m_currentIsPlay = false;
         return;
     }
 
+    if (m_mouseWebEventTimer)
+        m_mouseWebEventTimer->stop();
     if (m_webView) {
         m_leftLayout->removeWidget(m_webView);
         delete m_webView;
@@ -2018,8 +1978,6 @@ void Wallpaper::performDisplayPath(const QString &path, bool fromSlideshow)
             m_media->stop();
             m_media->hide();
         }
-        if (m_media2)
-            m_media2->hide();
         m_usingImageMedia = true;
         m_imageWidget->setGeometry(rect());
         m_imageWidget->setFillMode(RenderEffectsStore::loadFillMode());
@@ -2083,95 +2041,277 @@ QString Wallpaper::pauseReason() const
 
 void Wallpaper::rendererPlay()
 {
-    if (m_webView)
-        return;
-    if (m_usingImageMedia && m_imageWidget) {
-        m_imageWidget->show();
-        m_imageWidget->play();
-        if (m_media2) {
-            m_media2->show();
-            m_media2->play();
-        }
-        dApp->m_currentIsPlay = true;
-        return;
-    }
-    if (m_media) {
-        m_media->show();
-        m_media->play();
-    }
-    if (m_media2) {
-        m_media2->show();
-        m_media2->play();
-    }
+    m_playbackFanout.play();
     dApp->m_currentIsPlay = true;
 }
 
 void Wallpaper::rendererPause()
 {
+    m_playbackFanout.pause();
     dApp->m_currentIsPlay = false;
-    if (m_usingImageMedia && m_imageWidget)
-        m_imageWidget->pause();
-    if (m_media)
-        m_media->pause();
-    if (m_media2)
-        m_media2->pause();
 }
 
 void Wallpaper::rendererStop()
 {
+    m_playbackFanout.stop();
     dApp->m_currentIsPlay = false;
-    if (m_usingImageMedia && m_imageWidget)
-        m_imageWidget->stop();
-    if (m_media)
-        m_media->stop();
-    if (m_media2)
-        m_media2->stop();
 }
 
 bool Wallpaper::rendererSetFpsLimit(int fps)
 {
-    if (m_usingImageMedia)
-        return true; // 图片/动图无帧率滤镜，不算不支持
-    if (!m_media)
-        return true; // 尚未加载视频时不报"不支持"
-    const bool ok = m_media->setFpsLimit(fps);
-    if (m_media2)
-        m_media2->setFpsLimit(fps);
-    return ok;
+    return m_playbackFanout.setFpsLimit(fps);
 }
 
 double Wallpaper::rendererPosition() const
 {
-    if (m_usingImageMedia)
-        return -1.0;
-    if (m_media)
-        return m_media->positionSeconds();
-    return -1.0;
+    return m_playbackFanout.position();
 }
 
 bool Wallpaper::rendererReload(bool disableHardwareDecoding)
 {
-    if (m_usingImageMedia && m_imageWidget && !m_activePath.isEmpty()) {
-        const bool ok = m_imageWidget->setFile(m_activePath);
-        if (ok)
-            m_imageWidget->play();
-        return ok;
-    }
-    if (!m_media)
-        return false;
-    const bool ok = m_media->reload(disableHardwareDecoding);
-    if (m_media2)
-        m_media2->reload(disableHardwareDecoding);
-    return ok;
+    return m_playbackFanout.reload(disableHardwareDecoding);
 }
 
 bool Wallpaper::rendererSeek(double seconds)
 {
-    if (m_usingImageMedia)
-        return false;
-    if (!m_media)
-        return false;
-    return m_media->seek(seconds);
+    return m_playbackFanout.seek(seconds);
+}
+
+// ---------------------------------------------------------------------------
+// 多屏：统一拓扑、规划与聚合播放扇出
+// ---------------------------------------------------------------------------
+QString Wallpaper::primaryScreenKey() const
+{
+    QScreen *primary = QGuiApplication::primaryScreen();
+    if (!primary && !QGuiApplication::screens().isEmpty())
+        primary = QGuiApplication::screens().first();
+    return ScreenIdentity::fromScreen(primary);
+}
+
+PlannerInput Wallpaper::buildPlannerInput()
+{
+    LegacyScreenSettings legacy;
+    legacy.mode = IniManager::instance()->value("WallPaper/Mode").toString();
+    legacy.currentPath = dApp->m_currentPath;
+    legacy.currentPath2 = dApp->m_currentPath2;
+    legacy.isPath2 = dApp->m_isPath2;
+    legacy.defaultPath1 = dApp->m_moreData.defaultPath1;
+    legacy.defaultPath2 = dApp->m_moreData.defaultPath2;
+    legacy.manualRect = dApp->m_manual;
+
+    ScreenConfig cfg;
+    const QByteArray raw =
+        IniManager::instance()->value("WallPaper/ScreenProfiles").toString().toUtf8();
+    if (raw.isEmpty() || !ScreenConfigStore::parse(raw, &cfg)) {
+        // 损坏的 v2 JSON 先留档再回退旧键迁移，绝不因配置异常导致崩溃
+        if (!raw.isEmpty()) {
+            const QString backupDir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)
+                                      + QStringLiteral("/backups");
+            QDir().mkpath(backupDir);
+            QFile backup(backupDir + QStringLiteral("/ScreenProfiles.corrupt.fanta.json"));
+            if (backup.open(QIODevice::WriteOnly | QIODevice::Truncate))
+                backup.write(raw);
+        }
+        cfg = ScreenConfigStore::migrateLegacy(legacy);
+        IniManager::instance()->setValue(QStringLiteral("WallPaper/ScreenProfiles"),
+                                         QString::fromUtf8(ScreenConfigStore::serialize(cfg)));
+    }
+    // 双写期间以 WallPaper/Mode 为模式权威，保证设置页切换即时生效
+    if (!legacy.mode.isEmpty())
+        cfg.mode = displayModeFromString(legacy.mode, cfg.mode);
+    if (!legacy.currentPath.isEmpty())
+        cfg.defaultSource = legacy.currentPath;
+    if (legacy.isPath2 && !legacy.currentPath2.isEmpty())
+        cfg.secondarySource = legacy.currentPath2;
+    cfg = ScreenConfigStore::rebindConfig(cfg, m_topologyMonitor.snapshot());
+
+    PlannerInput input;
+    input.topology = m_topologyMonitor.snapshot();
+    input.mode = cfg.mode;
+    input.defaultSource = cfg.defaultSource;
+    if (cfg.mode == DisplayMode::PerScreen)
+        input.perScreenSources = ScreenConfigStore::sourcesFor(cfg, input.topology);
+    input.audioScreenKey = cfg.audioScreen;
+    input.manualRect = legacy.manualRect;
+    input.maxConcurrentVideoDecoders = cfg.maxConcurrentVideoDecoders;
+    return input;
+}
+
+void Wallpaper::onTopologyChanged(const ScreenTopologySnapshot &snapshot)
+{
+    Q_UNUSED(snapshot);
+    dApp->m_currentScreenNum = QGuiApplication::screens().size();
+    applyMultiScreenPlans();
+    updateGeometry();
+}
+
+void Wallpaper::clearExtraScreens()
+{
+    for (auto it = m_extraMedia.begin(); it != m_extraMedia.end(); ++it) {
+        if (it.key())
+            m_playbackFanout.removeRenderer(ScreenIdentity::fromScreen(it.key()));
+        m_extraRenderers.remove(it.key());
+        m_extraSources.remove(it.key());
+        if (it.value()) {
+            it.value()->hide();
+            it.value()->stop();
+            delete it.value();
+        }
+    }
+    m_extraMedia.clear();
+    for (auto it = m_extraWeb.begin(); it != m_extraWeb.end(); ++it) {
+        if (it.value()) {
+            it.value()->hide();
+            delete it.value();
+        }
+    }
+    m_extraWeb.clear();
+    for (PlaybackRenderer *r : m_ownedRenderers)
+        delete r;
+    m_ownedRenderers.clear();
+    rebuildPlaybackFanout();
+}
+
+void Wallpaper::rebuildPlaybackFanout()
+{
+    m_playbackFanout.clear();
+    const QString primaryKey = primaryScreenKey();
+    m_playbackFanout.setPrimaryScreenKey(primaryKey);
+    if (m_renderer)
+        m_playbackFanout.addRenderer(primaryKey, m_renderer);
+    for (auto it = m_extraRenderers.constBegin(); it != m_extraRenderers.constEnd(); ++it) {
+        if (it.key() && it.value())
+            m_playbackFanout.addRenderer(ScreenIdentity::fromScreen(it.key()), it.value());
+    }
+#ifdef HAVE_LAYER_SHELL_QT
+    for (auto it = m_waylandRenderers.constBegin(); it != m_waylandRenderers.constEnd(); ++it) {
+        if (it.key() && it.value())
+            m_playbackFanout.addRenderer(ScreenIdentity::fromScreen(it.key()), it.value());
+    }
+#endif
+}
+
+void Wallpaper::applyMultiScreenPlans()
+{
+    if (isLayerShellController()) {
+#ifdef HAVE_LAYER_SHELL_QT
+        syncWaylandScreens();
+#endif
+        return;
+    }
+    const bool multiAllowed = (dApp->m_cuurentMode == IdCopyScreen
+                               || dApp->m_cuurentMode == IdPerScreen);
+    QHash<QString, QScreen *> screensByKey;
+    for (QScreen *s : QGuiApplication::screens())
+        screensByKey.insert(ScreenIdentity::fromScreen(s), s);
+
+    const PlannerInput input = buildPlannerInput();
+    const QVector<DisplayPlan> plans = multiAllowed ? DisplayPlanner::plan(input)
+                                                    : QVector<DisplayPlan>();
+    const QString primaryKey = primaryScreenKey();
+
+    // 清理已拔除屏幕、模式切换或类型变化的副屏组件
+    for (auto it = m_extraMedia.begin(); it != m_extraMedia.end();) {
+        const QString key = it.key() ? ScreenIdentity::fromScreen(it.key()) : QString();
+        const DisplayPlan *plan = nullptr;
+        for (const DisplayPlan &p : plans)
+            if (p.screenKey == key) { plan = &p; break; }
+        const bool keep = plan && plan->visible && !plan->source.isEmpty()
+                && !WallpaperTypes::isWebWallpaper(plan->source)
+                && screensByKey.contains(key);
+        if (!keep) {
+            m_playbackFanout.removeRenderer(key);
+            m_extraRenderers.remove(it.key());
+            m_extraSources.remove(it.key());
+            if (it.value()) {
+                it.value()->hide();
+                it.value()->stop();
+                delete it.value();
+            }
+            it = m_extraMedia.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    for (auto it = m_extraWeb.begin(); it != m_extraWeb.end();) {
+        const QString key = it.key() ? ScreenIdentity::fromScreen(it.key()) : QString();
+        const DisplayPlan *plan = nullptr;
+        for (const DisplayPlan &p : plans)
+            if (p.screenKey == key) { plan = &p; break; }
+        const bool keep = plan && plan->visible && !plan->source.isEmpty()
+                && WallpaperTypes::isWebWallpaper(plan->source)
+                && screensByKey.contains(key);
+        if (!keep) {
+            m_extraSources.remove(it.key());
+            if (it.value()) {
+                it.value()->hide();
+                delete it.value();
+            }
+            it = m_extraWeb.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    for (PlaybackRenderer *r : m_ownedRenderers)
+        delete r;
+    m_ownedRenderers.clear();
+    m_extraRenderers.clear();
+
+    const bool shouldPlay = dApp->m_currentIsPlay
+            || (m_playbackController
+                && m_playbackController->state() == PlaybackState::Playing);
+    for (const DisplayPlan &plan : plans) {
+        if (plan.screenKey == primaryKey || !plan.visible || plan.source.isEmpty())
+            continue;
+        QScreen *screen = screensByKey.value(plan.screenKey);
+        if (!screen)
+            continue;
+        if (WallpaperTypes::isWebWallpaper(plan.source)) {
+            webWidget *view = m_extraWeb.value(screen);
+            if (!view) {
+                view = new webWidget(this);
+                view->setContextMenuPolicy(Qt::NoContextMenu);
+                m_extraWeb.insert(screen, view);
+            }
+            if (m_extraSources.value(screen) != plan.source) {
+                if (QFileInfo(plan.source).isFile())
+                    view->load(QUrl::fromLocalFile(plan.source));
+                else
+                    view->load(QUrl(plan.source));
+                m_extraSources.insert(screen, plan.source);
+            }
+            view->show();
+            if (m_mouseWebEventTimer)
+                m_mouseWebEventTimer->start(50);
+        } else {
+            MediaPluginWidget *media = m_extraMedia.value(screen);
+            if (!media) {
+                media = new MediaPluginWidget(this);
+                connect(media, &MediaPluginWidget::decodeFailed, this, [this]() {
+                    if (m_playbackController)
+                        m_playbackController->onDecodeError();
+                });
+                media->setVolume(0);
+                media->setFillMode(RenderEffectsStore::loadFillMode());
+                media->setRenderEffects(RenderEffectsStore::loadEffects());
+                m_extraMedia.insert(screen, media);
+            }
+            if (m_extraSources.value(screen) != plan.source) {
+                media->setFile(plan.source);
+                m_extraSources.insert(screen, plan.source);
+            }
+            media->show();
+            // 播放中热插新屏需立即起播；超预算降级屏保持暂停并显示静态首帧
+            if (shouldPlay && !plan.staticDegraded)
+                media->play();
+            else
+                media->pause();
+            auto *renderer = new WallpaperRenderer(this, media);
+            m_ownedRenderers.append(renderer);
+            m_extraRenderers.insert(screen, renderer);
+        }
+    }
+    rebuildPlaybackFanout();
 }
 
 void Wallpaper::rendererShowStaticFallback(const QString &path)

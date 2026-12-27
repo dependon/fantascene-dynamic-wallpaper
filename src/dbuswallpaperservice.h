@@ -36,6 +36,10 @@ public:
 
 public Q_SLOTS:
     void setFile(const QString &path);
+    /** 多屏扩展：按稳定屏幕键 / 连接器名 / "primary" 设置该屏壁纸。 */
+    void setScreenFile(const QString &screenKeyOrName, const QString &path);
+    /** 多屏扩展：列出当前在线屏幕（key|name[|primary]）。 */
+    QStringList listScreens();
     void setVolume(const qint32 volume);
     void clear();
     void play();

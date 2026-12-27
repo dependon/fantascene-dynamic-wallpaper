@@ -1069,6 +1069,11 @@
                <string>Manual</string>
               </property>
              </item>
+             <item>
+              <property name="text">
+               <string>PerScreen</string>
+              </property>
+             </item>
             </widget>
            </item>
            <item>

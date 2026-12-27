@@ -13,6 +13,7 @@
 
 - **Video wallpapers** powered by mpv (≥ 29), **web wallpapers** rendered with Qt WebEngine, and plain **image wallpapers**.
 - **Native Wayland**: LayerShellQt creates one background-layer surface per output, supporting monitor hot-plugging and separate primary/secondary wallpapers (see [Wayland.md](./md/Wayland.md)); your compositor must support `zwlr_layer_shell_v1`. On X11 the existing desktop-window implementation is used.
+- **Multi-monitor modes**: Copy (mirror), Extend (span across the virtual desktop), PerScreen (independent wallpaper per monitor with stable EDID/connector/geometry rebinding across hot-plug and port swaps), and Manual (custom region); supports 3+ monitors, negative coordinate layouts, a configurable concurrent video decoder budget, and D-Bus `setScreenFile` / `listScreens`.
 - **Image slideshow (material library)**: choose an image folder and switch images automatically with a configurable interval, order and transition; supports JPG / PNG / GIF / WebP / APNG / BMP / SVG. Turning it off restores the current wallpaper.
 - **Picture effects & fill modes**: brightness, contrast, saturation, gamma, sharpen, blur and darken, plus cover / fit / stretch / tile fill modes; changes apply immediately, with a live preview and one-click reset.
 - **Per-wallpaper controls**: volume, transparency, custom window geometry and aspect ratio, plus one-click screenshot from the tray.
@@ -158,7 +159,7 @@ New features must include corresponding unit tests, and bug fixes must include r
 
 ## Supported languages
 
-29 UI languages, currently machine translated and kept in sync (every `.ts` file carries 588 messages):
+29 UI languages, currently machine translated and kept in sync (every `.ts` file carries 589 messages):
 
 English, 中文, 繁體中文（中国台湾）, 繁體中文（中国香港）, Español, Polski, 日本語, Deutsch, 한국어, Italiano, Français, Русский, Português, Português (Brasil), Suomi, Tiếng Việt, Türkçe, ภาษาไทย, Magyar, Svenska, Slovenčina, Română, Bahasa Melayu, Nederlands, Eesti keel, Български, Čeština, Dansk sprog, Ελληνική γλώσσα.
 

@@ -7,6 +7,7 @@
  * any later version.
  */
 #include "backupcodec.h"
+#include "multiscreen/screenconfig.h"
 #include "playbackpolicy.h"
 
 #include <QCryptographicHash>
@@ -58,6 +59,7 @@ const QStringList &generalPrefixes()
 const QStringList &pathKeys()
 {
     static const QStringList p = {
+        QStringLiteral("WallPaper/ScreenProfiles"),
         QStringLiteral("WallPaper/defaultPath1"), QStringLiteral("WallPaper/defaultPath2"),
         QStringLiteral("Movie/localPath"), QStringLiteral("Movie/playlistPath"),
         QStringLiteral("WallPaper/wallpaperEnginePath")
@@ -160,6 +162,15 @@ QString sanitizeValue(const QString &key, const QString &value, bool *clamped)
     if (clamped)
         *clamped = false;
     auto markClamped = [clamped]() { if (clamped) *clamped = true; };
+
+    // 多屏 v2 配置：严格 JSON 结构/大小/字段校验，损坏值直接丢弃而非带入备份
+    if (key == QStringLiteral("WallPaper/ScreenProfiles")) {
+        ScreenConfig parsed;
+        if (ScreenConfigStore::parse(value.toUtf8(), &parsed))
+            return QString::fromUtf8(ScreenConfigStore::serialize(parsed));
+        markClamped();
+        return QString();
+    }
 
     // 锚点字符串
     if (key.endsWith(QLatin1String("/Anchor"))) {
@@ -456,6 +467,10 @@ ApplyResult applyIncoming(const QMap<QString, QString> &current,
     for (const QString &key : keys) {
         if (!isExportableKey(key, groups))
             continue;
+        if (key == QStringLiteral("WallPaper/ScreenProfiles")
+                && !ScreenConfigStore::validateBackupValue(key, incoming.value(key))) {
+            continue; // 损坏的多屏配置不覆盖现有正确配置
+        }
         const QString value = sanitizeValue(key, incoming.value(key));
         if (!result.settings.contains(key)) {
             ++result.added;

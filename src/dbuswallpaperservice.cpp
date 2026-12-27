@@ -43,6 +43,16 @@ void DBusWallpaperService::setFile(const QString &path)
     m_parent->setFile(path);
 }
 
+void DBusWallpaperService::setScreenFile(const QString &screenKeyOrName, const QString &path)
+{
+    m_parent->setScreenFile(screenKeyOrName, path);
+}
+
+QStringList DBusWallpaperService::listScreens()
+{
+    return m_parent->listScreens();
+}
+
 /**
  * @brief 设置播放器音量
  * @param volume 音量

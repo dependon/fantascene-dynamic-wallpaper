@@ -31,7 +31,10 @@
 #include <QVBoxLayout>
 #include <QSpacerItem>
 #include <QHash>
+#include <QMap>
 
+#include "multiscreen/screentopology.h"
+#include "multiscreen/playbackfanout.h"
 #include "webwidget.h"
 #include "desktop/iconview.h"
 #include "runtime/slideshow.h"
@@ -49,6 +52,7 @@ class AudioVisualizerWidget;
 class QLabel;
 class QScreen;
 class QResizeEvent;
+struct PlannerInput;
 class PlaybackController;
 class WallpaperRenderer;
 class ImageWallpaperWidget;
@@ -86,6 +90,10 @@ protected:
 public Q_SLOTS:
     void setFile(const QString &path);
     void setFile2(const QString &path);
+    /** 按稳定屏幕键 / 连接器名 / "primary" 为该屏单独设置壁纸（D-Bus 扩展接口）。 */
+    void setScreenFile(const QString &screenKeyOrName, const QString &path);
+    /** 列出当前在线屏幕：key|name|primary 形式。 */
+    QStringList listScreens() const;
     void setVolume(const qint32 volume);
     void setScreen(const int &index);
     void clear();
@@ -114,6 +122,14 @@ private:
     void setupPlaybackController();
     void fadeInMonitorWidgets();
     void updateStaticFallbackGeometry();
+
+    // 多屏：统一拓扑、规划与聚合播放扇出
+    void onTopologyChanged(const ScreenTopologySnapshot &snapshot);
+    void applyMultiScreenPlans();
+    void clearExtraScreens();
+    void rebuildPlaybackFanout();
+    QString primaryScreenKey() const;
+    PlannerInput buildPlannerInput();
 
     // 阶段二：图片/动图路由、轮播与切换转场
     void displayPath(const QString &path, bool animate, bool fromSlideshow);
@@ -154,13 +170,11 @@ private:
     QHBoxLayout *mainlayout;
 
     MediaPluginWidget *m_media{nullptr};
-    MediaPluginWidget *m_media2{nullptr};
 
     int m_currentScreen{0};
     QLabel *m_label2{nullptr};
 
     webWidget *m_webView{nullptr};
-    webWidget *m_webView2{nullptr};
     QTimer *m_mouseWebEventTimer{nullptr};
     QPoint m_currentPos{0, 0};
 //    ScreenMode m_cuurentMode{IdCopyScreen};
@@ -201,8 +215,17 @@ private:
     bool m_usingImageMedia{false};
     bool m_slideshowActive{false};
 
+    ScreenTopologyMonitor m_topologyMonitor;
+    ScreenPlaybackFanout m_playbackFanout;
+    QMap<QScreen *, MediaPluginWidget *> m_extraMedia;
+    QMap<QScreen *, webWidget *> m_extraWeb;
+    QHash<QScreen *, PlaybackRenderer *> m_extraRenderers;
+    QHash<QScreen *, QString> m_extraSources;
+    QVector<PlaybackRenderer *> m_ownedRenderers;
+
 #ifdef HAVE_LAYER_SHELL_QT
     QHash<QScreen *, Utils::LayerShell::WaylandWallpaperSurface *> m_waylandSurfaces;
+    QHash<QScreen *, PlaybackRenderer *> m_waylandRenderers;
 #endif
 
 #ifdef Q_OS_WINDOWS

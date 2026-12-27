@@ -185,7 +185,11 @@ SOURCES += main.cpp \
     runtime/imageeffects.cpp \
     runtime/transitions.cpp \
     runtime/slideshow.cpp \
-    runtime/wallpapertypes.cpp
+    runtime/wallpapertypes.cpp \
+    multiscreen/screentopology.cpp \
+    multiscreen/displayplanner.cpp \
+    multiscreen/screenconfig.cpp \
+    multiscreen/playbackfanout.cpp
 
 contains(DEFINES, HAVE_LAYER_SHELL_QT) {
     SOURCES += utils/wayland_utils.cc
@@ -260,7 +264,11 @@ HEADERS += \
     runtime/imageeffects.h \
     runtime/transitions.h \
     runtime/slideshow.h \
-    runtime/wallpapertypes.h
+    runtime/wallpapertypes.h \
+    multiscreen/screentopology.h \
+    multiscreen/displayplanner.h \
+    multiscreen/screenconfig.h \
+    multiscreen/playbackfanout.h
 
 RESOURCES += \
     qrc.qrc

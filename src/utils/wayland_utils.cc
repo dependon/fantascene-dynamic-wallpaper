@@ -28,6 +28,7 @@
 #include <cstring>
 
 #include "media/mediapluginwidget.h"
+#include "runtime/wallpapertypes.h"
 #include "webwidget.h"
 
 namespace Utils {
@@ -50,14 +51,6 @@ const wl_registry_listener kRegistryListener = {
   RegistryGlobal,
   RegistryGlobalRemove,
 };
-
-bool IsWebWallpaper(const QString& path) {
-  const QUrl url(path);
-  return path.endsWith(QLatin1String(".html"), Qt::CaseInsensitive) ||
-    path.endsWith(QLatin1String(".htm"), Qt::CaseInsensitive) ||
-    url.scheme() == QLatin1String("http") ||
-    url.scheme() == QLatin1String("https");
-}
 
 }  // namespace
 
@@ -148,7 +141,7 @@ void WaylandWallpaperSurface::ConfigureLayerShell() {
 }
 
 void WaylandWallpaperSurface::SetFile(const QString& path) {
-  if (IsWebWallpaper(path)) {
+  if (WallpaperTypes::isWebWallpaper(path)) {
     if (media_ != nullptr) {
       layout_->removeWidget(media_);
       delete media_;

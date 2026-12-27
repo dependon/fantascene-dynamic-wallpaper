@@ -37,4 +37,7 @@ SUBDIRS += \
     tst_filefilters \
     tst_customtitlebar \
     tst_translations \
-    tst_helpdialog
+    tst_helpdialog \
+    tst_multiscreen \
+    tst_multiscreensim \
+    tst_setdesktop

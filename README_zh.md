@@ -13,6 +13,7 @@
 
 - 支持 **视频壁纸**（mpv ≥ 29）、**网页壁纸**（Qt WebEngine）以及普通 **图片壁纸**。
 - **原生 Wayland**：通过 LayerShellQt 为每个显示器创建独立的背景层窗口，支持显示器热插拔，以及主、副屏分别设置壁纸（请参阅 [Wayland.zh.md](./md/Wayland.zh.md)），需要合成器支持 `zwlr_layer_shell_v1`；X11 会话继续使用原有桌面窗口实现。
+- **多屏模式**：复制（镜像）、跨屏拼接、每屏独立（按 EDID / 连接器 / 相对位置稳定绑定，热插拔与换接口后自动重绑）、手动区域；支持 3 块及以上屏幕、负坐标排列、视频解码并发预算，并提供 D-Bus `setScreenFile` / `listScreens` 接口。
 - **图片轮播（素材库）**：选择图片文件夹后按设定间隔、顺序与过渡方式自动换图，支持 JPG / PNG / GIF / WebP / APNG / BMP / SVG；关闭后恢复当前壁纸。
 - **画面效果与填充**：亮度、对比度、饱和度、伽马、锐化、模糊、暗化，以及铺满 / 适应 / 拉伸 / 平铺等填充方式；修改后立即生效，提供实时预览与一键恢复默认。
 - **单壁纸控制**：音量、透明度、自定义窗口尺寸与画面比例，以及托盘一键截图。
@@ -160,7 +161,7 @@ git config core.hooksPath .githooks
 
 ## 支持语言
 
-共 29 种界面语言，当前为机器翻译并保持同步（每个 `.ts` 文件均为 588 条）：
+共 29 种界面语言，当前为机器翻译并保持同步（每个 `.ts` 文件均为 589 条）：
 
 English、中文、繁體中文（中国台湾）、繁體中文（中国香港）、Español、Polski、日本語、Deutsch、한국어、Italiano、Français、Русский、Português、Português (Brasil)、Suomi、Tiếng Việt、Türkçe、ภาษาไทย、Magyar、Svenska、Slovenčina、Română、Bahasa Melayu、Nederlands、Eesti keel、Български、Čeština、Dansk sprog、Ελληνική γλώσσα。
 

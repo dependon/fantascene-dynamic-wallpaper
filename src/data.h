@@ -24,9 +24,10 @@
 #include <QStringList>
 #include <QMetaType>
 enum ScreenMode {
-    IdCopyScreen,
-    IdlayoutScreen,
-    IdManualSet
+    IdCopyScreen = 0,
+    IdlayoutScreen = 1,
+    IdManualSet = 2,
+    IdPerScreen = 3  // 每屏独立壁纸（旧 IsPath2 迁移目标）
 };
 
 struct MoreSetData {

@@ -41,6 +41,9 @@ bool isPngApngFile(const QString &path);
 
 WallpaperMediaKind classifyPath(const QString &path);
 
+/** 统一网页壁纸判定（http(s)、.html/.htm、含 index.html 的目录）；X11/Wayland 共用。 */
+bool isWebWallpaper(const QString &path);
+
 /** 静态图片与 GIF/WebP 等 Qt 图片控件可渲染的类型。 */
 bool isQtImageKind(WallpaperMediaKind kind);
 
