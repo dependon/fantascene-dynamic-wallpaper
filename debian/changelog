@@ -1,3 +1,25 @@
+fantascene-dynamic-wallpaper (2.1.8-1) unstable; urgency=medium
+
+  * Release 2.1.8: multi-screen upgrade (3+ screens), PerScreen mode and
+    pure-Wayland startup fix.
+    - Add platform-independent src/multiscreen/ core: screen topology monitor
+      with stable ScreenIds and rebinding, pure-function DisplayPlanner
+      (Copy / Extend / PerScreen / Manual, negative coordinates, decoder
+      budget), versioned ScreenProfiles v2 config with legacy migration and
+      dual-write, and ScreenPlaybackFanout behind one PlaybackController.
+    - Wallpaper: support 3+ hotplugged screens with automatic playback on
+      hotplug, per-screen files and D-Bus setScreenFile/listScreens; backup
+      whitelist/validation for ScreenProfiles; 29-language translation update.
+    - Fix SIGSEGV on pure Wayland startup (no XWayland): enumerate X11 desktop
+      windows only under the xcb platform and guard null Display pointers.
+    - Tests: add tst_multiscreen, tst_multiscreensim (3/4-screen end-to-end
+      simulation) and tst_setdesktop; full suite 40 targets / 534 cases
+      passes; LayerShell rendering verified on sway headless 3 outputs with
+      hotplug/unplug.
+    - Packaging: openSUSE Tumbleweed spec updated to 2.1.8.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sun, 27 Dec 2026 20:10:00 +0800
+
 fantascene-dynamic-wallpaper (2.1.7-40) unstable; urgency=medium
 
   * Multi-screen upgrade (M0 + M1 core):

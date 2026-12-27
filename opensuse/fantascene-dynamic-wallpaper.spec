@@ -12,7 +12,7 @@
 %define _appname fantascene-dynamic-wallpaper
 
 Name:           %{_appname}
-Version:        2.1.6
+Version:        2.1.8
 Release:        0
 Summary:        Dynamic wallpaper application for Linux desktops
 License:        GPL-3.0-only

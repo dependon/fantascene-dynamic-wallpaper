@@ -192,7 +192,7 @@ int main(int argc, char *argv[])
     mallopt(M_ARENA_MAX, 1);
 #endif
     Application a(argc, argv);
-    a.setApplicationVersion(QStringLiteral("2.1.7"));
+    a.setApplicationVersion(QStringLiteral("2.1.8"));
 
     bool layerShellUnavailable = false;
 #ifdef HAVE_LAYER_SHELL_QT

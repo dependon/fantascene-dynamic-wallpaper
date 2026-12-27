@@ -68,7 +68,7 @@ sudo zypper install -y \
 | `opensuse/build_opensuse.sh rpm` | tar + `rpmbuild -bb`，RPM 输出到 `rpmbuild/RPMS/` |
 | `opensuse/build_opensuse.sh all` | deps + rpm 一步到位 |
 
-版本号自动取自 `debian/changelog` 第一行（当前 2.1.6），并以
+版本号自动取自 `debian/changelog` 第一行（当前 2.1.8），并以
 `DEFINES+=VERSION=<版本>` 传给 qmake，与 `debian/rules` 的行为一致。
 
 打包配置由 `src/fantascene-dynamic-wallpaper.pro` 的 `INSTALLS` 完成：
