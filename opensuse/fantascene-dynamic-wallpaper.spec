@@ -28,8 +28,13 @@ BuildRequires:  qt6-multimedia-devel
 BuildRequires:  qt6-multimediawidgets-devel
 BuildRequires:  qt6-charts-devel
 # openSUSE splits Qt6 WebEngine devel per module (no qt6-webengine-devel)
+# 32-bit x86/ARM ports do not ship Qt6 WebEngine; the project falls back to
+# its built-in no-WebEngine path when the module is absent.
+%ifarch i586 %arm
+%else
 BuildRequires:  qt6-webenginecore-devel
 BuildRequires:  qt6-webenginewidgets-devel
+%endif
 # lrelease6 在 qt6-tools-linguist 子包
 BuildRequires:  qt6-tools
 BuildRequires:  qt6-tools-linguist
