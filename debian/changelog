@@ -1,4 +1,4 @@
-fantascene-dynamic-wallpaper (2.1.8-1) unstable; urgency=medium
+fantascene-dynamic-wallpaper (2.1.8-1) UNRELEASED; urgency=medium
 
   * Release 2.1.8: multi-screen upgrade (3+ screens), PerScreen mode and
     pure-Wayland startup fix.

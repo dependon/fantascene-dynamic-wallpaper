@@ -9,6 +9,7 @@
 | [设置功能单元测试覆盖矩阵.md](./设置功能单元测试覆盖矩阵.md) | 全部设置入口、70 个 ini 键与 UI 开关的单元测试对照表、功能正确性验证发现的缺陷与修复记录 |
 | [桌面四控件重设计/设计说明.md](./桌面四控件重设计/设计说明.md) | 时间、网速、CPU、内存四个桌面小组件的重设计（方案 A 卡片 + 无卡片切换、QPainter 自绘、去 QtCharts 依赖）、`SystemMonitor` 数据层修复（含 procfs `atEnd()` 根因）与对应单元测试设计；附真实 Qt 渲染效果图 |
 | [appimage打包方案/](./appimage打包方案/打包文档.md) | AppImage 全功能打包方案、脚本与验证用例说明 |
+| [../debian/OBS-Build.md](../debian/OBS-Build.md) | Debian/Ubuntu 的 OBS 打包（`fantascene-debian.testing`）：dsc 生成、依赖求解适配、lintian 处理与 2.1.8-1 验证结果 |
 
 ## 新增功能文档约定
 

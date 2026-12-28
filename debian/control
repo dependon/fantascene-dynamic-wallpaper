@@ -21,7 +21,9 @@ Build-Depends: debhelper-compat (= 12),
                libxext-dev,
                libxrender-dev,
                libxcb-shape0-dev,
-               qt6-charts-dev
+               qt6-charts-dev,
+               libcurl4-openssl-dev,
+               libselinux1-dev
 Standards-Version: 4.6.0.1
 Rules-Requires-Root: no
 Homepage: http://github.com/dependon/fantascene-dynamic-wallpaper

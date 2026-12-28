@@ -8,9 +8,9 @@
 - **项目**：Fantascene Dynamic Wallpaper，Linux 桌面动态壁纸（Qt 6 / C++17 / mpv + QOpenGLWidget + QtWebEngine），支持 X11 与 Wayland（LayerShellQt）。
 - **仓库位置**：`_local_repo/`（工作区 `D:\LMH\114compuer` 下的 git 仓库，远程 `origin` = Gitee `liuminghang/fantascene-dynamic-wallpaper`，GitHub 为镜像）。
 - **当前版本**：`2.1.8`。源码版本号在 `src/application.h`（`APP_VERSION`）与 `src/main.cpp`（`setApplicationVersion`）；Debian 版本在 `debian/changelog`；RPM 版本在 `opensuse/fantascene-dynamic-wallpaper.spec`。升级版本时三处一起改。
-- **最新内容**：多屏升级（3+ 屏、4 种屏幕模式、热插拔自动起播、纯 Wayland 启动崩溃修复）+ 2.1.8 发布 + OBS RPM 上传。
+- **最新内容**：多屏升级（3+ 屏、4 种屏幕模式、热插拔自动起播、纯 Wayland 启动崩溃修复）+ 2.1.8 发布 + OBS RPM/deb 上传。
 - **测试**：Linux 下 40 个 Qt Test 目标、534 个用例全部通过；翻译 29 种语言各 589 条。
-- **发布**：GitHub Actions `master` 推送自动滚动更新 `latest` Release（deb + AppImage，全英文说明）；OBS `openSUSE_Tumbleweed` 的 x86_64 / aarch64 / i586 / armv7l / riscv64 已发布 `2.1.8-5.1` RPM。
+- **发布**：GitHub Actions `master` 推送自动滚动更新 `latest` Release（deb + AppImage，全英文说明）；OBS `openSUSE_Tumbleweed` 已发布 `2.1.8-5.1` RPM（x86_64/aarch64/i586/armv7l/riscv64）；OBS `fantascene-debian.testing` 已发布 `2.1.8-1` deb（Debian 13/Testing/Unstable、Raspbian 13、Ubuntu 24.10/25.04/26.04 的 amd64+arm64 共 14 个全过，见 `debian/OBS-Build.md`）。
 
 ## 1. 最快上手命令
 
@@ -104,6 +104,12 @@ curl -sS --ssl-no-revoke -u "$USER:$PASS" \
 - 无法构建的架构（均非 spec 问题）：`armv6l`（缺 `mpv-devel`，且仓库 Qt 6.11/6.12 混用）、`loongarch64`（OBS 预装阶段 `nothing provides rpm`）、`aarch64_ilp32`（unknown，未调度）。
 - spec 注意：`qt6-webenginecore-devel` / `qt6-webenginewidgets-devel` 只对非 `i586/%arm` 启用（32 位端口没有 WebEngine，程序走 `webWidget` 无 WebEngine 回退）。
 - 其他仓库（Ubuntu/Debian/Fedora/15.x/Slowroll 等）102 个结果 published；broken 集中在次要架构（如 Ubuntu riscv64/loongarch64、Fedora ppc64/riscv64）。
+
+### OBS（deb，`fantascene-debian.testing`）
+- 包：https://build.opensuse.org/package/show/home:liuminghang/fantascene-debian.testing ，完整说明与踩坑见 **`debian/OBS-Build.md`**。
+- 只需上传 3 个文件：`fantascene-dynamic-wallpaper_2.1.8.orig.tar.gz`（`git archive --prefix=fantascene-dynamic-wallpaper-2.1.8/ 2.1.8 -- . ':(exclude)debian'`）、`..._2.1.8-1.debian.tar.gz`（`tar -czf ... debian`，必须 LF）、`..._2.1.8-1.dsc`（Version: 2.1.8-1 + 重新计算的 md5/sha1/sha256/大小）。上传后删除旧 dsc/旧 tarball，只留 2.1.8。
+- 关键坑：dsc 文件名必须带 `-1` 且与 changelog 版本一致（旧 `_2.1.2.dsc` 导致 Ubuntu 构建按 2.1.2 找 `.changes` 而失败）；`debian/source/format` 不能是 CRLF；Ubuntu lintian 报 `bad-distribution-in-changes-file unstable`，故 changelog 顶部用 `UNRELEASED`；dsc 的 `Build-Depends` 要固定 OBS 求解歧义（`libcurl4-openssl-dev` 等，jpeg/sdl2/jack 沿用旧 pin）；项目 `_config` 已加 `Prefer: libselinux-dev` 与非 extra FFmpeg 库（Ubuntu 24.10 EOL 上游失效，不能依赖 `ffmpeg`、`libav*-extra` 等未缓存包）。
+- 发布路径按 Debian 命名：`/published/home:liuminghang/<仓库>/amd64/` 与 `arm64/`（不是 x86_64/aarch64）。
 
 ## 5. 踩过的坑（别再踩）
 
