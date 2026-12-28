@@ -46,6 +46,22 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 
+
+// QRegularExpression::wildcardToRegularExpression 是 Qt 5.12 才有的；Qt 5.11 用等价展开。
+static QRegularExpression wildcardRegex(const QString &pattern)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
+    return QRegularExpression(QRegularExpression::wildcardToRegularExpression(pattern),
+                              QRegularExpression::CaseInsensitiveOption);
+#else
+    QString rx = QRegularExpression::escape(pattern);
+    rx.replace(QStringLiteral("\\*"), QStringLiteral(".*"));
+    rx.replace(QStringLiteral("\\?"), QStringLiteral("."));
+    return QRegularExpression(QStringLiteral("\\A") + rx + QStringLiteral("\\z"),
+                              QRegularExpression::CaseInsensitiveOption);
+#endif
+}
+
 namespace {
 
 /** @brief 本次会话中各用途最近一次成功选择的目录 */
@@ -731,8 +747,7 @@ bool InPageFileCard::passesFilters(const QString &filePath) const
             return true;
         }
         // 大小写不敏感兜底（部分文件系统/用户输入习惯）
-        const QRegularExpression re(QRegularExpression::wildcardToRegularExpression(pattern),
-                                    QRegularExpression::CaseInsensitiveOption);
+        const QRegularExpression re = wildcardRegex(pattern);
         if (re.match(name).hasMatch()) {
             return true;
         }

@@ -245,14 +245,14 @@ bool autoStartEntryDisabled(const QByteArray &content)
         if (eq < 0) {
             continue;
         }
-        const QByteArray key = line.left(eq).trimmed();
-        const QByteArray value = line.mid(eq + 1).trimmed();
-        if (key.compare("Hidden", Qt::CaseInsensitive) == 0 &&
-            value.compare("true", Qt::CaseInsensitive) == 0) {
+        // Qt 5.11 的 QByteArray 没有 compare(…, CaseInsensitive)，统一转小写比较
+        const QByteArray key = line.left(eq).trimmed().toLower();
+        const QByteArray value = line.mid(eq + 1).trimmed().toLower();
+        if (key == QByteArrayLiteral("hidden") && value == QByteArrayLiteral("true")) {
             return true;
         }
-        if (key.compare("X-GNOME-Autostart-enabled", Qt::CaseInsensitive) == 0 &&
-            value.compare("false", Qt::CaseInsensitive) == 0) {
+        if (key == QByteArrayLiteral("x-gnome-autostart-enabled") &&
+            value == QByteArrayLiteral("false")) {
             return true;
         }
     }
