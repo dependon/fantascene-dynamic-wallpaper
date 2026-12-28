@@ -1,4 +1,5 @@
 #include "monitorformat.h"
+#include "qtcompat.h"
 
 #include <QStringList>
 #include <QRegularExpression>
@@ -60,7 +61,7 @@ bool addNetDevLine(const QString &line, qint64 &rxBytes, qint64 &txBytes)
     if (isLoopbackInterface(iface)) {
         return false;
     }
-    const QStringList parts = line.mid(colon + 1).simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    const QStringList parts = line.mid(colon + 1).simplified().split(QLatin1Char(' '), FS_SKIP_EMPTY_PARTS);
     // /proc/net/dev 每个网卡 16 个字段：前 8 个为接收，索引 8 起为发送（索引 8 是发送字节数）
     if (parts.size() < 10) {
         return false;

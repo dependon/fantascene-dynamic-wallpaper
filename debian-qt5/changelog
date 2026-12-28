@@ -1,0 +1,730 @@
+fantascene-dynamic-wallpaper (2.1.8-1) UNRELEASED; urgency=medium
+
+  * 2.1.8 for Qt5-only distributions (Debian 10/11, Ubuntu 20.04/22.04,
+    Raspbian 10/11; package home:liuminghang/fantascene-debian.10).
+    - Build with Qt 5 (qt5-qmake / qtbase5-dev / qtmultimedia5-dev); the
+      LayerShellQt Wayland backend stays disabled for Qt5 builds and the app
+      runs on X11/XWayland.
+    - Restore Qt5 compatibility of 2.1.8 sources (C++14/17 selection,
+      QMouseEvent pos()/position(), overloaded QComboBox/QSpinBox signals,
+      Qt 5.11 QNetworkReply/QAbstractSocket error signals, SkipEmptyParts,
+      QButtonGroup::idClicked, missing QStringList include).
+    - Runtime: multi-screen upgrade (3+ screens), PerScreen mode, desktop
+      widgets, audio visualizer, 29-language UI, pure-Wayland fixes.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Mon, 28 Dec 2026 12:40:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-40) unstable; urgency=medium
+
+  * Multi-screen upgrade (M0 + M1 core):
+    - Add platform-independent src/multiscreen/ core: unified screen topology
+      monitor (debounced hotplug/geometry/primary changes), stable ScreenId
+      with EDID/connector/geometry rebinding, pure-function DisplayPlanner
+      (Copy / Extend / PerScreen / Manual, negative coordinates, decoder
+      budget), versioned WallPaper/ScreenProfiles v2 config with legacy
+      migration and dual-write, and ScreenPlaybackFanout aggregating all
+      screen renderers behind one PlaybackController state machine.
+    - X11: support 3+ screens, use primaryScreen() instead of leftmost screen,
+      fix negative coordinates via local viewport translation, stop secondary
+      playback interference on main-screen changes, forward web mouse events
+      per screen, include audio widget in fade-in.
+    - Wayland: route play/pause/stop through PlaybackController and fan out
+      renderer calls to every layer-shell surface; unify web wallpaper
+      detection (including index.html directories) across backends.
+    - Persistence: back up and validate ScreenProfiles in backup codec; add
+      D-Bus setScreenFile/listScreens while keeping legacy interfaces; add
+      PerScreen mode to the display mode selector.
+    - Tests & i18n: add tst_multiscreen (29 cases, total 38 suites / 517
+      cases); add 1 new translated string across 29 languages (589 each).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 23:40:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-39) unstable; urgency=medium
+
+  * UI & help page updates:
+    - Help -> Projects & downloads: add GitHub rolling release link
+      (https://github.com/dependon/fantascene-dynamic-wallpaper/releases)
+      with a note that GitHub automatically builds the latest deb/AppImage.
+    - Help -> QQ group card: remind users that join requests must include
+      "壁纸" to block spam accounts, otherwise requests will not be approved.
+    - Sidebar brand icon: use the application launch icon
+      (:/install/wallpaper.png) instead of the generic spark icon.
+    - Tests & i18n: add tst_helpdialog (4 cases, total 37 suites / 488 cases);
+      add translations for 4 new strings across 29 languages (588 each);
+      fix check_translations.py comparing against base translations instead
+      of source text and allow kanji/hanzi homographs in zh_TW/zh_HK/ja.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 17:40:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-38) unstable; urgency=medium
+
+  * CI: write all GitHub Release content in English for an international audience:
+    - Release titles, notes, section headings, download lists, install steps
+      and compatibility notes for both `latest` and `v*` releases are English.
+    - COMPAT_DEB / COMPAT_APPIMAGE and the generated BUILD-INFO.txt are English.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 14:10:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-37) unstable; urgency=medium
+
+  * CI: correct AppImage compatibility note and guard Ubuntu 24.04 support:
+    - Measured max GLIBC symbol in both AppImages: GLIBC_2.39, so AppImage
+      works on Ubuntu 24.04+ (glibc >= 2.39), Debian 13+ and GXDE OS 25;
+      assert max GLIBC <= 2.39 in build-appimage and explain deb vs AppImage
+      compatibility in release notes (deb needs Qt 6.8.2 -> Ubuntu 25.04+).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 13:45:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-36) unstable; urgency=medium
+
+  * CI: rolling release is now a normal (latest) Release and add AppImage:
+    - snapshot-release no longer marks `latest` as prerelease; it updates
+      `latest` with --latest so GitHub shows it as the latest release.
+    - Add build-appimage matrix (amd64 on ubuntu-24.04 / arm64 on
+      ubuntu-24.04-arm) in debian:trixie, downloading type2-runtime for each
+      architecture and running build-appimage.sh; verify the extracted AppDir
+      contains AppRun, the binary and 29 .qm translations, report max GLIBC.
+    - build-appimage.sh uses the full changelog version (including Debian
+      revision) for the AppImage filename.
+    - Release and rolling latest now attach deb (amd64/arm64) and AppImage
+      (x86_64/aarch64) plus compatibility notes: deb built on Debian 13 /
+      Qt 6.8.2 (Debian 13+, GXDE OS 25, Ubuntu 25.04+; not Ubuntu 24.04);
+      AppImage bundles Qt/runtime and requires glibc >= 2.41 (Debian 13+,
+      GXDE OS 25, Ubuntu 25.04+).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 13:30:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-35) unstable; urgency=medium
+
+  * Fix first GitHub Actions run on a clean Debian trixie container:
+    - Container jobs default to /bin/sh (dash), which made the build-deb
+      step exit 127 at `shopt` after dpkg-buildpackage finished. Set job-level
+      `shell: bash` for unit-tests and build-deb.
+    - tst_othersetdialog::timeFormatFontAndSizeSignals: when DejaVu Sans is
+      already the current font (clean container with only DejaVu fonts),
+      setCurrentText is a no-op and emits no currentTextChanged; switch to
+      another font first so ini persistence and Application signals are still
+      exercised.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:50:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-34) unstable; urgency=medium
+
+  * CI: publish rolling latest development build on master pushes:
+    - Add snapshot-release job (push master or workflow_dispatch on master,
+      gated by unit-tests and build-deb): renames both arch debs to stable
+      asset names, writes BUILD-INFO.txt/SHA256SUMS, clears old assets,
+      updates the prerelease tagged `latest` and moves the `latest` tag to
+      the built commit. Formal v* tag releases remain unchanged.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:35:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-33) unstable; urgency=medium
+
+  * CI: build and publish amd64 + arm64 Debian packages:
+    - .github/workflows/ci.yml: run tests and translation checks in a
+      Debian trixie container (Qt 6.8.2 + Qt6 LayerShell, matching target
+      desktops); add build-deb matrix (amd64 on ubuntu-24.04, arm64 on
+      ubuntu-24.04-arm) running dpkg-buildpackage, checking package
+      metadata and ELF architecture, and uploading .deb artifacts; on v*
+      tags attach both packages and SHA256SUMS to the GitHub Release.
+    - debian/control: add qmake6 and qt6-l10n-tools to Build-Depends so clean
+      builds always use Qt6 qmake/lrelease instead of skipping translations.
+    - Trigger paths now include debian/** and version tags v*.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 12:20:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-32) unstable; urgency=medium
+
+  * Audio visualizer performance, missing-tool hint, packaging and CI:
+    - Skip FFT for silent PCM frames (AudioAnalyzer::isSilentFrame, peak<16),
+      reuse zero target vector, make display smoothing frame-rate independent
+      (displayAlpha, tau 0.039s). Active refresh 30fps, 15fps during silence
+      decay, timer stops at idle baseline and wakes on real PCM frames; cache
+      palette stops to avoid per-column allocations; PcmChunker consumes
+      frames with one buffer remove (O(n) instead of O(n^2)).
+    - Distinguish missing capture tools (parec/pactl/pw-cat) from no output
+      device and show install hint for pulseaudio-utils / pipewire-bin; add
+      Application::requestAudioStatus() so the settings page pulls current
+      status on open; reuse audio card bottom note as status line (error
+      replaces note, normal restores it) to avoid clipping.
+    - debian/control: Recommends pulseaudio-utils, pipewire-bin.
+    - Add .github/workflows/ci.yml (unit tests + translation check on
+      push/PR/dispatch) and tests/check_translations.py (29 languages,
+      585 messages, lupdate source coverage).
+    - Add 1 new message with translations for 29 languages (584 -> 585).
+    - Tests: tst_audioanalyzer 14, tst_othersetdialog 22 (36 targets /
+      482 cases pass); GUI verified on 114 Xvfb :98; package installed.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 11:24:41 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-31) unstable; urgency=medium
+
+  * Complete UI translations for all 29 languages:
+    - Rebuilt .ts baselines with lupdate -no-obsolete: dropped 39 stale
+      entries, kept 374 existing translations and added 210 new messages
+      (202 unique sources) for audio visualizer, per-component card
+      background, layout editor, playback policy, render effects,
+      slideshow, config backup and online download UI.
+    - Filled 6090 translations (210 x 29; 584 entries per language) with
+      placeholders, newlines and leading-space suffixes preserved;
+      zh_CN uses source text, zh_TW/zh_HK use traditional terminology.
+    - Add tst_translations (5 cases) guarding file count, key-set parity,
+      completeness, placeholders/newlines/leading spaces and Chinese
+      variants; all 29 files compile with lrelease (584 finished, 0
+      unfinished); full suite 36 targets / 477 cases pass; GUI package
+      verified on 114.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 01:21:24 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-30) unstable; urgency=medium
+
+  * Per-component card background for desktop widgets ("其他显示控件"):
+    - Replace the global MonitorStyle/CardEnabled and header "卡片背景"
+      checkbox with five independent <Prefix>/CardEnabled keys (default
+      false / off) for time, network, CPU, memory and audio visualizer.
+    - Remove global Application::setMonitorCardEnabled(bool); add per-widget
+      card signals and background-color signals (time/network/audio new),
+      with AudioDisplay/Color_Background read by AudioVisualizerWidget.
+    - Add background color rows (swatch / hex / picker) for time, network
+      and audio; CPU/memory rows show only when that card background is on;
+      alpha=0 or switch off skips card drawing and keeps text halo/readability.
+    - Legacy MonitorStyle/CardEnabled is no longer read/written or migrated;
+      backup codec validates five new bool keys and restore hot-applies
+      per-widget card/background settings.
+    - Unit tests: tst_othersetdialog 21, tst_monitorwidgets 11,
+      tst_backupcodec 28 (35 targets / 472 cases pass); compiled GUI verified
+      on 114 Xvfb :98 and package tested.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 00:51:46 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-29) unstable; urgency=medium
+
+  * Add audio visualizer widget to Other Display Widgets ("其他显示控件"):
+    - New AudioAnalyzer (Hann window + radix-2 FFT + 20Hz~16kHz log bands,
+      dB [-70,-10] normalization with PCM /32768 scaling, smooth presets)
+      and PcmChunker frame slicing.
+    - New AudioCapture (QProcess based parec / pw-cat fallback, default
+      sink monitor auto-detect, retry timer and clean shutdown).
+    - New AudioVisualizerWidget with 4 styles (bars / mirror / wave / ring),
+      5 palettes (neon / rainbow / ice / sunset / custom), 16-96 bands,
+      sensitivity / smooth / opacity / size; all bar widths and stroke
+      widths are derived from band count and widget size (no fixed px key).
+    - Setting card with read-only adaptive hint, live audio status line,
+      inline layout editor entry and backup whitelist AudioDisplay/*;
+      wallpaper layout editor supports AudioVisualizer as fifth widget.
+    - Unit tests: new tst_audioanalyzer plus extended othersetdialog /
+      layoutgeometry / layoutstore / layouteditor: 35 targets / 469 cases
+      all pass; compiled GUI verified on 114 Xvfb :98 and package tested.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Sat, 26 Dec 2026 00:09:37 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-28) unstable; urgency=medium
+
+  * Optimize spacing and adaptive layout of embedded OtherSetDialog page
+    ("其他显示控件"):
+    - Remove the in-card netBottomSpacer that stretched the network card
+      and pushed its hint line to the bottom edge.
+    - Add vertical expanding spacers at the end of both columns so all
+      four cards (time / CPU / network / memory) keep natural height and
+      align at the top instead of distributing extra row gaps.
+    - Verified via compiled GUI test on 114 Xvfb :98 (screenshot before
+      and after, app closed cleanly), full unit tests (34 targets / 457
+      cases) and package install.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 21:53:11 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-27) unstable; urgency=medium
+
+  * Optimize spacing and adaptive layout of embedded MoreSetting page:
+    - Add vertical expanding spacers at the bottom of both columns so
+      cards keep their natural height instead of stretching internal row
+      gaps to fill the window.
+    - Constrain row controls (QComboBox 220..280 px, QLineEdit <= 280 px)
+      and append trailing stretch so labels and controls sit compactly
+      together instead of being pulled to opposite edges.
+    - Tighten playback card label min-width from 130 to 100 px.
+    - Verified on 114 Xvfb :98 (compiled GUI test -> close app -> unit
+      tests -> package) with before/after screenshots.
+  * Update doc/构建测试与发布流程.md to close the app with
+    "kill $(pgrep -x fantascene-dyna)" (pkill -f matched the remote
+    bash -c command line and killed the SSH session).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 21:25:42 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-26) unstable; urgency=medium
+
+  * Fix SIGSEGV when opening the online wallpaper hub ("星火仓库"):
+    OnlineClient called m_viewDowload->setSizePolicy() before the view
+    was constructed (embedded mode), crashing on first click; move the
+    call after "m_viewDowload = new view(this)".
+  * Add doc/构建测试与发布流程.md defining the mandatory Agent workflow:
+    compiled GUI test on the real X11 desktop (and close the app after
+    testing) -> full unit tests -> package build & dpkg verification.
+  * Verified on 114 Xvfb :98: home, advanced settings (legacy combo
+    removed, window expanded to 1840x1008), online hub (8 columns),
+    three title bar buttons, and clean shutdown.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 20:41:24 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-25) unstable; urgency=medium
+
+  * Phase 3 UI cleanup and space redesign:
+    - Remove the legacy "When desktop is hidden" (continue playing / pause)
+      combo box from MoreSetting and its entire execution chain
+      (MoreSetData::isAuto, SettingsLogic::videoAutoMode, X11 polling
+      timer checkAutoPlayState / on_checkBox_stateChanged). The new
+      "Auto-pause on fullscreen" playback policy is now the sole arbiter;
+      legacy WallPaper/videoAutoMode ini keys stay untouched.
+    - Expand embedded page content area: wrapPage uses minimum size +
+      QScrollArea::setWidgetResizable(true) + Expanding policies instead
+      of fixed design size; all embedded pages keep their standalone
+      dimensions while stretching to fill the right content area;
+      applyPageWindowSize expands to ~90% of available screen via
+      LayoutGeometry::largeWindowSize(); grid views auto-add columns.
+    - Enable maximize/restore button on the main window title bar
+      (WindowMinMaxButtonsHint), suppress title bar dragging while
+      maximized; resize grippers already hide when maximized.
+    - Widen English "Graphic Color" field labels from 72 to 88 px.
+    - Clean up legacy MoreSetting translation entries in 29 .ts files.
+  * Tests: 34 targets / 457 cases passing (new tst_customtitlebar,
+    extended tst_layoutgeometry, tst_moresetting, tst_settingslogic).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 20:23:57 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-24) unstable; urgency=medium
+
+  * Fix clipped numeric fields in "其他显示控件" (OtherSetDialog):
+    - Widen the 15 compact position/size/font-size QLineEdit widgets from
+      48..64 px to 68..72 px and tag them role="compact".
+    - Add QLineEdit[role="compact"] rules (padding 0 6px, min/max height
+      30px, centered text) to both light and dark QSS themes so 4~5 digit
+      values such as 124 / 144 / 460 / 1920 are fully visible.
+    - Add tst_othersetdialog::compactNumericFieldsFitDigits loading the
+      real QSS and verifying text contents rectangle width against "1920".
+  * Tests: 33 targets / 450 cases passing.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 19:51:46 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-23) unstable; urgency=medium
+
+  * Phase 2 render enhancements:
+    - Render effects: shared RenderEffects (brightness/contrast/saturation/
+      gamma/sharpen/blur/dim) with LUT-based image pipeline (ImageEffects)
+      and equivalent mpv lavfi chain (eq/gblur/unsharp/drawbox + fps),
+      fallback to fps-only chain on rejection, hot reload via
+      renderEffectsChanged.
+    - Fill modes: Fit / Cover / Stretch / Tile geometry (FillGeometry);
+      mpv mapping to keepaspect/panscan.
+    - Image & animated wallpapers: WallpaperTypes classification (static
+      images, GIF/WebP/MNG via QMovie ImageWallpaperWidget, APNG via mpv,
+      web/video), APNG acTL detection, Wallpaper media routing.
+    - Slideshow: directory scanning, sequential/shuffle controller with
+      Slideshow/* settings and Wallpaper timer integration.
+    - Transitions: Crossfade / FadeBlack TransitionOverlay with
+      Transition/* settings for manual and slideshow switches.
+    - Settings UI: RenderEffectsPanel (live preview, debounced sliders,
+      reset) and SlideshowPanel (folder picker, interval, order,
+      transition) in advanced settings.
+    - Picker & local library: LocalWidget local media scan accepts images
+      and animations; InPageFileCard wallpaper/import presets include
+      image and video filter groups.
+    - Backup: Effects/*, Render/*, Transition/* and Slideshow/* added to
+      whitelist with clamping rules and Slideshow/Enabled boolean.
+  * Tests: 33 targets / 449 cases passing (new tst_rendereffects,
+    tst_imageeffects, tst_slideshow, tst_wallpapertypes, tst_imagewallpaper,
+    tst_filefilters; extended tst_moresetting and tst_backupcodec);
+    documentation updated (doc/代码架构说明.md,
+    doc/设置功能单元测试覆盖矩阵.md).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 08:21:07 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-22) unstable; urgency=medium
+
+  * Phase 1 desktop awareness & layout:
+    - PresenceService: X11 EWMH fullscreen probe, UPower/sysfs battery,
+      logind lock/sleep with graceful degradation and unified PresenceStatus.
+    - Playback policy & controller wiring: auto pause on fullscreen (apps-only
+      filter, enter/exit debounce), battery fps limit / pause / low-battery
+      pause, lock & sleep pause with wake recovery watchdog, hardware-decoding
+      retry and static first-frame fallback; read-only DBus state.
+    - Layout: 9-anchor geometry with legacy X/Y migration, safe margin, grid
+      snap, LayoutStore persistence (Version=2, dual-write X/Y). Monitor
+      widgets resolve position from LayoutStore and follow layoutChanged.
+    - OtherSetDialog: per-card position summary, advanced manual offset
+      toggle and in-page layout editor (canvas drag/snap, anchor grid, undo &
+      redo, keyboard nudge, reset, commit/cancel).
+  * Advanced settings:
+    - Playback policy section with three cards (fullscreen / battery / lock &
+      sleep) and live status pills; writes Playback/*, Power/*, Session/*.
+    - Config Backup card: .fanta.json export with whitelist groups and
+      sensitive-key filtering, import diff preview (merge/replace with
+      confirmation), automatic config.ini.bak-* snapshot, undo and hot apply
+      without restarting; old backups pruned to newest 5.
+  * Tests: 27 targets / 384 cases passing, adding tst_presenceservice,
+    tst_playbackcontroller, tst_policystatus, tst_layoutstore,
+    tst_layouteditor, tst_backupio, tst_backuppanel and extending existing
+    suites; documentation updated (doc/代码架构说明.md,
+    doc/设置功能单元测试覆盖矩阵.md).
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Fri, 25 Dec 2026 01:10:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-21) unstable; urgency=medium
+
+  * Add full settings unit test coverage: tst_moresetting, tst_playlistsetting,
+    tst_settingslogic (all 34 main settings ini keys + legacy migration) and
+    expanded tst_othersetdialog (all 31 monitor settings ini keys).
+  * Extract src/utils/settingslogic.* pure settings read/write/normalization
+    layer used by settingWindow (readSettings / slotTimerSaveSettings / slots).
+  * Fix MoreSetting::setData not showing custom hwdec/vo inputs when switching
+    back from standard values, and fix on_hwdecBox_activated slot signature to
+    int so Qt6 activated(int) auto-connects.
+  * Unify OtherSetDialog color picker defaults and transparency slider defaults
+    with swatch defaults; make XDG autostart disabled-entry parsing tolerant of
+    whitespace and case.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Thu, 24 Dec 2026 22:31:30 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-20) unstable; urgency=medium
+
+  * Redesign desktop Time/Network/CPU/Memory widgets with QPainter custom
+    painting (Style A dark translucent cards: large clock + date/week pill,
+    shortened CPU model + gradient area curve, memory ring + used/avail GB,
+    colored upload/download rates with individual 60s mini curves).
+  * Add global Card / No-card pure-text toggle (MonitorStyle/CardEnabled)
+    in Other Display settings; remove USE_CHARTS build guards so CPU/Memory
+    widgets build even without QtCharts.
+  * Make Background Color truly color card background, and apply the
+    transparency slider alpha to whole-widget painting via painter opacity.
+  * Fix SystemMonitor: use QTextStream::readLineInto for procfs files (size 0
+    caused atEnd() to be true immediately, producing 0 speeds/memory); unify
+    memory stats on MemAvailable and remove getMemoryInfo side effect; filter
+    lo/lo0 loopback, clamp negative deltas and skip first-sample spike; fix
+    Windows PDH rx/tx swap and local variable shadowing.
+  * Add tst_monitorformat and tst_monitorwidgets unit test suites.
+
+ -- lmh <lmh@shenmo-PC.tailb9548.ts.net>  Thu, 24 Dec 2026 21:12:18 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-19) unstable; urgency=medium
+
+  * Add built-in HTTP downloader (QNetworkAccessManager) as the default
+    download tool for Spark-Hub: follows redirects, streams to a .part file,
+    atomic rename on success, removes partial files on failure, with real
+    progress (bytes/total). wget/aria2 remain selectable as fallback.
+  * Show a progress bar with file name and downloaded/total size in the
+    Spark-Hub detail panel; double-click download then auto-opens the wallpaper.
+  * Report the concrete failure reason (e.g. HTTP 522 / origin timeout) and
+    clean up 0-byte leftovers instead of a generic error dialog.
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Tue, 22 Dec 2026 21:45:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-18) unstable; urgency=medium
+
+  * Fix a deadlock when dragging desktop icons: onindexesMoved() locked the
+    non-recursive m_mutex twice via saveDragPositions(). Added an unlocked
+    variant for the locked call path (iconview.cpp/.h).
+  * Fix the three More Settings toggles disappearing: switch indicator images
+    now use PNG (Qt built-in decoder) instead of SVG plugin, with a
+    background-color fallback so the track stays visible even if the image
+    fails to load (qrc.qrc, MainQss.qss, MainQss-DarkTheme.qss, 4 new PNGs).
+  * Add tst_iconviewdeadlock regression test (verified it catches the bug)
+    and add an InPageUi stub so IconView tests link after the in-page refactor.
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 22:14:32 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-17) unstable; urgency=medium
+
+  * Harden runtime paths, threading and error handling while keeping all
+    deliberate timer/sleep delays unchanged:
+    - replace system()/shell command construction with QProcess argument
+      lists for ffmpeg thumbnails, wget/aria2 downloads and gsettings calls;
+      check exit codes and output files, add timeouts, fix aria2 -d/-o
+    - bind parameters in all DBManager SQL queries, lock read paths and log
+      query errors
+    - fix GLib/GIO ownership, null checks and themed-icon bounds in GioClass;
+      fix file operation paths, cross-device moves and trash/desktop handling
+      in FileOperationJob
+    - scan Wallpaper Engine folders in cancellable worker threads with
+      depth/count limits, deduplication and stale-result sequence guards
+    - run the auto-pause window check on the GUI thread via a 2000ms QTimer
+      with the same delay semantics, validate X11 replies, and give every
+      QTimer::singleShot call an explicit receiver context
+    - rewrite TcpClient socket/thread ownership and packet framing; run
+      downloads through DownloadManager with queued commands, atomic stop
+      and proper thread shutdown; handle completion on the GUI thread
+    - fix desktop icon launching and menu action parents, CPU/memory
+      monitoring parsing, wallpaper type detection, log rotation and thread
+      safety, version string, and use itemData instead of UI text for logic
+  * Remove dead LocalWidget::on_fileChanged() and unused QtConcurrent includes
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 15:10:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-16) unstable; urgency=medium
+
+  * Move the remaining file, directory and application pickers, alert cards
+    and desktop confirmations into in-page overlays:
+    - add a host registry and overlay card stack to InPageUi so modal cards
+      stack above panels, only the top card receives input, and Esc, cancel
+      or clicking the backdrop closes just that card and restores the panel
+    - add InPageFileCard, a compact in-page picker with a places sidebar,
+      editable path bar, localized file tree columns, preset filters,
+      multi-select counter, remembered last directory per purpose and
+      inline error hints for invalid paths or unselected items
+    - support single file, multiple files and existing-directory modes plus
+      keyboard operation (Enter to open/confirm, Backspace for parent, Esc
+      to cancel) and shrink the card to fit the available display area
+    - replace all QFileDialog calls in the main window (wallpaper path and
+      second screen, history import and thumbnail, Wallpaper Engine path,
+      upload video, advanced default wallpaper paths) and in the desktop
+      icon view (choose application)
+    - replace the desktop icon view's QMessageBox prompts (properties,
+      delete confirmation, open failure) with in-page alert and confirm cards
+    - add light/dark stylesheet rules and translations for all 29 locales
+  * Fix the desktop icon context menu reopening after an action by removing
+    the duplicated QMenu::exec call
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 09:45:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-15) unstable; urgency=medium
+
+  * Make the main window freely resizable instead of fixed-size:
+    - stop fixing the main window size; keep the 1060x756 default and let
+      the per-page fit only expand the window when it is smaller than needed
+    - add eight edge/corner resize grips for the frameless window with
+      direction cursors, minimum-size clamping and hiding while maximized
+    - derive a minimum window size from the home page layout so controls
+      are not squashed or clipped when the window is made smaller
+    - keep the user-chosen window size when switching pages, returning
+      home or activating the window; pull an off-screen window back in
+    - fix the home page header layout by keeping the moved sub-layout and
+      spacer, so the title/subtitle and Hide/Close buttons no longer overlap
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 08:55:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-14) unstable; urgency=medium
+
+  * Render every former pop-up page inside the right-hand display area:
+    - replace the right content area with a home page plus a QStackedWidget
+      and an in-page back bar; sidebar entries no longer open separate windows
+    - embed local wallpapers, history/playlist, Spark-Hub, download channels,
+      other display tools, Wallpaper Engine plugin, advanced settings and help
+      as in-page pages, with the window resizing per page and a back action
+    - embed all confirmation, prompt, toast and colour-picker dialogs in-page
+      via a shared InPageUi layer (cards and toasts, Esc/Enter shortcuts)
+    - show Spark-Hub settings and upload wallpapers as in-page panels, and
+      route the title-bar close button through the in-page confirm card
+    - add translations for the new back label in all languages and update QSS
+      for both light and dark themes
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 21 Dec 2026 00:20:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-13) unstable; urgency=medium
+
+  * Complete translations for all languages:
+    - translate all remaining Chinese-sourced UI strings into 25 languages
+      instead of falling back to English
+    - fill leftover untranslated entries in every .ts file
+    - convert Traditional Chinese (zh_TW / zh_HK) text to traditional
+      characters and remove simplified-character remnants
+    - rebuild all .qm files
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 23:36:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-12) unstable; urgency=medium
+
+  * Fix incomplete localization in the v2 UI and custom title bar:
+    - fall back to the system translation directory when the app-local
+      translations directory is empty or missing the requested language
+    - make previously hard-coded Chinese UI strings translatable
+    - add complete English translations for all Chinese source strings
+    - fill missing translations and refresh all .ts files with lupdate
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 23:10:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-11) unstable; urgency=medium
+
+  * Replace the window-manager title bar with an in-app custom title bar:
+    - frameless top-level windows with a theme-aware title bar matching
+      the existing light/dark QSS palette
+    - draggable title area, minimize and close buttons restored
+    - unified Chinese window titles so the title bar matches the in-app
+      page headings (e.g. 星火壁纸 / 历史壁纸)
+    - fixed-size window heights adjusted by the title bar height so
+      existing layouts keep their original content area
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 22:45:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-10) unstable; urgency=medium
+
+  * Autostart reliability fixes:
+    - self-heal stale autostart entries: on every launch the
+      ~/.config/autostart copy is compared against the installed
+      /usr/share/applications desktop file and refreshed in-place when
+      it diverges (upgrade-proof; historically caused the stuck
+      "--platform xcb" launcher on Wayland sessions)
+    - externally disabled entries (Hidden=true or
+      X-GNOME-Autostart-enabled=false) are respected: never refreshed
+      nor re-enabled
+    - settings checkbox now reflects the real entry state (file
+      presence + disable flags) instead of the cached ini value, so
+      the UI can no longer claim "enabled" while the entry is missing
+    - enable failures (missing installed desktop file, unwritable
+      path) now show a warning dialog and roll the checkbox back
+      instead of failing silently
+    - desktop files gain TryExec=/usr/bin/fantascene-dynamic-wallpaper
+      so session managers skip dead entries after uninstall
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 14:55:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-9) unstable; urgency=medium
+
+  * Desktop icons phase 1-3 feature completion and reliability fixes:
+    type-ahead search (plain typing selects matching icon, CJK aware),
+    icon position memory across restarts (display-name based restore,
+    robust against QFileSystemModel::index() path lookup failures),
+    change-wallpaper entry, paste clipboard image as Screenshot_*.png,
+    delete with confirmation dialog + Ctrl+Z undo via GIO trash,
+    multi-select aggregated properties, Ctrl+wheel icon zoom (80-240
+    clamped, persisted), icon text color 3-mode (auto by background
+    luminance / light / dark), desktop action registry
+    (~/.config/.../desktop-actions/*.desktop, blank/file scope),
+    create-new from ~/Templates
+  * Fix SIGSEGV in deleteFile(): QSet built from iterators of two
+    different temporary entryList() containers
+  * Fix .trashinfo parsing grabbing DeletionDate into restored file
+    name (line-based Path= extraction, percent-decoded)
+  * tst_iconviewkeys: fix glib signals macro clash via no_keywords,
+    link Application moc + dtor stub; full suite 64 tests passing
+  * Reflowed context menus: blank-desktop (refresh/view/sort/new/
+    paste/undo/custom actions/change wallpaper/settings) and file
+    (open/open-with/cut/copy/paste/rename/delete/wallpaper/custom/
+    properties)
+
+
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 14:00:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-8) unstable; urgency=medium
+
+  * Retranslate all 29 translation files following zh_CN wording:
+    25 languages fully rewritten (de/fr/es/it/pt/pt_BR/nl/ru/pl/cs/sk/
+    bg/ro/hu/tr/el/fi/sv/da/et/ja/ko/vi/th/ms), en synced to source,
+    zh_TW/zh_HK regenerated via OpenCC from zh_CN
+  * Fill missing zh_CN entries (Select all, Open Terminal, Icon Size,
+    Trash, Cancel, True/False etc.), fix bad machine translations
+    (Tips, dark/white, Advanced Settings)
+  * Use QT_TRANSLATE_NOOP for playlist interval strings so lupdate
+    can extract them for every language
+
+-- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 10:30:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-7) unstable; urgency=medium
+
+  * Redesign the built-in desktop (IconView): new icon delegate with
+    hover/selected/cut states (brand-blue plate, text shadow protection),
+    larger icons (100/140/180 grid, default medium)
+  * Rebuild desktop context menus: custom-painted rounded menus with
+    light/dark theme, grouped separators, per-item icons, checkable
+    view/sort submenus, danger-red delete, new Refresh (F5) and
+    Desktop Settings entries, file Properties dialog
+  * Update zh_CN/zh_TW translations
+
+-- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 09:30:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-6) unstable; urgency=medium
+
+  * Fix autostart toggle never copying the desktop file: replace broken
+    single-string QProcess::execute("cp ...") with QFile::copy (found by
+    functional testing)
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 08:55:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-5) unstable; urgency=medium
+
+  * Add Qt Test unit-test project under tests/ (clientutils, inimanager,
+    dbmanager, httpclient, uploadclient) with run_tests.sh runner
+  * Extract reusable pure logic into ClientUtils (md5, legacy thumbnail
+    cleanup, playlist interval formatting)
+  * Fix DB directory creation on first launch in a fresh HOME (use mkpath)
+  * Fix '+' in online search keywords being decoded as space (percent-encode
+    query values manually)
+  * Fix online pagination: correct page-count rounding and switching from
+    search back to recommend now resets page state
+  * Fix theme combo box mismatch in Chinese locale (use index instead of
+    translated text) and history window using elided path text for
+    reload/select-thumbnail
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 08:50:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-4) unstable; urgency=medium
+
+  * Clean legacy red placeholder thumbnails from the thumbnail cache on startup
+  * Use toggle switches for desktop display options and monitor widget visibility
+  * Show and wire up the wallpaper transparency slider in the main window
+  * Update main window action labels to "设为壁纸" and "退出"
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 20 Dec 2026 00:36:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-3) unstable; urgency=medium
+
+  * Redesign Qt client UI (Spark-Hub v2): new light/dark QSS and SVG icon set
+  * Rework main settings, local/history/online wallpaper windows and upload dialog
+  * Rework more settings, other display tools, download channels, playlist settings,
+    wallpaper engine plugin, help and tip dialogs
+  * Update zh_CN translations for the new UI
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 23:58:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-2) unstable; urgency=medium
+
+  * Fix crash when uploading a local video: keep QFile alive on the heap
+    (parented to QHttpMultiPart) for asynchronous multipart upload
+  * Capture network reply status/body before deleteLater in UploadClient
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 21:47:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.7-1) unstable; urgency=medium
+
+  * Bump package and application version to 2.1.7
+  * Qt6 migration, HTTP API and chunked upload support
+  * Fix changelog format, packaging metadata and desktop file version
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sat, 19 Dec 2026 21:10:00 +0800
+
+fantascene-dynamic-wallpaper (2.1.6-1) unstable; urgency=medium
+
+  * Update wallpaper
+  * Qt6 migration, HTTP API and chunked upload support
+  * Fix changelog formatting and packaging metadata
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Sun, 23 Feb 2025 16:00:40 +0800
+
+fantascene-dynamic-wallpaper (1.9.9-1) unstable; urgency=medium
+
+  * Update DateTime show
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Wed, 21 Feb 2024 16:00:39 +0800
+
+fantascene-dynamic-wallpaper (1.9.7-1) unstable; urgency=medium
+
+  * Update
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Fri, 09 Feb 2024 16:00:39 +0800
+
+fantascene-dynamic-wallpaper (1.8.4-1) unstable; urgency=medium
+
+  * Update GXDE Lingmo
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Thu, 09 Feb 2023 16:00:39 +0800
+
+fantascene-dynamic-wallpaper (1.5.1-1) unstable; urgency=medium
+
+  * Update
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Thu, 02 Feb 2023 16:32:34 +0800
+
+fantascene-dynamic-wallpaper (1.5.0-1) unstable; urgency=medium
+
+  * Initial release (Closes: #1039654)
+
+ -- Liu MingHang <liuminghang0821@gmail.com>  Mon, 13 Feb 2023 16:32:34 +0800

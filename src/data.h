@@ -60,6 +60,9 @@ struct VideoData {
     int height;
     QByteArray picture; // Assuming picture is stored as a binary object
 };
+// Qt5 的信号/队列连接需要显式注册元类型（Qt6 自动注册，显式声明同样合法）
+Q_DECLARE_METATYPE(VideoData)
+Q_DECLARE_METATYPE(QList<VideoData>)
 
 struct DownloadInfo
 {
@@ -82,5 +85,7 @@ enum VideoWidgetType {
     Type_Mpv = 0,
     Type_QMedia = 1,
 };
+// Qt5 下信号参数里的枚举需要注册元类型，否则 QSignalSpy/队列连接会丢失参数
+Q_DECLARE_METATYPE(VideoWidgetType)
 
 #endif // DATA_H

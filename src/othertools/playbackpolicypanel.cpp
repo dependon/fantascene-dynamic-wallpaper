@@ -202,7 +202,12 @@ void PlaybackPolicyPanel::buildUi()
     connect(m_lowBatteryCheck, &QCheckBox::toggled, this, &PlaybackPolicyPanel::onControlChanged);
     connect(m_lowBatterySpin, QOverload<int>::of(&QSpinBox::valueChanged),
             this, &PlaybackPolicyPanel::onControlChanged);
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     connect(m_modeGroup, &QButtonGroup::idClicked, this, &PlaybackPolicyPanel::onModeClicked);
+#else
+    connect(m_modeGroup, QOverload<int>::of(&QButtonGroup::buttonClicked),
+            this, &PlaybackPolicyPanel::onModeClicked);
+#endif
 }
 
 void PlaybackPolicyPanel::retranslate()

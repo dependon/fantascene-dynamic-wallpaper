@@ -641,27 +641,27 @@ void OtherSetDialog::setupAudioUi()
         Q_EMIT dApp->setAudioVisible(checked);
     });
 
-    connect(ui->comboBoxAudioStyle, &QComboBox::currentIndexChanged, this, [this](int idx) {
+    connect(ui->comboBoxAudioStyle, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         const int i = qBound(0, idx, 3);
         IniManager::instance()->setValue("AudioDisplay/Style", QString::fromLatin1(kAudioStyleKeys[i]));
         refreshAudioInfoLabel();
         Q_EMIT dApp->setAudioStyle(i);
     });
 
-    connect(ui->comboBoxAudioPalette, &QComboBox::currentIndexChanged, this, [this](int idx) {
+    connect(ui->comboBoxAudioPalette, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         const int i = qBound(0, idx, 4);
         IniManager::instance()->setValue("AudioDisplay/Palette", QString::fromLatin1(kAudioPaletteKeys[i]));
         refreshAudioUi();
         Q_EMIT dApp->setAudioPalette(i);
     });
 
-    connect(ui->comboBoxAudioSmooth, &QComboBox::currentIndexChanged, this, [this](int idx) {
+    connect(ui->comboBoxAudioSmooth, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
         const int i = qBound(0, idx, 2);
         IniManager::instance()->setValue("AudioDisplay/Smooth", QString::fromLatin1(kAudioSmoothKeys[i]));
         Q_EMIT dApp->setAudioSmooth(i);
     });
 
-    connect(ui->spinAudioColumns, &QSpinBox::valueChanged, this, [this](int v) {
+    connect(ui->spinAudioColumns, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int v) {
         const int c = qBound(16, v, 96);
         if (v != c) {
             const QSignalBlocker blocker(ui->spinAudioColumns);

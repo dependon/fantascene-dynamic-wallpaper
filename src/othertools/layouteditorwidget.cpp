@@ -305,7 +305,12 @@ void LayoutCanvas::mousePressEvent(QMouseEvent *event)
         QWidget::mousePressEvent(event);
         return;
     }
-    const QPoint logical = mapToLogical(event->position().toPoint());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    const QPoint eventPos = event->position().toPoint();
+#else
+    const QPoint eventPos = event->pos();
+#endif
+    const QPoint logical = mapToLogical(eventPos);
     for (int i = 4; i >= 0; --i) {
         const LayoutGeometry::WidgetKind kind = widgetKindAt(i);
         if (!m_rects[i].contains(logical))
@@ -329,7 +334,12 @@ void LayoutCanvas::mouseMoveEvent(QMouseEvent *event)
         return;
     }
     const int idx = kindIndex(m_dragKind);
-    const QPoint logical = mapToLogical(event->position().toPoint());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    const QPoint eventPos = event->position().toPoint();
+#else
+    const QPoint eventPos = event->pos();
+#endif
+    const QPoint logical = mapToLogical(eventPos);
     const QPoint newTopLeft = logical - m_dragOffsetLogical;
     const QRect candidate(newTopLeft, m_rects[idx].size());
     Q_EMIT widgetDragged(m_dragKind, candidate);
@@ -497,7 +507,7 @@ void LayoutEditorWidget::buildUi()
         m_settings.snapToGrid = checked;
         m_arrowRun = false;
     });
-    connect(m_gridCombo, &QComboBox::currentIndexChanged, this, [this](int) {
+    connect(m_gridCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int) {
         if (m_loading)
             return;
         m_settings.gridSize = m_gridCombo->currentData().toInt();

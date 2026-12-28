@@ -63,7 +63,12 @@ void TcpClient::run()
         socket = new QTcpSocket(this);
         connect(socket, &QTcpSocket::readyRead, this, &TcpClient::onReadyRead);
         connect(socket, &QTcpSocket::disconnected, this, &TcpClient::onDisconnected);
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
         connect(socket, &QTcpSocket::errorOccurred, this, &TcpClient::onErrorOccurred);
+#else
+        connect(socket, QOverload<QAbstractSocket::SocketError>::of(&QAbstractSocket::error),
+                this, &TcpClient::onErrorOccurred);
+#endif
     }
 
     running = true;

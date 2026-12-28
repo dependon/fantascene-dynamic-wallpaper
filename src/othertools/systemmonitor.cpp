@@ -6,6 +6,7 @@
 #include "application.h"
 #include "inimanager.h"
 #include <QRegularExpression>
+#include "qtcompat.h"
 
 #ifdef Q_OS_WIN
 #include "windows.h"
@@ -97,7 +98,7 @@ double SystemMonitor::getCpuUsage()
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         QTextStream in(&file);
         QString line = in.readLine();
-        const QStringList parts = line.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        const QStringList parts = line.simplified().split(QLatin1Char(' '), FS_SKIP_EMPTY_PARTS);
         if (parts.size() >= 5) {
             static qint64 prevIdle = 0;
             static qint64 prevTotal = 0;
@@ -155,7 +156,7 @@ double SystemMonitor::getMemoryUsage()
         // 注意：procfs 文件 size()==0，Qt6 QTextStream::atEnd() 会立即为真，必须用 readLineInto 循环
         QString line;
         while (in.readLineInto(&line)) {
-            const QStringList parts = line.simplified().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            const QStringList parts = line.simplified().split(QLatin1Char(' '), FS_SKIP_EMPTY_PARTS);
             if (parts.size() < 2) {
                 continue;
             }

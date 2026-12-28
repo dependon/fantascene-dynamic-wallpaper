@@ -1,4 +1,6 @@
 #include "../../src/application.h"
+#include <QSet>
+#include <QStringList>
 
 // 历史页 / 壁纸引擎页 UI 测试用最小 Application 桩
 Application::Application(int &argc, char **argv)

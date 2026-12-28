@@ -42,9 +42,14 @@ enum class WidgetKind {
 };
 
 struct Place {
-    Anchor anchor = Anchor::TopLeft;
-    int offsetX = 0;
-    int offsetY = 0;
+    Anchor anchor;
+    int offsetX;
+    int offsetY;
+
+    // 显式构造函数：Qt5 下测试工程仍按 C++11 编译，带默认成员初始化的聚合体
+    // 在 C++11 里不能用花括号聚合初始化。
+    Place() : anchor(Anchor::TopLeft), offsetX(0), offsetY(0) {}
+    Place(Anchor a, int x, int y) : anchor(a), offsetX(x), offsetY(y) {}
 
     bool operator==(const Place &other) const
     {

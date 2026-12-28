@@ -110,12 +110,21 @@ bool HttpDownloader::download(const QString &url, const QString &targetPath,
         }
     });
 
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     QObject::connect(m_reply, &QNetworkReply::errorOccurred, this,
                      [&](QNetworkReply::NetworkError code) {
         if (code != QNetworkReply::OperationCanceledError && err.isEmpty()) {
             err = m_reply->errorString();
         }
     });
+#else
+    QObject::connect(m_reply, QOverload<QNetworkReply::NetworkError>::of(&QNetworkReply::error), this,
+                     [&](QNetworkReply::NetworkError code) {
+        if (code != QNetworkReply::OperationCanceledError && err.isEmpty()) {
+            err = m_reply->errorString();
+        }
+    });
+#endif
 
     QObject::connect(m_reply, &QNetworkReply::finished, &loop, [&]() {
         finished = true;

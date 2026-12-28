@@ -9,6 +9,7 @@
 #include "layoutgeometry.h"
 
 #include <QtGlobal>
+#include <QStringList>
 #include <cmath>
 
 namespace LayoutGeometry {

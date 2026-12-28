@@ -361,7 +361,7 @@ void TestMultiScreenSim::extendNegativeCoordinatesFourScreens()
 
     const QRect u = host.topology.virtualDesktop();
     QCOMPARE(u, QRect(-1920, -1080, 6400, 2520));
-    QSet<QRect> rects;
+    QVector<QRect> rects; // Qt5 没有 qHash(QRect)，用 QVector 线性去重
     for (SimRuntime *rt : host.runtimes) {
         const ScreenDescriptor *d = host.topology.findByKey(rt->key);
         QVERIFY(d);
@@ -369,7 +369,7 @@ void TestMultiScreenSim::extendNegativeCoordinatesFourScreens()
         const QRect sr = d->geometry.translated(-u.topLeft());
         QVERIFY(sr.x() >= 0 && sr.y() >= 0);
         QVERIFY(!rects.contains(sr)); // 4 屏拼接无重叠
-        rects.insert(sr);
+        rects.append(sr);
     }
     QCOMPARE(rects.size(), 4);
 }

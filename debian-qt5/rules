@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+# Qt5 / 无 Wayland 兼容打包（fantascene-debian.10）：
+# 供 Debian 10/11、Ubuntu 20.04/22.04、Raspbian 10/11 等仅有 Qt5 的旧发行版使用。
+# 构建时 Qt5 不会启用 LayerShellQt（见 src/fantascene-dynamic-wallpaper.pro 的
+# QT_MAJOR_VERSION 判断），运行在 X11/XWayland 下，不创建 Wayland layer-shell 表面。
+include /usr/share/dpkg/default.mk
+
+# 强制使用 Qt5 的 qmake（系统同时装有 Qt6 时默认可能选中 Qt6）
+export QT_SELECT = qt5
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+	dh_auto_clean || true
+	rm -f Makefile .qmake.stash src/Makefile* src/.qmake.stash
+
+override_dh_auto_configure:
+	dh_auto_configure -- DEFINES+="VERSION=$(DEB_VERSION_UPSTREAM)"
+
+override_dh_auto_install:
+	dh_auto_install -- INSTALL_ROOT=$(CURDIR)/debian/fantascene-dynamic-wallpaper

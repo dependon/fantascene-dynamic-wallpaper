@@ -5,7 +5,7 @@ CONFIG -= app_bundle
 TEMPLATE = app
 TARGET = tst_monitorformat
 
-INCLUDEPATH += $$PWD/../../src/othertools
+INCLUDEPATH += $$PWD/../../src/othertools $$PWD/../../src
 
 SOURCES += \
     tst_monitorformat.cpp \

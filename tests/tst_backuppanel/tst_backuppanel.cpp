@@ -173,7 +173,7 @@ void TstBackupPanel::exportFiltersSensitiveAndProducesVerifiableFile()
 
     const BackupCodec::ParsedBackup parsed = BackupCodec::parseBackup(bytes);
     QVERIFY2(parsed.ok, qPrintable(BackupCodec::parseErrorText(parsed.error)));
-    QCOMPARE(parsed.appVersion, QStringLiteral("2.1.7"));
+    QCOMPARE(parsed.appVersion, QString::fromLatin1(APP_VERSION));
     QCOMPARE(parsed.profile, QStringLiteral("custom"));
     QVERIFY(parsed.settings.contains(QStringLiteral("TimeDisplay/OffsetX")));
     QCOMPARE(parsed.settings.value(QStringLiteral("TimeDisplay/OffsetX")), QStringLiteral("50"));

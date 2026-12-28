@@ -77,9 +77,13 @@ private:
 
 /** 柱状几何（频谱柱 / 镜像柱共用）：柱宽与间距均由绘图区宽和频段数自适应推导。 */
 struct BarMetrics {
-    double barWidth = 0.0;
-    double gap = 0.0;
-    double slot = 0.0;
+    double barWidth;
+    double gap;
+    double slot;
+
+    // 显式构造函数，兼容 Qt5 下按 C++11 编译的测试工程
+    BarMetrics() : barWidth(0.0), gap(0.0), slot(0.0) {}
+    BarMetrics(double b, double g, double s) : barWidth(b), gap(g), slot(s) {}
 };
 
 BarMetrics barMetrics(double plotWidth, int columns,

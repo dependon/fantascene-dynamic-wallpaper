@@ -57,7 +57,12 @@ contains(QT_MAJOR_VERSION, 6) {
     }
 }
 
-CONFIG += c++11
+contains(QT_MAJOR_VERSION, 6) {
+    CONFIG += c++17
+} else {
+    # Qt 5.11（Debian 10 / Raspbian 10）的 qmake 没有 c++17 关键字，用等价的 c++1z
+    CONFIG += c++1z
+}
 unix {
 
 # Build binary with debuginfo and REL by default.
