@@ -1,16 +1,16 @@
 # AI 交接速览（先看这一页）
 
 > 给下一次接手这个项目的 AI / 开发者：先读本页，30 秒知道现状，5 分钟知道去哪改、怎么测、怎么发。
-> 最后更新：2026-12-27，对应 `2.1.8`（当前 master `9148e38`，标签 `2.1.8` 指向 `4dbc0b4`）。
+> 最后更新：2026-12-28，对应 `2.1.8`（标签 `2.1.8` 指向 `4dbc0b4`；其后新增 Qt5 兼容与 OBS `fantascene-debian.10` 包）。
 
 ## 0. 一分钟状态
 
-- **项目**：Fantascene Dynamic Wallpaper，Linux 桌面动态壁纸（Qt 6 / C++17 / mpv + QOpenGLWidget + QtWebEngine），支持 X11 与 Wayland（LayerShellQt）。
+- **项目**：Fantascene Dynamic Wallpaper，Linux 桌面动态壁纸（Qt 6 / C++17 / mpv + QOpenGLWidget + QtWebEngine），支持 X11 与 Wayland（LayerShellQt）。同一份源码也可用 **Qt 5（最低 5.11，无 Wayland/LayerShell）** 编译，供 OBS `fantascene-debian.10` 旧发行版打包。
 - **仓库位置**：`_local_repo/`（工作区 `D:\LMH\114compuer` 下的 git 仓库，远程 `origin` = Gitee `liuminghang/fantascene-dynamic-wallpaper`，GitHub 为镜像）。
 - **当前版本**：`2.1.8`。源码版本号在 `src/application.h`（`APP_VERSION`）与 `src/main.cpp`（`setApplicationVersion`）；Debian 版本在 `debian/changelog`；RPM 版本在 `opensuse/fantascene-dynamic-wallpaper.spec`。升级版本时三处一起改。
 - **最新内容**：多屏升级（3+ 屏、4 种屏幕模式、热插拔自动起播、纯 Wayland 启动崩溃修复）+ 2.1.8 发布 + OBS RPM/deb 上传。
-- **测试**：Linux 下 40 个 Qt Test 目标、534 个用例全部通过；翻译 29 种语言各 589 条。
-- **发布**：GitHub Actions `master` 推送自动滚动更新 `latest` Release（deb + AppImage，全英文说明）；OBS `openSUSE_Tumbleweed` 已发布 `2.1.8-5.1` RPM（x86_64/aarch64/i586/armv7l/riscv64）；OBS `fantascene-debian.testing` 已发布 `2.1.8-1` deb（Debian 13/Testing/Unstable、Raspbian 13、Ubuntu 24.10/25.04/26.04 的 amd64+arm64 共 14 个全过，见 `debian/OBS-Build.md`）。
+- **测试**：Linux 下 40 个 Qt Test 目标、534 个用例 Qt6 全过；同一套测试 Qt5 也能编译运行（offscreen 532/534，2 个与 offscreen 字体/鼠标合成有关，Xvfb xcb 下全过）；翻译 29 种语言各 589 条。
+- **发布**：GitHub Actions `master` 推送自动滚动更新 `latest` Release（deb + AppImage，全英文说明）；OBS `openSUSE_Tumbleweed` 已发布 `2.1.8-5.1` RPM（x86_64/aarch64/i586/armv7l/riscv64）；OBS `fantascene-debian.testing` 已发布 `2.1.8-1` deb（Debian 13/Testing/Unstable、Raspbian 13、Ubuntu 24.10/25.04/26.04 的 amd64+arm64 共 14 个全过，见 `debian/OBS-Build.md`）；OBS `fantascene-debian.10` 已发布 `2.1.8-1` deb（Debian 10/11、Raspbian 10/11、Ubuntu 20.04/22.04 的 amd64+arm64 共 12 个全过，Qt5/无 Wayland，见 `debian-qt5/README.md`）。
 
 ## 1. 最快上手命令
 
@@ -105,6 +105,13 @@ curl -sS --ssl-no-revoke -u "$USER:$PASS" \
 - spec 注意：`qt6-webenginecore-devel` / `qt6-webenginewidgets-devel` 只对非 `i586/%arm` 启用（32 位端口没有 WebEngine，程序走 `webWidget` 无 WebEngine 回退）。
 - 其他仓库（Ubuntu/Debian/Fedora/15.x/Slowroll 等）102 个结果 published；broken 集中在次要架构（如 Ubuntu riscv64/loongarch64、Fedora ppc64/riscv64）。
 
+### OBS（deb，`fantascene-debian.10`，Qt5 / 无 Wayland / 旧发行版）
+- 包：https://build.opensuse.org/package/show/home:liuminghang/fantascene-debian.10 ，打包目录 `debian-qt5/`，详见 **`debian-qt5/README.md`**。
+- 生成三件套：`debian-qt5/make_source_pkg.sh <输出目录> 1`（orig 取 `git archive HEAD`，debian tar 由 `debian-qt5/` 重命名为 `debian/`，dsc 的 Build-Depends 从 `debian-qt5/control` 解析）。
+- 包内只保留 2.1.8-1 三件套（旧 1.9.7~2.1.4 的 28 个文件已清理）；上传后 6 仓库 × x86_64/aarch64 = 12 个构建全部 `succeeded` + `published`。
+- Qt5 兼容要点见 `debian-qt5/README.md` 第一节：`.pro` 的 c++1z/c++17 与 Qt6-only LayerShell 分支、`src/qtcompat.h`（SkipEmptyParts、splitCommand）、`Q_DECLARE_METATYPE`、Qt 5.11 缺失 API 的版本保护。
+- 本地验证机仍是 114（GXDE OS 25，Qt 5.15.15 + Qt 6.8.2）：Qt5 构建需 `qtmultimedia5-dev`、`qtwebengine5-dev`；Qt5 应用强制 xcb，冒烟测试用 Xvfb。最低目标是 Debian 10 的 Qt 5.11——新增代码别直接用 5.12+/5.15+ API。
+
 ### OBS（deb，`fantascene-debian.testing`）
 - 包：https://build.opensuse.org/package/show/home:liuminghang/fantascene-debian.testing ，完整说明与踩坑见 **`debian/OBS-Build.md`**。
 - 只需上传 3 个文件：`fantascene-dynamic-wallpaper_2.1.8.orig.tar.gz`（`git archive --prefix=fantascene-dynamic-wallpaper-2.1.8/ 2.1.8 -- . ':(exclude)debian'`）、`..._2.1.8-1.debian.tar.gz`（`tar -czf ... debian`，必须 LF）、`..._2.1.8-1.dsc`（Version: 2.1.8-1 + 重新计算的 md5/sha1/sha256/大小）。上传后删除旧 dsc/旧 tarball，只留 2.1.8。
@@ -123,6 +130,7 @@ curl -sS --ssl-no-revoke -u "$USER:$PASS" \
 8. **Windows 下 `file://` URL**：测试用 `QUrl::fromLocalFile(tmp.path())`，不要手拼 `file://C:/...`。
 9. **CI 容器无 SVG 图标插件**：`tst_helpdialog` 通过比较资源字节验证品牌图标，不依赖 `QIcon(...).pixmap()`。
 10. **`latest` 标签**：CI 会强制移动；不要用普通提交覆盖，也不要在本地随意改它。
+11. **Qt5 兼容（最低 Qt 5.11）**：`src/qtcompat.h` 是 Qt5/Qt6 兼容层；Qt 5.12+/5.15+ 才有的 API（`QProcess::splitCommand`、`QByteArray::compare`、`QRegularExpression::wildcardToRegularExpression`、`QSet` 迭代器构造、`errorOccurred`、`idClicked`、`Qt::SkipEmptyParts`）都要加版本判断。Qt5 下 `main.cpp` 强制 xcb，无 LayerShell；Qt5 冒烟测试要用 Xvfb，不能靠 `QT_QPA_PLATFORM=offscreen`。
 
 ## 6. 待做 / 未验证
 

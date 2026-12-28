@@ -39,11 +39,17 @@ git archive --format=tar.gz --prefix="fantascene-dynamic-wallpaper-$VER/" HEAD -
     . ':(exclude)debian' ':(exclude)debian-qt5' > "$OUT/$ORIG"
 
 # 2. debian.tar.gz：把 debian-qt5 当作 debian/ 打包，并强制 LF
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
+# 临时目录放在输出目录下（Windows Git Bash 的 mktemp 会返回带盘符和空格的路径，
+# 既不便 tar 也不便清理）
+TMP="$OUT/.debian-tmp"
+rm -rf "$TMP"
+mkdir -p "$TMP"
 cp -a "$ROOT/debian-qt5" "$TMP/debian"
-find "$TMP/debian" -type f -exec sed -i 's/\r$//' {} +
+for f in $(find "$TMP/debian" -type f); do
+    sed -i 's/\r$//' "$f"
+done
 tar -czf "$OUT/$DEBTAR" -C "$TMP" debian
+rm -rf "$TMP"
 
 # 3. 从 debian-qt5/control 读取字段生成 dsc（OBS 用 dsc 的 Build-Depends 装依赖）
 BD=$(awk '

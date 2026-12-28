@@ -5,7 +5,7 @@ Guidance for AI assistants / developers working in this repository.
 
 ## Project Overview
 
-Fantascene Dynamic Wallpaper is a Linux desktop dynamic wallpaper application written in C++ (Qt 6, C++17) that renders videos (mpv), images and web pages as the desktop background. It supports X11 and Wayland (LayerShellQt), 3+ monitors, per-screen wallpapers, desktop widgets (time / network / CPU / memory / audio visualizer), an online wallpaper library, and 29 UI languages.
+Fantascene Dynamic Wallpaper is a Linux desktop dynamic wallpaper application written in C++ (Qt 6, C++17) that renders videos (mpv), images and web pages as the desktop background. The same tree also compiles with **Qt 5 (5.11+, no LayerShell/Wayland)** for the legacy OBS package `fantascene-debian.10` (see `debian-qt5/README.md`). It supports X11 and Wayland (LayerShellQt), 3+ monitors, per-screen wallpapers, desktop widgets (time / network / CPU / memory / audio visualizer), an online wallpaper library, and 29 UI languages.
 
 - Current version: **2.1.8** (`APP_VERSION` in `src/application.h`, `setApplicationVersion` in `src/main.cpp`, `debian/changelog` top entry, `opensuse/fantascene-dynamic-wallpaper.spec` `Version:`). Keep all four in sync when releasing.
 - Remote: `origin` = Gitee `liuminghang/fantascene-dynamic-wallpaper` (GitHub is a mirror).
@@ -31,7 +31,8 @@ sh start_deb.sh
 opensuse/build_opensuse.sh rpm
 ```
 
-- Qt >= 6.5 is required (Qt 6.8+ for deb packages). Key modules: widgets, dbus, concurrent, sql, network, multimedia(+widgets), openglwidgets, charts (optional), webenginewidgets (optional, falls back to a stub `webWidget`), mpv (`PKGCONFIG += mpv`), xcb-ewmh, wayland-client, LayerShellQt (optional, `/usr/include/LayerShellQt/Window`).
+- Qt >= 6.5 is required for the Qt6 build (Qt 6.8+ for `fantascene-debian.testing`). Key modules: widgets, dbus, concurrent, sql, network, multimedia(+widgets), openglwidgets, charts (optional), webenginewidgets (optional, falls back to a stub `webWidget`), mpv (`PKGCONFIG += mpv`), xcb-ewmh, wayland-client, LayerShellQt (optional, `/usr/include/LayerShellQt/Window`).
+- **Qt5 legacy build** (`fantascene-debian.10`, Debian 10/11, Ubuntu 20.04/22.04, Raspbian 10/11): `qmake` (Qt5) instead of `qmake6`; builds with `qt5-qmake qtbase5-dev qtmultimedia5-dev qttools5-dev-tools qtwebengine5-dev`; LayerShell/Wayland is Qt6-only, Qt5 runs on X11/XWayland. Keep new code compilable with Qt 5.11: use guards in `src/qtcompat.h` (`FS_SKIP_EMPTY_PARTS`, `FS_SPLIT_COMMAND`) and `#if QT_VERSION >= QT_VERSION_CHECK(...)` for newer APIs.
 - On Windows only a subset of Qt tests can run; full suite and packaging run on the Linux test VM (`debain_testing`, see handover doc).
 - **Commit rules**: every feature/fix needs Qt Test coverage, registered in both `tests/tests.pro` and `tests/run_tests.sh`. Enable the hook once per clone: `git config core.hooksPath .githooks`. Details in `CONTRIBUTING.md`.
 

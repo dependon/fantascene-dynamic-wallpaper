@@ -106,6 +106,12 @@ curl -sS --ssl-no-revoke -u "liuminghang:密码" \
 
 OBS 偶尔会返回 `503 This website is under heavy load (queue full)`，PUT/POST 失败时重试即可。
 
+## 附：旧发行版的 Qt5 包（fantascene-debian.10）
+
+Debian 10/11、Ubuntu 20.04/22.04、Raspbian 10/11 没有可用的 Qt6，改用同一份源码的 **Qt5 / 无 Wayland**
+构建，单独放在 OBS 包 `home:liuminghang/fantascene-debian.10`：打包目录 `debian-qt5/`，生成/上传/验证
+流程见 **`debian-qt5/README.md`**。2.1.8 源码已同时支持 Qt6 与 Qt5（最低 Qt 5.11）编译。
+
 ## 五、2.1.8-1 验证结果（2026-12-28）
 
 | 仓库 | x86_64 / amd64 | aarch64 / arm64 |
