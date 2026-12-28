@@ -57,6 +57,7 @@
 #include <QLineEdit>
 #include <QKeyEvent>
 #include <QWheelEvent>
+#include "qtcompat.h"
 #include <QProcess>
 #include "application.h"
 #include "inimanager.h"
@@ -661,7 +662,7 @@ void IconView::slotsCustomActionTriggered()
         return;
     }
     const QString exec = action->data().toString();
-    const QStringList tokens = QProcess::splitCommand(exec);
+    const QStringList tokens = FS_SPLIT_COMMAND(exec);
     if (tokens.isEmpty()) {
         return;
     }
@@ -1000,7 +1001,7 @@ void IconView::openExeFile(bool isExe)
             if (sexec.trimmed().isEmpty()) {
                 continue;
             }
-            QStringList tokens = QProcess::splitCommand(sexec);
+            QStringList tokens = FS_SPLIT_COMMAND(sexec);
             QStringList args;
             for (QString token : tokens) {
                 token.remove(fieldCodeRe);
@@ -1315,7 +1316,10 @@ void IconView::deleteFile()
     QDir trashDir(trashFilesDir);
     const QStringList beforeEntries =
         trashDir.entryList(QDir::Dirs | QDir::Files | QDir::NoDotAndDotDot);
-    const QSet<QString> before(beforeEntries.cbegin(), beforeEntries.cend());
+    QSet<QString> before;
+    for (const QString &entry : beforeEntries) {
+        before.insert(entry);
+    }
 
     for (const QString &path : paths) {
         GFile *gfile = g_file_new_for_path(path.toUtf8().constData());

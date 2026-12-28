@@ -28,5 +28,9 @@ bool Application::removePlayListPaths(QStringList) { return true; }
 bool Application::clearPlayListPaths() { m_playlistPath.clear(); return true; }
 QSet<QString> Application::convertQStringListToSet(const QStringList &list)
 {
-    return QSet<QString>(list.begin(), list.end());
+    QSet<QString> set;
+    for (const QString &str : list) {
+        set.insert(str);
+    }
+    return set;
 }
