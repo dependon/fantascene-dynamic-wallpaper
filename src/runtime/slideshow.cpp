@@ -73,7 +73,10 @@ QStringList collectFiles(const QString &folder)
         return files;
 
     const QStringList suffixList = supportedImageSuffixes();
-    const QSet<QString> suffixes(suffixList.begin(), suffixList.end());
+    QSet<QString> suffixes;
+    for (const QString &suffix : suffixList) {
+        suffixes.insert(suffix);
+    }
     const QFileInfoList entries = QDir(trimmed).entryInfoList(
                 QDir::Files | QDir::Readable | QDir::NoDotAndDotDot, QDir::NoSort);
     for (const QFileInfo &info : entries) {
